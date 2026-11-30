@@ -26,7 +26,8 @@ export const SatAmount: React.FC<{
   <span dir="ltr" className={`inline-flex items-center font-mono [word-spacing:-0.4em] ${approximate ? 'relative' : ''} ${className}`}>
     {approximate && <span className="absolute right-full opacity-70">~</span>}
     <span className="text-[0.8em] opacity-70 mr-px">₿</span>
-    {formatWithSpaces(sats)}
+    {/* Gives the box the digits' baseline, not the smaller ₿'s, so it sits level with running text. */}
+    <span className="self-baseline">{formatWithSpaces(sats)}</span>
   </span>
 );
 

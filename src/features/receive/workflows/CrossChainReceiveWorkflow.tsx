@@ -244,12 +244,12 @@ const CrossChainReceiveWorkflow: React.FC<CrossChainReceiveWorkflowProps> = ({ a
     const amount = BigInt(info.expectedReceivedAmount);
     if (info.tokenIdentifier) {
       if (stableBalance.tokenIdentifier === info.tokenIdentifier && stableBalance.displayConfig) {
-        return formatTokenAmount(amount, stableBalance.displayConfig);
+        return `~${formatTokenAmount(amount, stableBalance.displayConfig)}`;
       }
-      return `$${formatReceiveAmount(amount, 6)}`;
+      return `~$${formatReceiveAmount(amount, 6)}`;
     }
-    // SatAmount owns the mono spacing that a hand-grouped string lacks.
-    return <SatAmount sats={Number(amount)} />;
+    // The hanging "~" takes no width, so the margin keeps it off the preceding word.
+    return <SatAmount sats={Number(amount)} approximate className="ms-[1ch]" />;
   };
 
   const resultInfo = receiveResult?.crossChainInfo;
@@ -458,7 +458,7 @@ const CrossChainReceiveWorkflow: React.FC<CrossChainReceiveWorkflowProps> = ({ a
               <Trans
                 i18nKey="receive.crossChain.youllReceive"
                 ns="common"
-                components={{ amount: <span className="text-spark-text-primary font-mono font-medium">~{formatReceived(resultInfo)}</span> }}
+                components={{ amount: <span className="text-spark-text-primary font-mono">{formatReceived(resultInfo)}</span> }}
               />
             </p>
           )}
