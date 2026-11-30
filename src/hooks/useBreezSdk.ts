@@ -427,7 +427,7 @@ export function useBreezSdk(
       fetchUnclaimedDeposits();
     } else if (event.type === 'unclaimedDeposits') {
       logger.warn(LogCategory.PAYMENT, 'Claim deposits failed', { remaining: event.unclaimedDeposits.length });
-      showToastRef.current('error', t('common:deposit.claimFailed'), t('common:deposit.countNotClaimed', { count: event.unclaimedDeposits.length }));
+      showToastRef.current('error', t('common:deposit.claimDepositsFailed'), t('common:deposit.countNotClaimed', { count: event.unclaimedDeposits.length }));
       fetchUnclaimedDeposits();
     }
 
