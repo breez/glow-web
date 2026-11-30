@@ -3,6 +3,7 @@ import type { GetInfoResponse, FiatCurrency } from '@breeztech/breez-sdk-spark';
 import { safeAreaTop } from '../utils/safeAreaInsets';
 import { getFiatSettings, subscribeFiatSettings, getDisplayFiatCurrency, setDisplayFiatCurrency, buyCopy, isBuyIconOnly } from '../services/settings';
 import { formatWithSpaces } from '../utils/formatNumber';
+import { currencySymbol as symbolFor } from '../utils/fiatDisplay';
 import { SatAmount } from './SatAmount';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { MenuIcon, AlertTriangleIcon, CurrencyIcon, CashAppIcon, SwapVerticalIcon, ChevronRightIcon } from './Icons';
@@ -40,7 +41,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
   hasRejectedDeposits,
   onOpenGetRefund,
 }) => {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   const { fiatRates, fiatCurrencies } = useFiatData();
   const stableBalance = useStableBalance();
   // Persisted rather than a plain index: the receive amount input reads the
@@ -145,7 +146,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
 
       result.push({
         currencyId,
-        symbol: currency.info.symbol?.grapheme || currencyId,
+        symbol: symbolFor(currencyId, i18n.language, currency.info.symbol?.grapheme),
         rate: rateValue,
         fractionSize: currency.info.fractionSize ?? 2,
         symbolPosition: currency.info.symbol?.rtl ? 'after' : 'before',
@@ -153,7 +154,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
     }
 
     return result;
-  }, [ratesMap, currenciesMap, fiatSelection]);
+  }, [ratesMap, currenciesMap, fiatSelection, i18n.language]);
 
   // Falls back to the first entry when the stored currency isn't in the list
   // (rate missing, or the user removed it in Settings).

@@ -7,7 +7,7 @@ import SlideInPage from '../components/layout/SlideInPage';
 import { ChevronUpIcon, ChevronDownIcon, DragHandleIcon } from '../components/Icons';
 import { logger, LogCategory } from '@/services/logger';
 import { useTranslation } from 'react-i18next';
-import { fiatName } from '../utils/fiatDisplay';
+import { currencySymbol, fiatName } from '../utils/fiatDisplay';
 
 interface FiatCurrenciesPageProps {
   onBack: () => void;
@@ -173,9 +173,9 @@ const FiatCurrenciesPage: React.FC<FiatCurrenciesPageProps> = ({ onBack }) => {
                   <span className="font-display font-semibold text-spark-text-primary">
                     {currency.id}
                   </span>
-                  {currency.info.symbol?.grapheme && (
+                  {currencySymbol(currency.id, i18n.language, currency.info.symbol?.grapheme) !== currency.id && (
                     <span className="text-spark-text-muted">
-                      ({currency.info.symbol.grapheme})
+                      ({currencySymbol(currency.id, i18n.language, currency.info.symbol?.grapheme)})
                     </span>
                   )}
                 </div>
@@ -236,9 +236,9 @@ const FiatCurrenciesPage: React.FC<FiatCurrenciesPageProps> = ({ onBack }) => {
                   <span className="font-display font-medium text-spark-text-secondary">
                     {currency.id}
                   </span>
-                  {currency.info.symbol?.grapheme && (
+                  {currencySymbol(currency.id, i18n.language, currency.info.symbol?.grapheme) !== currency.id && (
                     <span className="text-spark-text-muted">
-                      ({currency.info.symbol.grapheme})
+                      ({currencySymbol(currency.id, i18n.language, currency.info.symbol?.grapheme)})
                     </span>
                   )}
                 </div>

@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import type { BreezSdk } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ToastProvider } from '@/contexts/ToastContext';
+import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
 import { setDevMode, saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
 import SettingsPage from './SettingsPage';
@@ -10,6 +11,7 @@ import SettingsPage from './SettingsPage';
 const renderSettings = () => render(
   <ToastProvider>
   <WalletProvider client={createMockClient() as unknown as BreezSdk} isConnected>
+  <FiatDataProvider>
   <SettingsPage
     onBack={vi.fn()}
     config={null}
@@ -21,6 +23,7 @@ const renderSettings = () => render(
     onOpenBackup={vi.fn()}
     onOpenUnilateralExit={vi.fn()}
   />
+  </FiatDataProvider>
   </WalletProvider>
   </ToastProvider>
 );
@@ -44,15 +47,29 @@ describe('unilateral exit on the settings page', () => {
 });
 
 describe('the Fiat Currencies row symbol', () => {
-  it('shows the glyph of the active currency and a smaller code where it has no glyph', () => {
-    saveFiatSettings({ selectedCurrencies: ['EUR', 'AED'] });
-    setDisplayFiatCurrency('EUR');
+  const symbolFor = (id: string) => {
+    saveFiatSettings({ selectedCurrencies: [id] });
+    setDisplayFiatCurrency(id);
     const { unmount } = renderSettings();
+    return { unmount };
+  };
+
+  it('shows the glyph of the active currency', () => {
+    const { unmount } = symbolFor('EUR');
     expect(screen.getByText('€').className).toContain('text-lg');
     unmount();
+  });
 
-    setDisplayFiatCurrency('AED');
-    renderSettings();
-    expect(screen.getByText('AED').className).toContain('text-[10px]');
+  it('writes the dirham in Arabic script, right to left, instead of the bare code', () => {
+    symbolFor('AED');
+    const dirham = screen.getByText('د.إ');
+    expect(dirham.getAttribute('dir')).toBe('rtl');
+    expect(dirham.className).toContain('text-sm');
+    expect(screen.queryByText('AED')).toBeNull();
+  });
+
+  it('keeps the code for a currency that officially goes by it', () => {
+    symbolFor('CHF');
+    expect(screen.getByText('CHF').className).toContain('text-[10px]');
   });
 });

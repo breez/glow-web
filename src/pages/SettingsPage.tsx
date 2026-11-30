@@ -13,7 +13,8 @@ import { logger, LogCategory } from '@/services/logger';
 import { shareOrDownloadLogs, exportDatabaseState } from '@/services/logExport';
 import { useSecretTap } from '@/hooks/useSecretTap';
 import { LOCALES } from '@/services/i18n';
-import { fiatSymbol } from '../utils/fiatDisplay';
+import { currencySymbol } from '../utils/fiatDisplay';
+import { useFiatData } from '@/contexts/FiatDataContext';
 import { isPasskeyMode } from '@/services/passkeyService';
 import { getAppVersion } from '@/services/appVersion';
 import { useTranslation } from 'react-i18next';
@@ -34,14 +35,18 @@ const FEE_FIELD_SIZE = 'px-4 py-3 text-sm';
 
 /**
  * A currency or bitcoin symbol in an icon's box, so the row lines up with the ones that carry an icon.
- * Some currencies have no one-glyph symbol (AED and CHF are written as their code, zł and R$ take two
- * characters), so the text steps down in size to stay inside the box.
+ * Symbols of two or three characters (zł, R$, د.إ) and a currency that officially goes by its code (CHF)
+ * step down in size to stay inside the box.
  */
 const SymbolSlot: React.FC<{ children: string }> = ({ children }) => {
-  const length = [...children].length;
-  const size = length >= 3 ? 'text-[10px] tracking-tighter' : length === 2 ? 'text-sm' : 'text-lg';
+  const isCode = /^[A-Z]{3}$/.test(children);
+  const isArabic = /\p{Script=Arabic}/u.test(children);
+  const size = isCode ? 'text-[10px] tracking-tighter' : [...children].length >= 2 ? 'text-sm' : 'text-lg';
   return (
-    <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center whitespace-nowrap font-semibold leading-none ${size}`}>
+    <span
+      {...(isArabic ? { lang: 'ar', dir: 'rtl' } : {})}
+      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center whitespace-nowrap font-semibold leading-none ${size}`}
+    >
       {children}
     </span>
   );
@@ -59,6 +64,8 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
   onOpenUnilateralExit,
 }) => {
   const { t, i18n } = useTranslation('common');
+  const { fiatCurrencies } = useFiatData();
+  const displayFiatId = getDisplayFiatCurrency();
   const wallet = useWallet();
   const [appVersion, setAppVersion] = useState<string | null>(null);
   useEffect(() => { void getAppVersion().then(setAppVersion); }, []);
@@ -274,7 +281,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
                 onClick={onOpenFiatCurrencies}
               >
                 <div className="flex items-center gap-3">
-                  <SymbolSlot>{fiatSymbol(getDisplayFiatCurrency(), i18n.language)}</SymbolSlot>
+                  <SymbolSlot>{currencySymbol(displayFiatId, i18n.language, fiatCurrencies.find((c) => c.id === displayFiatId)?.info.symbol?.grapheme)}</SymbolSlot>
                   <span>{t('pages.fiatCurrencies')}</span>
                 </div>
                 <ChevronRightIcon size="md" />
