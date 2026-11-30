@@ -454,10 +454,10 @@
     "headingIos": "Kapcsold ki a Zárolt üzemmódot a Glow használatához",
     "headingWeb": "A Zárolt üzemmód megakadályozza a Glow működését",
     "introWeb": "Vegyél fel kivételt a Glow számára a böngésződ beállításaiban, vagy nyisd meg a Glow-t másik böngészőben.",
-    "step1": "Nyisd meg a <strong class=\"font-semibold\">Beállítások</strong> menüt",
-    "step2": "Lépj ide: <strong class=\"font-semibold\">Adatvédelem és biztonság</strong>, majd <strong class=\"font-semibold\">Zárolt üzemmód</strong>",
-    "step3": "Koppints erre: <strong class=\"font-semibold\">Zárolt üzemmód kikapcsolása</strong>",
-    "step4": "Erősítsd meg ezzel: <strong class=\"font-semibold\">Kikapcsolás és újraindítás</strong>"
+    "step1": "Nyisd meg a <strong>Beállítások</strong> menüt",
+    "step2": "Lépj ide: <strong>Adatvédelem és biztonság</strong>, majd <strong>Zárolt üzemmód</strong>",
+    "step3": "Koppints erre: <strong>Zárolt üzemmód kikapcsolása</strong>",
+    "step4": "Erősítsd meg ezzel: <strong>Kikapcsolás és újraindítás</strong>"
   },
   "backup": {
     "pinReason": "Biztonsági mentés feloldása",

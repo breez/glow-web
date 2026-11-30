@@ -16,6 +16,7 @@ import { logStartupDeviceInfo } from '@/utils/deviceInfo';
 import { startSdkInit } from '@/services/sdkReady';
 import { prfAvailability } from '@/services/passkeyService';
 import { initI18n, warmupSample } from '@/services/i18n';
+import { renderLockdownStep } from '@/utils/lockdownStep';
 import i18n from 'i18next';
 
 // Strip the SDK's script-set User-Agent before the SDK (or anything else)
@@ -336,37 +337,44 @@ function showWebAssemblyBlocked(): void {
   // Lockdown Mode off is the only route that actually works on native. Safari
   // does support per-site exceptions, so the web copy still points at those.
   const heading = isIos ? i18n.t('lockdown.headingIos') : i18n.t('lockdown.headingWeb');
-  // Each step carries its own markup and its own iOS Settings labels, so a
-  // translator can match what their device actually says. The labels have to
-  // read exactly as the device shows them, which only a speaker can confirm.
-  const intro = isIos
-    ? ''
-    : i18n.t('lockdown.introWeb');
-  const steps = isIos
-    ? [1, 2, 3, 4].map((n) => i18n.t(`common:lockdown.step${n}`))
-    : [];
+  // Each step names its own iOS Settings labels in <strong>, so a translator
+  // can match what their device actually says, which only a speaker can
+  // confirm. Translations are untrusted, so none of them reach innerHTML.
+  const intro = isIos ? '' : i18n.t('lockdown.introWeb');
+  const steps = isIos ? [1, 2, 3, 4].map((n) => i18n.t(`common:lockdown.step${n}`)) : [];
 
-  document.getElementById('root')!.innerHTML = `
+  const root = document.getElementById('root')!;
+  root.innerHTML = `
     <div class="min-h-dvh w-full flex flex-col bg-spark-surface relative">
       <div class="flex-1 flex items-center justify-center p-6">
         <div class="max-w-sm w-full space-y-8">
           <div class="flex flex-col items-center gap-4">
             <img src="/assets/Glow_Logo.svg" alt="Glow" class="w-36 h-36 object-contain" />
-            <h1 class="font-display text-2xl font-bold text-spark-text-primary text-center">${heading}</h1>
-            ${intro ? `<p class="text-sm text-spark-text-secondary text-center">${intro}</p>` : ''}
+            <h1 class="font-display text-2xl font-bold text-spark-text-primary text-center"></h1>
           </div>
-          ${steps.length ? `
-          <ol class="bg-spark-elevated border border-spark-border rounded-2xl p-5 space-y-4">
-            ${steps.map((step, i) => `
-            <li class="flex gap-3 items-baseline">
-              <span class="font-mono text-xs text-spark-primary shrink-0">${i + 1}</span>
-              <span class="text-sm text-spark-text-primary leading-snug">${step}</span>
-            </li>`).join('')}
-          </ol>` : ''}
         </div>
       </div>
     </div>
   `;
+  const el = (tag: string, className: string, text = '') => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+  root.querySelector('h1')!.textContent = heading;
+  if (intro) {
+    root.querySelector('h1')!.after(el('p', 'text-sm text-spark-text-secondary text-center', intro));
+  }
+  if (steps.length) {
+    const list = el('ol', 'bg-spark-elevated border border-spark-border rounded-2xl p-5 space-y-4');
+    steps.forEach((step, i) => {
+      const item = el('li', 'flex gap-3 items-baseline');
+      item.append(el('span', 'font-mono text-xs text-spark-primary shrink-0', String(i + 1)), renderLockdownStep(step));
+      list.append(item);
+    });
+    root.querySelector('.space-y-8')!.append(list);
+  }
 
   // Retry when the user returns from Settings. WebKit swaps the web process
   // between Lockdown and non-Lockdown pages, so a reload is the cheapest shot

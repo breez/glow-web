@@ -456,10 +456,10 @@
     "headingIos": "Dezactivează modul Izolare pentru a folosi Glow",
     "headingWeb": "Modul Izolare împiedică Glow",
     "introWeb": "Adaugă o excepție pentru Glow în setările browserului sau deschide Glow în alt browser.",
-    "step1": "Deschide <strong class=\"font-semibold\">Setări</strong>",
-    "step2": "Mergi la <strong class=\"font-semibold\">Confidențialitate &amp; securitate</strong>, apoi la <strong class=\"font-semibold\">Modul Izolare</strong>",
-    "step3": "Atinge <strong class=\"font-semibold\">Dezactivează modul Izolare</strong>",
-    "step4": "Confirmă cu <strong class=\"font-semibold\">Dezactivează &amp; repornește</strong>"
+    "step1": "Deschide <strong>Setări</strong>",
+    "step2": "Mergi la <strong>Confidențialitate & securitate</strong>, apoi la <strong>Modul Izolare</strong>",
+    "step3": "Atinge <strong>Dezactivează modul Izolare</strong>",
+    "step4": "Confirmă cu <strong>Dezactivează & repornește</strong>"
   },
   "backup": {
     "pinReason": "Deblochează copia de siguranță",

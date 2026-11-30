@@ -458,10 +458,10 @@
     "headingIos": "Вимкніть режим блокування, щоб користуватися Glow",
     "headingWeb": "Режим блокування перешкоджає Glow",
     "introWeb": "Додайте виняток для Glow у налаштуваннях браузера або відкрийте Glow в іншому браузері.",
-    "step1": "Відкрийте <strong class=\"font-semibold\">Налаштування</strong>",
-    "step2": "Перейдіть у <strong class=\"font-semibold\">Конфіденційність і безпека</strong>, потім у <strong class=\"font-semibold\">Режим блокування</strong>",
-    "step3": "Торкніться <strong class=\"font-semibold\">Вимкнути режим блокування</strong>",
-    "step4": "Підтвердьте через <strong class=\"font-semibold\">Вимкнути і перезапустити</strong>"
+    "step1": "Відкрийте <strong>Налаштування</strong>",
+    "step2": "Перейдіть у <strong>Конфіденційність і безпека</strong>, потім у <strong>Режим блокування</strong>",
+    "step3": "Торкніться <strong>Вимкнути режим блокування</strong>",
+    "step4": "Підтвердьте через <strong>Вимкнути і перезапустити</strong>"
   },
   "backup": {
     "pinReason": "Розблокувати резервну копію",

@@ -454,10 +454,10 @@
     "headingIos": "Desactiva el Modo de Aislamiento para usar Glow",
     "headingWeb": "El Modo de Aislamiento está impidiendo el uso de Glow",
     "introWeb": "Añade una excepción para Glow en los ajustes de tu navegador, o abre Glow en otro navegador.",
-    "step1": "Abre <strong class=\"font-semibold\">Ajustes</strong>",
-    "step2": "Ve a <strong class=\"font-semibold\">Privacidad y seguridad</strong>, y luego a <strong class=\"font-semibold\">Modo de Aislamiento</strong>",
-    "step3": "Toca <strong class=\"font-semibold\">Desactivar el Modo de Aislamiento</strong>",
-    "step4": "Confirma con <strong class=\"font-semibold\">Desactivar y reiniciar</strong>"
+    "step1": "Abre <strong>Ajustes</strong>",
+    "step2": "Ve a <strong>Privacidad y seguridad</strong>, y luego a <strong>Modo de Aislamiento</strong>",
+    "step3": "Toca <strong>Desactivar el Modo de Aislamiento</strong>",
+    "step4": "Confirma con <strong>Desactivar y reiniciar</strong>"
   },
   "backup": {
     "pinReason": "Desbloquear la copia de seguridad",

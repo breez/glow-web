@@ -454,10 +454,10 @@
     "headingIos": "Schalte den Blockierungsmodus aus, um Glow zu verwenden",
     "headingWeb": "Der Blockierungsmodus verhindert die Nutzung von Glow",
     "introWeb": "Füge in deinen Browsereinstellungen eine Ausnahme für Glow hinzu, oder öffne Glow in einem anderen Browser.",
-    "step1": "Öffne <strong class=\"font-semibold\">Einstellungen</strong>",
-    "step2": "Gehe zu <strong class=\"font-semibold\">Datenschutz &amp; Sicherheit</strong>, dann <strong class=\"font-semibold\">Blockierungsmodus</strong>",
-    "step3": "Tippe auf <strong class=\"font-semibold\">Blockierungsmodus deaktivieren</strong>",
-    "step4": "Bestätige mit <strong class=\"font-semibold\">Deaktivieren &amp; neu starten</strong>"
+    "step1": "Öffne <strong>Einstellungen</strong>",
+    "step2": "Gehe zu <strong>Datenschutz & Sicherheit</strong>, dann <strong>Blockierungsmodus</strong>",
+    "step3": "Tippe auf <strong>Blockierungsmodus deaktivieren</strong>",
+    "step4": "Bestätige mit <strong>Deaktivieren & neu starten</strong>"
   },
   "backup": {
     "pinReason": "Sicherung entsperren",

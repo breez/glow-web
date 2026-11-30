@@ -454,10 +454,10 @@
     "headingIos": "Turn off Lockdown Mode to use Glow",
     "headingWeb": "Lockdown Mode is stopping Glow",
     "introWeb": "Add an exception for Glow in your browser settings, or open Glow in another browser.",
-    "step1": "Open <strong class=\"font-semibold\">Settings</strong>",
-    "step2": "Go to <strong class=\"font-semibold\">Privacy &amp; Security</strong>, then <strong class=\"font-semibold\">Lockdown Mode</strong>",
-    "step3": "Tap <strong class=\"font-semibold\">Turn Off Lockdown Mode</strong>",
-    "step4": "Confirm with <strong class=\"font-semibold\">Turn Off &amp; Restart</strong>"
+    "step1": "Open <strong>Settings</strong>",
+    "step2": "Go to <strong>Privacy & Security</strong>, then <strong>Lockdown Mode</strong>",
+    "step3": "Tap <strong>Turn Off Lockdown Mode</strong>",
+    "step4": "Confirm with <strong>Turn Off & Restart</strong>"
   },
   "backup": {
     "pinReason": "Unlock Backup",

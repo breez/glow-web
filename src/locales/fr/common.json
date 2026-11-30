@@ -454,10 +454,10 @@
     "headingIos": "Désactivez le mode Isolement pour utiliser Glow",
     "headingWeb": "Le mode Isolement empêche Glow de fonctionner",
     "introWeb": "Ajoutez une exception pour Glow dans les réglages de votre navigateur, ou ouvrez Glow dans un autre navigateur.",
-    "step1": "Ouvrez <strong class=\"font-semibold\">Réglages</strong>",
-    "step2": "Allez dans <strong class=\"font-semibold\">Confidentialité et sécurité</strong>, puis <strong class=\"font-semibold\">Mode Isolement</strong>",
-    "step3": "Touchez <strong class=\"font-semibold\">Désactiver le mode Isolement</strong>",
-    "step4": "Confirmez avec <strong class=\"font-semibold\">Désactiver et redémarrer</strong>"
+    "step1": "Ouvrez <strong>Réglages</strong>",
+    "step2": "Allez dans <strong>Confidentialité et sécurité</strong>, puis <strong>Mode Isolement</strong>",
+    "step3": "Touchez <strong>Désactiver le mode Isolement</strong>",
+    "step4": "Confirmez avec <strong>Désactiver et redémarrer</strong>"
   },
   "backup": {
     "pinReason": "Déverrouiller la sauvegarde",

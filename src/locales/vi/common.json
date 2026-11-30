@@ -454,10 +454,10 @@
     "headingIos": "Tắt Chế Độ Phong Toả để dùng Glow",
     "headingWeb": "Chế Độ Phong Toả đang chặn Glow",
     "introWeb": "Hãy thêm ngoại lệ cho Glow trong cài đặt trình duyệt, hoặc mở Glow trong một trình duyệt khác.",
-    "step1": "Mở <strong class=\"font-semibold\">Cài đặt</strong>",
-    "step2": "Vào <strong class=\"font-semibold\">Quyền riêng tư &amp; Bảo mật</strong>, rồi <strong class=\"font-semibold\">Chế Độ Phong Toả</strong>",
-    "step3": "Chạm <strong class=\"font-semibold\">Tắt Chế Độ Phong Toả</strong>",
-    "step4": "Xác nhận bằng <strong class=\"font-semibold\">Tắt &amp; Khởi Động Lại</strong>"
+    "step1": "Mở <strong>Cài đặt</strong>",
+    "step2": "Vào <strong>Quyền riêng tư & Bảo mật</strong>, rồi <strong>Chế Độ Phong Toả</strong>",
+    "step3": "Chạm <strong>Tắt Chế Độ Phong Toả</strong>",
+    "step4": "Xác nhận bằng <strong>Tắt & Khởi Động Lại</strong>"
   },
   "backup": {
     "pinReason": "Mở sao lưu",

@@ -454,10 +454,10 @@
     "headingIos": "Poista lukitustila käytöstä käyttääksesi Glow'ta",
     "headingWeb": "Lukitustila estää Glow'n",
     "introWeb": "Lisää Glow'lle poikkeus selaimesi asetuksissa tai avaa Glow toisessa selaimessa.",
-    "step1": "Avaa <strong class=\"font-semibold\">Asetukset</strong>",
-    "step2": "Siirry kohtaan <strong class=\"font-semibold\">Tietosuoja ja turvallisuus</strong> ja sitten <strong class=\"font-semibold\">Lukitustila</strong>",
-    "step3": "Napauta <strong class=\"font-semibold\">Poista lukitustila käytöstä</strong>",
-    "step4": "Vahvista valinnalla <strong class=\"font-semibold\">Poista käytöstä ja käynnistä uudelleen</strong>"
+    "step1": "Avaa <strong>Asetukset</strong>",
+    "step2": "Siirry kohtaan <strong>Tietosuoja ja turvallisuus</strong> ja sitten <strong>Lukitustila</strong>",
+    "step3": "Napauta <strong>Poista lukitustila käytöstä</strong>",
+    "step4": "Vahvista valinnalla <strong>Poista käytöstä ja käynnistä uudelleen</strong>"
   },
   "backup": {
     "pinReason": "Avaa varmuuskopion lukitus",

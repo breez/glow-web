@@ -458,10 +458,10 @@
     "headingIos": "Отключите режим блокировки, чтобы пользоваться Glow",
     "headingWeb": "Режим блокировки мешает работе Glow",
     "introWeb": "Добавьте исключение для Glow в настройках браузера или откройте Glow в другом браузере.",
-    "step1": "Откройте <strong class=\"font-semibold\">Настройки</strong>",
-    "step2": "Перейдите в <strong class=\"font-semibold\">Конфиденциальность и безопасность</strong>, затем в <strong class=\"font-semibold\">Режим блокировки</strong>",
-    "step3": "Нажмите <strong class=\"font-semibold\">Отключить режим блокировки</strong>",
-    "step4": "Подтвердите через <strong class=\"font-semibold\">Отключить и перезапустить</strong>"
+    "step1": "Откройте <strong>Настройки</strong>",
+    "step2": "Перейдите в <strong>Конфиденциальность и безопасность</strong>, затем в <strong>Режим блокировки</strong>",
+    "step3": "Нажмите <strong>Отключить режим блокировки</strong>",
+    "step4": "Подтвердите через <strong>Отключить и перезапустить</strong>"
   },
   "backup": {
     "pinReason": "Разблокировать резервную копию",

@@ -454,10 +454,10 @@
     "headingIos": "Stäng av Låst läge för att använda Glow",
     "headingWeb": "Låst läge hindrar Glow",
     "introWeb": "Lägg till ett undantag för Glow i webbläsarens inställningar, eller öppna Glow i en annan webbläsare.",
-    "step1": "Öppna <strong class=\"font-semibold\">Inställningar</strong>",
-    "step2": "Gå till <strong class=\"font-semibold\">Integritet och säkerhet</strong> och sedan <strong class=\"font-semibold\">Låst läge</strong>",
-    "step3": "Tryck på <strong class=\"font-semibold\">Stäng av Låst läge</strong>",
-    "step4": "Bekräfta med <strong class=\"font-semibold\">Stäng av och starta om</strong>"
+    "step1": "Öppna <strong>Inställningar</strong>",
+    "step2": "Gå till <strong>Integritet och säkerhet</strong> och sedan <strong>Låst läge</strong>",
+    "step3": "Tryck på <strong>Stäng av Låst läge</strong>",
+    "step4": "Bekräfta med <strong>Stäng av och starta om</strong>"
   },
   "backup": {
     "pinReason": "Lås upp säkerhetskopian",

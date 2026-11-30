@@ -456,10 +456,10 @@
     "headingIos": "כבה את מצב הסגר כדי להשתמש ב-Glow",
     "headingWeb": "מצב הסגר עוצר את Glow",
     "introWeb": "הוסף חריגה ל-Glow בהגדרות הדפדפן, או פתח את Glow בדפדפן אחר.",
-    "step1": "פתח את <strong class=\"font-semibold\">הגדרות</strong>",
-    "step2": "עבור אל <strong class=\"font-semibold\">פרטיות ואבטחה</strong>, ואז אל <strong class=\"font-semibold\">מצב הסגר</strong>",
-    "step3": "הקש על <strong class=\"font-semibold\">כבה את מצב הסגר</strong>",
-    "step4": "אשר עם <strong class=\"font-semibold\">כבה והפעל מחדש</strong>"
+    "step1": "פתח את <strong>הגדרות</strong>",
+    "step2": "עבור אל <strong>פרטיות ואבטחה</strong>, ואז אל <strong>מצב הסגר</strong>",
+    "step3": "הקש על <strong>כבה את מצב הסגר</strong>",
+    "step4": "אשר עם <strong>כבה והפעל מחדש</strong>"
   },
   "backup": {
     "pinReason": "שחרור הגיבוי",

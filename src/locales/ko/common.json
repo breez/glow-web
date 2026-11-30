@@ -454,10 +454,10 @@
     "headingIos": "Glow를 사용하려면 잠금 모드를 끄세요",
     "headingWeb": "잠금 모드가 Glow를 막고 있습니다",
     "introWeb": "브라우저 설정에서 Glow를 예외로 추가하거나, 다른 브라우저에서 Glow를 열어 주세요.",
-    "step1": "<strong class=\"font-semibold\">설정</strong>을 엽니다",
-    "step2": "<strong class=\"font-semibold\">개인정보 보호 및 보안</strong>으로 이동한 뒤 <strong class=\"font-semibold\">잠금 모드</strong>로 들어갑니다",
-    "step3": "<strong class=\"font-semibold\">잠금 모드 끄기</strong>를 탭합니다",
-    "step4": "<strong class=\"font-semibold\">끄고 재시동</strong>으로 확인합니다"
+    "step1": "<strong>설정</strong>을 엽니다",
+    "step2": "<strong>개인정보 보호 및 보안</strong>으로 이동한 뒤 <strong>잠금 모드</strong>로 들어갑니다",
+    "step3": "<strong>잠금 모드 끄기</strong>를 탭합니다",
+    "step4": "<strong>끄고 재시동</strong>으로 확인합니다"
   },
   "backup": {
     "pinReason": "백업 잠금 해제",

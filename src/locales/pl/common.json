@@ -458,10 +458,10 @@
     "headingIos": "Wyłącz tryb blokady, aby korzystać z Glow",
     "headingWeb": "Tryb blokady uniemożliwia działanie Glow",
     "introWeb": "Dodaj wyjątek dla Glow w ustawieniach przeglądarki albo otwórz Glow w innej przeglądarce.",
-    "step1": "Otwórz <strong class=\"font-semibold\">Ustawienia</strong>",
-    "step2": "Przejdź do <strong class=\"font-semibold\">Prywatność i ochrona</strong>, a potem <strong class=\"font-semibold\">Tryb blokady</strong>",
-    "step3": "Dotknij <strong class=\"font-semibold\">Wyłącz tryb blokady</strong>",
-    "step4": "Potwierdź opcją <strong class=\"font-semibold\">Wyłącz i uruchom ponownie</strong>"
+    "step1": "Otwórz <strong>Ustawienia</strong>",
+    "step2": "Przejdź do <strong>Prywatność i ochrona</strong>, a potem <strong>Tryb blokady</strong>",
+    "step3": "Dotknij <strong>Wyłącz tryb blokady</strong>",
+    "step4": "Potwierdź opcją <strong>Wyłącz i uruchom ponownie</strong>"
   },
   "backup": {
     "pinReason": "Odblokuj kopię zapasową",

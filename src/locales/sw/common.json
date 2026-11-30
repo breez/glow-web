@@ -454,10 +454,10 @@
     "headingIos": "Zima Hali ya Kufuli ili kutumia Glow",
     "headingWeb": "Hali ya Kufuli inazuia Glow",
     "introWeb": "Ongeza ruhusa maalum ya Glow katika mipangilio ya kivinjari chako, au fungua Glow katika kivinjari kingine.",
-    "step1": "Fungua <strong class=\"font-semibold\">Mipangilio</strong>",
-    "step2": "Nenda kwenye <strong class=\"font-semibold\">Faragha &amp; Usalama</strong>, kisha <strong class=\"font-semibold\">Hali ya Kufuli</strong>",
-    "step3": "Gusa <strong class=\"font-semibold\">Zima Hali ya Kufuli</strong>",
-    "step4": "Thibitisha kwa <strong class=\"font-semibold\">Zima &amp; Anzisha Upya</strong>"
+    "step1": "Fungua <strong>Mipangilio</strong>",
+    "step2": "Nenda kwenye <strong>Faragha & Usalama</strong>, kisha <strong>Hali ya Kufuli</strong>",
+    "step3": "Gusa <strong>Zima Hali ya Kufuli</strong>",
+    "step4": "Thibitisha kwa <strong>Zima & Anzisha Upya</strong>"
   },
   "backup": {
     "pinReason": "Fungua Hifadhi Rudufu",

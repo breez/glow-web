@@ -454,10 +454,10 @@
     "headingIos": "請關閉封鎖模式以使用 Glow",
     "headingWeb": "封鎖模式阻擋了 Glow",
     "introWeb": "在瀏覽器設定中為 Glow 加入例外，或用其他瀏覽器開啟 Glow。",
-    "step1": "開啟<strong class=\"font-semibold\">設定</strong>",
-    "step2": "前往<strong class=\"font-semibold\">隱私權與安全性</strong>，然後進入<strong class=\"font-semibold\">封鎖模式</strong>",
-    "step3": "點一下<strong class=\"font-semibold\">關閉封鎖模式</strong>",
-    "step4": "以<strong class=\"font-semibold\">關閉並重新啟動</strong>確認"
+    "step1": "開啟<strong>設定</strong>",
+    "step2": "前往<strong>隱私權與安全性</strong>，然後進入<strong>封鎖模式</strong>",
+    "step3": "點一下<strong>關閉封鎖模式</strong>",
+    "step4": "以<strong>關閉並重新啟動</strong>確認"
   },
   "backup": {
     "pinReason": "解鎖備份",

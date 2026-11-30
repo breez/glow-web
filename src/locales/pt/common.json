@@ -454,10 +454,10 @@
     "headingIos": "Desative o Modo de Bloqueio para usar o Glow",
     "headingWeb": "O Modo de Isolamento está a impedir o Glow",
     "introWeb": "Adicione uma exceção para o Glow nas definições do navegador, ou abra o Glow em outro navegador.",
-    "step1": "Abra os <strong class=\"font-semibold\">Definições</strong>",
-    "step2": "Vá em <strong class=\"font-semibold\">Privacidade e Segurança</strong>, depois <strong class=\"font-semibold\">Modo de Bloqueio</strong>",
-    "step3": "Toque em <strong class=\"font-semibold\">Desativar o Modo de Bloqueio</strong>",
-    "step4": "Confirme com <strong class=\"font-semibold\">Desativar e Reiniciar</strong>"
+    "step1": "Abra os <strong>Definições</strong>",
+    "step2": "Vá em <strong>Privacidade e Segurança</strong>, depois <strong>Modo de Bloqueio</strong>",
+    "step3": "Toque em <strong>Desativar o Modo de Bloqueio</strong>",
+    "step4": "Confirme com <strong>Desativar e Reiniciar</strong>"
   },
   "backup": {
     "pinReason": "Desbloquear a cópia de segurança",

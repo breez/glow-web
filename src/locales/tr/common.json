@@ -454,10 +454,10 @@
     "headingIos": "Glow'u kullanmak için Kilitleme Modu'nu kapat",
     "headingWeb": "Kilitleme Modu Glow'u engelliyor",
     "introWeb": "Tarayıcı ayarlarında Glow için bir istisna ekle ya da Glow'u başka bir tarayıcıda aç.",
-    "step1": "<strong class=\"font-semibold\">Ayarlar</strong>'ı aç",
-    "step2": "<strong class=\"font-semibold\">Gizlilik ve Güvenlik</strong>, ardından <strong class=\"font-semibold\">Kilitleme Modu</strong> bölümüne git",
-    "step3": "<strong class=\"font-semibold\">Kilitleme Modu'nu Kapat</strong>'a dokun",
-    "step4": "<strong class=\"font-semibold\">Kapat ve Yeniden Başlat</strong> ile onayla"
+    "step1": "<strong>Ayarlar</strong>'ı aç",
+    "step2": "<strong>Gizlilik ve Güvenlik</strong>, ardından <strong>Kilitleme Modu</strong> bölümüne git",
+    "step3": "<strong>Kilitleme Modu'nu Kapat</strong>'a dokun",
+    "step4": "<strong>Kapat ve Yeniden Başlat</strong> ile onayla"
   },
   "backup": {
     "pinReason": "Yedeğin kilidini aç",
