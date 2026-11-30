@@ -1,6 +1,8 @@
 import type { TokenMetadata, FiatCurrency, Payment } from '@breeztech/breez-sdk-spark';
 import { toSats, type Sats } from '../types/sats';
 import { isCrossChainPayment } from './paymentDescription';
+import { currencySymbol } from './fiatDisplay';
+import i18n from 'i18next';
 
 export interface TokenDisplayConfig {
   symbol: string;
@@ -40,7 +42,7 @@ export function buildFiatDisplayConfig(
   const match = fiatCurrencies.find(c => c.id === currencyId);
   if (match) {
     return {
-      symbol: match.info.symbol?.grapheme || match.id,
+      symbol: currencySymbol(match.id, i18n.language, match.info.symbol?.grapheme),
       currencyCode: match.id,
       symbolPosition: match.info.symbol?.rtl ? 'after' : 'before',
       fractionSize: match.info.fractionSize,
@@ -83,7 +85,7 @@ export function buildTokenDisplayConfig(
 
   if (bestMatch) {
     return {
-      symbol: bestMatch.info.symbol?.grapheme || bestMatch.id,
+      symbol: currencySymbol(bestMatch.id, i18n.language, bestMatch.info.symbol?.grapheme),
       currencyCode: bestMatch.id,
       symbolPosition: bestMatch.info.symbol?.rtl ? 'after' : 'before',
       fractionSize: bestMatch.info.fractionSize,

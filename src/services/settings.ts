@@ -242,8 +242,17 @@ export function getFiatSettings(): FiatSettings {
   }
 }
 
+const fiatListeners = new Set<() => void>();
+
+/** Lets a mounted screen (the balance header sits under Settings) see the selection change without a restart. */
+export function subscribeFiatSettings(listener: () => void): () => void {
+  fiatListeners.add(listener);
+  return () => { fiatListeners.delete(listener); };
+}
+
 export function saveFiatSettings(settings: FiatSettings): void {
   setCachedItem(FIAT_SETTINGS_KEY, JSON.stringify(settings));
+  fiatListeners.forEach((listener) => listener());
 }
 
 /**

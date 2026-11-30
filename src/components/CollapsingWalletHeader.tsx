@@ -1,8 +1,9 @@
-import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
+import React, { useMemo, useState, useCallback, useRef, useEffect, useSyncExternalStore } from 'react';
 import type { GetInfoResponse, FiatCurrency } from '@breeztech/breez-sdk-spark';
 import { safeAreaTop } from '../utils/safeAreaInsets';
-import { getFiatSettings, getDisplayFiatCurrency, setDisplayFiatCurrency, buyCopy, isBuyIconOnly } from '../services/settings';
+import { getFiatSettings, subscribeFiatSettings, getDisplayFiatCurrency, setDisplayFiatCurrency, buyCopy, isBuyIconOnly } from '../services/settings';
 import { formatWithSpaces } from '../utils/formatNumber';
+import { currencySymbol as symbolFor } from '../utils/fiatDisplay';
 import { SatAmount } from './SatAmount';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { MenuIcon, AlertTriangleIcon, CurrencyIcon, CashAppIcon, SwapVerticalIcon, ChevronRightIcon } from './Icons';
@@ -40,7 +41,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
   hasRejectedDeposits,
   onOpenGetRefund,
 }) => {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   const { fiatRates, fiatCurrencies } = useFiatData();
   const stableBalance = useStableBalance();
   // Persisted rather than a plain index: the receive amount input reads the
@@ -125,6 +126,8 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
   }, [fiatCurrencies]);
 
   // Get selected currency metadata (without values - those are computed from animatedBalance)
+  // The selection lives in storage, so the memo below needs a dependency that moves when it does.
+  const fiatSelection = useSyncExternalStore(subscribeFiatSettings, () => getFiatSettings().selectedCurrencies.join(','));
   const fiatCurrencyInfo = useMemo(() => {
     const settings = getFiatSettings();
     const result: Array<{
@@ -143,7 +146,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
 
       result.push({
         currencyId,
-        symbol: currency.info.symbol?.grapheme || currencyId,
+        symbol: symbolFor(currencyId, i18n.language, currency.info.symbol?.grapheme),
         rate: rateValue,
         fractionSize: currency.info.fractionSize ?? 2,
         symbolPosition: currency.info.symbol?.rtl ? 'after' : 'before',
@@ -151,7 +154,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
     }
 
     return result;
-  }, [ratesMap, currenciesMap]);
+  }, [ratesMap, currenciesMap, fiatSelection, i18n.language]);
 
   // Falls back to the first entry when the stored currency isn't in the list
   // (rate missing, or the user removed it in Settings).

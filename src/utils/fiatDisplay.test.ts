@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { fiatName, fiatSymbol } from './fiatDisplay';
+import { currencySymbol, fiatName } from './fiatDisplay';
 
 describe('fiat display', () => {
   it('writes the symbol the way the language does', () => {
-    expect(fiatSymbol('USD', 'en')).toBe('$');
-    expect(fiatSymbol('EUR', 'en')).toBe('€');
-    expect(fiatSymbol('TRY', 'tr')).toBe('₺');
+    expect(currencySymbol('USD', 'en')).toBe('$');
+    expect(currencySymbol('EUR', 'en')).toBe('€');
+    expect(currencySymbol('TRY', 'tr')).toBe('₺');
   });
 
   it('names a currency in the language', () => {
@@ -16,6 +16,17 @@ describe('fiat display', () => {
 
   it('keeps the SDK name for a code the runtime does not know', () => {
     expect(fiatName('ZZZ', 'de', 'Custom')).toBe('Custom');
-    expect(fiatSymbol('not-a-code', 'en')).toBe('not-a-code');
+    expect(currencySymbol('not-a-code', 'en')).toBe('not-a-code');
+  });
+
+  it('writes the dirham and riyal in Arabic script, where the runtime has only the code', () => {
+    expect(currencySymbol('AED', 'en')).toBe('د.إ');
+    expect(currencySymbol('AED', 'en', 'AED')).toBe('د.إ');
+    expect(currencySymbol('SAR', 'en')).toBe('ر.س');
+  });
+
+  it('prefers the SDK symbol, and keeps a code where the currency officially goes by it', () => {
+    expect(currencySymbol('CAD', 'en', 'CA$')).toBe('CA$');
+    expect(currencySymbol('CHF', 'en')).toBe('CHF');
   });
 });
