@@ -145,7 +145,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
         currencyId,
         symbol: currency.info.symbol?.grapheme || currencyId,
         rate: rateValue,
-        fractionSize: currency.info.fractionSize || 2,
+        fractionSize: currency.info.fractionSize ?? 2,
         symbolPosition: currency.info.symbol?.rtl ? 'after' : 'before',
       });
     }

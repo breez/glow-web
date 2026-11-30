@@ -190,7 +190,7 @@ const AmountPanel: React.FC<AmountPanelProps> = ({
                     descriptionInputRef.current?.focus();
                   }
                 }}
-                placeholder={isTokenMode ? '0.00' : '0'}
+                placeholder={isTokenMode ? (0).toFixed(config?.fractionSize ?? 2) : '0'}
                 disabled={isLoading}
                 rows={1}
                 className={`${AMOUNT_FIELD_CLASS} resize-none pe-16 font-mono`}

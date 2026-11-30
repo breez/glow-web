@@ -68,6 +68,21 @@ describe('AmountPanel fiat entry (no stable balance)', () => {
     expect(screen.getByRole('button', { name: '€' })).toBeInTheDocument();
   });
 
+  it('shows a placeholder without decimals for a currency without minor units', async () => {
+    saveFiatSettings({ selectedCurrencies: ['JPY'] });
+    setDisplayFiatCurrency('JPY');
+    const client = createMockClient();
+    client.listFiatCurrencies = vi.fn().mockResolvedValue({
+      currencies: [{ id: 'JPY', info: { name: 'Japanese Yen', fractionSize: 0, symbol: { grapheme: '\u00a5' } } }],
+    });
+    client.listFiatRates = vi.fn().mockResolvedValue({ rates: [{ coin: 'JPY', value: 15000000 }] });
+    await renderAmountPanel(client);
+
+    fireEvent.click(await screen.findByRole('button', { name: '₿' }));
+
+    expect(screen.getByTestId('invoice-amount-input')).toHaveAttribute('placeholder', '0');
+  });
+
   it('steps through every enabled currency with a rate, then back to sats', async () => {
     // The mock has no GBP rate, so GBP is skipped.
     saveFiatSettings({ selectedCurrencies: ['USD', 'GBP', 'EUR'] });
