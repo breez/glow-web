@@ -454,10 +454,10 @@
     "headingIos": "请关闭锁定模式以使用 Glow",
     "headingWeb": "锁定模式阻止了 Glow",
     "introWeb": "在浏览器设置中为 Glow 添加例外，或者用别的浏览器打开 Glow。",
-    "step1": "打开<strong class=\"font-semibold\">设置</strong>",
-    "step2": "进入<strong class=\"font-semibold\">隐私与安全性</strong>，然后进入<strong class=\"font-semibold\">锁定模式</strong>",
-    "step3": "点按<strong class=\"font-semibold\">关闭锁定模式</strong>",
-    "step4": "用<strong class=\"font-semibold\">关闭并重新启动</strong>确认"
+    "step1": "打开<strong>设置</strong>",
+    "step2": "进入<strong>隐私与安全性</strong>，然后进入<strong>锁定模式</strong>",
+    "step3": "点按<strong>关闭锁定模式</strong>",
+    "step4": "用<strong>关闭并重新启动</strong>确认"
   },
   "backup": {
     "pinReason": "解锁备份",

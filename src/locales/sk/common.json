@@ -458,10 +458,10 @@
     "headingIos": "Vypni režim uzamknutia, aby si mohol používať Glow",
     "headingWeb": "Režim uzamknutia blokuje Glow",
     "introWeb": "Pridaj výnimku pre Glow v nastaveniach prehliadača, alebo otvor Glow v inom prehliadači.",
-    "step1": "Otvor <strong class=\"font-semibold\">Nastavenia</strong>",
-    "step2": "Prejdi do <strong class=\"font-semibold\">Súkromie a bezpečnosť</strong> a potom <strong class=\"font-semibold\">Režim uzamknutia</strong>",
-    "step3": "Klepni na <strong class=\"font-semibold\">Vypnúť režim uzamknutia</strong>",
-    "step4": "Potvrď voľbou <strong class=\"font-semibold\">Vypnúť a reštartovať</strong>"
+    "step1": "Otvor <strong>Nastavenia</strong>",
+    "step2": "Prejdi do <strong>Súkromie a bezpečnosť</strong> a potom <strong>Režim uzamknutia</strong>",
+    "step3": "Klepni na <strong>Vypnúť režim uzamknutia</strong>",
+    "step4": "Potvrď voľbou <strong>Vypnúť a reštartovať</strong>"
   },
   "backup": {
     "pinReason": "Odomknúť zálohu",

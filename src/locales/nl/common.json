@@ -454,10 +454,10 @@
     "headingIos": "Schakel de Beveiligingsmodus uit om Glow te gebruiken",
     "headingWeb": "De Beveiligingsmodus blokkeert Glow",
     "introWeb": "Voeg een uitzondering voor Glow toe in je browserinstellingen, of open Glow in een andere browser.",
-    "step1": "Open <strong class=\"font-semibold\">Instellingen</strong>",
-    "step2": "Ga naar <strong class=\"font-semibold\">Privacy en beveiliging</strong> en dan <strong class=\"font-semibold\">Beveiligingsmodus</strong>",
-    "step3": "Tik op <strong class=\"font-semibold\">Schakel Beveiligingsmodus uit</strong>",
-    "step4": "Bevestig met <strong class=\"font-semibold\">Schakel uit en herstart</strong>"
+    "step1": "Open <strong>Instellingen</strong>",
+    "step2": "Ga naar <strong>Privacy en beveiliging</strong> en dan <strong>Beveiligingsmodus</strong>",
+    "step3": "Tik op <strong>Schakel Beveiligingsmodus uit</strong>",
+    "step4": "Bevestig met <strong>Schakel uit en herstart</strong>"
   },
   "backup": {
     "pinReason": "Back-up ontgrendelen",

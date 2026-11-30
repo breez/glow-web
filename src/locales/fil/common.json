@@ -454,10 +454,10 @@
     "headingIos": "I-off ang Lockdown Mode para magamit ang Glow",
     "headingWeb": "Pinipigilan ng Lockdown Mode ang Glow",
     "introWeb": "Magdagdag ng exception para sa Glow sa mga setting ng browser mo, o buksan ang Glow sa ibang browser.",
-    "step1": "Buksan ang <strong class=\"font-semibold\">Mga Setting</strong>",
-    "step2": "Pumunta sa <strong class=\"font-semibold\">Privacy &amp; Seguridad</strong>, pagkatapos sa <strong class=\"font-semibold\">Lockdown Mode</strong>",
-    "step3": "I-tap ang <strong class=\"font-semibold\">I-off ang Lockdown Mode</strong>",
-    "step4": "Kumpirmahin sa <strong class=\"font-semibold\">I-off &amp; I-restart</strong>"
+    "step1": "Buksan ang <strong>Mga Setting</strong>",
+    "step2": "Pumunta sa <strong>Privacy & Seguridad</strong>, pagkatapos sa <strong>Lockdown Mode</strong>",
+    "step3": "I-tap ang <strong>I-off ang Lockdown Mode</strong>",
+    "step4": "Kumpirmahin sa <strong>I-off & I-restart</strong>"
   },
   "backup": {
     "pinReason": "Buksan ang Backup",

@@ -454,10 +454,10 @@
     "headingIos": "Glow を使うにはロックダウンモードをオフにしてください",
     "headingWeb": "ロックダウンモードが Glow を妨げています",
     "introWeb": "ブラウザの設定で Glow を例外に追加するか、別のブラウザで Glow を開いてください。",
-    "step1": "<strong class=\"font-semibold\">設定</strong>を開く",
-    "step2": "<strong class=\"font-semibold\">プライバシーとセキュリティ</strong>へ進み、次に<strong class=\"font-semibold\">ロックダウンモード</strong>へ",
-    "step3": "<strong class=\"font-semibold\">ロックダウンモードをオフにする</strong>をタップ",
-    "step4": "<strong class=\"font-semibold\">オフにして再起動</strong>で確定"
+    "step1": "<strong>設定</strong>を開く",
+    "step2": "<strong>プライバシーとセキュリティ</strong>へ進み、次に<strong>ロックダウンモード</strong>へ",
+    "step3": "<strong>ロックダウンモードをオフにする</strong>をタップ",
+    "step4": "<strong>オフにして再起動</strong>で確定"
   },
   "backup": {
     "pinReason": "バックアップのロックを解除",

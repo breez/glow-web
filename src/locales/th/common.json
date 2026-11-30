@@ -454,10 +454,10 @@
     "headingIos": "ปิดโหมดล็อกดาวน์เพื่อใช้ Glow",
     "headingWeb": "โหมดล็อกดาวน์กำลังขัดขวาง Glow",
     "introWeb": "เพิ่มข้อยกเว้นสำหรับ Glow ในการตั้งค่าเบราว์เซอร์ของคุณ หรือเปิด Glow ในเบราว์เซอร์อื่น",
-    "step1": "เปิด <strong class=\"font-semibold\">การตั้งค่า</strong>",
-    "step2": "ไปที่ <strong class=\"font-semibold\">ความเป็นส่วนตัว &amp; ความปลอดภัย</strong> แล้วไปที่ <strong class=\"font-semibold\">โหมดล็อกดาวน์</strong>",
-    "step3": "แตะ <strong class=\"font-semibold\">ปิดโหมดล็อกดาวน์</strong>",
-    "step4": "ยืนยันด้วย <strong class=\"font-semibold\">ปิด &amp; รีสตาร์ท</strong>"
+    "step1": "เปิด <strong>การตั้งค่า</strong>",
+    "step2": "ไปที่ <strong>ความเป็นส่วนตัว & ความปลอดภัย</strong> แล้วไปที่ <strong>โหมดล็อกดาวน์</strong>",
+    "step3": "แตะ <strong>ปิดโหมดล็อกดาวน์</strong>",
+    "step4": "ยืนยันด้วย <strong>ปิด & รีสตาร์ท</strong>"
   },
   "backup": {
     "pinReason": "เปิดการสำรองข้อมูล",

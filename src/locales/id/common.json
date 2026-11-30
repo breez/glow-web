@@ -454,10 +454,10 @@
     "headingIos": "Matikan Mode Lockdown untuk memakai Glow",
     "headingWeb": "Mode Lockdown menghentikan Glow",
     "introWeb": "Tambahkan pengecualian untuk Glow di pengaturan browser Anda, atau buka Glow di browser lain.",
-    "step1": "Buka <strong class=\"font-semibold\">Pengaturan</strong>",
-    "step2": "Masuk ke <strong class=\"font-semibold\">Privasi &amp; Keamanan</strong>, lalu <strong class=\"font-semibold\">Mode Lockdown</strong>",
-    "step3": "Ketuk <strong class=\"font-semibold\">Matikan Mode Lockdown</strong>",
-    "step4": "Konfirmasi dengan <strong class=\"font-semibold\">Matikan &amp; Mulai Ulang</strong>"
+    "step1": "Buka <strong>Pengaturan</strong>",
+    "step2": "Masuk ke <strong>Privasi & Keamanan</strong>, lalu <strong>Mode Lockdown</strong>",
+    "step3": "Ketuk <strong>Matikan Mode Lockdown</strong>",
+    "step4": "Konfirmasi dengan <strong>Matikan & Mulai Ulang</strong>"
   },
   "backup": {
     "pinReason": "Buka Pencadangan",

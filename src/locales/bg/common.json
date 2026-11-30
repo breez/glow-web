@@ -454,10 +454,10 @@
     "headingIos": "Изключете заключения режим, за да използвате Glow",
     "headingWeb": "Заключеният режим спира Glow",
     "introWeb": "Добавете изключение за Glow в настройките на браузъра си или отворете Glow в друг браузър.",
-    "step1": "Отворете <strong class=\"font-semibold\">Настройки</strong>",
-    "step2": "Отидете на <strong class=\"font-semibold\">Поверителност и сигурност</strong>, след това <strong class=\"font-semibold\">Заключен режим</strong>",
-    "step3": "Докоснете <strong class=\"font-semibold\">Изключване на заключения режим</strong>",
-    "step4": "Потвърдете с <strong class=\"font-semibold\">Изключване и рестартиране</strong>"
+    "step1": "Отворете <strong>Настройки</strong>",
+    "step2": "Отидете на <strong>Поверителност и сигурност</strong>, след това <strong>Заключен режим</strong>",
+    "step3": "Докоснете <strong>Изключване на заключения режим</strong>",
+    "step4": "Потвърдете с <strong>Изключване и рестартиране</strong>"
   },
   "backup": {
     "pinReason": "Отключване на резервното копие",

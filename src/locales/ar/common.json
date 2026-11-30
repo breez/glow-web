@@ -460,10 +460,10 @@
     "headingIos": "أوقف وضع التقييد لاستخدام Glow",
     "headingWeb": "وضع التقييد يمنع Glow",
     "introWeb": "أضف استثناءً لـ Glow في إعدادات المتصفّح، أو افتح Glow في متصفّح آخر.",
-    "step1": "افتح <strong class=\"font-semibold\">الإعدادات</strong>",
-    "step2": "اذهب إلى <strong class=\"font-semibold\">الخصوصية والأمان</strong>، ثم <strong class=\"font-semibold\">وضع التقييد</strong>",
-    "step3": "انقر <strong class=\"font-semibold\">إيقاف وضع التقييد</strong>",
-    "step4": "أكّد بـ <strong class=\"font-semibold\">الإيقاف وإعادة التشغيل</strong>"
+    "step1": "افتح <strong>الإعدادات</strong>",
+    "step2": "اذهب إلى <strong>الخصوصية والأمان</strong>، ثم <strong>وضع التقييد</strong>",
+    "step3": "انقر <strong>إيقاف وضع التقييد</strong>",
+    "step4": "أكّد بـ <strong>الإيقاف وإعادة التشغيل</strong>"
   },
   "backup": {
     "pinReason": "فتح النسخة الاحتياطية",
