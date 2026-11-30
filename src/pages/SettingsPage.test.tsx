@@ -4,7 +4,7 @@ import type { BreezSdk } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
-import { setDevMode } from '@/services/settings';
+import { setDevMode, saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
 import SettingsPage from './SettingsPage';
 
 const renderSettings = () => render(
@@ -40,5 +40,19 @@ describe('unilateral exit on the settings page', () => {
     renderSettings();
 
     expect(screen.getByTestId('settings-unilateral-exit')).toBeInTheDocument();
+  });
+});
+
+describe('the Fiat Currencies row symbol', () => {
+  it('shows the glyph of the active currency and a smaller code where it has no glyph', () => {
+    saveFiatSettings({ selectedCurrencies: ['EUR', 'AED'] });
+    setDisplayFiatCurrency('EUR');
+    const { unmount } = renderSettings();
+    expect(screen.getByText('€').className).toContain('text-lg');
+    unmount();
+
+    setDisplayFiatCurrency('AED');
+    renderSettings();
+    expect(screen.getByText('AED').className).toContain('text-[10px]');
   });
 });

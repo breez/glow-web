@@ -32,10 +32,20 @@ interface SettingsPageProps {
 
 const FEE_FIELD_SIZE = 'px-4 py-3 text-sm';
 
-/** A currency or bitcoin symbol in an icon's box, so the row lines up with the ones that carry an icon. */
-const SymbolSlot: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="inline-flex h-5 w-5 items-center justify-center text-lg font-semibold leading-none">{children}</span>
-);
+/**
+ * A currency or bitcoin symbol in an icon's box, so the row lines up with the ones that carry an icon.
+ * Some currencies have no one-glyph symbol (AED and CHF are written as their code, zł and R$ take two
+ * characters), so the text steps down in size to stay inside the box.
+ */
+const SymbolSlot: React.FC<{ children: string }> = ({ children }) => {
+  const length = [...children].length;
+  const size = length >= 3 ? 'text-[10px] tracking-tighter' : length === 2 ? 'text-sm' : 'text-lg';
+  return (
+    <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center whitespace-nowrap font-semibold leading-none ${size}`}>
+      {children}
+    </span>
+  );
+};
 
 const SettingsPage: React.FC<SettingsPageProps> = ({
   onBack,
