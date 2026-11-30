@@ -19,10 +19,10 @@ describe('fiat display', () => {
     expect(currencySymbol('not-a-code', 'en')).toBe('not-a-code');
   });
 
-  it('writes the dirham and riyal in Arabic script, where the runtime has only the code', () => {
-    expect(currencySymbol('AED', 'en')).toBe('د.إ');
-    expect(currencySymbol('AED', 'en', 'AED')).toBe('د.إ');
-    expect(currencySymbol('SAR', 'en')).toBe('ر.س');
+  it('writes the dirham and riyal with their official signs, where the runtime has only the code', () => {
+    expect(currencySymbol('AED', 'en')).toBe('\u20C3');
+    expect(currencySymbol('AED', 'en', 'AED')).toBe('\u20C3');
+    expect(currencySymbol('SAR', 'en')).toBe('\u20C1');
   });
 
   it('prefers the SDK symbol, and keeps a code where the currency officially goes by it', () => {

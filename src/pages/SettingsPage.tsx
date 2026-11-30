@@ -35,16 +35,14 @@ const FEE_FIELD_SIZE = 'px-4 py-3 text-sm';
 
 /**
  * A currency or bitcoin symbol in an icon's box, so the row lines up with the ones that carry an icon.
- * Symbols of two or three characters (zł, R$, د.إ) and a currency that officially goes by its code (CHF)
+ * Symbols of two or three characters (zł, R$) and a currency that officially goes by its code (CHF)
  * step down in size to stay inside the box.
  */
 const SymbolSlot: React.FC<{ children: string }> = ({ children }) => {
   const isCode = /^[A-Z]{3}$/.test(children);
-  const isArabic = /\p{Script=Arabic}/u.test(children);
   const size = isCode ? 'text-[10px] tracking-tighter' : [...children].length >= 2 ? 'text-sm' : 'text-lg';
   return (
     <span
-      {...(isArabic ? { lang: 'ar', dir: 'rtl' } : {})}
       className={`inline-flex h-5 w-5 shrink-0 items-center justify-center whitespace-nowrap font-semibold leading-none ${size}`}
     >
       {children}

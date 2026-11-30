@@ -79,6 +79,18 @@
   unicode-range: U+20BF;
 }
 
+/* The Saudi riyal sign (U+20C1) and the UAE dirham sign (U+20C3), drawn from the central banks' artwork.
+   No font we ship and few system fonts carry them yet, so this one holds just those two glyphs and the
+   browser fetches it only when one is drawn. Built by scripts/fonts/build-currency-signs.py. */
+@font-face {
+  font-family: 'Glow Currency Signs';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('./assets/fonts/glow-currency-signs.woff2') format('woff2');
+  unicode-range: U+20C1, U+20C3;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -104,9 +116,9 @@
   --color-spark-text-secondary: rgba(255, 255, 255, 0.7);
   --color-spark-text-muted: rgba(255, 255, 255, 0.4);
 
-  --font-display: Plus Jakarta Sans, Manrope, system-ui, sans-serif;
-  --font-sans: Plus Jakarta Sans, Manrope, system-ui, sans-serif;
-  --font-mono: JetBrains Mono, ui-monospace, monospace;
+  --font-display: Plus Jakarta Sans, Manrope, Glow Currency Signs, system-ui, sans-serif;
+  --font-sans: Plus Jakarta Sans, Manrope, Glow Currency Signs, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, Glow Currency Signs, ui-monospace, monospace;
 
   --text-display-xl: 4rem;
   --text-display-xl--line-height: 1.1;
