@@ -61,6 +61,9 @@ const ALLOWED = new Set([
   'Database does not exist',             // written into an exported log file
   'Failed to silently reconnect from device-only storage',
   'Unknown error',                       // fallback before an error is matched
+  "SDK database 'X' does not exist",     // written into an exported log file
+  'X failed with status X',              // block explorer failure, mapped by the exit flow
+  'Failed to switch X. Please try again.', // passkey hub label and RP switches, developer-only
   // Unilateral exit. The two retry sentinels are compared by identity and
   // ErrorCard translates by which one it is; the rest are caught by type or
   // are invariants, and none reaches a reader as written.
@@ -69,6 +72,7 @@ const ALLOWED = new Set([
   'Nothing is left to rebuild. The exit updates on its next check.',
   'No leaves to recover',
   'The signer returned no PSBT',
+  'The signer left sweep input X unsigned',
   'Recovery phrase is not valid',
   'Failed to derive the funding key',
   "This wallet's recovery phrase is not on this device.",
@@ -99,13 +103,17 @@ const SEVERITIES = new Set(['success', 'error', 'info', 'warning']);
  *  own closing quote and swallow the rest of the line. */
 const SINGLE_QUOTED = /'([^'\n]{4,200})'/g;
 const DOUBLE_QUOTED = /"([^"\n]{4,200})"/g;
+/** A template literal on one line. Each ${...} reads as a word, so the prose
+ *  around an interpolated value is judged like any quoted string. */
+const TEMPLATE = /`([^`\n]{4,200})`/g;
 /** Two or more capitalised words with sentence punctuation and nothing else.
  *  Class names, CSS, paths and identifiers all fail it, so what is left reads
  *  as copy wherever it sits, including inside a {ternary}. A word may end in
  *  a full stop, so a two-sentence string is caught rather than skipped. The
- *  first word may carry an apostrophe: without it a sentence opening on a
- *  contraction reads as an identifier and slips through. */
-const READS_AS_PROSE = /^[A-Z][A-Za-z0-9'’]*(?:[ ][A-Za-z0-9'’(),:!?.-]+){1,25}[.!?]?$/;
+ *  first word may carry an apostrophe or a hyphen: without them a sentence
+ *  opening on a contraction or on "Sign-in" reads as an identifier and slips
+ *  through. */
+const READS_AS_PROSE = /^[A-Z][A-Za-z0-9'’-]*(?:[ ][A-Za-z0-9'’(),:!?.-]+){1,25}[.!?]?$/;
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
@@ -166,6 +174,13 @@ function findLiterals(source: string): { line: number; text: string }[] {
         if (/^[Mm]\s?[-\d]/.test(value)) continue;   // svg path data
         push(value);
       }
+    }
+    for (const m of raw.matchAll(TEMPLATE)) {
+      const value = m[1].replace(/\$?\$\{[^}]*\}/g, 'X').trim();
+      // Two lowercase words keep `${a} ${b}` joins out, and a hyphenated or
+      // variant-prefixed token (`resize-none`, `disabled:x`) marks a class list.
+      if (READS_AS_PROSE.test(value) && (value.match(/\b[a-z]{2,}\b/g) ?? []).length >= 2
+        && !/(^|\s)[a-z]+[-:][a-z0-9]/.test(value)) push(value);
     }
   });
   return found;
