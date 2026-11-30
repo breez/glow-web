@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { LoadingSpinner, Checkbox } from '../components/ui';
 import { useWallet } from '@/contexts/WalletContext';
 import { getFiatSettings, saveFiatSettings } from '../services/settings';
@@ -63,13 +63,22 @@ const FiatCurrenciesPage: React.FC<FiatCurrenciesPageProps> = ({ onBack }) => {
     });
   }, []);
 
-  const handleDragStart = useCallback((currencyId: string) => {
+  // Pointer events rather than HTML5 drag and drop: a touch screen never starts that drag.
+  const rowRefs = useRef(new Map<string, HTMLElement>());
+
+  const handleDragStart = useCallback((e: React.PointerEvent, currencyId: string) => {
+    e.currentTarget.setPointerCapture?.(e.pointerId);
     setDraggedItem(currencyId);
   }, []);
 
-  const handleDragOver = useCallback((e: React.DragEvent, targetId: string) => {
-    e.preventDefault();
-    if (!draggedItem || draggedItem === targetId) return;
+  const handleDragMove = useCallback((e: React.PointerEvent) => {
+    if (!draggedItem) return;
+    const over = [...rowRefs.current].find(([, el]) => {
+      const rect = el.getBoundingClientRect();
+      return e.clientY >= rect.top && e.clientY <= rect.bottom;
+    });
+    const targetId = over?.[0];
+    if (!targetId || targetId === draggedItem) return;
 
     setSelectedCurrencies(prev => {
       const draggedIndex = prev.indexOf(draggedItem);
@@ -148,10 +157,7 @@ const FiatCurrenciesPage: React.FC<FiatCurrenciesPageProps> = ({ onBack }) => {
           {selectedCurrencyList.map((currency, index) => (
             <div
               key={currency.id}
-              draggable
-              onDragStart={() => handleDragStart(currency.id)}
-              onDragOver={(e) => handleDragOver(e, currency.id)}
-              onDragEnd={handleDragEnd}
+              ref={(el) => { if (el) rowRefs.current.set(currency.id, el); else rowRefs.current.delete(currency.id); }}
               className={`flex items-center gap-3 p-3 bg-spark-dark border border-spark-border rounded-xl transition-all ${draggedItem === currency.id ? 'opacity-50' : ''
                 }`}
             >
@@ -199,7 +205,14 @@ const FiatCurrenciesPage: React.FC<FiatCurrenciesPageProps> = ({ onBack }) => {
               </div>
 
               {/* Drag handle */}
-              <div className="cursor-grab active:cursor-grabbing text-spark-text-muted hover:text-spark-text-secondary p-1">
+              <div
+                data-testid={`fiat-drag-${currency.id}`}
+                onPointerDown={(e) => handleDragStart(e, currency.id)}
+                onPointerMove={handleDragMove}
+                onPointerUp={handleDragEnd}
+                onPointerCancel={handleDragEnd}
+                className="touch-none cursor-grab active:cursor-grabbing text-spark-text-muted hover:text-spark-text-secondary p-3 -m-2"
+              >
                 <DragHandleIcon />
               </div>
             </div>

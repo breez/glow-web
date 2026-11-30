@@ -1,7 +1,7 @@
-import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
+import React, { useMemo, useState, useCallback, useRef, useEffect, useSyncExternalStore } from 'react';
 import type { GetInfoResponse, FiatCurrency } from '@breeztech/breez-sdk-spark';
 import { safeAreaTop } from '../utils/safeAreaInsets';
-import { getFiatSettings, getDisplayFiatCurrency, setDisplayFiatCurrency, buyCopy, isBuyIconOnly } from '../services/settings';
+import { getFiatSettings, subscribeFiatSettings, getDisplayFiatCurrency, setDisplayFiatCurrency, buyCopy, isBuyIconOnly } from '../services/settings';
 import { formatWithSpaces } from '../utils/formatNumber';
 import { SatAmount } from './SatAmount';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
@@ -125,6 +125,8 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
   }, [fiatCurrencies]);
 
   // Get selected currency metadata (without values - those are computed from animatedBalance)
+  // The selection lives in storage, so the memo below needs a dependency that moves when it does.
+  const fiatSelection = useSyncExternalStore(subscribeFiatSettings, () => getFiatSettings().selectedCurrencies.join(','));
   const fiatCurrencyInfo = useMemo(() => {
     const settings = getFiatSettings();
     const result: Array<{
@@ -151,7 +153,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
     }
 
     return result;
-  }, [ratesMap, currenciesMap]);
+  }, [ratesMap, currenciesMap, fiatSelection]);
 
   // Falls back to the first entry when the stored currency isn't in the list
   // (rate missing, or the user removed it in Settings).
