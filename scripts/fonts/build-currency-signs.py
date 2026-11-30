@@ -3,7 +3,7 @@ Builds src/assets/fonts/glow-currency-signs.woff2: two glyphs, the Saudi riyal s
 dirham sign (U+20C3), drawn from the central banks' own SVG artwork. System fonts do not carry either
 sign yet, so the app ships them for those two code points only (see the @font-face in src/index.css).
 
-    python3 scripts/fonts/build-currency-signs.py <riyal.svg> <dirham.svg>
+    python3 scripts/fonts/build-currency-signs.py <riyal.svg> <dirham.svg> [out.woff2]
 
 The artwork is not stored in this repository. Riyal: Saudi Central Bank, currency page, symbol in SVG.
 Dirham: Central Bank of the UAE, dirham currency symbol guideline, downloads, SVG.
@@ -19,9 +19,12 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.svgLib.path import parse_path
 
 UPM = 1000
-HEIGHT = 700      # digit height of the fonts these signs sit beside, so the sign matches the numerals
+# Both central banks ask for the sign to be as tall as the text it sits beside. 740 is the digit height
+# of the two fonts these signs follow: Plus Jakarta Sans digits are 745 to 757 tall, JetBrains Mono 730
+# to 740. The dirham sign is wider than tall by design, so at this height it is the wider of the two.
+HEIGHT = 740
 BEARING = 40
-OUT = 'src/assets/fonts/glow-currency-signs.woff2'
+OUT = sys.argv[3] if len(sys.argv) > 3 else 'src/assets/fonts/glow-currency-signs.woff2'
 
 
 def glyph_from_svg(path):
@@ -39,7 +42,7 @@ def glyph_from_svg(path):
     return glyph, width
 
 
-def main(riyal, dirham):
+def main(riyal, dirham, *_):
     riyal_glyph, riyal_width = glyph_from_svg(riyal)
     dirham_glyph, dirham_width = glyph_from_svg(dirham)
     notdef = TTGlyphPen(None).glyph()
