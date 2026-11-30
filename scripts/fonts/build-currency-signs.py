@@ -19,11 +19,10 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.svgLib.path import parse_path
 
 UPM = 1000
-# Both signs fit the box the euro sign occupies in Plus Jakarta Sans, the widest currency sign we draw
-# next to digits (689 wide, as tall as the digits: 745). Fitting the box, not the digit height alone,
-# keeps the wider dirham sign from reading larger than its neighbours.
-BOX_WIDTH = 689
-BOX_HEIGHT = 745
+# Both central banks ask for the sign to be as tall as the text it sits beside. 740 is the digit height
+# of the two fonts these signs follow: Plus Jakarta Sans digits are 745 to 757 tall, JetBrains Mono 730
+# to 740. The dirham sign is wider than tall by design, so at this height it is the wider of the two.
+HEIGHT = 740
 BEARING = 40
 OUT = sys.argv[3] if len(sys.argv) > 3 else 'src/assets/fonts/glow-currency-signs.woff2'
 
@@ -32,7 +31,7 @@ def glyph_from_svg(path):
     svg = open(path, encoding='utf-8').read()
     ds = re.findall(r'<path[^>]*\sd="([^"]+)"', svg)
     box = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
-    scale = min(BOX_HEIGHT / box[3], BOX_WIDTH / box[2])
+    scale = HEIGHT / box[3]
     # SVG y runs down, font y runs up: flip, then sit the artwork on the baseline.
     transform = (scale, 0, 0, -scale, -box[0] * scale + BEARING, (box[1] + box[3]) * scale)
     pen = TTGlyphPen(None)
