@@ -230,7 +230,8 @@
     "loadFailed": "Kontakte konnten nicht geladen werden",
     "deleteFailed": "Kontakt konnte nicht gelöscht werden",
     "address": "Adresse",
-    "cashtagNotFound": "Cashtag nicht gefunden"
+    "cashtagNotFound": "Cashtag nicht gefunden",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning-Zahlungsanforderung",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biometrie konnte nicht entsperrt werden. Prüfe deine Geräteeinstellungen.",
     "enableBiometric": "{{method}} aktivieren",
     "enableBiometricReason": "Entsperren mit {{method}} aktivieren",
-    "reEnableReason": "Biometrisches Entsperren wieder aktivieren"
+    "reEnableReason": "Biometrisches Entsperren wieder aktivieren",
+    "autoLockImmediately": "Sofort",
+    "autoLockSeconds_one": "{{count}} Sekunde",
+    "autoLockSeconds_other": "{{count}} Sekunden",
+    "autoLockMinutes_one": "{{count}} Minute",
+    "autoLockMinutes_other": "{{count}} Minuten",
+    "autoLockHours_one": "{{count}} Stunde",
+    "autoLockHours_other": "{{count}} Stunden"
   },
   "settings": {
     "security": "Sicherheit",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Anmeldung fehlgeschlagen. Versuche es erneut.",
     "createYourPasskey": "Erstelle deinen Passkey",
     "createYourPasskeyBody": "Auf deinem Gerät wird ein Passkey erstellt, der dein Guthaben sichert.",
-    "shareDiagnosticLogs": "Diagnose-Logs teilen"
+    "shareDiagnosticLogs": "Diagnose-Logs teilen",
+    "cancelledPickPasskey": "Anmeldung abgebrochen. Wähle deinen Passkey, um fortzufahren, oder erstelle einen neuen."
   },
   "receive": {
     "title": "Empfangen",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark-Adresse",
     "bitcoinAddress": "Bitcoin-Adresse",
     "generatingThing": "{{thing}} wird erstellt...",
-    "sparkAddressFailed": "Spark-Adresse konnte nicht erstellt werden: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin-Adresse konnte nicht erstellt werden: {{error}}",
     "invoiceFailed": "Zahlungsanforderung konnte nicht erstellt werden: {{error}}",
     "generatingSpark": "Spark-Adresse wird erstellt...",
     "loadingLightningAddress": "Lightning-Adresse wird geladen...",
@@ -417,7 +424,9 @@
       "enterUsd": "Betrag in USD eingeben",
       "routeSummary": "{{asset}} auf {{chain}} · über {{provider}}",
       "usdDisabled": "USD-Zahlungen sind deaktiviert"
-    }
+    },
+    "sparkAddressFailed": "Spark-Adresse konnte nicht erstellt werden: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin-Adresse konnte nicht erstellt werden: {{error}}"
   },
   "buy": {
     "title": "Bitcoin kaufen",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay konnte nicht geöffnet werden. Versuche es erneut.",
     "arrivesUsdNote": "Kommt innerhalb von Minuten in deinem USD-Guthaben an. MoonPay zeigt seine Gebühren beim Bezahlen.",
     "arrivesBtcNote": "Kommt innerhalb von Minuten als Bitcoin an. MoonPay zeigt seine Gebühren beim Bezahlen.",
-    "cashAppOpenNotice": "<open>Cash App öffnen</open>, oder von einem anderen Gerät scannen."
+    "cashAppOpenNotice": "<open>Cash App öffnen</open>, oder von einem anderen Gerät scannen.",
+    "amountBelowMinimum": "Der Betrag muss mindestens {{min}} sein"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Versuche es mit einem anderen Passwortanbieter, oder fahre mit einer Wiederherstellungsphrase fort.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Schließe die Authentifizierung mit {{method}} ab",
       "methodFallback": "biometrische Authentifizierung",
       "methodFallbackShort": "biometrisch"
-    }
+    },
+    "retrieveFailedWith": "Wiederherstellungsphrase konnte nicht abgerufen werden: {{error}}"
   },
   "errors": {
     "deriveFailed": "Wiederherstellungsphrase konnte nicht abgeleitet werden",
-    "retrieveFailed": "Wiederherstellungsphrase konnte nicht abgerufen werden",
-    "authFailed": "Authentifizierung fehlgeschlagen"
+    "retrieveFailed": "Wiederherstellungsphrase konnte nicht abgerufen werden"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabiles Guthaben",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Betrag ändern",
     "betweenSats": "Zwischen {{min}} und {{max}} Sats",
-    "enterAmountIn": "Betrag in {{currency}} eingeben"
+    "enterAmountIn": "Betrag in {{currency}} eingeben",
+    "foreignNetworkAddress": "Das ist eine {{network}}-Adresse. Gib eine {{expected}}-Bitcoin-Adresse ein.",
+    "prepareFailedWith": "Die Zahlung konnte nicht vorbereitet werden: {{error}}"
   },
   "restore": {
     "restoring": "Wird wiederhergestellt...",
@@ -612,11 +624,11 @@
     "txId": "Transaktions-ID der Rückerstattung",
     "loadFailed": "Abgelehnte Einzahlungen konnten nicht geladen werden",
     "notOnchainAddress": "Das ist keine On-Chain-Bitcoin-Adresse",
-    "refundFailed": "Rückerstattung der Einzahlung fehlgeschlagen",
     "getRefund": "Rückerstattung erhalten",
     "readingFeeRates": "Aktuelle Gebührensätze werden gelesen...",
     "feeRatesFailed": "Die aktuellen Gebührensätze konnten nicht gelesen werden. Gehe zurück und versuche es erneut.",
-    "loading": "Abgelehnte Einzahlungen werden geladen..."
+    "loading": "Abgelehnte Einzahlungen werden geladen...",
+    "refundFailedWith": "Rückerstattung der Einzahlung fehlgeschlagen: {{error}}"
   },
   "deposit": {
     "title": "BTC-Transfer",
@@ -632,13 +644,16 @@
     "unlocksIn": "Freigabe in {{wait}}",
     "beingClaimed": "Dieser Transfer wird gerade eingelöst.",
     "claimDeferred": "Dieser Transfer kann noch nicht eingelöst werden. Versuche es erneut.",
-    "claimFailedGeneric": "Einlösen des Transfers fehlgeschlagen",
     "earlyUnavailable": "Eine frühere Lieferung ist gerade nicht möglich, daher wird dieser Transfer automatisch eingelöst.",
     "setupFailed": "Dieser Transfer konnte nicht zum Einlösen vorbereitet werden. Versuche es erneut.",
     "checkingOptions": "Lieferoptionen werden geprüft",
     "countNotClaimed_one": "{{count}} Einzahlung konnte nicht eingelöst werden",
     "countNotClaimed_other": "{{count}} Einzahlungen konnten nicht eingelöst werden",
-    "claimSubmitted": "Anfrage gesendet. Dein Guthaben kommt in Kürze an."
+    "claimSubmitted": "Anfrage gesendet. Dein Guthaben kommt in Kürze an.",
+    "confirmationsWait_one": "{{count}} Bestätigung (~{{minutes}} Min.)",
+    "confirmationsWait_other": "{{count}} Bestätigungen (~{{minutes}} Min.)",
+    "claimFailedWith": "Einlösen des Transfers fehlgeschlagen: {{error}}",
+    "autoClaimFailedWith": "Automatisches Einlösen fehlgeschlagen: {{error}}"
   },
   "startup": {
     "refreshFailed": "Deine Daten konnten nicht aktualisiert werden.",
@@ -874,5 +889,11 @@
     "send": "Feedback senden",
     "sent": "Feedback gesendet. Vielen Dank.",
     "failed": "Das Feedback konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

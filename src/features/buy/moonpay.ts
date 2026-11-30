@@ -1,4 +1,5 @@
 import type { BreezSdk } from '@breeztech/breez-sdk-spark';
+import i18n from 'i18next';
 import { logger, LogCategory } from '../../services/logger';
 import { formatError } from '../../utils/formatError';
 import { parseCrossChainAmount } from '../../utils/crossChainFormat';
@@ -14,7 +15,10 @@ const MIN_MOONPAY_AMOUNT = BigInt(MIN_MOONPAY_AMOUNT_USD) * 10n ** BigInt(USD_DE
 
 /** Why `amount` cannot be bought, or null when it can. */
 export function moonpayAmountError(amount: bigint): string | null {
-  return amount < MIN_MOONPAY_AMOUNT ? `Amount must be at least $${MIN_MOONPAY_AMOUNT_USD}` : null;
+  if (amount >= MIN_MOONPAY_AMOUNT) return null;
+  const min = new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+    .format(MIN_MOONPAY_AMOUNT_USD);
+  return i18n.t('common:buy.amountBelowMinimum', { min });
 }
 
 /** The typed dollar amount as `MoonpayDelivery.crossChain` expects it, or null if not a positive amount. */

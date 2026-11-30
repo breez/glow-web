@@ -230,7 +230,8 @@
     "loadFailed": "Không tải được liên hệ",
     "deleteFailed": "Không xóa được liên hệ",
     "address": "Địa chỉ",
-    "cashtagNotFound": "Không tìm thấy cashtag"
+    "cashtagNotFound": "Không tìm thấy cashtag",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Yêu cầu thanh toán Lightning",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Không mở được khóa sinh trắc học. Hãy kiểm tra cài đặt thiết bị.",
     "enableBiometric": "Bật {{method}}",
     "enableBiometricReason": "Bật mở khóa bằng {{method}}",
-    "reEnableReason": "Bật lại mở khóa sinh trắc học"
+    "reEnableReason": "Bật lại mở khóa sinh trắc học",
+    "autoLockImmediately": "Ngay lập tức",
+    "autoLockSeconds_one": "{{count}} giây",
+    "autoLockSeconds_other": "{{count}} giây",
+    "autoLockMinutes_one": "{{count}} phút",
+    "autoLockMinutes_other": "{{count}} phút",
+    "autoLockHours_one": "{{count}} giờ",
+    "autoLockHours_other": "{{count}} giờ"
   },
   "settings": {
     "security": "Bảo mật",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Không đăng nhập được. Vui lòng thử lại.",
     "createYourPasskey": "Tạo passkey của bạn",
     "createYourPasskeyBody": "Một passkey sẽ được tạo trên thiết bị của bạn để bảo vệ tiền của bạn.",
-    "shareDiagnosticLogs": "Chia sẻ log chẩn đoán"
+    "shareDiagnosticLogs": "Chia sẻ log chẩn đoán",
+    "cancelledPickPasskey": "Đã hủy đăng nhập. Chọn passkey của bạn để tiếp tục, hoặc tạo passkey mới."
   },
   "receive": {
     "title": "Nhận",
@@ -372,8 +381,6 @@
     "sparkAddress": "Địa chỉ Spark",
     "bitcoinAddress": "Địa chỉ Bitcoin",
     "generatingThing": "Đang tạo {{thing}}...",
-    "sparkAddressFailed": "Không tạo được địa chỉ Spark: {{error}}",
-    "bitcoinAddressFailed": "Không tạo được địa chỉ Bitcoin: {{error}}",
     "invoiceFailed": "Không tạo được yêu cầu thanh toán: {{error}}",
     "generatingSpark": "Đang tạo địa chỉ Spark...",
     "loadingLightningAddress": "Đang tải địa chỉ Lightning...",
@@ -417,7 +424,9 @@
       "enterUsd": "Nhập số tiền bằng USD",
       "routeSummary": "{{asset}} trên {{chain}} · qua {{provider}}",
       "usdDisabled": "Thanh toán USD đang bị tắt"
-    }
+    },
+    "sparkAddressFailed": "Không tạo được địa chỉ Spark: {{error}}",
+    "bitcoinAddressFailed": "Không tạo được địa chỉ Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Mua Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "Không thể mở MoonPay. Vui lòng thử lại.",
     "arrivesUsdNote": "Vào số dư USD của bạn trong vài phút. MoonPay hiển thị phí của họ khi thanh toán.",
     "arrivesBtcNote": "Vào dưới dạng bitcoin trong vài phút. MoonPay hiển thị phí của họ khi thanh toán.",
-    "cashAppOpenNotice": "<open>Mở Cash App</open>, hoặc quét từ một thiết bị khác."
+    "cashAppOpenNotice": "<open>Mở Cash App</open>, hoặc quét từ một thiết bị khác.",
+    "amountBelowMinimum": "Số tiền phải ít nhất là {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Vui lòng thử lại với một trình quản lý mật khẩu khác, hoặc tiếp tục bằng cụm từ khôi phục.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Hoàn tất xác thực {{method}}",
       "methodFallback": "xác thực sinh trắc học",
       "methodFallbackShort": "sinh trắc học"
-    }
+    },
+    "retrieveFailedWith": "Không lấy được cụm từ khôi phục: {{error}}"
   },
   "errors": {
     "deriveFailed": "Không tạo được cụm từ khôi phục",
-    "retrieveFailed": "Không lấy được cụm từ khôi phục",
-    "authFailed": "Xác thực thất bại"
+    "retrieveFailed": "Không lấy được cụm từ khôi phục"
   },
   "stableBalance": {
     "disclaimerTitle": "Số dư ổn định",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Đổi số tiền",
     "betweenSats": "Từ {{min}} đến {{max}} sat",
-    "enterAmountIn": "Nhập số tiền bằng {{currency}}"
+    "enterAmountIn": "Nhập số tiền bằng {{currency}}",
+    "foreignNetworkAddress": "Đây là địa chỉ mạng {{network}}. Hãy nhập địa chỉ Bitcoin mạng {{expected}}.",
+    "prepareFailedWith": "Không chuẩn bị được khoản thanh toán: {{error}}"
   },
   "restore": {
     "restoring": "Đang khôi phục...",
@@ -612,11 +624,11 @@
     "txId": "ID giao dịch hoàn tiền",
     "loadFailed": "Không tải được các khoản nạp bị từ chối",
     "notOnchainAddress": "Đó không phải địa chỉ Bitcoin on-chain",
-    "refundFailed": "Không hoàn được khoản nạp",
     "getRefund": "Nhận hoàn tiền",
     "readingFeeRates": "Đang đọc mức phí hiện tại...",
     "feeRatesFailed": "Không đọc được mức phí hiện tại. Hãy quay lại và thử lại.",
-    "loading": "Đang tải các khoản nạp bị từ chối..."
+    "loading": "Đang tải các khoản nạp bị từ chối...",
+    "refundFailedWith": "Không hoàn được khoản nạp: {{error}}"
   },
   "deposit": {
     "title": "Chuyển BTC",
@@ -632,13 +644,16 @@
     "unlocksIn": "Mở khóa sau {{wait}}",
     "beingClaimed": "Khoản chuyển này đang được nhận.",
     "claimDeferred": "Chưa nhận được khoản chuyển này. Vui lòng thử lại.",
-    "claimFailedGeneric": "Không nhận được khoản chuyển",
     "earlyUnavailable": "Giao sớm hiện không khả dụng, nên khoản chuyển này sẽ được nhận tự động.",
     "setupFailed": "Không thiết lập được việc nhận khoản chuyển này. Vui lòng thử lại.",
     "checkingOptions": "Đang kiểm tra các tùy chọn giao",
     "countNotClaimed_one": "Không nhận được {{count}} khoản nạp",
     "countNotClaimed_other": "Không nhận được {{count}} khoản nạp",
-    "claimSubmitted": "Đã gửi yêu cầu nhận. Tiền sẽ đến ngay."
+    "claimSubmitted": "Đã gửi yêu cầu nhận. Tiền sẽ đến ngay.",
+    "confirmationsWait_one": "{{count}} xác nhận (~{{minutes}} phút)",
+    "confirmationsWait_other": "{{count}} xác nhận (~{{minutes}} phút)",
+    "claimFailedWith": "Không nhận được khoản chuyển: {{error}}",
+    "autoClaimFailedWith": "Nhận tự động thất bại: {{error}}"
   },
   "startup": {
     "refreshFailed": "Không làm mới được dữ liệu của bạn.",
@@ -874,5 +889,11 @@
     "send": "Gửi phản hồi",
     "sent": "Đã gửi phản hồi. Cảm ơn bạn.",
     "failed": "Không thể gửi phản hồi. Vui lòng thử lại."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

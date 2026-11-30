@@ -230,7 +230,8 @@
     "loadFailed": "Δεν ήταν δυνατή η φόρτωση των επαφών",
     "deleteFailed": "Δεν ήταν δυνατή η διαγραφή της επαφής",
     "address": "Διεύθυνση",
-    "cashtagNotFound": "Το cashtag δεν βρέθηκε"
+    "cashtagNotFound": "Το cashtag δεν βρέθηκε",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Αίτημα πληρωμής Lightning",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Δεν ήταν δυνατό το ξεκλείδωμα με βιομετρικά. Ελέγξτε τις ρυθμίσεις της συσκευής σας.",
     "enableBiometric": "Ενεργοποίηση {{method}}",
     "enableBiometricReason": "Ενεργοποίηση ξεκλειδώματος με {{method}}",
-    "reEnableReason": "Επανενεργοποίηση βιομετρικού ξεκλειδώματος"
+    "reEnableReason": "Επανενεργοποίηση βιομετρικού ξεκλειδώματος",
+    "autoLockImmediately": "Αμέσως",
+    "autoLockSeconds_one": "{{count}} δευτερόλεπτο",
+    "autoLockSeconds_other": "{{count}} δευτερόλεπτα",
+    "autoLockMinutes_one": "{{count}} λεπτό",
+    "autoLockMinutes_other": "{{count}} λεπτά",
+    "autoLockHours_one": "{{count}} ώρα",
+    "autoLockHours_other": "{{count}} ώρες"
   },
   "settings": {
     "security": "Ασφάλεια",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Η σύνδεση απέτυχε. Δοκίμασε ξανά.",
     "createYourPasskey": "Δημιουργήστε το passkey σας",
     "createYourPasskeyBody": "Στη συσκευή σας θα δημιουργηθεί ένα passkey που θα προστατεύει τα χρήματά σας.",
-    "shareDiagnosticLogs": "Κοινοποίηση διαγνωστικών αρχείων καταγραφής"
+    "shareDiagnosticLogs": "Κοινοποίηση διαγνωστικών αρχείων καταγραφής",
+    "cancelledPickPasskey": "Η σύνδεση ακυρώθηκε. Επίλεξε το passkey σου για να συνεχίσεις ή δημιούργησε νέο."
   },
   "receive": {
     "title": "Λήψη",
@@ -372,8 +381,6 @@
     "sparkAddress": "Διεύθυνση Spark",
     "bitcoinAddress": "Διεύθυνση Bitcoin",
     "generatingThing": "Δημιουργία {{thing}}...",
-    "sparkAddressFailed": "Δεν ήταν δυνατή η δημιουργία της διεύθυνσης Spark: {{error}}",
-    "bitcoinAddressFailed": "Δεν ήταν δυνατή η δημιουργία της διεύθυνσης Bitcoin: {{error}}",
     "invoiceFailed": "Δεν ήταν δυνατή η δημιουργία του αιτήματος πληρωμής: {{error}}",
     "generatingSpark": "Δημιουργία διεύθυνσης Spark...",
     "loadingLightningAddress": "Φόρτωση διεύθυνσης Lightning...",
@@ -417,7 +424,9 @@
       "enterUsd": "Εισήγαγε ποσό σε USD",
       "routeSummary": "{{asset}} σε {{chain}} · μέσω {{provider}}",
       "usdDisabled": "Οι πληρωμές σε USD είναι απενεργοποιημένες"
-    }
+    },
+    "sparkAddressFailed": "Δεν ήταν δυνατή η δημιουργία της διεύθυνσης Spark: {{error}}",
+    "bitcoinAddressFailed": "Δεν ήταν δυνατή η δημιουργία της διεύθυνσης Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Αγορά Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "Δεν ήταν δυνατό να ανοίξει το MoonPay. Δοκιμάστε ξανά.",
     "arrivesUsdNote": "Φτάνει στο υπόλοιπό σας σε USD μέσα σε λίγα λεπτά. Το MoonPay δείχνει τις χρεώσεις του κατά την πληρωμή.",
     "arrivesBtcNote": "Φτάνει ως bitcoin μέσα σε λίγα λεπτά. Το MoonPay δείχνει τις χρεώσεις του κατά την πληρωμή.",
-    "cashAppOpenNotice": "<open>Ανοίξτε το Cash App</open> ή σαρώστε από άλλη συσκευή."
+    "cashAppOpenNotice": "<open>Ανοίξτε το Cash App</open> ή σαρώστε από άλλη συσκευή.",
+    "amountBelowMinimum": "Το ποσό πρέπει να είναι τουλάχιστον {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Δοκιμάστε ξανά με άλλον διαχειριστή κωδικών, ή συνεχίστε με φράση ανάκτησης.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Ολοκληρώστε την ταυτοποίηση με {{method}}",
       "methodFallback": "βιομετρική ταυτοποίηση",
       "methodFallbackShort": "βιομετρικά"
-    }
+    },
+    "retrieveFailedWith": "Δεν ήταν δυνατή η ανάκτηση της φράσης ανάκτησης: {{error}}"
   },
   "errors": {
     "deriveFailed": "Δεν ήταν δυνατή η παραγωγή της φράσης ανάκτησης",
-    "retrieveFailed": "Δεν ήταν δυνατή η ανάκτηση της φράσης ανάκτησης",
-    "authFailed": "Η ταυτοποίηση απέτυχε"
+    "retrieveFailed": "Δεν ήταν δυνατή η ανάκτηση της φράσης ανάκτησης"
   },
   "stableBalance": {
     "disclaimerTitle": "Σταθερό υπόλοιπο",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Αλλαγή ποσού",
     "betweenSats": "Μεταξύ {{min}} και {{max}} sats",
-    "enterAmountIn": "Εισήγαγε ποσό σε {{currency}}"
+    "enterAmountIn": "Εισήγαγε ποσό σε {{currency}}",
+    "foreignNetworkAddress": "Αυτή είναι διεύθυνση του δικτύου {{network}}. Εισήγαγε διεύθυνση Bitcoin του δικτύου {{expected}}.",
+    "prepareFailedWith": "Δεν ήταν δυνατή η προετοιμασία της πληρωμής: {{error}}"
   },
   "restore": {
     "restoring": "Γίνεται επαναφορά...",
@@ -612,11 +624,11 @@
     "txId": "Αναγνωριστικό συναλλαγής επιστροφής",
     "loadFailed": "Αποτυχία φόρτωσης απορριφθεισών καταθέσεων",
     "notOnchainAddress": "Αυτή δεν είναι διεύθυνση Bitcoin on-chain",
-    "refundFailed": "Αποτυχία επιστροφής κατάθεσης",
     "getRefund": "Λήψη επιστροφής",
     "readingFeeRates": "Ανάγνωση τρεχουσών χρεώσεων...",
     "feeRatesFailed": "Δεν ήταν δυνατή η ανάγνωση των τρεχουσών χρεώσεων. Επιστρέψτε και δοκιμάστε ξανά.",
-    "loading": "Φόρτωση απορριφθεισών καταθέσεων..."
+    "loading": "Φόρτωση απορριφθεισών καταθέσεων...",
+    "refundFailedWith": "Αποτυχία επιστροφής κατάθεσης: {{error}}"
   },
   "deposit": {
     "title": "Μεταφορά BTC",
@@ -632,13 +644,16 @@
     "unlocksIn": "Ξεκλειδώνει σε {{wait}}",
     "beingClaimed": "Αυτή η μεταφορά διεκδικείται.",
     "claimDeferred": "Δεν ήταν δυνατή η διεκδίκηση αυτής της μεταφοράς ακόμη. Δοκίμασε ξανά.",
-    "claimFailedGeneric": "Αποτυχία διεκδίκησης μεταφοράς",
     "earlyUnavailable": "Η πρόωρη παράδοση δεν είναι διαθέσιμη τώρα, οπότε αυτή η μεταφορά θα διεκδικηθεί αυτόματα.",
     "setupFailed": "Δεν ήταν δυνατή η ρύθμιση αυτής της μεταφοράς για διεκδίκηση. Δοκίμασε ξανά.",
     "checkingOptions": "Έλεγχος επιλογών παράδοσης",
     "countNotClaimed_one": "{{count}} κατάθεση δεν διεκδικήθηκε",
     "countNotClaimed_other": "{{count}} καταθέσεις δεν διεκδικήθηκαν",
-    "claimSubmitted": "Η διεκδίκηση υποβλήθηκε. Τα χρήματα θα φτάσουν σύντομα."
+    "claimSubmitted": "Η διεκδίκηση υποβλήθηκε. Τα χρήματα θα φτάσουν σύντομα.",
+    "confirmationsWait_one": "{{count}} επιβεβαίωση (~{{minutes}} λεπ.)",
+    "confirmationsWait_other": "{{count}} επιβεβαιώσεις (~{{minutes}} λεπ.)",
+    "claimFailedWith": "Αποτυχία διεκδίκησης μεταφοράς: {{error}}",
+    "autoClaimFailedWith": "Η αυτόματη διεκδίκηση απέτυχε: {{error}}"
   },
   "startup": {
     "refreshFailed": "Δεν ήταν δυνατή η ανανέωση των δεδομένων σας.",
@@ -874,5 +889,11 @@
     "send": "Αποστολή σχολίων",
     "sent": "Τα σχόλια στάλθηκαν. Σας ευχαριστούμε.",
     "failed": "Δεν ήταν δυνατή η αποστολή των σχολίων. Δοκιμάστε ξανά."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

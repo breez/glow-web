@@ -710,7 +710,7 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
             setError(
               isLikelyTimeout(elapsedMs)
                 ? t('passkey.timedOut')
-                : 'Sign-in cancelled. Pick your passkey to continue, or create a new one.',
+                : t('passkey.cancelledPickPasskey'),
             );
             setErrorKind('sign-in-cancelled');
           } else {

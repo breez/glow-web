@@ -236,7 +236,8 @@
     "loadFailed": "تعذّر تحميل جهات الاتصال",
     "deleteFailed": "تعذّر حذف جهة الاتصال",
     "address": "العنوان",
-    "cashtagNotFound": "لم يُعثر على Cashtag"
+    "cashtagNotFound": "لم يُعثر على Cashtag",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "طلب دفع Lightning",
@@ -275,7 +276,23 @@
     "biometricUnlockFailed": "تعذّر فتح القفل بالقياسات الحيوية. راجع إعدادات جهازك.",
     "enableBiometric": "تشغيل {{method}}",
     "enableBiometricReason": "تشغيل فتح القفل بـ {{method}}",
-    "reEnableReason": "إعادة تشغيل فتح القفل بالقياسات الحيوية"
+    "reEnableReason": "إعادة تشغيل فتح القفل بالقياسات الحيوية",
+    "autoLockImmediately": "فوراً",
+    "autoLockSeconds_one": "{{count}} ثانية",
+    "autoLockSeconds_two": "{{count}} ثانية",
+    "autoLockSeconds_few": "{{count}} ثوانٍ",
+    "autoLockSeconds_many": "{{count}} ثانية",
+    "autoLockSeconds_other": "{{count}} ثانية",
+    "autoLockMinutes_one": "{{count}} دقيقة",
+    "autoLockMinutes_two": "{{count}} دقيقة",
+    "autoLockMinutes_few": "{{count}} دقائق",
+    "autoLockMinutes_many": "{{count}} دقيقة",
+    "autoLockMinutes_other": "{{count}} دقيقة",
+    "autoLockHours_one": "{{count}} ساعة",
+    "autoLockHours_two": "{{count}} ساعة",
+    "autoLockHours_few": "{{count}} ساعات",
+    "autoLockHours_many": "{{count}} ساعة",
+    "autoLockHours_other": "{{count}} ساعة"
   },
   "settings": {
     "security": "الأمان",
@@ -369,7 +386,8 @@
     "signInFailedShort": "تعذّر تسجيل الدخول. يُرجى إعادة المحاولة.",
     "createYourPasskey": "أنشئ مفتاح المرور الخاص بك",
     "createYourPasskeyBody": "سيُنشأ مفتاح مرور على جهازك لحماية أموالك.",
-    "shareDiagnosticLogs": "مشاركة سجلات التشخيص"
+    "shareDiagnosticLogs": "مشاركة سجلات التشخيص",
+    "cancelledPickPasskey": "تم إلغاء تسجيل الدخول. اختر مفتاح المرور للمتابعة، أو أنشئ مفتاحاً جديداً."
   },
   "receive": {
     "title": "استلام",
@@ -378,8 +396,6 @@
     "sparkAddress": "عنوان Spark",
     "bitcoinAddress": "عنوان Bitcoin",
     "generatingThing": "جارٍ إنشاء {{thing}}...",
-    "sparkAddressFailed": "تعذّر إنشاء عنوان Spark: {{error}}",
-    "bitcoinAddressFailed": "تعذّر إنشاء عنوان Bitcoin: {{error}}",
     "invoiceFailed": "تعذّر إنشاء طلب الدفع: {{error}}",
     "generatingSpark": "جارٍ إنشاء عنوان Spark...",
     "loadingLightningAddress": "جارٍ تحميل عنوان Lightning...",
@@ -423,7 +439,9 @@
       "enterUsd": "أدخل المبلغ بـ USD",
       "routeSummary": "{{asset}} على {{chain}} · عبر {{provider}}",
       "usdDisabled": "مدفوعات USD معطّلة"
-    }
+    },
+    "sparkAddressFailed": "تعذّر إنشاء عنوان Spark: {{error}}",
+    "bitcoinAddressFailed": "تعذّر إنشاء عنوان Bitcoin: {{error}}"
   },
   "buy": {
     "title": "شراء Bitcoin",
@@ -437,7 +455,8 @@
     "moonpayOpenFailed": "تعذّر فتح MoonPay. يُرجى إعادة المحاولة.",
     "arrivesUsdNote": "يصل إلى رصيدك بـ USD في دقائق. يعرض MoonPay رسومه عند الدفع.",
     "arrivesBtcNote": "يصل بصيغة bitcoin في دقائق. يعرض MoonPay رسومه عند الدفع.",
-    "cashAppOpenNotice": "<open>افتح Cash App</open>، أو امسح الرمز من جهاز آخر."
+    "cashAppOpenNotice": "<open>افتح Cash App</open>، أو امسح الرمز من جهاز آخر.",
+    "amountBelowMinimum": "يجب أن يكون المبلغ {{min}} على الأقل"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "يُرجى إعادة المحاولة بمدير كلمات سر آخر، أو المتابعة بعبارة استعادة.",
@@ -485,12 +504,12 @@
       "hintBiometricBusy": "أكمل التحقق بـ {{method}}",
       "methodFallback": "التحقق بالقياسات الحيوية",
       "methodFallbackShort": "القياسات الحيوية"
-    }
+    },
+    "retrieveFailedWith": "تعذّر جلب عبارة الاستعادة: {{error}}"
   },
   "errors": {
     "deriveFailed": "تعذّر استخراج عبارة الاستعادة",
-    "retrieveFailed": "تعذّر جلب عبارة الاستعادة",
-    "authFailed": "فشل التحقق"
+    "retrieveFailed": "تعذّر جلب عبارة الاستعادة"
   },
   "stableBalance": {
     "disclaimerTitle": "الرصيد المستقر",
@@ -593,7 +612,9 @@
     },
     "changeAmount": "تغيير المبلغ",
     "betweenSats": "بين {{min}} و{{max}} ساتوشي",
-    "enterAmountIn": "أدخل المبلغ بعملة {{currency}}"
+    "enterAmountIn": "أدخل المبلغ بعملة {{currency}}",
+    "foreignNetworkAddress": "هذا عنوان على شبكة {{network}}. أدخل عنوان Bitcoin على شبكة {{expected}}.",
+    "prepareFailedWith": "تعذّر تجهيز الدفعة: {{error}}"
   },
   "restore": {
     "restoring": "جارٍ الاستعادة...",
@@ -618,11 +639,11 @@
     "txId": "معرّف عملية الاسترداد",
     "loadFailed": "تعذّر تحميل الإيداعات المرفوضة",
     "notOnchainAddress": "هذا ليس عنوان Bitcoin on-chain",
-    "refundFailed": "تعذّر استرداد الإيداع",
     "getRefund": "طلب استرداد",
     "readingFeeRates": "جارٍ قراءة معدّلات الرسوم الحالية...",
     "feeRatesFailed": "تعذّر قراءة معدّلات الرسوم الحالية. ارجع وأعد المحاولة.",
-    "loading": "جارٍ تحميل الإيداعات المرفوضة..."
+    "loading": "جارٍ تحميل الإيداعات المرفوضة...",
+    "refundFailedWith": "تعذّر استرداد الإيداع: {{error}}"
   },
   "deposit": {
     "title": "تحويل BTC",
@@ -638,7 +659,6 @@
     "unlocksIn": "يُفتح بعد {{wait}}",
     "beingClaimed": "جارٍ استلام هذا التحويل.",
     "claimDeferred": "تعذّر استلام هذا التحويل بعد. يُرجى إعادة المحاولة.",
-    "claimFailedGeneric": "تعذّر استلام التحويل",
     "earlyUnavailable": "التسليم المبكر غير متاح حالياً، لذا سيُستلم هذا التحويل تلقائياً.",
     "setupFailed": "تعذّر تحضير هذا التحويل للاستلام. يُرجى إعادة المحاولة.",
     "checkingOptions": "جارٍ التحقق من خيارات التسليم",
@@ -647,7 +667,14 @@
     "claimSubmitted": "تم إرسال الاستلام. ستصل الأموال قريباً.",
     "countNotClaimed_two": "تعذّر استلام {{count}} إيداعين",
     "countNotClaimed_few": "تعذّر استلام {{count}} إيداعات",
-    "countNotClaimed_many": "تعذّر استلام {{count}} إيداعاً"
+    "countNotClaimed_many": "تعذّر استلام {{count}} إيداعاً",
+    "confirmationsWait_one": "{{count}} تأكيد (~{{minutes}} دقيقة)",
+    "confirmationsWait_two": "{{count}} تأكيد (~{{minutes}} دقيقة)",
+    "confirmationsWait_few": "{{count}} تأكيدات (~{{minutes}} دقيقة)",
+    "confirmationsWait_many": "{{count}} تأكيداً (~{{minutes}} دقيقة)",
+    "confirmationsWait_other": "{{count}} تأكيد (~{{minutes}} دقيقة)",
+    "claimFailedWith": "تعذّر استلام التحويل: {{error}}",
+    "autoClaimFailedWith": "فشل الاستلام التلقائي: {{error}}"
   },
   "startup": {
     "refreshFailed": "تعذّر تحديث بياناتك.",
@@ -895,5 +922,11 @@
     "send": "إرسال الملاحظات",
     "sent": "تم إرسال الملاحظات. شكرًا لك.",
     "failed": "تعذّر إرسال الملاحظات. يُرجى المحاولة مرة أخرى."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

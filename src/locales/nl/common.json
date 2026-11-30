@@ -230,7 +230,8 @@
     "loadFailed": "Contacten konden niet worden geladen",
     "deleteFailed": "Contact kon niet worden verwijderd",
     "address": "Adres",
-    "cashtagNotFound": "Cashtag niet gevonden"
+    "cashtagNotFound": "Cashtag niet gevonden",
+    "addressOrCashtagPlaceholder": "naam@domein.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning-betaalverzoek",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biometrie kon niet worden ontgrendeld. Controleer je apparaatinstellingen.",
     "enableBiometric": "{{method}} inschakelen",
     "enableBiometricReason": "Ontgrendelen met {{method}} inschakelen",
-    "reEnableReason": "Biometrisch ontgrendelen opnieuw inschakelen"
+    "reEnableReason": "Biometrisch ontgrendelen opnieuw inschakelen",
+    "autoLockImmediately": "Direct",
+    "autoLockSeconds_one": "{{count}} seconde",
+    "autoLockSeconds_other": "{{count}} seconden",
+    "autoLockMinutes_one": "{{count}} minuut",
+    "autoLockMinutes_other": "{{count}} minuten",
+    "autoLockHours_one": "{{count}} uur",
+    "autoLockHours_other": "{{count}} uur"
   },
   "settings": {
     "security": "Beveiliging",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Inloggen is niet gelukt. Probeer het opnieuw.",
     "createYourPasskey": "Maak je passkey aan",
     "createYourPasskeyBody": "Op je apparaat wordt een passkey aangemaakt om je geld te beschermen.",
-    "shareDiagnosticLogs": "Diagnostische logboeken delen"
+    "shareDiagnosticLogs": "Diagnostische logboeken delen",
+    "cancelledPickPasskey": "Inloggen geannuleerd. Kies je passkey om door te gaan, of maak een nieuwe aan."
   },
   "receive": {
     "title": "Ontvangen",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark-adres",
     "bitcoinAddress": "Bitcoin-adres",
     "generatingThing": "{{thing}} wordt aangemaakt...",
-    "sparkAddressFailed": "Spark-adres kon niet worden aangemaakt: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin-adres kon niet worden aangemaakt: {{error}}",
     "invoiceFailed": "Betaalverzoek kon niet worden aangemaakt: {{error}}",
     "generatingSpark": "Spark-adres wordt aangemaakt...",
     "loadingLightningAddress": "Lightning-adres wordt geladen...",
@@ -417,7 +424,9 @@
       "enterUsd": "Voer bedrag in USD in",
       "routeSummary": "{{asset}} op {{chain}} · via {{provider}}",
       "usdDisabled": "USD-betalingen staan uit"
-    }
+    },
+    "sparkAddressFailed": "Spark-adres kon niet worden aangemaakt: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin-adres kon niet worden aangemaakt: {{error}}"
   },
   "buy": {
     "title": "Bitcoin kopen",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay kon niet worden geopend. Probeer het opnieuw.",
     "arrivesUsdNote": "Komt binnen enkele minuten op je USD-saldo aan. MoonPay laat zijn kosten zien bij het afrekenen.",
     "arrivesBtcNote": "Komt binnen enkele minuten als bitcoin aan. MoonPay laat zijn kosten zien bij het afrekenen.",
-    "cashAppOpenNotice": "<open>Open Cash App</open>, of scan vanaf een ander apparaat."
+    "cashAppOpenNotice": "<open>Open Cash App</open>, of scan vanaf een ander apparaat.",
+    "amountBelowMinimum": "Het bedrag moet minstens {{min}} zijn"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Probeer het opnieuw met een andere wachtwoordbeheerder, of ga verder met een herstelzin.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Rond de verificatie met {{method}} af",
       "methodFallback": "biometrische verificatie",
       "methodFallbackShort": "biometrisch"
-    }
+    },
+    "retrieveFailedWith": "Herstelzin kon niet worden opgehaald: {{error}}"
   },
   "errors": {
     "deriveFailed": "Herstelzin kon niet worden afgeleid",
-    "retrieveFailed": "Herstelzin kon niet worden opgehaald",
-    "authFailed": "Verificatie mislukt"
+    "retrieveFailed": "Herstelzin kon niet worden opgehaald"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabiel saldo",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Bedrag wijzigen",
     "betweenSats": "Tussen {{min}} en {{max}} sats",
-    "enterAmountIn": "Voer het bedrag in {{currency}} in"
+    "enterAmountIn": "Voer het bedrag in {{currency}} in",
+    "foreignNetworkAddress": "Dat is een adres voor {{network}}. Voer een Bitcoin-adres voor {{expected}} in.",
+    "prepareFailedWith": "De betaling kon niet worden voorbereid: {{error}}"
   },
   "restore": {
     "restoring": "Bezig met herstellen...",
@@ -612,11 +624,11 @@
     "txId": "Transactie-ID van de terugbetaling",
     "loadFailed": "Kan geweigerde stortingen niet laden",
     "notOnchainAddress": "Dat is geen on-chain Bitcoin-adres",
-    "refundFailed": "Terugbetaling van storting mislukt",
     "getRefund": "Terugbetaling ophalen",
     "readingFeeRates": "Huidige tarieven lezen...",
     "feeRatesFailed": "De huidige tarieven konden niet worden gelezen. Ga terug en probeer het opnieuw.",
-    "loading": "Geweigerde stortingen laden..."
+    "loading": "Geweigerde stortingen laden...",
+    "refundFailedWith": "Terugbetaling van storting mislukt: {{error}}"
   },
   "deposit": {
     "title": "BTC-overdracht",
@@ -632,13 +644,16 @@
     "unlocksIn": "Wordt ontgrendeld over {{wait}}",
     "beingClaimed": "Deze overboeking wordt geclaimd.",
     "claimDeferred": "Deze overboeking kon nog niet worden geclaimd. Probeer het opnieuw.",
-    "claimFailedGeneric": "Claimen van overboeking mislukt",
     "earlyUnavailable": "Vervroegde levering is nu niet beschikbaar, dus deze overboeking wordt automatisch geclaimd.",
     "setupFailed": "Deze overboeking kon niet worden voorbereid om te claimen. Probeer het opnieuw.",
     "checkingOptions": "Bezorgopties controleren",
     "countNotClaimed_one": "{{count}} storting kon niet worden geclaimd",
     "countNotClaimed_other": "{{count}} stortingen konden niet worden geclaimd",
-    "claimSubmitted": "Claim verstuurd. Het geld komt binnenkort aan."
+    "claimSubmitted": "Claim verstuurd. Het geld komt binnenkort aan.",
+    "confirmationsWait_one": "{{count}} bevestiging (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} bevestigingen (~{{minutes}} min)",
+    "claimFailedWith": "Claimen van overboeking mislukt: {{error}}",
+    "autoClaimFailedWith": "Automatisch claimen mislukt: {{error}}"
   },
   "startup": {
     "refreshFailed": "Je gegevens konden niet worden bijgewerkt.",
@@ -874,5 +889,11 @@
     "send": "Feedback versturen",
     "sent": "Feedback verstuurd. Bedankt.",
     "failed": "De feedback kon niet worden verstuurd. Probeer het opnieuw."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

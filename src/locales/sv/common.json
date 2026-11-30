@@ -230,7 +230,8 @@
     "loadFailed": "Kontakterna kunde inte laddas",
     "deleteFailed": "Kontakten kunde inte raderas",
     "address": "Adress",
-    "cashtagNotFound": "Cashtag hittades inte"
+    "cashtagNotFound": "Cashtag hittades inte",
+    "addressOrCashtagPlaceholder": "namn@domän.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning-betalningsförfrågan",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biometrin kunde inte låsas upp. Kontrollera enhetens inställningar.",
     "enableBiometric": "Aktivera {{method}}",
     "enableBiometricReason": "Aktivera upplåsning med {{method}}",
-    "reEnableReason": "Aktivera biometrisk upplåsning igen"
+    "reEnableReason": "Aktivera biometrisk upplåsning igen",
+    "autoLockImmediately": "Direkt",
+    "autoLockSeconds_one": "{{count}} sekund",
+    "autoLockSeconds_other": "{{count}} sekunder",
+    "autoLockMinutes_one": "{{count}} minut",
+    "autoLockMinutes_other": "{{count}} minuter",
+    "autoLockHours_one": "{{count}} timme",
+    "autoLockHours_other": "{{count}} timmar"
   },
   "settings": {
     "security": "Säkerhet",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Det gick inte att logga in. Försök igen.",
     "createYourPasskey": "Skapa din passkey",
     "createYourPasskeyBody": "En passkey skapas på din enhet för att skydda dina pengar.",
-    "shareDiagnosticLogs": "Dela diagnostikloggar"
+    "shareDiagnosticLogs": "Dela diagnostikloggar",
+    "cancelledPickPasskey": "Inloggningen avbröts. Välj din passkey för att fortsätta, eller skapa en ny."
   },
   "receive": {
     "title": "Ta emot",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark-adress",
     "bitcoinAddress": "Bitcoin-adress",
     "generatingThing": "Skapar {{thing}}...",
-    "sparkAddressFailed": "Kunde inte skapa Spark-adress: {{error}}",
-    "bitcoinAddressFailed": "Kunde inte skapa Bitcoin-adress: {{error}}",
     "invoiceFailed": "Kunde inte skapa betalningsförfrågan: {{error}}",
     "generatingSpark": "Skapar Spark-adress...",
     "loadingLightningAddress": "Laddar Lightning-adressen...",
@@ -417,7 +424,9 @@
       "enterUsd": "Ange belopp i USD",
       "routeSummary": "{{asset}} på {{chain}} · via {{provider}}",
       "usdDisabled": "USD-betalningar är avstängda"
-    }
+    },
+    "sparkAddressFailed": "Kunde inte skapa Spark-adress: {{error}}",
+    "bitcoinAddressFailed": "Kunde inte skapa Bitcoin-adress: {{error}}"
   },
   "buy": {
     "title": "Köp bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay kunde inte öppnas. Försök igen.",
     "arrivesUsdNote": "Kommer in på ditt USD-saldo inom några minuter. MoonPay visar sina avgifter i kassan.",
     "arrivesBtcNote": "Kommer in som bitcoin inom några minuter. MoonPay visar sina avgifter i kassan.",
-    "cashAppOpenNotice": "<open>Öppna Cash App</open>, eller skanna från en annan enhet."
+    "cashAppOpenNotice": "<open>Öppna Cash App</open>, eller skanna från en annan enhet.",
+    "amountBelowMinimum": "Beloppet måste vara minst {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Försök igen med en annan lösenordshanterare, eller fortsätt med en återställningsfras.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Slutför autentiseringen med {{method}}",
       "methodFallback": "biometrisk autentisering",
       "methodFallbackShort": "biometrisk"
-    }
+    },
+    "retrieveFailedWith": "Återställningsfrasen kunde inte hämtas: {{error}}"
   },
   "errors": {
     "deriveFailed": "Återställningsfrasen kunde inte härledas",
-    "retrieveFailed": "Återställningsfrasen kunde inte hämtas",
-    "authFailed": "Autentiseringen misslyckades"
+    "retrieveFailed": "Återställningsfrasen kunde inte hämtas"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabilt saldo",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Ändra beloppet",
     "betweenSats": "Mellan {{min}} och {{max}} sats",
-    "enterAmountIn": "Ange belopp i {{currency}}"
+    "enterAmountIn": "Ange belopp i {{currency}}",
+    "foreignNetworkAddress": "Det här är en adress för {{network}}. Ange en Bitcoin-adress för {{expected}}.",
+    "prepareFailedWith": "Det gick inte att förbereda betalningen: {{error}}"
   },
   "restore": {
     "restoring": "Återställer...",
@@ -612,11 +624,11 @@
     "txId": "Återbetalningens transaktions-ID",
     "loadFailed": "Det gick inte att läsa in avvisade insättningar",
     "notOnchainAddress": "Det är inte en on-chain Bitcoin-adress",
-    "refundFailed": "Det gick inte att återbetala insättningen",
     "getRefund": "Få återbetalning",
     "readingFeeRates": "Läser aktuella avgifter...",
     "feeRatesFailed": "De aktuella avgifterna kunde inte läsas. Gå tillbaka och försök igen.",
-    "loading": "Läser in avvisade insättningar..."
+    "loading": "Läser in avvisade insättningar...",
+    "refundFailedWith": "Det gick inte att återbetala insättningen: {{error}}"
   },
   "deposit": {
     "title": "BTC-överföring",
@@ -632,13 +644,16 @@
     "unlocksIn": "Låses upp om {{wait}}",
     "beingClaimed": "Den här överföringen hämtas nu.",
     "claimDeferred": "Det gick inte att hämta överföringen än. Försök igen.",
-    "claimFailedGeneric": "Det gick inte att hämta överföringen",
     "earlyUnavailable": "Tidig leverans är inte tillgänglig just nu, så den här överföringen hämtas automatiskt.",
     "setupFailed": "Det gick inte att förbereda överföringen för hämtning. Försök igen.",
     "checkingOptions": "Kontrollerar leveransalternativ",
     "countNotClaimed_one": "{{count}} insättning kunde inte hämtas",
     "countNotClaimed_other": "{{count}} insättningar kunde inte hämtas",
-    "claimSubmitted": "Begäran skickad. Pengarna kommer snart."
+    "claimSubmitted": "Begäran skickad. Pengarna kommer snart.",
+    "confirmationsWait_one": "{{count}} bekräftelse (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} bekräftelser (~{{minutes}} min)",
+    "claimFailedWith": "Det gick inte att hämta överföringen: {{error}}",
+    "autoClaimFailedWith": "Automatisk inlösen misslyckades: {{error}}"
   },
   "startup": {
     "refreshFailed": "Dina uppgifter kunde inte uppdateras.",
@@ -874,5 +889,11 @@
     "send": "Skicka feedback",
     "sent": "Feedback skickad. Tack.",
     "failed": "Det gick inte att skicka feedbacken. Försök igen."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

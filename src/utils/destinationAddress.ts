@@ -1,4 +1,5 @@
 import type { BitcoinAddressDetails, BitcoinNetwork, BreezSdk, InputType, Network } from '@breeztech/breez-sdk-spark';
+import i18n from 'i18next';
 
 /** The on-chain address a destination names. A scanned receive QR is a BIP21 URI, so the address comes out of it. */
 export function destinationAddressOf(parsed: InputType | null): string | undefined {
@@ -35,7 +36,10 @@ export function foreignAddressNetwork(parsed: InputType | null, network: Network
 }
 
 export function foreignNetworkMessage(foreign: BitcoinNetwork, network: Network): string {
-  return `That is a ${NETWORK_NAMES[foreign]} address. Enter a ${NETWORK_NAMES[WALLET_ADDRESSES[network]]} Bitcoin address.`;
+  return i18n.t('common:send.foreignNetworkAddress', {
+    network: i18n.t(`common:networks.${NETWORK_NAMES[foreign]}`),
+    expected: i18n.t(`common:networks.${NETWORK_NAMES[WALLET_ADDRESSES[network]]}`),
+  });
 }
 
 /** A destination that belongs to another Bitcoin network. */

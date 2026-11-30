@@ -230,7 +230,8 @@
     "loadFailed": "Imeshindwa kupakia anwani",
     "deleteFailed": "Imeshindwa kufuta anwani",
     "address": "Anwani",
-    "cashtagNotFound": "Cashtag haikupatikana"
+    "cashtagNotFound": "Cashtag haikupatikana",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Ombi la malipo la Lightning",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Imeshindwa kufungua baiometriki. Angalia mipangilio ya kifaa chako.",
     "enableBiometric": "Wezesha {{method}}",
     "enableBiometricReason": "Wezesha ufunguaji kwa {{method}}",
-    "reEnableReason": "Wezesha tena ufunguaji wa baiometriki"
+    "reEnableReason": "Wezesha tena ufunguaji wa baiometriki",
+    "autoLockImmediately": "Mara moja",
+    "autoLockSeconds_one": "Sekunde {{count}}",
+    "autoLockSeconds_other": "Sekunde {{count}}",
+    "autoLockMinutes_one": "Dakika {{count}}",
+    "autoLockMinutes_other": "Dakika {{count}}",
+    "autoLockHours_one": "Saa {{count}}",
+    "autoLockHours_other": "Saa {{count}}"
   },
   "settings": {
     "security": "Usalama",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Imeshindwa kuingia. Tafadhali jaribu tena.",
     "createYourPasskey": "Tengeneza passkey yako",
     "createYourPasskeyBody": "Passkey itatengenezwa kwenye kifaa chako ili kulinda fedha zako.",
-    "shareDiagnosticLogs": "Shiriki Kumbukumbu za Uchunguzi"
+    "shareDiagnosticLogs": "Shiriki Kumbukumbu za Uchunguzi",
+    "cancelledPickPasskey": "Kuingia kumeghairiwa. Chagua passkey yako ili uendelee, au tengeneza mpya."
   },
   "receive": {
     "title": "Pokea",
@@ -372,8 +381,6 @@
     "sparkAddress": "Anwani ya Spark",
     "bitcoinAddress": "Anwani ya Bitcoin",
     "generatingThing": "Inatengeneza {{thing}}...",
-    "sparkAddressFailed": "Haikuweza kutengeneza anwani ya Spark: {{error}}",
-    "bitcoinAddressFailed": "Haikuweza kutengeneza anwani ya Bitcoin: {{error}}",
     "invoiceFailed": "Haikuweza kutengeneza ombi la malipo: {{error}}",
     "generatingSpark": "Inatengeneza anwani ya Spark...",
     "loadingLightningAddress": "Inapakia Anwani ya Lightning...",
@@ -417,7 +424,9 @@
       "enterUsd": "Weka kiasi kwa USD",
       "routeSummary": "{{asset}} kwenye {{chain}} · kupitia {{provider}}",
       "usdDisabled": "Malipo ya USD yamezimwa"
-    }
+    },
+    "sparkAddressFailed": "Haikuweza kutengeneza anwani ya Spark: {{error}}",
+    "bitcoinAddressFailed": "Haikuweza kutengeneza anwani ya Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Nunua Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay haikuweza kufunguka. Tafadhali jaribu tena.",
     "arrivesUsdNote": "Inafika kwenye salio lako la USD ndani ya dakika chache. MoonPay huonyesha ada zake wakati wa kulipa.",
     "arrivesBtcNote": "Inafika kama bitcoin ndani ya dakika chache. MoonPay huonyesha ada zake wakati wa kulipa.",
-    "cashAppOpenNotice": "<open>Fungua Cash App</open>, au changanua kutoka kifaa kingine."
+    "cashAppOpenNotice": "<open>Fungua Cash App</open>, au changanua kutoka kifaa kingine.",
+    "amountBelowMinimum": "Kiasi lazima kiwe angalau {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Tafadhali jaribu tena kwa kidhibiti kingine cha manenosiri, au endelea na kifungu cha kurejesha.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Kamilisha uthibitishaji wa {{method}}",
       "methodFallback": "uthibitishaji wa baiometriki",
       "methodFallbackShort": "baiometriki"
-    }
+    },
+    "retrieveFailedWith": "Imeshindwa kuchukua kifungu cha kurejesha: {{error}}"
   },
   "errors": {
     "deriveFailed": "Imeshindwa kupata kifungu cha kurejesha",
-    "retrieveFailed": "Imeshindwa kuchukua kifungu cha kurejesha",
-    "authFailed": "Imeshindwa kuthibitisha"
+    "retrieveFailed": "Imeshindwa kuchukua kifungu cha kurejesha"
   },
   "stableBalance": {
     "disclaimerTitle": "Salio Imara",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Badilisha Kiasi",
     "betweenSats": "Kati ya sats {{min}} na {{max}}",
-    "enterAmountIn": "Weka kiasi katika {{currency}}"
+    "enterAmountIn": "Weka kiasi katika {{currency}}",
+    "foreignNetworkAddress": "Hiyo ni anwani ya mtandao wa {{network}}. Weka anwani ya Bitcoin ya mtandao wa {{expected}}.",
+    "prepareFailedWith": "Imeshindwa kutayarisha malipo: {{error}}"
   },
   "restore": {
     "restoring": "Inarejesha...",
@@ -612,11 +624,11 @@
     "txId": "Kitambulisho cha Muamala wa Marejesho",
     "loadFailed": "Imeshindwa kupakia amana zilizokataliwa",
     "notOnchainAddress": "Hiyo si anwani ya Bitcoin ya on-chain",
-    "refundFailed": "Imeshindwa kurejesha amana",
     "getRefund": "Pata Marejesho",
     "readingFeeRates": "Inasoma viwango vya ada vya sasa...",
     "feeRatesFailed": "Imeshindwa kusoma viwango vya ada vya sasa. Rudi na ujaribu tena.",
-    "loading": "Inapakia amana zilizokataliwa..."
+    "loading": "Inapakia amana zilizokataliwa...",
+    "refundFailedWith": "Imeshindwa kurejesha amana: {{error}}"
   },
   "deposit": {
     "title": "Uhamisho wa BTC",
@@ -632,13 +644,16 @@
     "unlocksIn": "Inafunguka baada ya {{wait}}",
     "beingClaimed": "Uhamisho huu unadaiwa.",
     "claimDeferred": "Haikuweza kudai uhamisho huu bado. Tafadhali jaribu tena.",
-    "claimFailedGeneric": "Imeshindwa kudai uhamisho",
     "earlyUnavailable": "Uwasilishaji wa mapema haupatikani sasa, kwa hivyo uhamisho huu utadaiwa kiotomatiki.",
     "setupFailed": "Haikuweza kutayarisha uhamisho huu kudaiwa. Tafadhali jaribu tena.",
     "checkingOptions": "Inaangalia njia za uwasilishaji",
     "countNotClaimed_one": "Amana {{count}} haikuweza kudaiwa",
     "countNotClaimed_other": "Amana {{count}} hazikuweza kudaiwa",
-    "claimSubmitted": "Dai limewasilishwa. Fedha zitafika hivi karibuni."
+    "claimSubmitted": "Dai limewasilishwa. Fedha zitafika hivi karibuni.",
+    "confirmationsWait_one": "uthibitisho {{count}} (~{{minutes}} dak)",
+    "confirmationsWait_other": "uthibitisho {{count}} (~{{minutes}} dak)",
+    "claimFailedWith": "Imeshindwa kudai uhamisho: {{error}}",
+    "autoClaimFailedWith": "Dai la kiotomatiki limeshindikana: {{error}}"
   },
   "startup": {
     "refreshFailed": "Haikuweza kuonyesha upya data yako.",
@@ -874,5 +889,11 @@
     "send": "Tuma Maoni",
     "sent": "Maoni yametumwa. Asante.",
     "failed": "Imeshindikana kutuma maoni. Tafadhali jaribu tena."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

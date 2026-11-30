@@ -230,7 +230,8 @@
     "loadFailed": "加载联系人失败",
     "deleteFailed": "删除联系人失败",
     "address": "地址",
-    "cashtagNotFound": "没有找到该 Cashtag"
+    "cashtagNotFound": "没有找到该 Cashtag",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning 账单",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "生物识别解锁失败。请检查设备设置。",
     "enableBiometric": "开启{{method}}",
     "enableBiometricReason": "开启{{method}}解锁",
-    "reEnableReason": "重新开启生物识别解锁"
+    "reEnableReason": "重新开启生物识别解锁",
+    "autoLockImmediately": "立即",
+    "autoLockSeconds_one": "{{count}} 秒",
+    "autoLockSeconds_other": "{{count}} 秒",
+    "autoLockMinutes_one": "{{count}} 分钟",
+    "autoLockMinutes_other": "{{count}} 分钟",
+    "autoLockHours_one": "{{count}} 小时",
+    "autoLockHours_other": "{{count}} 小时"
   },
   "settings": {
     "security": "安全",
@@ -363,7 +371,8 @@
     "signInFailedShort": "无法登录。请重试。",
     "createYourPasskey": "创建你的通行密钥",
     "createYourPasskeyBody": "将在你的设备上创建通行密钥，用来保护你的资金。",
-    "shareDiagnosticLogs": "分享诊断日志"
+    "shareDiagnosticLogs": "分享诊断日志",
+    "cancelledPickPasskey": "已取消登录。请选择你的通行密钥以继续，或创建新的通行密钥。"
   },
   "receive": {
     "title": "收款",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark 地址",
     "bitcoinAddress": "Bitcoin 地址",
     "generatingThing": "正在生成 {{thing}}...",
-    "sparkAddressFailed": "无法生成 Spark 地址：{{error}}",
-    "bitcoinAddressFailed": "无法生成 Bitcoin 地址：{{error}}",
     "invoiceFailed": "无法生成账单：{{error}}",
     "generatingSpark": "正在生成 Spark 地址...",
     "loadingLightningAddress": "正在加载 Lightning 地址...",
@@ -417,7 +424,9 @@
       "enterUsd": "以 USD 输入金额",
       "routeSummary": "{{chain}} 上的 {{asset}} · 经由 {{provider}}",
       "usdDisabled": "USD 付款已关闭"
-    }
+    },
+    "sparkAddressFailed": "无法生成 Spark 地址：{{error}}",
+    "bitcoinAddressFailed": "无法生成 Bitcoin 地址：{{error}}"
   },
   "buy": {
     "title": "购买 Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "无法打开 MoonPay。请重试。",
     "arrivesUsdNote": "几分钟内到你的 USD 余额。MoonPay 会在结账时显示它的费用。",
     "arrivesBtcNote": "几分钟内以 bitcoin 到账。MoonPay 会在结账时显示它的费用。",
-    "cashAppOpenNotice": "<open>打开 Cash App</open>，或用其他设备扫描。"
+    "cashAppOpenNotice": "<open>打开 Cash App</open>，或用其他设备扫描。",
+    "amountBelowMinimum": "金额至少为 {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "请换一个密码管理工具重试，或者使用恢复短语继续。",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "请完成{{method}}验证",
       "methodFallback": "生物识别验证",
       "methodFallbackShort": "生物识别"
-    }
+    },
+    "retrieveFailedWith": "无法取回恢复短语：{{error}}"
   },
   "errors": {
     "deriveFailed": "无法推导出恢复短语",
-    "retrieveFailed": "无法取回恢复短语",
-    "authFailed": "验证失败"
+    "retrieveFailed": "无法取回恢复短语"
   },
   "stableBalance": {
     "disclaimerTitle": "稳定余额",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "更改金额",
     "betweenSats": "介于 {{min}} 到 {{max}} sats 之间",
-    "enterAmountIn": "输入 {{currency}} 金额"
+    "enterAmountIn": "输入 {{currency}} 金额",
+    "foreignNetworkAddress": "这是 {{network}} 网络的地址。请输入 {{expected}} 网络的 Bitcoin 地址。",
+    "prepareFailedWith": "无法准备付款：{{error}}"
   },
   "restore": {
     "restoring": "正在恢复...",
@@ -612,11 +624,11 @@
     "txId": "退款交易 ID",
     "loadFailed": "加载被拒存入失败",
     "notOnchainAddress": "这不是 on-chain 的 Bitcoin 地址",
-    "refundFailed": "退回存入失败",
     "getRefund": "申请退款",
     "readingFeeRates": "正在读取当前费率...",
     "feeRatesFailed": "无法读取当前费率。请返回后重试。",
-    "loading": "正在加载被拒存入..."
+    "loading": "正在加载被拒存入...",
+    "refundFailedWith": "退回存入失败：{{error}}"
   },
   "deposit": {
     "title": "BTC 转账",
@@ -632,13 +644,16 @@
     "unlocksIn": "{{wait}}后解锁",
     "beingClaimed": "这笔转账正在领取中。",
     "claimDeferred": "目前还无法领取这笔转账。请重试。",
-    "claimFailedGeneric": "领取转账失败",
     "earlyUnavailable": "目前无法提前到账，所以这笔转账会改为自动领取。",
     "setupFailed": "无法为这笔转账准备领取。请重试。",
     "checkingOptions": "正在检查到账方式",
     "countNotClaimed_one": "有 {{count}} 笔存入无法领取",
     "countNotClaimed_other": "有 {{count}} 笔存入无法领取",
-    "claimSubmitted": "领取已提交。资金很快到账。"
+    "claimSubmitted": "领取已提交。资金很快到账。",
+    "confirmationsWait_one": "{{count}} 次确认（~{{minutes}}分钟）",
+    "confirmationsWait_other": "{{count}} 次确认（~{{minutes}}分钟）",
+    "claimFailedWith": "领取转账失败：{{error}}",
+    "autoClaimFailedWith": "自动领取失败：{{error}}"
   },
   "startup": {
     "refreshFailed": "无法刷新你的数据。",
@@ -874,5 +889,11 @@
     "send": "发送反馈",
     "sent": "反馈已发送。谢谢。",
     "failed": "无法发送反馈。请重试。"
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

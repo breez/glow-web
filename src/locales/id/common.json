@@ -230,7 +230,8 @@
     "loadFailed": "Gagal memuat kontak",
     "deleteFailed": "Gagal menghapus kontak",
     "address": "Alamat",
-    "cashtagNotFound": "Cashtag tidak ditemukan"
+    "cashtagNotFound": "Cashtag tidak ditemukan",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Permintaan pembayaran Lightning",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biometrik tidak dapat dibuka. Periksa pengaturan perangkat Anda.",
     "enableBiometric": "Aktifkan {{method}}",
     "enableBiometricReason": "Aktifkan pembukaan {{method}}",
-    "reEnableReason": "Aktifkan kembali pembukaan biometrik"
+    "reEnableReason": "Aktifkan kembali pembukaan biometrik",
+    "autoLockImmediately": "Langsung",
+    "autoLockSeconds_one": "{{count}} detik",
+    "autoLockSeconds_other": "{{count}} detik",
+    "autoLockMinutes_one": "{{count}} menit",
+    "autoLockMinutes_other": "{{count}} menit",
+    "autoLockHours_one": "{{count}} jam",
+    "autoLockHours_other": "{{count}} jam"
   },
   "settings": {
     "security": "Keamanan",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Tidak dapat masuk. Silakan coba lagi.",
     "createYourPasskey": "Buat kunci sandi Anda",
     "createYourPasskeyBody": "Kunci sandi akan dibuat di perangkat Anda untuk mengamankan dana Anda.",
-    "shareDiagnosticLogs": "Bagikan Log Diagnostik"
+    "shareDiagnosticLogs": "Bagikan Log Diagnostik",
+    "cancelledPickPasskey": "Masuk dibatalkan. Pilih kunci sandi Anda untuk melanjutkan, atau buat yang baru."
   },
   "receive": {
     "title": "Terima",
@@ -372,8 +381,6 @@
     "sparkAddress": "Alamat Spark",
     "bitcoinAddress": "Alamat Bitcoin",
     "generatingThing": "Membuat {{thing}}...",
-    "sparkAddressFailed": "Alamat Spark tidak dapat dibuat: {{error}}",
-    "bitcoinAddressFailed": "Alamat Bitcoin tidak dapat dibuat: {{error}}",
     "invoiceFailed": "Permintaan pembayaran tidak dapat dibuat: {{error}}",
     "generatingSpark": "Membuat alamat Spark...",
     "loadingLightningAddress": "Memuat Alamat Lightning...",
@@ -417,7 +424,9 @@
       "enterUsd": "Masukkan jumlah dalam USD",
       "routeSummary": "{{asset}} di {{chain}} · via {{provider}}",
       "usdDisabled": "Pembayaran USD dimatikan"
-    }
+    },
+    "sparkAddressFailed": "Alamat Spark tidak dapat dibuat: {{error}}",
+    "bitcoinAddressFailed": "Alamat Bitcoin tidak dapat dibuat: {{error}}"
   },
   "buy": {
     "title": "Beli Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay tidak dapat dibuka. Silakan coba lagi.",
     "arrivesUsdNote": "Masuk ke saldo USD Anda dalam beberapa menit. MoonPay menampilkan biayanya saat pembayaran.",
     "arrivesBtcNote": "Masuk sebagai bitcoin dalam beberapa menit. MoonPay menampilkan biayanya saat pembayaran.",
-    "cashAppOpenNotice": "<open>Buka Cash App</open>, atau pindai dari perangkat lain."
+    "cashAppOpenNotice": "<open>Buka Cash App</open>, atau pindai dari perangkat lain.",
+    "amountBelowMinimum": "Jumlah minimal harus {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Silakan coba lagi dengan pengelola kata sandi lain, atau lanjutkan dengan frasa pemulihan.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Selesaikan autentikasi {{method}}",
       "methodFallback": "autentikasi biometrik",
       "methodFallbackShort": "biometrik"
-    }
+    },
+    "retrieveFailedWith": "Frasa pemulihan tidak dapat diambil: {{error}}"
   },
   "errors": {
     "deriveFailed": "Frasa pemulihan tidak dapat diturunkan",
-    "retrieveFailed": "Frasa pemulihan tidak dapat diambil",
-    "authFailed": "Gagal mengautentikasi"
+    "retrieveFailed": "Frasa pemulihan tidak dapat diambil"
   },
   "stableBalance": {
     "disclaimerTitle": "Saldo Stabil",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Ubah Jumlah",
     "betweenSats": "Antara {{min}} dan {{max}} sat",
-    "enterAmountIn": "Masukkan jumlah dalam {{currency}}"
+    "enterAmountIn": "Masukkan jumlah dalam {{currency}}",
+    "foreignNetworkAddress": "Itu alamat {{network}}. Masukkan alamat Bitcoin {{expected}}.",
+    "prepareFailedWith": "Gagal menyiapkan pembayaran: {{error}}"
   },
   "restore": {
     "restoring": "Memulihkan...",
@@ -612,11 +624,11 @@
     "txId": "ID Transaksi Pengembalian",
     "loadFailed": "Gagal memuat setoran yang ditolak",
     "notOnchainAddress": "Itu bukan alamat Bitcoin on-chain",
-    "refundFailed": "Gagal mengembalikan setoran",
     "getRefund": "Ambil Pengembalian",
     "readingFeeRates": "Membaca tarif biaya saat ini...",
     "feeRatesFailed": "Gagal membaca tarif biaya saat ini. Kembali dan coba lagi.",
-    "loading": "Memuat setoran yang ditolak..."
+    "loading": "Memuat setoran yang ditolak...",
+    "refundFailedWith": "Gagal mengembalikan setoran: {{error}}"
   },
   "deposit": {
     "title": "Transfer BTC",
@@ -632,13 +644,16 @@
     "unlocksIn": "Terbuka dalam {{wait}}",
     "beingClaimed": "Transfer ini sedang diklaim.",
     "claimDeferred": "Transfer ini belum bisa diklaim. Silakan coba lagi.",
-    "claimFailedGeneric": "Gagal mengklaim transfer",
     "earlyUnavailable": "Pengiriman awal tidak tersedia saat ini, jadi transfer ini akan diklaim otomatis.",
     "setupFailed": "Transfer ini tidak dapat disiapkan untuk diklaim. Silakan coba lagi.",
     "checkingOptions": "Memeriksa opsi pengiriman",
     "countNotClaimed_one": "{{count}} setoran tidak dapat diklaim",
     "countNotClaimed_other": "{{count}} setoran tidak dapat diklaim",
-    "claimSubmitted": "Klaim dikirim. Dana akan segera tiba."
+    "claimSubmitted": "Klaim dikirim. Dana akan segera tiba.",
+    "confirmationsWait_one": "{{count}} konfirmasi (~{{minutes}} mnt)",
+    "confirmationsWait_other": "{{count}} konfirmasi (~{{minutes}} mnt)",
+    "claimFailedWith": "Gagal mengklaim transfer: {{error}}",
+    "autoClaimFailedWith": "Klaim otomatis gagal: {{error}}"
   },
   "startup": {
     "refreshFailed": "Data Anda tidak dapat disegarkan.",
@@ -874,5 +889,11 @@
     "send": "Kirim Masukan",
     "sent": "Masukan terkirim. Terima kasih.",
     "failed": "Masukan tidak dapat dikirim. Silakan coba lagi."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

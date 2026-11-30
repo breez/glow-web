@@ -234,7 +234,8 @@
     "loadFailed": "Не вдалося завантажити контакти",
     "deleteFailed": "Не вдалося видалити контакт",
     "address": "Адреса",
-    "cashtagNotFound": "Cashtag не знайдено"
+    "cashtagNotFound": "Cashtag не знайдено",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Інвойс Lightning",
@@ -273,7 +274,20 @@
     "biometricUnlockFailed": "Не вдалося розблокувати за біометрією. Перевірте налаштування пристрою.",
     "enableBiometric": "Увімкнути {{method}}",
     "enableBiometricReason": "Увімкнути розблокування через {{method}}",
-    "reEnableReason": "Знову увімкнути розблокування за біометрією"
+    "reEnableReason": "Знову увімкнути розблокування за біометрією",
+    "autoLockImmediately": "Одразу",
+    "autoLockSeconds_one": "{{count}} секунда",
+    "autoLockSeconds_few": "{{count}} секунди",
+    "autoLockSeconds_many": "{{count}} секунд",
+    "autoLockSeconds_other": "{{count}} секунд",
+    "autoLockMinutes_one": "{{count}} хвилина",
+    "autoLockMinutes_few": "{{count}} хвилини",
+    "autoLockMinutes_many": "{{count}} хвилин",
+    "autoLockMinutes_other": "{{count}} хвилин",
+    "autoLockHours_one": "{{count}} година",
+    "autoLockHours_few": "{{count}} години",
+    "autoLockHours_many": "{{count}} годин",
+    "autoLockHours_other": "{{count}} годин"
   },
   "settings": {
     "security": "Безпека",
@@ -367,7 +381,8 @@
     "signInFailedShort": "Не вдалося увійти. Спробуйте ще раз.",
     "createYourPasskey": "Створіть ключ доступу",
     "createYourPasskeyBody": "На вашому пристрої буде створено ключ доступу, який захистить ваші кошти.",
-    "shareDiagnosticLogs": "Поділитися діагностичними логами"
+    "shareDiagnosticLogs": "Поділитися діагностичними логами",
+    "cancelledPickPasskey": "Вхід скасовано. Виберіть ключ доступу, щоб продовжити, або створіть новий."
   },
   "receive": {
     "title": "Отримати",
@@ -376,8 +391,6 @@
     "sparkAddress": "Адреса Spark",
     "bitcoinAddress": "Адреса Bitcoin",
     "generatingThing": "Створення {{thing}}...",
-    "sparkAddressFailed": "Не вдалося створити адресу Spark: {{error}}",
-    "bitcoinAddressFailed": "Не вдалося створити адресу Bitcoin: {{error}}",
     "invoiceFailed": "Не вдалося створити інвойс: {{error}}",
     "generatingSpark": "Створення адреси Spark...",
     "loadingLightningAddress": "Завантаження адреси Lightning...",
@@ -421,7 +434,9 @@
       "enterUsd": "Введіть суму в USD",
       "routeSummary": "{{asset}} у мережі {{chain}} · через {{provider}}",
       "usdDisabled": "Платежі в USD вимкнено"
-    }
+    },
+    "sparkAddressFailed": "Не вдалося створити адресу Spark: {{error}}",
+    "bitcoinAddressFailed": "Не вдалося створити адресу Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Купити Bitcoin",
@@ -435,7 +450,8 @@
     "moonpayOpenFailed": "Не вдалося відкрити MoonPay. Спробуйте ще раз.",
     "arrivesUsdNote": "Надійде на ваш баланс у USD протягом кількох хвилин. MoonPay показує свої збори під час оплати.",
     "arrivesBtcNote": "Надійде у вигляді bitcoin протягом кількох хвилин. MoonPay показує свої збори під час оплати.",
-    "cashAppOpenNotice": "<open>Відкрийте Cash App</open> або відскануйте з іншого пристрою."
+    "cashAppOpenNotice": "<open>Відкрийте Cash App</open> або відскануйте з іншого пристрою.",
+    "amountBelowMinimum": "Сума має бути не менше {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Спробуйте ще раз з іншим менеджером паролів або продовжіть з фразою відновлення.",
@@ -483,12 +499,12 @@
       "hintBiometricBusy": "Завершіть автентифікацію через {{method}}",
       "methodFallback": "автентифікація за біометрією",
       "methodFallbackShort": "біометрія"
-    }
+    },
+    "retrieveFailedWith": "Не вдалося видобути фразу відновлення: {{error}}"
   },
   "errors": {
     "deriveFailed": "Не вдалося отримати фразу відновлення",
-    "retrieveFailed": "Не вдалося видобути фразу відновлення",
-    "authFailed": "Не вдалося пройти автентифікацію"
+    "retrieveFailed": "Не вдалося видобути фразу відновлення"
   },
   "stableBalance": {
     "disclaimerTitle": "Стабільний баланс",
@@ -591,7 +607,9 @@
     },
     "changeAmount": "Змінити суму",
     "betweenSats": "Від {{min}} до {{max}} сат",
-    "enterAmountIn": "Введи суму в {{currency}}"
+    "enterAmountIn": "Введи суму в {{currency}}",
+    "foreignNetworkAddress": "Це адреса мережі {{network}}. Введіть адресу Bitcoin у мережі {{expected}}.",
+    "prepareFailedWith": "Не вдалося підготувати платіж: {{error}}"
   },
   "restore": {
     "restoring": "Відновлення...",
@@ -616,11 +634,11 @@
     "txId": "ID транзакції повернення",
     "loadFailed": "Не вдалося завантажити відхилені депозити",
     "notOnchainAddress": "Це не адреса Bitcoin on-chain",
-    "refundFailed": "Не вдалося повернути депозит",
     "getRefund": "Отримати повернення",
     "readingFeeRates": "Читання поточних ставок комісії...",
     "feeRatesFailed": "Не вдалося прочитати поточні ставки комісії. Повернітеся і спробуйте ще раз.",
-    "loading": "Завантаження відхилених депозитів..."
+    "loading": "Завантаження відхилених депозитів...",
+    "refundFailedWith": "Не вдалося повернути депозит: {{error}}"
   },
   "deposit": {
     "title": "Переказ BTC",
@@ -636,7 +654,6 @@
     "unlocksIn": "Розблокується через {{wait}}",
     "beingClaimed": "Цей переказ приймається.",
     "claimDeferred": "Поки не вдалося забрати цей переказ. Спробуйте ще раз.",
-    "claimFailedGeneric": "Не вдалося забрати переказ",
     "earlyUnavailable": "Рання доставка зараз недоступна, тому цей переказ буде прийнято автоматично.",
     "setupFailed": "Не вдалося підготувати цей переказ до прийому. Спробуйте ще раз.",
     "checkingOptions": "Перевірка варіантів доставки",
@@ -644,7 +661,13 @@
     "countNotClaimed_other": "Не вдалося забрати {{count}} депозитів",
     "claimSubmitted": "Заявку надіслано. Кошти надійдуть скоро.",
     "countNotClaimed_few": "Не вдалося забрати {{count}} депозити",
-    "countNotClaimed_many": "Не вдалося забрати {{count}} депозитів"
+    "countNotClaimed_many": "Не вдалося забрати {{count}} депозитів",
+    "confirmationsWait_one": "{{count}} підтвердження (~{{minutes}} хв)",
+    "confirmationsWait_few": "{{count}} підтвердження (~{{minutes}} хв)",
+    "confirmationsWait_many": "{{count}} підтверджень (~{{minutes}} хв)",
+    "confirmationsWait_other": "{{count}} підтверджень (~{{minutes}} хв)",
+    "claimFailedWith": "Не вдалося забрати переказ: {{error}}",
+    "autoClaimFailedWith": "Автоматичний прийом не вдався: {{error}}"
   },
   "startup": {
     "refreshFailed": "Не вдалося оновити ваші дані.",
@@ -888,5 +911,11 @@
     "send": "Надіслати відгук",
     "sent": "Відгук надіслано. Дякуємо.",
     "failed": "Не вдалося надіслати відгук. Спробуйте ще раз."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

@@ -232,7 +232,8 @@
     "loadFailed": "Contactele nu au putut fi încărcate",
     "deleteFailed": "Contactul nu a putut fi șters",
     "address": "Adresă",
-    "cashtagNotFound": "Cashtag negăsit"
+    "cashtagNotFound": "Cashtag negăsit",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Cerere de plată Lightning",
@@ -271,7 +272,17 @@
     "biometricUnlockFailed": "Biometria nu a putut fi deblocată. Verifică setările dispozitivului.",
     "enableBiometric": "Activează {{method}}",
     "enableBiometricReason": "Activează deblocarea cu {{method}}",
-    "reEnableReason": "Reactivează deblocarea biometrică"
+    "reEnableReason": "Reactivează deblocarea biometrică",
+    "autoLockImmediately": "Imediat",
+    "autoLockSeconds_one": "{{count}} secundă",
+    "autoLockSeconds_few": "{{count}} secunde",
+    "autoLockSeconds_other": "{{count}} de secunde",
+    "autoLockMinutes_one": "{{count}} minut",
+    "autoLockMinutes_few": "{{count}} minute",
+    "autoLockMinutes_other": "{{count}} de minute",
+    "autoLockHours_one": "{{count}} oră",
+    "autoLockHours_few": "{{count}} ore",
+    "autoLockHours_other": "{{count}} de ore"
   },
   "settings": {
     "security": "Securitate",
@@ -365,7 +376,8 @@
     "signInFailedShort": "Conectarea nu a reușit. Încearcă din nou.",
     "createYourPasskey": "Creează cheia ta de acces",
     "createYourPasskeyBody": "Pe dispozitivul tău va fi creată o cheie de acces care îți protejează fondurile.",
-    "shareDiagnosticLogs": "Partajează jurnalele de diagnosticare"
+    "shareDiagnosticLogs": "Partajează jurnalele de diagnosticare",
+    "cancelledPickPasskey": "Conectare anulată. Alege cheia de acces pentru a continua sau creează una nouă."
   },
   "receive": {
     "title": "Primește",
@@ -374,8 +386,6 @@
     "sparkAddress": "Adresă Spark",
     "bitcoinAddress": "Adresă Bitcoin",
     "generatingThing": "Se generează {{thing}}...",
-    "sparkAddressFailed": "Adresa Spark nu a putut fi generată: {{error}}",
-    "bitcoinAddressFailed": "Adresa Bitcoin nu a putut fi generată: {{error}}",
     "invoiceFailed": "Cererea de plată nu a putut fi generată: {{error}}",
     "generatingSpark": "Se generează adresa Spark...",
     "loadingLightningAddress": "Se încarcă adresa Lightning...",
@@ -419,7 +429,9 @@
       "enterUsd": "Introdu suma în USD",
       "routeSummary": "{{asset}} pe {{chain}} · prin {{provider}}",
       "usdDisabled": "Plățile în USD sunt dezactivate"
-    }
+    },
+    "sparkAddressFailed": "Adresa Spark nu a putut fi generată: {{error}}",
+    "bitcoinAddressFailed": "Adresa Bitcoin nu a putut fi generată: {{error}}"
   },
   "buy": {
     "title": "Cumpără Bitcoin",
@@ -433,7 +445,8 @@
     "moonpayOpenFailed": "MoonPay nu a putut fi deschis. Încearcă din nou.",
     "arrivesUsdNote": "Ajunge în soldul tău în USD în câteva minute. MoonPay își afișează comisioanele la plată.",
     "arrivesBtcNote": "Ajunge ca bitcoin în câteva minute. MoonPay își afișează comisioanele la plată.",
-    "cashAppOpenNotice": "<open>Deschide Cash App</open> sau scanează de pe alt dispozitiv."
+    "cashAppOpenNotice": "<open>Deschide Cash App</open> sau scanează de pe alt dispozitiv.",
+    "amountBelowMinimum": "Suma trebuie să fie de cel puțin {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Încearcă din nou cu alt manager de parole sau continuă cu o frază de recuperare.",
@@ -481,12 +494,12 @@
       "hintBiometricBusy": "Finalizează autentificarea cu {{method}}",
       "methodFallback": "autentificare biometrică",
       "methodFallbackShort": "biometrie"
-    }
+    },
+    "retrieveFailedWith": "Fraza de recuperare nu a putut fi obținută: {{error}}"
   },
   "errors": {
     "deriveFailed": "Fraza de recuperare nu a putut fi derivată",
-    "retrieveFailed": "Fraza de recuperare nu a putut fi obținută",
-    "authFailed": "Autentificarea a eșuat"
+    "retrieveFailed": "Fraza de recuperare nu a putut fi obținută"
   },
   "stableBalance": {
     "disclaimerTitle": "Sold stabil",
@@ -589,7 +602,9 @@
     },
     "changeAmount": "Schimbă suma",
     "betweenSats": "Între {{min}} și {{max}} sats",
-    "enterAmountIn": "Introdu suma în {{currency}}"
+    "enterAmountIn": "Introdu suma în {{currency}}",
+    "foreignNetworkAddress": "Aceasta este o adresă din rețeaua {{network}}. Introdu o adresă Bitcoin din rețeaua {{expected}}.",
+    "prepareFailedWith": "Plata nu a putut fi pregătită: {{error}}"
   },
   "restore": {
     "restoring": "Se restaurează...",
@@ -614,11 +629,11 @@
     "txId": "ID tranzacție rambursare",
     "loadFailed": "Depunerile respinse nu au putut fi încărcate",
     "notOnchainAddress": "Aceea nu este o adresă Bitcoin on-chain",
-    "refundFailed": "Depunerea nu a putut fi rambursată",
     "getRefund": "Obține rambursare",
     "readingFeeRates": "Se citesc ratele actuale ale comisioanelor...",
     "feeRatesFailed": "Ratele actuale ale comisioanelor nu au putut fi citite. Revino și încearcă din nou.",
-    "loading": "Se încarcă depunerile respinse..."
+    "loading": "Se încarcă depunerile respinse...",
+    "refundFailedWith": "Depunerea nu a putut fi rambursată: {{error}}"
   },
   "deposit": {
     "title": "Transfer BTC",
@@ -634,14 +649,18 @@
     "unlocksIn": "Se deblochează în {{wait}}",
     "beingClaimed": "Acest transfer este în curs de revendicare.",
     "claimDeferred": "Acest transfer nu a putut fi revendicat încă. Încearcă din nou.",
-    "claimFailedGeneric": "Transferul nu a putut fi revendicat",
     "earlyUnavailable": "Livrarea anticipată nu este disponibilă acum, așa că acest transfer va fi revendicat automat.",
     "setupFailed": "Acest transfer nu a putut fi pregătit pentru revendicare. Încearcă din nou.",
     "checkingOptions": "Se verifică opțiunile de livrare",
     "countNotClaimed_one": "{{count}} depunere nu a putut fi revendicată",
     "countNotClaimed_other": "{{count}} de depuneri nu au putut fi revendicate",
     "claimSubmitted": "Revendicare trimisă. Fondurile vor ajunge în curând.",
-    "countNotClaimed_few": "{{count}} depuneri nu au putut fi revendicate"
+    "countNotClaimed_few": "{{count}} depuneri nu au putut fi revendicate",
+    "confirmationsWait_one": "{{count}} confirmare (~{{minutes}} min)",
+    "confirmationsWait_few": "{{count}} confirmări (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} de confirmări (~{{minutes}} min)",
+    "claimFailedWith": "Transferul nu a putut fi revendicat: {{error}}",
+    "autoClaimFailedWith": "Revendicarea automată a eșuat: {{error}}"
   },
   "startup": {
     "refreshFailed": "Datele tale nu au putut fi reîmprospătate.",
@@ -881,5 +900,11 @@
     "send": "Trimite feedback",
     "sent": "Feedback trimis. Mulțumim.",
     "failed": "Feedbackul nu a putut fi trimis. Încearcă din nou."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

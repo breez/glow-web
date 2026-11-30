@@ -109,7 +109,7 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
           className="w-full"
           data-testid="moonpay-continue-button"
         >
-          {isOpening ? <LoadingSpinner size="small" /> : 'Continue'}
+          {isOpening ? <LoadingSpinner size="small" /> : t('actions.continue')}
         </PrimaryButton>
       </div>
     </>

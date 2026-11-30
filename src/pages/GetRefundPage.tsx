@@ -18,6 +18,7 @@ import { explorerTxUrl } from '../utils/explorer';
 import { unsettledDeposits } from '../utils/depositHelpers';
 import SlideInPage from '@/components/layout/SlideInPage';
 import { logger, LogCategory } from '@/services/logger';
+import { formatError } from '@/utils/formatError';
 import { useTranslation } from 'react-i18next';
 
 interface GetRefundPageProps {
@@ -225,7 +226,7 @@ const GetRefundPage: React.FC<GetRefundPageProps> = ({ onBack, animationDirectio
       logger.error(LogCategory.PAYMENT, 'Failed to refund deposit', {
         error: e instanceof Error ? e.message : String(e),
       });
-      setRefundError(e instanceof Error ? e.message : t('common:refund.refundFailed'));
+      setRefundError(t('common:refund.refundFailedWith', { error: formatError(e) }));
       setRefundStep('confirm');
     } finally {
       setIsProcessing(false);

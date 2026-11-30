@@ -230,7 +230,8 @@
     "loadFailed": "โหลดรายชื่อไม่สำเร็จ",
     "deleteFailed": "ลบรายชื่อไม่สำเร็จ",
     "address": "ที่อยู่",
-    "cashtagNotFound": "ไม่พบ Cashtag"
+    "cashtagNotFound": "ไม่พบ Cashtag",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "ใบแจ้งหนี้ Lightning",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "ปลดล็อกไบโอเมตริกไม่ได้ ตรวจสอบการตั้งค่าอุปกรณ์ของคุณ",
     "enableBiometric": "เปิดใช้ {{method}}",
     "enableBiometricReason": "เปิดใช้การปลดล็อกด้วย {{method}}",
-    "reEnableReason": "เปิดใช้การปลดล็อกด้วยไบโอเมตริกอีกครั้ง"
+    "reEnableReason": "เปิดใช้การปลดล็อกด้วยไบโอเมตริกอีกครั้ง",
+    "autoLockImmediately": "ทันที",
+    "autoLockSeconds_one": "{{count}} วินาที",
+    "autoLockSeconds_other": "{{count}} วินาที",
+    "autoLockMinutes_one": "{{count}} นาที",
+    "autoLockMinutes_other": "{{count}} นาที",
+    "autoLockHours_one": "{{count}} ชั่วโมง",
+    "autoLockHours_other": "{{count}} ชั่วโมง"
   },
   "settings": {
     "security": "ความปลอดภัย",
@@ -363,7 +371,8 @@
     "signInFailedShort": "เข้าสู่ระบบไม่ได้ โปรดลองอีกครั้ง",
     "createYourPasskey": "สร้างพาสคีย์ของคุณ",
     "createYourPasskeyBody": "ระบบจะสร้างพาสคีย์บนอุปกรณ์ของคุณเพื่อปกป้องเงินของคุณ",
-    "shareDiagnosticLogs": "แชร์บันทึกการวินิจฉัย"
+    "shareDiagnosticLogs": "แชร์บันทึกการวินิจฉัย",
+    "cancelledPickPasskey": "ยกเลิกการเข้าสู่ระบบแล้ว เลือกพาสคีย์ของคุณเพื่อดำเนินการต่อ หรือสร้างพาสคีย์ใหม่"
   },
   "receive": {
     "title": "รับ",
@@ -372,8 +381,6 @@
     "sparkAddress": "ที่อยู่ Spark",
     "bitcoinAddress": "ที่อยู่ Bitcoin",
     "generatingThing": "กำลังสร้าง {{thing}}...",
-    "sparkAddressFailed": "สร้างที่อยู่ Spark ไม่ได้: {{error}}",
-    "bitcoinAddressFailed": "สร้างที่อยู่ Bitcoin ไม่ได้: {{error}}",
     "invoiceFailed": "สร้างใบแจ้งหนี้ไม่ได้: {{error}}",
     "generatingSpark": "กำลังสร้างที่อยู่ Spark...",
     "loadingLightningAddress": "กำลังโหลดที่อยู่ Lightning...",
@@ -417,7 +424,9 @@
       "enterUsd": "ใส่จำนวนเป็น USD",
       "routeSummary": "{{asset}} บน {{chain}} · ผ่าน {{provider}}",
       "usdDisabled": "การชำระเงินด้วย USD ถูกปิดอยู่"
-    }
+    },
+    "sparkAddressFailed": "สร้างที่อยู่ Spark ไม่ได้: {{error}}",
+    "bitcoinAddressFailed": "สร้างที่อยู่ Bitcoin ไม่ได้: {{error}}"
   },
   "buy": {
     "title": "ซื้อ Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "เปิด MoonPay ไม่ได้ โปรดลองอีกครั้ง",
     "arrivesUsdNote": "เข้ายอด USD ของคุณภายในไม่กี่นาที MoonPay แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
     "arrivesBtcNote": "เข้ามาเป็น bitcoin ภายในไม่กี่นาที MoonPay แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
-    "cashAppOpenNotice": "<open>เปิด Cash App</open> หรือสแกนจากอุปกรณ์อื่น"
+    "cashAppOpenNotice": "<open>เปิด Cash App</open> หรือสแกนจากอุปกรณ์อื่น",
+    "amountBelowMinimum": "จำนวนต้องไม่น้อยกว่า {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "โปรดลองอีกครั้งด้วยตัวจัดการรหัสผ่านอื่น หรือดำเนินการต่อด้วยวลีกู้คืน",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "ทำการยืนยันตัวตนด้วย {{method}} ให้เสร็จ",
       "methodFallback": "การยืนยันตัวตนด้วยไบโอเมตริก",
       "methodFallbackShort": "ไบโอเมตริก"
-    }
+    },
+    "retrieveFailedWith": "ดึงวลีกู้คืนไม่ได้: {{error}}"
   },
   "errors": {
     "deriveFailed": "สร้างวลีกู้คืนไม่ได้",
-    "retrieveFailed": "ดึงวลีกู้คืนไม่ได้",
-    "authFailed": "ยืนยันตัวตนไม่สำเร็จ"
+    "retrieveFailed": "ดึงวลีกู้คืนไม่ได้"
   },
   "stableBalance": {
     "disclaimerTitle": "ยอดคงเหลือแบบคงที่",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "เปลี่ยนจำนวน",
     "betweenSats": "ระหว่าง {{min}} ถึง {{max}} sats",
-    "enterAmountIn": "ป้อนจำนวนเป็น {{currency}}"
+    "enterAmountIn": "ป้อนจำนวนเป็น {{currency}}",
+    "foreignNetworkAddress": "นี่คือที่อยู่ของเครือข่าย {{network}} โปรดป้อนที่อยู่ Bitcoin ของเครือข่าย {{expected}}",
+    "prepareFailedWith": "เตรียมการชำระเงินไม่สำเร็จ: {{error}}"
   },
   "restore": {
     "restoring": "กำลังกู้คืน...",
@@ -612,11 +624,11 @@
     "txId": "รหัสธุรกรรมการคืนเงิน",
     "loadFailed": "โหลดเงินฝากที่ถูกปฏิเสธไม่สำเร็จ",
     "notOnchainAddress": "นั่นไม่ใช่ที่อยู่ Bitcoin แบบ on-chain",
-    "refundFailed": "คืนเงินฝากไม่สำเร็จ",
     "getRefund": "ขอคืนเงิน",
     "readingFeeRates": "กำลังอ่านอัตราค่าธรรมเนียมปัจจุบัน...",
     "feeRatesFailed": "อ่านอัตราค่าธรรมเนียมปัจจุบันไม่สำเร็จ ย้อนกลับแล้วลองอีกครั้ง",
-    "loading": "กำลังโหลดเงินฝากที่ถูกปฏิเสธ..."
+    "loading": "กำลังโหลดเงินฝากที่ถูกปฏิเสธ...",
+    "refundFailedWith": "คืนเงินฝากไม่สำเร็จ: {{error}}"
   },
   "deposit": {
     "title": "การโอน BTC",
@@ -632,13 +644,16 @@
     "unlocksIn": "ปลดล็อกในอีก {{wait}}",
     "beingClaimed": "การโอนนี้กำลังถูกเคลม",
     "claimDeferred": "ยังเคลมการโอนนี้ไม่ได้ โปรดลองอีกครั้ง",
-    "claimFailedGeneric": "เคลมการโอนไม่สำเร็จ",
     "earlyUnavailable": "การส่งแบบเร็วใช้งานไม่ได้ในขณะนี้ ดังนั้นการโอนนี้จะถูกเคลมอัตโนมัติแทน",
     "setupFailed": "ตั้งค่าการเคลมการโอนนี้ไม่ได้ โปรดลองอีกครั้ง",
     "checkingOptions": "กำลังตรวจสอบตัวเลือกการส่ง",
     "countNotClaimed_one": "เคลมเงินฝาก {{count}} รายการไม่ได้",
     "countNotClaimed_other": "เคลมเงินฝาก {{count}} รายการไม่ได้",
-    "claimSubmitted": "ส่งคำขอเคลมแล้ว เงินจะมาถึงในไม่ช้า"
+    "claimSubmitted": "ส่งคำขอเคลมแล้ว เงินจะมาถึงในไม่ช้า",
+    "confirmationsWait_one": "การยืนยัน {{count}} ครั้ง (~{{minutes}} นาที)",
+    "confirmationsWait_other": "การยืนยัน {{count}} ครั้ง (~{{minutes}} นาที)",
+    "claimFailedWith": "เคลมการโอนไม่สำเร็จ: {{error}}",
+    "autoClaimFailedWith": "การเคลมอัตโนมัติไม่สำเร็จ: {{error}}"
   },
   "startup": {
     "refreshFailed": "รีเฟรชข้อมูลของคุณไม่ได้",
@@ -874,5 +889,11 @@
     "send": "ส่งข้อเสนอแนะ",
     "sent": "ส่งข้อเสนอแนะแล้ว ขอบคุณ",
     "failed": "ส่งข้อเสนอแนะไม่สำเร็จ โปรดลองอีกครั้ง"
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

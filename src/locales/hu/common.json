@@ -230,7 +230,8 @@
     "loadFailed": "Nem sikerült betölteni a névjegyeket",
     "deleteFailed": "Nem sikerült törölni a névjegyet",
     "address": "Cím",
-    "cashtagNotFound": "A Cashtag nem található"
+    "cashtagNotFound": "A Cashtag nem található",
+    "addressOrCashtagPlaceholder": "felhasznalo@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning-fizetési kérelem",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Nem sikerült feloldani a biometriát. Ellenőrizd az eszköz beállításait.",
     "enableBiometric": "{{method}} bekapcsolása",
     "enableBiometricReason": "Feloldás bekapcsolása ezzel: {{method}}",
-    "reEnableReason": "A biometrikus feloldás újra bekapcsolása"
+    "reEnableReason": "A biometrikus feloldás újra bekapcsolása",
+    "autoLockImmediately": "Azonnal",
+    "autoLockSeconds_one": "{{count}} másodperc",
+    "autoLockSeconds_other": "{{count}} másodperc",
+    "autoLockMinutes_one": "{{count}} perc",
+    "autoLockMinutes_other": "{{count}} perc",
+    "autoLockHours_one": "{{count}} óra",
+    "autoLockHours_other": "{{count}} óra"
   },
   "settings": {
     "security": "Biztonság",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Nem sikerült bejelentkezni. Próbáld újra.",
     "createYourPasskey": "Hozd létre az azonosítókulcsodat",
     "createYourPasskeyBody": "Az eszközödön létrejön egy azonosítókulcs, amely védi a pénzedet.",
-    "shareDiagnosticLogs": "Diagnosztikai naplók megosztása"
+    "shareDiagnosticLogs": "Diagnosztikai naplók megosztása",
+    "cancelledPickPasskey": "A bejelentkezés megszakadt. A folytatáshoz válaszd ki az azonosítókulcsodat, vagy hozz létre újat."
   },
   "receive": {
     "title": "Fogadás",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark-cím",
     "bitcoinAddress": "Bitcoin-cím",
     "generatingThing": "{{thing}} létrehozása...",
-    "sparkAddressFailed": "A Spark-cím létrehozása nem sikerült: {{error}}",
-    "bitcoinAddressFailed": "A Bitcoin-cím létrehozása nem sikerült: {{error}}",
     "invoiceFailed": "A fizetési kérelem létrehozása nem sikerült: {{error}}",
     "generatingSpark": "Spark-cím létrehozása...",
     "loadingLightningAddress": "Lightning-cím betöltése...",
@@ -417,7 +424,9 @@
       "enterUsd": "Add meg az összeget USD-ben",
       "routeSummary": "{{asset}} ezen: {{chain}} · {{provider}} szolgáltatón át",
       "usdDisabled": "Az USD-fizetések le vannak tiltva"
-    }
+    },
+    "sparkAddressFailed": "A Spark-cím létrehozása nem sikerült: {{error}}",
+    "bitcoinAddressFailed": "A Bitcoin-cím létrehozása nem sikerült: {{error}}"
   },
   "buy": {
     "title": "Bitcoin vásárlása",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "A MoonPay nem nyitható meg. Próbáld újra.",
     "arrivesUsdNote": "Percek alatt megérkezik az USD-egyenlegedre. A MoonPay a fizetésnél mutatja meg a díjait.",
     "arrivesBtcNote": "Percek alatt megérkezik bitcoinként. A MoonPay a fizetésnél mutatja meg a díjait.",
-    "cashAppOpenNotice": "<open>Nyisd meg a Cash Appet</open>, vagy olvasd be másik eszközről."
+    "cashAppOpenNotice": "<open>Nyisd meg a Cash Appet</open>, vagy olvasd be másik eszközről.",
+    "amountBelowMinimum": "Az összegnek legalább {{min}} kell lennie"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Próbáld újra másik jelszókezelővel, vagy folytasd helyreállítási kifejezéssel.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Végezd el a következő hitelesítést: {{method}}",
       "methodFallback": "biometrikus hitelesítés",
       "methodFallbackShort": "biometrikus"
-    }
+    },
+    "retrieveFailedWith": "A helyreállítási kifejezés nem nyerhető vissza: {{error}}"
   },
   "errors": {
     "deriveFailed": "A helyreállítási kifejezés nem állítható elő",
-    "retrieveFailed": "A helyreállítási kifejezés nem nyerhető vissza",
-    "authFailed": "A hitelesítés sikertelen"
+    "retrieveFailed": "A helyreállítási kifejezés nem nyerhető vissza"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabil egyenleg",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Összeg módosítása",
     "betweenSats": "{{min}} és {{max}} sat között",
-    "enterAmountIn": "Add meg az összeget ebben: {{currency}}"
+    "enterAmountIn": "Add meg az összeget ebben: {{currency}}",
+    "foreignNetworkAddress": "Ez egy {{network}} hálózati cím. Adj meg egy {{expected}} hálózati Bitcoin-címet.",
+    "prepareFailedWith": "Nem sikerült előkészíteni a fizetést: {{error}}"
   },
   "restore": {
     "restoring": "Visszaállítás...",
@@ -612,11 +624,11 @@
     "txId": "A visszatérítés tranzakcióazonosítója",
     "loadFailed": "Az elutasított befizetések betöltése nem sikerült",
     "notOnchainAddress": "Ez nem on-chain Bitcoin-cím",
-    "refundFailed": "A befizetés visszatérítése nem sikerült",
     "getRefund": "Visszatérítés kérése",
     "readingFeeRates": "Aktuális díjszabás beolvasása...",
     "feeRatesFailed": "Nem sikerült beolvasni az aktuális díjszabást. Lépj vissza, és próbáld újra.",
-    "loading": "Elutasított befizetések betöltése..."
+    "loading": "Elutasított befizetések betöltése...",
+    "refundFailedWith": "A befizetés visszatérítése nem sikerült: {{error}}"
   },
   "deposit": {
     "title": "BTC-átutalás",
@@ -632,13 +644,16 @@
     "unlocksIn": "Feloldás {{wait}} múlva",
     "beingClaimed": "Ez az átutalás éppen igénylés alatt áll.",
     "claimDeferred": "Ezt az átutalást még nem sikerült igényelni. Próbáld újra.",
-    "claimFailedGeneric": "Az átutalás igénylése nem sikerült",
     "earlyUnavailable": "A korai kézbesítés most nem érhető el, ezért ez az átutalás automatikusan lesz igényelve.",
     "setupFailed": "Ezt az átutalást nem sikerült igénylésre előkészíteni. Próbáld újra.",
     "checkingOptions": "Kézbesítési lehetőségek ellenőrzése",
     "countNotClaimed_one": "{{count}} befizetést nem sikerült igényelni",
     "countNotClaimed_other": "{{count}} befizetést nem sikerült igényelni",
-    "claimSubmitted": "Az igénylés elküldve. A pénz hamarosan megérkezik."
+    "claimSubmitted": "Az igénylés elküldve. A pénz hamarosan megérkezik.",
+    "confirmationsWait_one": "{{count}} megerősítés (~{{minutes}} perc)",
+    "confirmationsWait_other": "{{count}} megerősítés (~{{minutes}} perc)",
+    "claimFailedWith": "Az átutalás igénylése nem sikerült: {{error}}",
+    "autoClaimFailedWith": "Az automatikus igénylés sikertelen: {{error}}"
   },
   "startup": {
     "refreshFailed": "Nem sikerült frissíteni az adataidat.",
@@ -874,5 +889,11 @@
     "send": "Visszajelzés küldése",
     "sent": "A visszajelzés elküldve. Köszönjük.",
     "failed": "A visszajelzést nem sikerült elküldeni. Kérjük, próbálja újra."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }
