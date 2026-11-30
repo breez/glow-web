@@ -60,12 +60,14 @@ describe('the Fiat Currencies row symbol', () => {
     unmount();
   });
 
-  it('writes the dirham in Arabic script, right to left, instead of the bare code', () => {
-    symbolFor('AED');
-    const dirham = screen.getByText('د.إ');
-    expect(dirham.getAttribute('dir')).toBe('rtl');
-    expect(dirham.className).toContain('text-sm');
+  it('writes the dirham and riyal with their signs, not the bare code', () => {
+    const { unmount } = symbolFor('AED');
+    expect(screen.getByText('\u20C3').className).toContain('text-lg');
     expect(screen.queryByText('AED')).toBeNull();
+    unmount();
+
+    symbolFor('SAR');
+    expect(screen.getByText('\u20C1').className).toContain('text-lg');
   });
 
   it('keeps the code for a currency that officially goes by it', () => {

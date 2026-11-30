@@ -20,11 +20,11 @@ export function fiatName(currencyId: string, language: string, fallback: string)
 }
 
 /**
- * Currencies whose symbol the runtime gives only as a code. The new Unicode 17 signs (U+20C3 for the
- * dirham, U+20C1 for the riyal) are in none of the fonts we ship and in few phones' system fonts yet,
- * so the long-standing Arabic abbreviations stand in: any phone's Arabic font draws them.
+ * Currencies whose official sign the runtime does not know yet: it gives the code. The signs are U+20C3
+ * (UAE dirham) and U+20C1 (Saudi riyal). Few system fonts carry them, so the app ships a font for those
+ * two code points (`Glow Currency Signs`, in src/index.css).
  */
-const SYMBOL_OVERRIDES: Record<string, string> = { AED: 'د.إ', SAR: 'ر.س' };
+const SYMBOL_OVERRIDES: Record<string, string> = { AED: '\u20C3', SAR: '\u20C1' };
 
 /**
  * The one way a currency is written as a symbol. The SDK's symbol leads because the balance header and
