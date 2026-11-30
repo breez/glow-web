@@ -154,9 +154,27 @@ async function detectSystemTag(): Promise<string | null> {
   return typeof navigator === 'undefined' ? null : navigator.language ?? null;
 }
 
+let deviceTag: string | null = null;
+
 export async function resolveLanguage(): Promise<string> {
   const [stored, systemTag] = await Promise.all([readStoredLanguage(), detectSystemTag()]);
+  deviceTag = systemTag;
   return pickLanguage(stored, systemTag, selectableLanguages());
+}
+
+/**
+ * The locale numbers and amounts are written in. The app language carries no
+ * region, so the device tag stands in while it is the same language: a Swiss
+ * German reader gets Swiss digit grouping, not Germany's.
+ */
+export function formatLocale(language: string = i18next.language || FALLBACK_LANGUAGE): string {
+  const base = (tag: string) => tag.split(/[-_]/)[0]!.toLowerCase();
+  if (!deviceTag || base(deviceTag) !== base(language)) return language;
+  try {
+    return Intl.getCanonicalLocales(deviceTag.replace(/_/g, '-'))[0] ?? language;
+  } catch {
+    return language;
+  }
 }
 
 async function loadBundles(language: string): Promise<void> {
