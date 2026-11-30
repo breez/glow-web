@@ -15,7 +15,7 @@ const BlockedDepositsStep: React.FC<BlockedDepositsStepProps> = ({ count, onOpen
   <>
     <AlertCard variant="warning" title={t('common:migration.unclaimedDeposits')}>
       <p className="text-sm text-spark-text-secondary">
-        {t('common:migration.blockedDeposits', { count })}
+        {t('common:migration.unclaimedAcrossLabels', { count })}
       </p>
     </AlertCard>
     <div className="flex flex-col gap-3 mt-4">

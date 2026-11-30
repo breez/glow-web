@@ -488,7 +488,7 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
             if (cancelled) return;
             if (deterministicNoCred) {
               if (failingCredId) await removeStaleCredential(failingCredId);
-              setError(t('passkey.noLongerOnDevice'));
+              setError(t('passkey.switchNoLongerOnDevice'));
               setErrorKind('switch-recovery');
               return;
             }
@@ -549,7 +549,7 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
               }
               localStorage.setItem('passkeyActiveCredentialId', restoreCredId);
               if (cancelled) return;
-              setError(t('passkey.noLongerOnDevice'));
+              setError(t('passkey.switchNoLongerOnDevice'));
               setErrorKind('switch-recovery');
               return;
             }
@@ -1483,7 +1483,7 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
                     : errorKind === 'switch-recovery'
                       ? t('passkey.unavailable')
                       : errorKind === 'sign-in-failed'
-                        ? t('passkey.signInFailed')
+                        ? t('passkey.signInFailedTitle')
                       : phase === 'new-storing'
                         ? t('passkey.saveLabelFailed')
                         : phase === 'connecting'
