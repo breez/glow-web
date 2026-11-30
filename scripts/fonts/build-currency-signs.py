@@ -3,7 +3,7 @@ Builds src/assets/fonts/glow-currency-signs.woff2: two glyphs, the Saudi riyal s
 dirham sign (U+20C3), drawn from the central banks' own SVG artwork. System fonts do not carry either
 sign yet, so the app ships them for those two code points only (see the @font-face in src/index.css).
 
-    python3 scripts/fonts/build-currency-signs.py <riyal.svg> <dirham.svg>
+    python3 scripts/fonts/build-currency-signs.py <riyal.svg> <dirham.svg> [out.woff2]
 
 The artwork is not stored in this repository. Riyal: Saudi Central Bank, currency page, symbol in SVG.
 Dirham: Central Bank of the UAE, dirham currency symbol guideline, downloads, SVG.
@@ -19,16 +19,20 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.svgLib.path import parse_path
 
 UPM = 1000
-HEIGHT = 700      # digit height of the fonts these signs sit beside, so the sign matches the numerals
+# Both signs fit the box the euro sign occupies in Plus Jakarta Sans, the widest currency sign we draw
+# next to digits (689 wide, as tall as the digits: 745). Fitting the box, not the digit height alone,
+# keeps the wider dirham sign from reading larger than its neighbours.
+BOX_WIDTH = 689
+BOX_HEIGHT = 745
 BEARING = 40
-OUT = 'src/assets/fonts/glow-currency-signs.woff2'
+OUT = sys.argv[3] if len(sys.argv) > 3 else 'src/assets/fonts/glow-currency-signs.woff2'
 
 
 def glyph_from_svg(path):
     svg = open(path, encoding='utf-8').read()
     ds = re.findall(r'<path[^>]*\sd="([^"]+)"', svg)
     box = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
-    scale = HEIGHT / box[3]
+    scale = min(BOX_HEIGHT / box[3], BOX_WIDTH / box[2])
     # SVG y runs down, font y runs up: flip, then sit the artwork on the baseline.
     transform = (scale, 0, 0, -scale, -box[0] * scale + BEARING, (box[1] + box[3]) * scale)
     pen = TTGlyphPen(None)
@@ -39,7 +43,7 @@ def glyph_from_svg(path):
     return glyph, width
 
 
-def main(riyal, dirham):
+def main(riyal, dirham, *_):
     riyal_glyph, riyal_width = glyph_from_svg(riyal)
     dirham_glyph, dirham_width = glyph_from_svg(dirham)
     notdef = TTGlyphPen(None).glyph()
