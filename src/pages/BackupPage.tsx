@@ -12,6 +12,7 @@ import {
 } from '@/services/passkeyService';
 import { deviceOnlyStorage, secureStorage, getBiometryInfo, BiometryInfo } from '@/services/secureStorage';
 import { logger, LogCategory } from '@/services/logger';
+import { formatError } from '@/utils/formatError';
 import { copyToClipboard } from '@/utils/clipboard';
 import { useScreenCaptureProtection } from '@/utils/screenSecurity';
 
@@ -178,7 +179,7 @@ const BackupPage: React.FC<BackupPageProps> = ({ onBack, closeStyle = 'close' })
       logger.error(LogCategory.AUTH, 'Failed to derive mnemonic from passkey', {
         error: e instanceof Error ? e.message : String(e),
       });
-      setError(e instanceof Error ? e.message : t('common:errors.authFailed'));
+      setError(t('common:backup.retrieveFailedWith', { error: formatError(e) }));
       setPasskeyAttemptFailed(true);
     } finally {
       setIsLoading(false);
@@ -205,7 +206,7 @@ const BackupPage: React.FC<BackupPageProps> = ({ onBack, closeStyle = 'close' })
       logger.error(LogCategory.AUTH, 'Biometric fallback retrieveSeed failed', {
         error: e instanceof Error ? e.message : String(e),
       });
-      setError(e instanceof Error ? e.message : t('common:errors.authFailed'));
+      setError(t('common:backup.retrieveFailedWith', { error: formatError(e) }));
     } finally {
       setIsLoading(false);
     }

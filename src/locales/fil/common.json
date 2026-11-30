@@ -230,7 +230,8 @@
     "loadFailed": "Hindi ma-load ang mga contact",
     "deleteFailed": "Hindi mabura ang contact",
     "address": "Address",
-    "cashtagNotFound": "Hindi nakita ang Cashtag"
+    "cashtagNotFound": "Hindi nakita ang Cashtag",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning Invoice",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Hindi ma-unlock ang biometric. Tingnan ang mga setting ng device mo.",
     "enableBiometric": "I-on ang {{method}}",
     "enableBiometricReason": "I-on ang unlock sa {{method}}",
-    "reEnableReason": "I-on muli ang biometric unlock"
+    "reEnableReason": "I-on muli ang biometric unlock",
+    "autoLockImmediately": "Kaagad",
+    "autoLockSeconds_one": "{{count}} segundo",
+    "autoLockSeconds_other": "{{count}} segundo",
+    "autoLockMinutes_one": "{{count}} minuto",
+    "autoLockMinutes_other": "{{count}} minuto",
+    "autoLockHours_one": "{{count}} oras",
+    "autoLockHours_other": "{{count}} oras"
   },
   "settings": {
     "security": "Seguridad",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Hindi maka-sign in. Subukan muli.",
     "createYourPasskey": "Gumawa ng passkey mo",
     "createYourPasskeyBody": "Gagawa ng passkey sa device mo para maprotektahan ang pera mo.",
-    "shareDiagnosticLogs": "Ibahagi ang Mga Diagnostic Log"
+    "shareDiagnosticLogs": "Ibahagi ang Mga Diagnostic Log",
+    "cancelledPickPasskey": "Kinansela ang pag-sign in. Piliin ang passkey mo para magpatuloy, o gumawa ng bago."
   },
   "receive": {
     "title": "Tumanggap",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark Address",
     "bitcoinAddress": "Bitcoin Address",
     "generatingThing": "Gumagawa ng {{thing}}...",
-    "sparkAddressFailed": "Hindi makagawa ng Spark address: {{error}}",
-    "bitcoinAddressFailed": "Hindi makagawa ng Bitcoin address: {{error}}",
     "invoiceFailed": "Hindi makagawa ng invoice: {{error}}",
     "generatingSpark": "Gumagawa ng Spark address...",
     "loadingLightningAddress": "Nilo-load ang Lightning Address...",
@@ -417,7 +424,9 @@
       "enterUsd": "Ilagay ang halaga sa USD",
       "routeSummary": "{{asset}} sa {{chain}} · sa pamamagitan ng {{provider}}",
       "usdDisabled": "Naka-off ang mga bayad sa USD"
-    }
+    },
+    "sparkAddressFailed": "Hindi makagawa ng Spark address: {{error}}",
+    "bitcoinAddressFailed": "Hindi makagawa ng Bitcoin address: {{error}}"
   },
   "buy": {
     "title": "Bumili ng Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "Hindi mabuksan ang MoonPay. Subukan muli.",
     "arrivesUsdNote": "Darating sa USD na balanse mo sa loob ng ilang minuto. Ipinapakita ng MoonPay ang mga bayarin nito sa checkout.",
     "arrivesBtcNote": "Darating bilang bitcoin sa loob ng ilang minuto. Ipinapakita ng MoonPay ang mga bayarin nito sa checkout.",
-    "cashAppOpenNotice": "<open>Buksan ang Cash App</open>, o i-scan mula sa ibang device."
+    "cashAppOpenNotice": "<open>Buksan ang Cash App</open>, o i-scan mula sa ibang device.",
+    "amountBelowMinimum": "Dapat hindi bababa sa {{min}} ang halaga"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Subukan muli sa ibang password provider, o magpatuloy sa parirala sa pagbawi.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Tapusin ang {{method}} authentication",
       "methodFallback": "biometrikong pagpapatunay",
       "methodFallbackShort": "biometriko"
-    }
+    },
+    "retrieveFailedWith": "Hindi mabawi ang parirala sa pagbawi: {{error}}"
   },
   "errors": {
     "deriveFailed": "Hindi makuha ang parirala sa pagbawi",
-    "retrieveFailed": "Hindi mabawi ang parirala sa pagbawi",
-    "authFailed": "Hindi matagumpay ang pag-authenticate"
+    "retrieveFailed": "Hindi mabawi ang parirala sa pagbawi"
   },
   "stableBalance": {
     "disclaimerTitle": "Stable na Balanse",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Palitan ang Halaga",
     "betweenSats": "Sa pagitan ng {{min}} at {{max}} sats",
-    "enterAmountIn": "Ilagay ang halaga sa {{currency}}"
+    "enterAmountIn": "Ilagay ang halaga sa {{currency}}",
+    "foreignNetworkAddress": "Address iyan ng {{network}}. Maglagay ng Bitcoin address ng {{expected}}.",
+    "prepareFailedWith": "Hindi maihanda ang bayad: {{error}}"
   },
   "restore": {
     "restoring": "Ibinabalik...",
@@ -612,11 +624,11 @@
     "txId": "Transaction ID ng Refund",
     "loadFailed": "Hindi ma-load ang mga tinanggihang deposito",
     "notOnchainAddress": "Hindi iyon on-chain na Bitcoin address",
-    "refundFailed": "Hindi ma-refund ang deposito",
     "getRefund": "Kumuha ng Refund",
     "readingFeeRates": "Binabasa ang kasalukuyang fee rate...",
     "feeRatesFailed": "Hindi mabasa ang kasalukuyang fee rate. Bumalik at subukan muli.",
-    "loading": "Nilo-load ang mga tinanggihang deposito..."
+    "loading": "Nilo-load ang mga tinanggihang deposito...",
+    "refundFailedWith": "Hindi ma-refund ang deposito: {{error}}"
   },
   "deposit": {
     "title": "BTC Transfer",
@@ -632,13 +644,16 @@
     "unlocksIn": "Mag-a-unlock sa loob ng {{wait}}",
     "beingClaimed": "Kinukuclaim na ang transfer na ito.",
     "claimDeferred": "Hindi pa makuclaim ang transfer na ito. Subukan muli.",
-    "claimFailedGeneric": "Hindi ma-claim ang transfer",
     "earlyUnavailable": "Hindi available ngayon ang maagang paghahatid, kaya automatikong ikukuclaim ang transfer na ito.",
     "setupFailed": "Hindi maihanda ang transfer na ito para ma-claim. Subukan muli.",
     "checkingOptions": "Tinitingnan ang mga opsyon sa paghahatid",
     "countNotClaimed_one": "{{count}} deposito ang hindi ma-claim",
     "countNotClaimed_other": "{{count}} deposito ang hindi ma-claim",
-    "claimSubmitted": "Naipasa ang claim. Darating ang pera sa lalong madaling panahon."
+    "claimSubmitted": "Naipasa ang claim. Darating ang pera sa lalong madaling panahon.",
+    "confirmationsWait_one": "{{count}} kumpirmasyon (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} kumpirmasyon (~{{minutes}} min)",
+    "claimFailedWith": "Hindi ma-claim ang transfer: {{error}}",
+    "autoClaimFailedWith": "Hindi natuloy ang automatikong pag-claim: {{error}}"
   },
   "startup": {
     "refreshFailed": "Hindi ma-refresh ang data mo.",
@@ -874,5 +889,11 @@
     "send": "Ipadala ang Feedback",
     "sent": "Naipadala ang feedback. Salamat.",
     "failed": "Hindi naipadala ang feedback. Pakisubukan muli."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

@@ -311,7 +311,7 @@ const ContactsSubView: React.FC<ContactsSubViewProps> = ({ onSelect, onBack }) =
               autoComplete="off"
               spellCheck={false}
               placeholder={CASHTAGS_ENABLED
-                ? `${t('contacts.addressPlaceholder')} / $cashtag`
+                ? t('contacts.addressOrCashtagPlaceholder')
                 : t('contacts.addressPlaceholder')}
               disabled={isSaving}
             />

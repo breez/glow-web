@@ -232,7 +232,8 @@
     "loadFailed": "לא ניתן לטעון את אנשי הקשר",
     "deleteFailed": "לא ניתן למחוק את איש הקשר",
     "address": "כתובת",
-    "cashtagNotFound": "Cashtag לא נמצא"
+    "cashtagNotFound": "Cashtag לא נמצא",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "בקשת תשלום Lightning",
@@ -271,7 +272,17 @@
     "biometricUnlockFailed": "לא ניתן לשחרר את הנעילה בזיהוי ביומטרי. בדוק את הגדרות המכשיר.",
     "enableBiometric": "הפעלת {{method}}",
     "enableBiometricReason": "הפעלת שחרור נעילה עם {{method}}",
-    "reEnableReason": "הפעלה מחדש של שחרור נעילה ביומטרי"
+    "reEnableReason": "הפעלה מחדש של שחרור נעילה ביומטרי",
+    "autoLockImmediately": "מיד",
+    "autoLockSeconds_one": "{{count}} שנייה",
+    "autoLockSeconds_two": "{{count}} שניות",
+    "autoLockSeconds_other": "{{count}} שניות",
+    "autoLockMinutes_one": "{{count}} דקה",
+    "autoLockMinutes_two": "{{count}} דקות",
+    "autoLockMinutes_other": "{{count}} דקות",
+    "autoLockHours_one": "{{count}} שעה",
+    "autoLockHours_two": "{{count}} שעות",
+    "autoLockHours_other": "{{count}} שעות"
   },
   "settings": {
     "security": "אבטחה",
@@ -365,7 +376,8 @@
     "signInFailedShort": "לא ניתן להתחבר. נסה שוב.",
     "createYourPasskey": "צור את מפתח הגישה שלך",
     "createYourPasskeyBody": "ייווצר מפתח גישה במכשיר שלך כדי להגן על הכספים שלך.",
-    "shareDiagnosticLogs": "שיתוף יומני האבחון"
+    "shareDiagnosticLogs": "שיתוף יומני האבחון",
+    "cancelledPickPasskey": "ההתחברות בוטלה. כדי להמשיך, יש לבחור את מפתח הגישה שלך או ליצור מפתח חדש."
   },
   "receive": {
     "title": "קבלה",
@@ -374,8 +386,6 @@
     "sparkAddress": "כתובת Spark",
     "bitcoinAddress": "כתובת Bitcoin",
     "generatingThing": "יוצר {{thing}}...",
-    "sparkAddressFailed": "לא ניתן ליצור כתובת Spark: {{error}}",
-    "bitcoinAddressFailed": "לא ניתן ליצור כתובת Bitcoin: {{error}}",
     "invoiceFailed": "לא ניתן ליצור בקשת תשלום: {{error}}",
     "generatingSpark": "יוצר כתובת Spark...",
     "loadingLightningAddress": "טוען את כתובת ה-Lightning...",
@@ -419,7 +429,9 @@
       "enterUsd": "הזן סכום ב-USD",
       "routeSummary": "{{asset}} ב-{{chain}} · דרך {{provider}}",
       "usdDisabled": "תשלומים ב-USD כבויים"
-    }
+    },
+    "sparkAddressFailed": "לא ניתן ליצור כתובת Spark: {{error}}",
+    "bitcoinAddressFailed": "לא ניתן ליצור כתובת Bitcoin: {{error}}"
   },
   "buy": {
     "title": "קניית Bitcoin",
@@ -433,7 +445,8 @@
     "moonpayOpenFailed": "לא ניתן לפתוח את MoonPay. נסה שוב.",
     "arrivesUsdNote": "מגיע ליתרה שלך ב-USD בתוך דקות. MoonPay מציג את העמלות שלו בתשלום.",
     "arrivesBtcNote": "מגיע כ-bitcoin בתוך דקות. MoonPay מציג את העמלות שלו בתשלום.",
-    "cashAppOpenNotice": "<open>פתח את Cash App</open>, או סרוק ממכשיר אחר."
+    "cashAppOpenNotice": "<open>פתח את Cash App</open>, או סרוק ממכשיר אחר.",
+    "amountBelowMinimum": "הסכום חייב להיות {{min}} לפחות"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "נסה שוב עם מנהל סיסמאות אחר, או המשך עם משפט שחזור.",
@@ -481,12 +494,12 @@
       "hintBiometricBusy": "השלם את האימות עם {{method}}",
       "methodFallback": "אימות ביומטרי",
       "methodFallbackShort": "ביומטרי"
-    }
+    },
+    "retrieveFailedWith": "לא ניתן לאחזר את משפט השחזור: {{error}}"
   },
   "errors": {
     "deriveFailed": "לא ניתן לגזור את משפט השחזור",
-    "retrieveFailed": "לא ניתן לאחזר את משפט השחזור",
-    "authFailed": "האימות נכשל"
+    "retrieveFailed": "לא ניתן לאחזר את משפט השחזור"
   },
   "stableBalance": {
     "disclaimerTitle": "יתרה יציבה",
@@ -589,7 +602,9 @@
     },
     "changeAmount": "שינוי הסכום",
     "betweenSats": "בין {{min}} ל-{{max}} סאטושי",
-    "enterAmountIn": "הזן סכום ב-{{currency}}"
+    "enterAmountIn": "הזן סכום ב-{{currency}}",
+    "foreignNetworkAddress": "זו כתובת של רשת {{network}}. יש להזין כתובת Bitcoin של רשת {{expected}}.",
+    "prepareFailedWith": "לא ניתן להכין את התשלום: {{error}}"
   },
   "restore": {
     "restoring": "משחזר...",
@@ -614,11 +629,11 @@
     "txId": "מזהה עסקת ההחזר",
     "loadFailed": "לא ניתן לטעון את ההפקדות שנדחו",
     "notOnchainAddress": "זו לא כתובת Bitcoin של on-chain",
-    "refundFailed": "לא ניתן להחזיר את ההפקדה",
     "getRefund": "קבלת החזר",
     "readingFeeRates": "קורא את תעריפי העמלה הנוכחיים...",
     "feeRatesFailed": "לא ניתן לקרוא את תעריפי העמלה הנוכחיים. חזור ונסה שוב.",
-    "loading": "טוען את ההפקדות שנדחו..."
+    "loading": "טוען את ההפקדות שנדחו...",
+    "refundFailedWith": "לא ניתן להחזיר את ההפקדה: {{error}}"
   },
   "deposit": {
     "title": "העברת BTC",
@@ -634,14 +649,18 @@
     "unlocksIn": "ייפתח בעוד {{wait}}",
     "beingClaimed": "ההעברה הזו בתהליך מימוש.",
     "claimDeferred": "עדיין לא ניתן לממש את ההעברה הזו. נסה שוב.",
-    "claimFailedGeneric": "לא ניתן לממש את ההעברה",
     "earlyUnavailable": "מסירה מוקדמת אינה זמינה כרגע, ולכן ההעברה הזו תמומש אוטומטית במקום.",
     "setupFailed": "לא ניתן להכין את ההעברה הזו למימוש. נסה שוב.",
     "checkingOptions": "בודק אפשרויות מסירה",
     "countNotClaimed_one": "לא ניתן לממש {{count}} הפקדה",
     "countNotClaimed_other": "לא ניתן לממש {{count}} הפקדות",
     "claimSubmitted": "המימוש נשלח. הכספים יגיעו בקרוב.",
-    "countNotClaimed_two": "לא ניתן לממש {{count}} הפקדות"
+    "countNotClaimed_two": "לא ניתן לממש {{count}} הפקדות",
+    "confirmationsWait_one": "{{count}} אישור (~{{minutes}} דק׳)",
+    "confirmationsWait_two": "{{count}} אישורים (~{{minutes}} דק׳)",
+    "confirmationsWait_other": "{{count}} אישורים (~{{minutes}} דק׳)",
+    "claimFailedWith": "לא ניתן לממש את ההעברה: {{error}}",
+    "autoClaimFailedWith": "המימוש האוטומטי נכשל: {{error}}"
   },
   "startup": {
     "refreshFailed": "לא ניתן לרענן את הנתונים שלך.",
@@ -881,5 +900,11 @@
     "send": "שליחת המשוב",
     "sent": "המשוב נשלח. תודה.",
     "failed": "לא ניתן היה לשלוח את המשוב. נא לנסות שוב."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

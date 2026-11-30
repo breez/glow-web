@@ -41,7 +41,7 @@ const getDefaultVisibleFields = () => ({
 });
 
 const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPayment, onClose }) => {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
   // Parent unmounts/remounts this component on payment selection change
   // (`{selectedPayment && <PaymentDetailsDialog ... />}`), so lazy init is
   // sufficient — no reset-in-effect needed.
@@ -49,7 +49,7 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
 
   // Format date and time
   const formatDateTime = (timestamp: number): string => {
-    return new Date(timestamp * 1000).toLocaleString(undefined, {
+    return new Date(timestamp * 1000).toLocaleString(i18n.language, {
       year: 'numeric',
       month: 'numeric',
       day: 'numeric',

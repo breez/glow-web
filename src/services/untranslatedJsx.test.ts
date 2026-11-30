@@ -20,8 +20,21 @@ const ATTRS = new Set(['placeholder', 'title', 'aria-label', 'alt', 'label', 'de
 /** Product names, tickers and the developer-only corner of Settings. */
 const ALLOWED = new Set([
   'Glow', 'MoonPay', 'LNURL', 'BTC', 'USD', 'satoshi', 'example.com',
-  'Unknown screen', '(dev)', 'more taps to', 'dev mode',
+  'Unknown screen', '(dev)', 'more taps to', 'dev mode', 'enable', 'disable',
+  'Mainnet', 'Regtest', ' (unreviewed)',
 ]);
+
+/** String literals an {expression} renders as-is: itself, a ternary branch, or a `||`/`??`/`&&` operand. */
+function rendered(e: ts.Expression): (ts.StringLiteral | ts.NoSubstitutionTemplateLiteral)[] {
+  if (ts.isStringLiteral(e) || ts.isNoSubstitutionTemplateLiteral(e)) return [e];
+  if (ts.isParenthesizedExpression(e)) return rendered(e.expression);
+  if (ts.isConditionalExpression(e)) return [...rendered(e.whenTrue), ...rendered(e.whenFalse)];
+  if (ts.isBinaryExpression(e) && [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(e.operatorToken.kind)) {
+    return [...rendered(e.left), ...rendered(e.right)];
+  }
+  if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) return rendered(e.right);
+  return [];
+}
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((e) => {
@@ -46,6 +59,13 @@ describe('JSX text and attributes go through i18n', () => {
         } else if (ts.isJsxAttribute(n) && n.initializer && ts.isStringLiteral(n.initializer) && ATTRS.has(n.name.getText())) {
           const text = n.initializer.text;
           if (/[A-Za-z]{3}/.test(text) && !ALLOWED.has(text) && !/^(https?:|\/)/.test(text)) offenders.push(`${rel}:${at(n)}  ${n.name.getText()}=${JSON.stringify(text)}`);
+        } else if (ts.isJsxExpression(n) && n.expression
+          && ((ts.isJsxElement(n.parent) && n.parent.openingElement.tagName.getText() !== 'style') || ts.isJsxFragment(n.parent)
+          || (ts.isJsxAttribute(n.parent) && ATTRS.has(n.parent.name.getText())))) {
+          for (const leaf of rendered(n.expression)) {
+            const text = leaf.text;
+            if (/[A-Za-z]{2}/.test(text) && !ALLOWED.has(text)) offenders.push(`${rel}:${at(leaf)}  {${JSON.stringify(text)}}`);
+          }
         }
         ts.forEachChild(n, visit);
       };

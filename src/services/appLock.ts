@@ -291,14 +291,13 @@ export async function setAutoLockSeconds(seconds: number): Promise<void> {
   mirrorSet(AUTO_LOCK_MIRROR_KEY, String(seconds));
 }
 
-/** Human label for a timeout option ("Immediately", "30 seconds", "2 minutes"…). */
+/** Label for a timeout option ("Immediately", "30 seconds", "2 minutes"...). */
 export function formatAutoLockOption(seconds: number): string {
-  if (seconds === 0) return 'Immediately';
-  if (seconds < 60) return `${seconds} seconds`;
+  if (seconds === 0) return i18n.t('common:security.autoLockImmediately');
+  if (seconds < 60) return i18n.t('common:security.autoLockSeconds', { count: seconds });
   const minutes = seconds / 60;
-  if (minutes < 60) return minutes === 1 ? '1 minute' : `${minutes} minutes`;
-  const hours = minutes / 60;
-  return hours === 1 ? '1 hour' : `${hours} hours`;
+  if (minutes < 60) return i18n.t('common:security.autoLockMinutes', { count: minutes });
+  return i18n.t('common:security.autoLockHours', { count: minutes / 60 });
 }
 
 // ============================================

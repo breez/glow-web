@@ -31,8 +31,7 @@ const MINUTES_PER_BLOCK = 10;
  */
 export function formatWait(blocks: number): string | null {
   if (blocks <= 0) return null;
-  const plural = blocks === 1 ? '' : 's';
-  return `${blocks} confirmation${plural} (~${blocks * MINUTES_PER_BLOCK} mins)`;
+  return i18n.t('common:deposit.confirmationsWait', { count: blocks, minutes: blocks * MINUTES_PER_BLOCK });
 }
 
 /**

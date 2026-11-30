@@ -234,7 +234,8 @@
     "loadFailed": "Не удалось загрузить контакты",
     "deleteFailed": "Не удалось удалить контакт",
     "address": "Адрес",
-    "cashtagNotFound": "Cashtag не найден"
+    "cashtagNotFound": "Cashtag не найден",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Инвойс Lightning",
@@ -273,7 +274,20 @@
     "biometricUnlockFailed": "Не удалось разблокировать по биометрии. Проверьте настройки устройства.",
     "enableBiometric": "Включить {{method}}",
     "enableBiometricReason": "Включить разблокировку через {{method}}",
-    "reEnableReason": "Снова включить разблокировку по биометрии"
+    "reEnableReason": "Снова включить разблокировку по биометрии",
+    "autoLockImmediately": "Сразу",
+    "autoLockSeconds_one": "{{count}} секунда",
+    "autoLockSeconds_few": "{{count}} секунды",
+    "autoLockSeconds_many": "{{count}} секунд",
+    "autoLockSeconds_other": "{{count}} секунд",
+    "autoLockMinutes_one": "{{count}} минута",
+    "autoLockMinutes_few": "{{count}} минуты",
+    "autoLockMinutes_many": "{{count}} минут",
+    "autoLockMinutes_other": "{{count}} минут",
+    "autoLockHours_one": "{{count}} час",
+    "autoLockHours_few": "{{count}} часа",
+    "autoLockHours_many": "{{count}} часов",
+    "autoLockHours_other": "{{count}} часов"
   },
   "settings": {
     "security": "Безопасность",
@@ -367,7 +381,8 @@
     "signInFailedShort": "Не удалось войти. Повторите попытку.",
     "createYourPasskey": "Создайте ключ доступа",
     "createYourPasskeyBody": "На вашем устройстве будет создан ключ доступа, который защитит ваши средства.",
-    "shareDiagnosticLogs": "Поделиться диагностическими логами"
+    "shareDiagnosticLogs": "Поделиться диагностическими логами",
+    "cancelledPickPasskey": "Вход отменён. Выберите ключ доступа, чтобы продолжить, или создайте новый."
   },
   "receive": {
     "title": "Получить",
@@ -376,8 +391,6 @@
     "sparkAddress": "Адрес Spark",
     "bitcoinAddress": "Адрес Bitcoin",
     "generatingThing": "Создание {{thing}}...",
-    "sparkAddressFailed": "Не удалось создать адрес Spark: {{error}}",
-    "bitcoinAddressFailed": "Не удалось создать адрес Bitcoin: {{error}}",
     "invoiceFailed": "Не удалось создать инвойс: {{error}}",
     "generatingSpark": "Создание адреса Spark...",
     "loadingLightningAddress": "Загрузка адреса Lightning...",
@@ -421,7 +434,9 @@
       "enterUsd": "Введите сумму в USD",
       "routeSummary": "{{asset}} в сети {{chain}} · через {{provider}}",
       "usdDisabled": "Платежи в USD отключены"
-    }
+    },
+    "sparkAddressFailed": "Не удалось создать адрес Spark: {{error}}",
+    "bitcoinAddressFailed": "Не удалось создать адрес Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Купить Bitcoin",
@@ -435,7 +450,8 @@
     "moonpayOpenFailed": "Не удалось открыть MoonPay. Повторите попытку.",
     "arrivesUsdNote": "Поступит на ваш баланс в USD в течение нескольких минут. MoonPay показывает свои сборы при оплате.",
     "arrivesBtcNote": "Поступит в виде bitcoin в течение нескольких минут. MoonPay показывает свои сборы при оплате.",
-    "cashAppOpenNotice": "<open>Откройте Cash App</open> или отсканируйте с другого устройства."
+    "cashAppOpenNotice": "<open>Откройте Cash App</open> или отсканируйте с другого устройства.",
+    "amountBelowMinimum": "Сумма должна быть не меньше {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Повторите попытку с другим менеджером паролей или продолжите с фразой восстановления.",
@@ -483,12 +499,12 @@
       "hintBiometricBusy": "Завершите аутентификацию через {{method}}",
       "methodFallback": "аутентификация по биометрии",
       "methodFallbackShort": "биометрия"
-    }
+    },
+    "retrieveFailedWith": "Не удалось извлечь фразу восстановления: {{error}}"
   },
   "errors": {
     "deriveFailed": "Не удалось получить фразу восстановления",
-    "retrieveFailed": "Не удалось извлечь фразу восстановления",
-    "authFailed": "Не удалось пройти аутентификацию"
+    "retrieveFailed": "Не удалось извлечь фразу восстановления"
   },
   "stableBalance": {
     "disclaimerTitle": "Стабильный баланс",
@@ -591,7 +607,9 @@
     },
     "changeAmount": "Изменить сумму",
     "betweenSats": "От {{min}} до {{max}} сат",
-    "enterAmountIn": "Введи сумму в {{currency}}"
+    "enterAmountIn": "Введи сумму в {{currency}}",
+    "foreignNetworkAddress": "Это адрес сети {{network}}. Введите адрес Bitcoin в сети {{expected}}.",
+    "prepareFailedWith": "Не удалось подготовить платёж: {{error}}"
   },
   "restore": {
     "restoring": "Восстановление...",
@@ -616,11 +634,11 @@
     "txId": "ID транзакции возврата",
     "loadFailed": "Не удалось загрузить отклонённые депозиты",
     "notOnchainAddress": "Это не адрес Bitcoin on-chain",
-    "refundFailed": "Не удалось вернуть депозит",
     "getRefund": "Получить возврат",
     "readingFeeRates": "Чтение текущих ставок комиссии...",
     "feeRatesFailed": "Не удалось прочитать текущие ставки комиссии. Вернитесь и повторите попытку.",
-    "loading": "Загрузка отклонённых депозитов..."
+    "loading": "Загрузка отклонённых депозитов...",
+    "refundFailedWith": "Не удалось вернуть депозит: {{error}}"
   },
   "deposit": {
     "title": "Перевод BTC",
@@ -636,7 +654,6 @@
     "unlocksIn": "Разблокируется через {{wait}}",
     "beingClaimed": "Этот перевод принимается.",
     "claimDeferred": "Пока не удалось забрать этот перевод. Повторите попытку.",
-    "claimFailedGeneric": "Не удалось забрать перевод",
     "earlyUnavailable": "Ранняя доставка сейчас недоступна, поэтому этот перевод будет принят автоматически.",
     "setupFailed": "Не удалось подготовить этот перевод к приёму. Повторите попытку.",
     "checkingOptions": "Проверка вариантов доставки",
@@ -644,7 +661,13 @@
     "countNotClaimed_other": "Не удалось забрать {{count}} депозитов",
     "claimSubmitted": "Заявка отправлена. Средства поступят скоро.",
     "countNotClaimed_few": "Не удалось забрать {{count}} депозита",
-    "countNotClaimed_many": "Не удалось забрать {{count}} депозитов"
+    "countNotClaimed_many": "Не удалось забрать {{count}} депозитов",
+    "confirmationsWait_one": "{{count}} подтверждение (~{{minutes}} мин)",
+    "confirmationsWait_few": "{{count}} подтверждения (~{{minutes}} мин)",
+    "confirmationsWait_many": "{{count}} подтверждений (~{{minutes}} мин)",
+    "confirmationsWait_other": "{{count}} подтверждений (~{{minutes}} мин)",
+    "claimFailedWith": "Не удалось забрать перевод: {{error}}",
+    "autoClaimFailedWith": "Автоматический приём не удался: {{error}}"
   },
   "startup": {
     "refreshFailed": "Не удалось обновить ваши данные.",
@@ -888,5 +911,11 @@
     "send": "Отправить отзыв",
     "sent": "Отзыв отправлен. Спасибо.",
     "failed": "Не удалось отправить отзыв. Попробуйте ещё раз."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

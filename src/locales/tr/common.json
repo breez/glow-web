@@ -230,7 +230,8 @@
     "loadFailed": "Kişiler yüklenemedi",
     "deleteFailed": "Kişi silinemedi",
     "address": "Adres",
-    "cashtagNotFound": "Cashtag bulunamadı"
+    "cashtagNotFound": "Cashtag bulunamadı",
+    "addressOrCashtagPlaceholder": "kullanici@alanadi.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning ödeme isteği",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biyometrinin kilidi açılamadı. Cihaz ayarlarını kontrol et.",
     "enableBiometric": "{{method}} etkinleştir",
     "enableBiometricReason": "{{method}} ile kilit açmayı etkinleştir",
-    "reEnableReason": "Biyometrik kilit açmayı yeniden etkinleştir"
+    "reEnableReason": "Biyometrik kilit açmayı yeniden etkinleştir",
+    "autoLockImmediately": "Hemen",
+    "autoLockSeconds_one": "{{count}} saniye",
+    "autoLockSeconds_other": "{{count}} saniye",
+    "autoLockMinutes_one": "{{count}} dakika",
+    "autoLockMinutes_other": "{{count}} dakika",
+    "autoLockHours_one": "{{count}} saat",
+    "autoLockHours_other": "{{count}} saat"
   },
   "settings": {
     "security": "Güvenlik",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Giriş yapılamadı. Tekrar dene.",
     "createYourPasskey": "Geçiş anahtarını oluştur",
     "createYourPasskeyBody": "Paranı korumak için cihazında bir geçiş anahtarı oluşturulacak.",
-    "shareDiagnosticLogs": "Tanılama kayıtlarını paylaş"
+    "shareDiagnosticLogs": "Tanılama kayıtlarını paylaş",
+    "cancelledPickPasskey": "Oturum açma iptal edildi. Devam etmek için geçiş anahtarını seç ya da yeni bir tane oluştur."
   },
   "receive": {
     "title": "Al",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark adresi",
     "bitcoinAddress": "Bitcoin adresi",
     "generatingThing": "{{thing}} oluşturuluyor...",
-    "sparkAddressFailed": "Spark adresi oluşturulamadı: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin adresi oluşturulamadı: {{error}}",
     "invoiceFailed": "Ödeme isteği oluşturulamadı: {{error}}",
     "generatingSpark": "Spark adresi oluşturuluyor...",
     "loadingLightningAddress": "Lightning adresi yükleniyor...",
@@ -417,7 +424,9 @@
       "enterUsd": "USD cinsinden tutar gir",
       "routeSummary": "{{chain}} üzerinde {{asset}} · {{provider}} ile",
       "usdDisabled": "USD ödemeleri kapalı"
-    }
+    },
+    "sparkAddressFailed": "Spark adresi oluşturulamadı: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin adresi oluşturulamadı: {{error}}"
   },
   "buy": {
     "title": "Bitcoin al",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay açılamadı. Tekrar dene.",
     "arrivesUsdNote": "Birkaç dakika içinde USD bakiyene geçer. MoonPay kendi ücretlerini ödeme sırasında gösterir.",
     "arrivesBtcNote": "Birkaç dakika içinde bitcoin olarak gelir. MoonPay kendi ücretlerini ödeme sırasında gösterir.",
-    "cashAppOpenNotice": "<open>Cash App'i aç</open> ya da başka bir cihazdan tarat."
+    "cashAppOpenNotice": "<open>Cash App'i aç</open> ya da başka bir cihazdan tarat.",
+    "amountBelowMinimum": "Tutar en az {{min}} olmalı"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Başka bir parola sağlayıcısıyla tekrar dene ya da anımsatıcı ifadeyle devam et.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "{{method}} doğrulamasını tamamla",
       "methodFallback": "biyometrik doğrulama",
       "methodFallbackShort": "biyometrik"
-    }
+    },
+    "retrieveFailedWith": "Anımsatıcı ifade alınamadı: {{error}}"
   },
   "errors": {
     "deriveFailed": "Anımsatıcı ifade türetilemedi",
-    "retrieveFailed": "Anımsatıcı ifade alınamadı",
-    "authFailed": "Kimlik doğrulama başarısız"
+    "retrieveFailed": "Anımsatıcı ifade alınamadı"
   },
   "stableBalance": {
     "disclaimerTitle": "Sabit bakiye",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Tutarı değiştir",
     "betweenSats": "{{min}} ile {{max}} sat arasında",
-    "enterAmountIn": "Tutarı {{currency}} cinsinden gir"
+    "enterAmountIn": "Tutarı {{currency}} cinsinden gir",
+    "foreignNetworkAddress": "Bu bir {{network}} adresi. {{expected}} ağında bir Bitcoin adresi gir.",
+    "prepareFailedWith": "Ödeme hazırlanamadı: {{error}}"
   },
   "restore": {
     "restoring": "Geri yükleniyor...",
@@ -612,11 +624,11 @@
     "txId": "İade işlem numarası",
     "loadFailed": "Reddedilen transferler yüklenemedi",
     "notOnchainAddress": "Bu bir on-chain Bitcoin adresi değil",
-    "refundFailed": "Transfer iade edilemedi",
     "getRefund": "Geri ödeme al",
     "readingFeeRates": "Güncel ücretler okunuyor...",
     "feeRatesFailed": "Güncel ücretler okunamadı. Geri dönüp tekrar dene.",
-    "loading": "Reddedilen transferler yükleniyor..."
+    "loading": "Reddedilen transferler yükleniyor...",
+    "refundFailedWith": "Transfer iade edilemedi: {{error}}"
   },
   "deposit": {
     "title": "BTC transferi",
@@ -632,13 +644,16 @@
     "unlocksIn": "{{wait}} içinde açılır",
     "beingClaimed": "Bu transfer tahsil ediliyor.",
     "claimDeferred": "Bu transfer henüz alınamadı. Tekrar dene.",
-    "claimFailedGeneric": "Transfer alınamadı",
     "earlyUnavailable": "Erken teslimat şu anda kullanılamıyor, bu yüzden bu transfer otomatik olarak alınacak.",
     "setupFailed": "Bu transfer alınmak üzere hazırlanamadı. Tekrar dene.",
     "checkingOptions": "Teslimat seçenekleri kontrol ediliyor",
     "countNotClaimed_one": "{{count}} transfer tahsil edilemedi",
     "countNotClaimed_other": "{{count}} transfer tahsil edilemedi",
-    "claimSubmitted": "Tahsilat gönderildi. Para kısa süre içinde ulaşacak."
+    "claimSubmitted": "Tahsilat gönderildi. Para kısa süre içinde ulaşacak.",
+    "confirmationsWait_one": "{{count}} onay (~{{minutes}} dk)",
+    "confirmationsWait_other": "{{count}} onay (~{{minutes}} dk)",
+    "claimFailedWith": "Transfer alınamadı: {{error}}",
+    "autoClaimFailedWith": "Otomatik tahsilat başarısız: {{error}}"
   },
   "startup": {
     "refreshFailed": "Verilerin yenilenemedi.",
@@ -874,5 +889,11 @@
     "send": "Geri Bildirim Gönder",
     "sent": "Geri bildirim gönderildi. Teşekkürler.",
     "failed": "Geri bildirim gönderilemedi. Lütfen tekrar deneyin."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

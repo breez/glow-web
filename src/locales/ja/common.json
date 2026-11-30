@@ -230,7 +230,8 @@
     "loadFailed": "連絡先を読み込めませんでした",
     "deleteFailed": "連絡先を削除できませんでした",
     "address": "アドレス",
-    "cashtagNotFound": "Cashtag が見つかりません"
+    "cashtagNotFound": "Cashtag が見つかりません",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning インボイス",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "生体認証のロックを解除できませんでした。デバイスの設定を確認してください。",
     "enableBiometric": "{{method}}を有効にする",
     "enableBiometricReason": "{{method}}によるロック解除を有効にする",
-    "reEnableReason": "生体認証によるロック解除を再び有効にする"
+    "reEnableReason": "生体認証によるロック解除を再び有効にする",
+    "autoLockImmediately": "すぐに",
+    "autoLockSeconds_one": "{{count}} 秒",
+    "autoLockSeconds_other": "{{count}} 秒",
+    "autoLockMinutes_one": "{{count}} 分",
+    "autoLockMinutes_other": "{{count}} 分",
+    "autoLockHours_one": "{{count}} 時間",
+    "autoLockHours_other": "{{count}} 時間"
   },
   "settings": {
     "security": "セキュリティ",
@@ -363,7 +371,8 @@
     "signInFailedShort": "サインインできませんでした。もう一度お試しください。",
     "createYourPasskey": "パスキーを作成",
     "createYourPasskeyBody": "資金を守るため、デバイス上にパスキーが作成されます。",
-    "shareDiagnosticLogs": "診断ログを共有"
+    "shareDiagnosticLogs": "診断ログを共有",
+    "cancelledPickPasskey": "サインインをキャンセルしました。続けるには、パスキーを選ぶか新しく作成してください。"
   },
   "receive": {
     "title": "受け取る",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark アドレス",
     "bitcoinAddress": "Bitcoin アドレス",
     "generatingThing": "{{thing}}を生成中...",
-    "sparkAddressFailed": "Spark アドレスを生成できませんでした: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin アドレスを生成できませんでした: {{error}}",
     "invoiceFailed": "インボイスを生成できませんでした: {{error}}",
     "generatingSpark": "Spark アドレスを生成中...",
     "loadingLightningAddress": "Lightning アドレスを読み込み中...",
@@ -417,7 +424,9 @@
       "enterUsd": "金額を USD で入力",
       "routeSummary": "{{chain}} 上の {{asset}} · {{provider}} 経由",
       "usdDisabled": "USD の支払いは無効です"
-    }
+    },
+    "sparkAddressFailed": "Spark アドレスを生成できませんでした: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin アドレスを生成できませんでした: {{error}}"
   },
   "buy": {
     "title": "Bitcoin を買う",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay を開けませんでした。もう一度お試しください。",
     "arrivesUsdNote": "数分で USD の残高に届きます。MoonPay の手数料は決済時に表示されます。",
     "arrivesBtcNote": "数分で bitcoin として届きます。MoonPay の手数料は決済時に表示されます。",
-    "cashAppOpenNotice": "<open>Cash App を開く</open>か、別のデバイスからスキャンしてください。"
+    "cashAppOpenNotice": "<open>Cash App を開く</open>か、別のデバイスからスキャンしてください。",
+    "amountBelowMinimum": "金額は {{min}} 以上にしてください"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "別のパスワード管理サービスでもう一度お試しいただくか、リカバリーフレーズで続けてください。",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "{{method}}の認証を完了してください",
       "methodFallback": "生体認証による認証",
       "methodFallbackShort": "生体認証"
-    }
+    },
+    "retrieveFailedWith": "リカバリーフレーズを取得できませんでした: {{error}}"
   },
   "errors": {
     "deriveFailed": "リカバリーフレーズを導出できませんでした",
-    "retrieveFailed": "リカバリーフレーズを取得できませんでした",
-    "authFailed": "認証に失敗しました"
+    "retrieveFailed": "リカバリーフレーズを取得できませんでした"
   },
   "stableBalance": {
     "disclaimerTitle": "ステーブル残高",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "金額を変更",
     "betweenSats": "{{min}} から {{max}} sats の間",
-    "enterAmountIn": "{{currency}} で金額を入力"
+    "enterAmountIn": "{{currency}} で金額を入力",
+    "foreignNetworkAddress": "これは {{network}} のアドレスです。{{expected}} の Bitcoin アドレスを入力してください。",
+    "prepareFailedWith": "支払いを準備できませんでした: {{error}}"
   },
   "restore": {
     "restoring": "復元中...",
@@ -612,11 +624,11 @@
     "txId": "返金トランザクション ID",
     "loadFailed": "拒否された入金を読み込めませんでした",
     "notOnchainAddress": "これは on-chain の Bitcoin アドレスではありません",
-    "refundFailed": "入金を返金できませんでした",
     "getRefund": "返金を受ける",
     "readingFeeRates": "現在の手数料レートを読み込み中...",
     "feeRatesFailed": "現在の手数料レートを読み込めませんでした。戻ってもう一度お試しください。",
-    "loading": "拒否された入金を読み込み中..."
+    "loading": "拒否された入金を読み込み中...",
+    "refundFailedWith": "入金を返金できませんでした: {{error}}"
   },
   "deposit": {
     "title": "BTC 送金",
@@ -632,13 +644,16 @@
     "unlocksIn": "{{wait}}後に解除されます",
     "beingClaimed": "この送金は受領処理中です。",
     "claimDeferred": "この送金はまだ受領できませんでした。もう一度お試しください。",
-    "claimFailedGeneric": "送金を受領できませんでした",
     "earlyUnavailable": "早期の受け取りは現在利用できないため、この送金は自動で受領されます。",
     "setupFailed": "この送金の受領を準備できませんでした。もう一度お試しください。",
     "checkingOptions": "受け取り方法を確認中",
     "countNotClaimed_one": "{{count}} 件の入金を受領できませんでした",
     "countNotClaimed_other": "{{count}} 件の入金を受領できませんでした",
-    "claimSubmitted": "受領を申請しました。資金はまもなく届きます。"
+    "claimSubmitted": "受領を申請しました。資金はまもなく届きます。",
+    "confirmationsWait_one": "{{count}} 回の承認（約 {{minutes}} 分）",
+    "confirmationsWait_other": "{{count}} 回の承認（約 {{minutes}} 分）",
+    "claimFailedWith": "送金を受領できませんでした: {{error}}",
+    "autoClaimFailedWith": "自動受領に失敗しました: {{error}}"
   },
   "startup": {
     "refreshFailed": "データを更新できませんでした。",
@@ -874,5 +889,11 @@
     "send": "フィードバックを送信",
     "sent": "フィードバックを送信しました。ありがとうございます。",
     "failed": "フィードバックを送信できませんでした。もう一度お試しください。"
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

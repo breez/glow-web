@@ -32,6 +32,7 @@ import { useSheetFullSnap } from '../components/ui/sheets/BottomSheetCardContext
 import { useLatest } from '../hooks/useLatest';
 import { unsettledDeposits } from '../utils/depositHelpers';
 import { logger, LogCategory } from '@/services/logger';
+import { formatError } from '@/utils/formatError';
 import { Trans, useTranslation } from 'react-i18next';
 import i18n from 'i18next';
 
@@ -70,7 +71,10 @@ function deriveClaimState(deposit: DepositInfo | null): ClaimState {
     return { claimError: null, requiredFeeSats: claimErrorData.requiredFeeSats || 0 };
   }
   if (claimErrorData.type === 'generic') {
-    return { claimError: claimErrorData.message || i18n.t('common:deposit.autoClaimFailed'), requiredFeeSats: null };
+    const claimError = claimErrorData.message
+      ? i18n.t('common:deposit.autoClaimFailedWith', { error: claimErrorData.message })
+      : i18n.t('common:deposit.autoClaimFailed');
+    return { claimError, requiredFeeSats: null };
   }
   if (claimErrorData.type === 'depositTooSmall') {
     return { claimError: i18n.t('critical:deposit.tooSmall'), requiredFeeSats: null };
@@ -402,8 +406,7 @@ const UnclaimedDepositDetailsPage: React.FC<UnclaimedDepositDetailsPageProps> = 
         setClaim(fresh);
         setFeeRaised(true);
       } else {
-        const errorMessage = e instanceof Error ? e.message : t('common:deposit.claimFailedGeneric');
-        setClaim({ claimError: errorMessage, requiredFeeSats: null });
+        setClaim({ claimError: t('common:deposit.claimFailedWith', { error: formatError(e) }), requiredFeeSats: null });
       }
     } finally {
       claimInFlightRef.current = false;
@@ -595,7 +598,7 @@ const UnclaimedDepositDetailsPage: React.FC<UnclaimedDepositDetailsPageProps> = 
       }
       setInstantError(committing
         ? t('common:deposit.setupFailed')
-        : (e instanceof Error ? e.message : t('common:deposit.claimFailedGeneric')));
+        : t('common:deposit.claimFailedWith', { error: formatError(e) }));
     } finally {
       claimInFlightRef.current = false;
       setIsProcessing(false);

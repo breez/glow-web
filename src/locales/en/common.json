@@ -230,7 +230,8 @@
     "loadFailed": "Failed to load contacts",
     "deleteFailed": "Failed to delete contact",
     "address": "Address",
-    "cashtagNotFound": "Cashtag not found"
+    "cashtagNotFound": "Cashtag not found",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning Invoice",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Could not unlock biometrics. Check your device settings.",
     "enableBiometric": "Enable {{method}}",
     "enableBiometricReason": "Enable {{method}} unlock",
-    "reEnableReason": "Re-enable biometric unlock"
+    "reEnableReason": "Re-enable biometric unlock",
+    "autoLockImmediately": "Immediately",
+    "autoLockSeconds_one": "{{count}} second",
+    "autoLockSeconds_other": "{{count}} seconds",
+    "autoLockMinutes_one": "{{count}} minute",
+    "autoLockMinutes_other": "{{count}} minutes",
+    "autoLockHours_one": "{{count}} hour",
+    "autoLockHours_other": "{{count}} hours"
   },
   "settings": {
     "security": "Security",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Could not sign in. Please try again.",
     "createYourPasskey": "Create your passkey",
     "createYourPasskeyBody": "A passkey will be created on your device to secure your funds.",
-    "shareDiagnosticLogs": "Share Diagnostic Logs"
+    "shareDiagnosticLogs": "Share Diagnostic Logs",
+    "cancelledPickPasskey": "Sign-in cancelled. Pick your passkey to continue, or create a new one."
   },
   "receive": {
     "title": "Receive",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark Address",
     "bitcoinAddress": "Bitcoin Address",
     "generatingThing": "Generating {{thing}}...",
-    "sparkAddressFailed": "Failed to generate Spark address: {{error}}",
-    "bitcoinAddressFailed": "Failed to generate Bitcoin address: {{error}}",
     "invoiceFailed": "Failed to generate invoice: {{error}}",
     "generatingSpark": "Generating Spark address...",
     "loadingLightningAddress": "Loading Lightning Address...",
@@ -417,7 +424,9 @@
       "enterUsd": "Enter amount in USD",
       "routeSummary": "{{asset}} on {{chain}} · via {{provider}}",
       "usdDisabled": "USD payments are disabled"
-    }
+    },
+    "sparkAddressFailed": "Failed to generate Spark address: {{error}}",
+    "bitcoinAddressFailed": "Failed to generate Bitcoin address: {{error}}"
   },
   "buy": {
     "title": "Buy Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "Could not open MoonPay. Please try again.",
     "arrivesUsdNote": "Arrives in your USD balance within minutes. MoonPay shows its fees at checkout.",
     "arrivesBtcNote": "Arrives as bitcoin within minutes. MoonPay shows its fees at checkout.",
-    "cashAppOpenNotice": "<open>Open Cash App</open>, or scan from another device."
+    "cashAppOpenNotice": "<open>Open Cash App</open>, or scan from another device.",
+    "amountBelowMinimum": "Amount must be at least {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Please try again with another password provider, or continue with a recovery phrase.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Complete {{method}} authentication",
       "methodFallback": "biometric authentication",
       "methodFallbackShort": "biometric"
-    }
+    },
+    "retrieveFailedWith": "Could not retrieve recovery phrase: {{error}}"
   },
   "errors": {
     "deriveFailed": "Could not derive recovery phrase",
-    "retrieveFailed": "Could not retrieve recovery phrase",
-    "authFailed": "Failed to authenticate"
+    "retrieveFailed": "Could not retrieve recovery phrase"
   },
   "stableBalance": {
     "disclaimerTitle": "Stable Balance",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Change Amount",
     "betweenSats": "Between {{min}} and {{max}} sats",
-    "enterAmountIn": "Enter amount in {{currency}}"
+    "enterAmountIn": "Enter amount in {{currency}}",
+    "foreignNetworkAddress": "That is a {{network}} address. Enter a {{expected}} Bitcoin address.",
+    "prepareFailedWith": "Failed to prepare payment: {{error}}"
   },
   "restore": {
     "restoring": "Restoring...",
@@ -612,11 +624,11 @@
     "txId": "Refund Transaction ID",
     "loadFailed": "Failed to load rejected deposits",
     "notOnchainAddress": "That is not an on-chain Bitcoin address",
-    "refundFailed": "Failed to refund deposit",
     "getRefund": "Get Refund",
     "readingFeeRates": "Reading current fee rates...",
     "feeRatesFailed": "Couldn't read the current fee rates. Go back and try again.",
-    "loading": "Loading rejected deposits..."
+    "loading": "Loading rejected deposits...",
+    "refundFailedWith": "Failed to refund deposit: {{error}}"
   },
   "deposit": {
     "title": "BTC Transfer",
@@ -632,13 +644,16 @@
     "unlocksIn": "Unlocks in {{wait}}",
     "beingClaimed": "This transfer is being claimed.",
     "claimDeferred": "Could not claim this transfer yet. Please try again.",
-    "claimFailedGeneric": "Failed to claim transfer",
     "earlyUnavailable": "Early delivery is not available right now, so this transfer will be claimed automatically instead.",
     "setupFailed": "Could not set this transfer up to be claimed. Please try again.",
     "checkingOptions": "Checking delivery options",
     "countNotClaimed_one": "{{count}} deposit could not be claimed",
     "countNotClaimed_other": "{{count}} deposits could not be claimed",
-    "claimSubmitted": "Claim submitted. Funds will arrive shortly."
+    "claimSubmitted": "Claim submitted. Funds will arrive shortly.",
+    "confirmationsWait_one": "{{count}} confirmation (~{{minutes}} mins)",
+    "confirmationsWait_other": "{{count}} confirmations (~{{minutes}} mins)",
+    "claimFailedWith": "Failed to claim transfer: {{error}}",
+    "autoClaimFailedWith": "Automatic claim failed: {{error}}"
   },
   "startup": {
     "refreshFailed": "Could not refresh your data.",
@@ -874,5 +889,11 @@
     "send": "Send Feedback",
     "sent": "Feedback sent. Thank you.",
     "failed": "Could not send the feedback. Please try again."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

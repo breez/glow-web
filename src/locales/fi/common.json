@@ -230,7 +230,8 @@
     "loadFailed": "Yhteystietojen lataus epäonnistui",
     "deleteFailed": "Yhteystiedon poisto epäonnistui",
     "address": "Osoite",
-    "cashtagNotFound": "Cashtagia ei löytynyt"
+    "cashtagNotFound": "Cashtagia ei löytynyt",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning-maksupyyntö",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Biometrian avaus epäonnistui. Tarkista laitteen asetukset.",
     "enableBiometric": "Ota {{method}} käyttöön",
     "enableBiometricReason": "Ota käyttöön avaus tunnistautumisella {{method}}",
-    "reEnableReason": "Ota biometrinen avaus uudelleen käyttöön"
+    "reEnableReason": "Ota biometrinen avaus uudelleen käyttöön",
+    "autoLockImmediately": "Heti",
+    "autoLockSeconds_one": "{{count}} sekunti",
+    "autoLockSeconds_other": "{{count}} sekuntia",
+    "autoLockMinutes_one": "{{count}} minuutti",
+    "autoLockMinutes_other": "{{count}} minuuttia",
+    "autoLockHours_one": "{{count}} tunti",
+    "autoLockHours_other": "{{count}} tuntia"
   },
   "settings": {
     "security": "Turvallisuus",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Kirjautuminen epäonnistui. Yritä uudelleen.",
     "createYourPasskey": "Luo avainkoodisi",
     "createYourPasskeyBody": "Laitteellesi luodaan avainkoodi, joka suojaa varojasi.",
-    "shareDiagnosticLogs": "Jaa diagnostiikkalokit"
+    "shareDiagnosticLogs": "Jaa diagnostiikkalokit",
+    "cancelledPickPasskey": "Kirjautuminen peruttiin. Jatka valitsemalla avainkoodisi tai luo uusi."
   },
   "receive": {
     "title": "Vastaanota",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark-osoite",
     "bitcoinAddress": "Bitcoin-osoite",
     "generatingThing": "Luodaan {{thing}}...",
-    "sparkAddressFailed": "Spark-osoitteen luonti ei onnistunut: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin-osoitteen luonti ei onnistunut: {{error}}",
     "invoiceFailed": "Maksupyynnön luonti ei onnistunut: {{error}}",
     "generatingSpark": "Luodaan Spark-osoitetta...",
     "loadingLightningAddress": "Ladataan Lightning-osoitetta...",
@@ -417,7 +424,9 @@
       "enterUsd": "Syötä määrä USD:na",
       "routeSummary": "{{asset}} verkossa {{chain}} · palvelulla {{provider}}",
       "usdDisabled": "USD-maksut ovat pois käytöstä"
-    }
+    },
+    "sparkAddressFailed": "Spark-osoitteen luonti ei onnistunut: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin-osoitteen luonti ei onnistunut: {{error}}"
   },
   "buy": {
     "title": "Osta bitcoinia",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPayta ei voitu avata. Yritä uudelleen.",
     "arrivesUsdNote": "Saapuu USD-saldoosi muutamassa minuutissa. MoonPay näyttää omat maksunsa kassalla.",
     "arrivesBtcNote": "Saapuu bitcoineina muutamassa minuutissa. MoonPay näyttää omat maksunsa kassalla.",
-    "cashAppOpenNotice": "<open>Avaa Cash App</open> tai skannaa toisella laitteella."
+    "cashAppOpenNotice": "<open>Avaa Cash App</open> tai skannaa toisella laitteella.",
+    "amountBelowMinimum": "Summan on oltava vähintään {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Yritä uudelleen toisella salasanapalvelulla tai jatka palautuslauseella.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Viimeistele tunnistautuminen: {{method}}",
       "methodFallback": "biometrinen tunnistus",
       "methodFallbackShort": "biometrinen"
-    }
+    },
+    "retrieveFailedWith": "Palautuslauseen haku epäonnistui: {{error}}"
   },
   "errors": {
     "deriveFailed": "Palautuslauseen johtaminen epäonnistui",
-    "retrieveFailed": "Palautuslauseen haku epäonnistui",
-    "authFailed": "Tunnistautuminen epäonnistui"
+    "retrieveFailed": "Palautuslauseen haku epäonnistui"
   },
   "stableBalance": {
     "disclaimerTitle": "Vakaa saldo",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Muuta summaa",
     "betweenSats": "Välillä {{min}} ja {{max}} satia",
-    "enterAmountIn": "Anna summa valuutassa {{currency}}"
+    "enterAmountIn": "Anna summa valuutassa {{currency}}",
+    "foreignNetworkAddress": "Tämä on {{network}}-verkon osoite. Syötä {{expected}}-verkon Bitcoin-osoite.",
+    "prepareFailedWith": "Maksun valmistelu ei onnistunut: {{error}}"
   },
   "restore": {
     "restoring": "Palautetaan...",
@@ -612,11 +624,11 @@
     "txId": "Hyvityksen tapahtumatunnus",
     "loadFailed": "Hylättyjen talletusten lataus epäonnistui",
     "notOnchainAddress": "Tämä ei ole on-chain Bitcoin-osoite",
-    "refundFailed": "Talletuksen hyvitys epäonnistui",
     "getRefund": "Hae hyvitys",
     "readingFeeRates": "Luetaan nykyisiä maksuja...",
     "feeRatesFailed": "Nykyisten maksujen luku epäonnistui. Palaa takaisin ja yritä uudelleen.",
-    "loading": "Ladataan hylättyjä talletuksia..."
+    "loading": "Ladataan hylättyjä talletuksia...",
+    "refundFailedWith": "Talletuksen hyvitys epäonnistui: {{error}}"
   },
   "deposit": {
     "title": "BTC-siirto",
@@ -632,13 +644,16 @@
     "unlocksIn": "Avautuu {{wait}} kuluttua",
     "beingClaimed": "Tätä siirtoa lunastetaan parhaillaan.",
     "claimDeferred": "Tätä siirtoa ei voitu vielä lunastaa. Yritä uudelleen.",
-    "claimFailedGeneric": "Siirron lunastus epäonnistui",
     "earlyUnavailable": "Aikaistettu toimitus ei ole nyt käytettävissä, joten tämä siirto lunastetaan automaattisesti.",
     "setupFailed": "Tätä siirtoa ei voitu valmistella lunastettavaksi. Yritä uudelleen.",
     "checkingOptions": "Tarkistetaan toimitusvaihtoehtoja",
     "countNotClaimed_one": "{{count}} talletusta ei voitu lunastaa",
     "countNotClaimed_other": "{{count}} talletusta ei voitu lunastaa",
-    "claimSubmitted": "Lunastus lähetetty. Varat saapuvat pian."
+    "claimSubmitted": "Lunastus lähetetty. Varat saapuvat pian.",
+    "confirmationsWait_one": "{{count}} vahvistuksen (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} vahvistuksen (~{{minutes}} min)",
+    "claimFailedWith": "Siirron lunastus epäonnistui: {{error}}",
+    "autoClaimFailedWith": "Automaattinen lunastus epäonnistui: {{error}}"
   },
   "startup": {
     "refreshFailed": "Tietojesi päivitys epäonnistui.",
@@ -874,5 +889,11 @@
     "send": "Lähetä palaute",
     "sent": "Palaute lähetetty. Kiitos.",
     "failed": "Palautteen lähettäminen epäonnistui. Yritä uudelleen."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

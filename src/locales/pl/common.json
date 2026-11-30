@@ -234,7 +234,8 @@
     "loadFailed": "Nie udało się wczytać kontaktów",
     "deleteFailed": "Nie udało się usunąć kontaktu",
     "address": "Adres",
-    "cashtagNotFound": "Nie znaleziono cashtagu"
+    "cashtagNotFound": "Nie znaleziono cashtagu",
+    "addressOrCashtagPlaceholder": "uzytkownik@domena.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Prośba o płatność Lightning",
@@ -273,7 +274,20 @@
     "biometricUnlockFailed": "Nie udało się odblokować biometrii. Sprawdź ustawienia urządzenia.",
     "enableBiometric": "Włącz {{method}}",
     "enableBiometricReason": "Włącz odblokowywanie przez {{method}}",
-    "reEnableReason": "Ponownie włącz odblokowanie biometryczne"
+    "reEnableReason": "Ponownie włącz odblokowanie biometryczne",
+    "autoLockImmediately": "Natychmiast",
+    "autoLockSeconds_one": "{{count}} sekunda",
+    "autoLockSeconds_few": "{{count}} sekundy",
+    "autoLockSeconds_many": "{{count}} sekund",
+    "autoLockSeconds_other": "{{count}} sekundy",
+    "autoLockMinutes_one": "{{count}} minuta",
+    "autoLockMinutes_few": "{{count}} minuty",
+    "autoLockMinutes_many": "{{count}} minut",
+    "autoLockMinutes_other": "{{count}} minuty",
+    "autoLockHours_one": "{{count}} godzina",
+    "autoLockHours_few": "{{count}} godziny",
+    "autoLockHours_many": "{{count}} godzin",
+    "autoLockHours_other": "{{count}} godziny"
   },
   "settings": {
     "security": "Bezpieczeństwo",
@@ -367,7 +381,8 @@
     "signInFailedShort": "Nie udało się zalogować. Spróbuj ponownie.",
     "createYourPasskey": "Utwórz swój passkey",
     "createYourPasskeyBody": "Na twoim urządzeniu zostanie utworzony passkey, który zabezpieczy twoje środki.",
-    "shareDiagnosticLogs": "Udostępnij dzienniki diagnostyczne"
+    "shareDiagnosticLogs": "Udostępnij dzienniki diagnostyczne",
+    "cancelledPickPasskey": "Logowanie anulowane. Aby kontynuować, wybierz swój passkey albo utwórz nowy."
   },
   "receive": {
     "title": "Odbierz",
@@ -376,8 +391,6 @@
     "sparkAddress": "Adres Spark",
     "bitcoinAddress": "Adres Bitcoin",
     "generatingThing": "Tworzenie {{thing}}...",
-    "sparkAddressFailed": "Nie udało się utworzyć adresu Spark: {{error}}",
-    "bitcoinAddressFailed": "Nie udało się utworzyć adresu Bitcoin: {{error}}",
     "invoiceFailed": "Nie udało się utworzyć prośby o płatność: {{error}}",
     "generatingSpark": "Tworzenie adresu Spark...",
     "loadingLightningAddress": "Wczytywanie adresu Lightning...",
@@ -421,7 +434,9 @@
       "enterUsd": "Wpisz kwotę w USD",
       "routeSummary": "{{asset}} w sieci {{chain}} · przez {{provider}}",
       "usdDisabled": "Płatności w USD są wyłączone"
-    }
+    },
+    "sparkAddressFailed": "Nie udało się utworzyć adresu Spark: {{error}}",
+    "bitcoinAddressFailed": "Nie udało się utworzyć adresu Bitcoin: {{error}}"
   },
   "buy": {
     "title": "Kup Bitcoin",
@@ -435,7 +450,8 @@
     "moonpayOpenFailed": "Nie udało się otworzyć MoonPay. Spróbuj ponownie.",
     "arrivesUsdNote": "Dotrze na twoje saldo w USD w ciągu kilku minut. MoonPay pokazuje swoje opłaty przy płatności.",
     "arrivesBtcNote": "Dotrze jako bitcoin w ciągu kilku minut. MoonPay pokazuje swoje opłaty przy płatności.",
-    "cashAppOpenNotice": "<open>Otwórz Cash App</open> albo zeskanuj z innego urządzenia."
+    "cashAppOpenNotice": "<open>Otwórz Cash App</open> albo zeskanuj z innego urządzenia.",
+    "amountBelowMinimum": "Kwota musi wynosić co najmniej {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Spróbuj ponownie z innym menedżerem haseł albo kontynuuj z frazą odzyskiwania.",
@@ -483,12 +499,12 @@
       "hintBiometricBusy": "Dokończ uwierzytelnianie: {{method}}",
       "methodFallback": "uwierzytelnianie biometryczne",
       "methodFallbackShort": "biometria"
-    }
+    },
+    "retrieveFailedWith": "Nie udało się odzyskać frazy odzyskiwania: {{error}}"
   },
   "errors": {
     "deriveFailed": "Nie udało się wyprowadzić frazy odzyskiwania",
-    "retrieveFailed": "Nie udało się odzyskać frazy odzyskiwania",
-    "authFailed": "Uwierzytelnianie nie powiodło się"
+    "retrieveFailed": "Nie udało się odzyskać frazy odzyskiwania"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabilne saldo",
@@ -591,7 +607,9 @@
     },
     "changeAmount": "Zmień kwotę",
     "betweenSats": "Od {{min}} do {{max}} sat",
-    "enterAmountIn": "Wpisz kwotę w {{currency}}"
+    "enterAmountIn": "Wpisz kwotę w {{currency}}",
+    "foreignNetworkAddress": "To adres sieci {{network}}. Wpisz adres Bitcoin sieci {{expected}}.",
+    "prepareFailedWith": "Nie udało się przygotować płatności: {{error}}"
   },
   "restore": {
     "restoring": "Przywracanie...",
@@ -616,11 +634,11 @@
     "txId": "Identyfikator transakcji zwrotu",
     "loadFailed": "Nie udało się wczytać odrzuconych depozytów",
     "notOnchainAddress": "To nie jest adres Bitcoin on-chain",
-    "refundFailed": "Nie udało się zwrócić depozytu",
     "getRefund": "Uzyskaj zwrot",
     "readingFeeRates": "Odczytywanie bieżących opłat...",
     "feeRatesFailed": "Nie udało się odczytać bieżących opłat. Wróć i spróbuj ponownie.",
-    "loading": "Wczytywanie odrzuconych depozytów..."
+    "loading": "Wczytywanie odrzuconych depozytów...",
+    "refundFailedWith": "Nie udało się zwrócić depozytu: {{error}}"
   },
   "deposit": {
     "title": "Transfer BTC",
@@ -636,7 +654,6 @@
     "unlocksIn": "Odblokowanie za {{wait}}",
     "beingClaimed": "Ten przelew jest właśnie odbierany.",
     "claimDeferred": "Nie można jeszcze odebrać tego przelewu. Spróbuj ponownie.",
-    "claimFailedGeneric": "Nie udało się odebrać przelewu",
     "earlyUnavailable": "Wcześniejsza dostawa jest teraz niedostępna, więc ten przelew zostanie odebrany automatycznie.",
     "setupFailed": "Nie udało się przygotować tego przelewu do odbioru. Spróbuj ponownie.",
     "checkingOptions": "Sprawdzanie opcji dostawy",
@@ -644,7 +661,13 @@
     "countNotClaimed_other": "Nie udało się odebrać {{count}} depozytów",
     "claimSubmitted": "Zgłoszenie wysłane. Środki wkrótce dotrą.",
     "countNotClaimed_few": "Nie udało się odebrać {{count}} depozytów",
-    "countNotClaimed_many": "Nie udało się odebrać {{count}} depozytów"
+    "countNotClaimed_many": "Nie udało się odebrać {{count}} depozytów",
+    "confirmationsWait_one": "{{count}} potwierdzenie (~{{minutes}} min)",
+    "confirmationsWait_few": "{{count}} potwierdzenia (~{{minutes}} min)",
+    "confirmationsWait_many": "{{count}} potwierdzeń (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} potwierdzenia (~{{minutes}} min)",
+    "claimFailedWith": "Nie udało się odebrać przelewu: {{error}}",
+    "autoClaimFailedWith": "Automatyczny odbiór nie powiódł się: {{error}}"
   },
   "startup": {
     "refreshFailed": "Nie udało się odświeżyć twoich danych.",
@@ -888,5 +911,11 @@
     "send": "Wyślij opinię",
     "sent": "Opinia wysłana. Dziękujemy.",
     "failed": "Nie udało się wysłać opinii. Spróbuj ponownie."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

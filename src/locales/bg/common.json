@@ -230,7 +230,8 @@
     "loadFailed": "Контактите не можаха да се заредят",
     "deleteFailed": "Контактът не можа да бъде изтрит",
     "address": "Адрес",
-    "cashtagNotFound": "Cashtag не е намерен"
+    "cashtagNotFound": "Cashtag не е намерен",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning искане за плащане",
@@ -269,7 +270,14 @@
     "biometricUnlockFailed": "Биометрията не можа да бъде отключена. Проверете настройките на устройството.",
     "enableBiometric": "Включване на {{method}}",
     "enableBiometricReason": "Включване на отключване с {{method}}",
-    "reEnableReason": "Повторно включване на биометричното отключване"
+    "reEnableReason": "Повторно включване на биометричното отключване",
+    "autoLockImmediately": "Веднага",
+    "autoLockSeconds_one": "{{count}} секунда",
+    "autoLockSeconds_other": "{{count}} секунди",
+    "autoLockMinutes_one": "{{count}} минута",
+    "autoLockMinutes_other": "{{count}} минути",
+    "autoLockHours_one": "{{count}} час",
+    "autoLockHours_other": "{{count}} часа"
   },
   "settings": {
     "security": "Сигурност",
@@ -363,7 +371,8 @@
     "signInFailedShort": "Влизането не бе успешно. Опитай отново.",
     "createYourPasskey": "Създайте своя passkey",
     "createYourPasskeyBody": "На устройството ви ще бъде създаден passkey, който да защити средствата ви.",
-    "shareDiagnosticLogs": "Споделяне на диагностичните дневници"
+    "shareDiagnosticLogs": "Споделяне на диагностичните дневници",
+    "cancelledPickPasskey": "Влизането е отменено. Избери своя passkey, за да продължиш, или създай нов."
   },
   "receive": {
     "title": "Получаване",
@@ -372,8 +381,6 @@
     "sparkAddress": "Spark адрес",
     "bitcoinAddress": "Bitcoin адрес",
     "generatingThing": "Създава се {{thing}}...",
-    "sparkAddressFailed": "Spark адресът не можа да се създаде: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin адресът не можа да се създаде: {{error}}",
     "invoiceFailed": "Искането за плащане не можа да се създаде: {{error}}",
     "generatingSpark": "Създава се Spark адрес...",
     "loadingLightningAddress": "Зарежда се Lightning адресът...",
@@ -417,7 +424,9 @@
       "enterUsd": "Въведи сума в USD",
       "routeSummary": "{{asset}} в {{chain}} · чрез {{provider}}",
       "usdDisabled": "Плащанията в USD са изключени"
-    }
+    },
+    "sparkAddressFailed": "Spark адресът не можа да се създаде: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin адресът не можа да се създаде: {{error}}"
   },
   "buy": {
     "title": "Купуване на Bitcoin",
@@ -431,7 +440,8 @@
     "moonpayOpenFailed": "MoonPay не можа да се отвори. Опитайте отново.",
     "arrivesUsdNote": "Пристига в баланса ви в USD в рамките на минути. MoonPay показва своите такси при плащането.",
     "arrivesBtcNote": "Пристига като bitcoin в рамките на минути. MoonPay показва своите такси при плащането.",
-    "cashAppOpenNotice": "<open>Отворете Cash App</open> или сканирайте от друго устройство."
+    "cashAppOpenNotice": "<open>Отворете Cash App</open> или сканирайте от друго устройство.",
+    "amountBelowMinimum": "Сумата трябва да е поне {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Опитайте отново с друг мениджър на пароли или продължете с възстановяваща фраза.",
@@ -479,12 +489,12 @@
       "hintBiometricBusy": "Завършете удостоверяването с {{method}}",
       "methodFallback": "биометрично удостоверяване",
       "methodFallbackShort": "биометрия"
-    }
+    },
+    "retrieveFailedWith": "Възстановяващата фраза не можа да бъде извлечена: {{error}}"
   },
   "errors": {
     "deriveFailed": "Възстановяващата фраза не можа да бъде изведена",
-    "retrieveFailed": "Възстановяващата фраза не можа да бъде извлечена",
-    "authFailed": "Удостоверяването не бе успешно"
+    "retrieveFailed": "Възстановяващата фраза не можа да бъде извлечена"
   },
   "stableBalance": {
     "disclaimerTitle": "Стабилен баланс",
@@ -587,7 +597,9 @@
     },
     "changeAmount": "Промяна на сумата",
     "betweenSats": "Между {{min}} и {{max}} сата",
-    "enterAmountIn": "Въведи сума в {{currency}}"
+    "enterAmountIn": "Въведи сума в {{currency}}",
+    "foreignNetworkAddress": "Това е адрес от мрежата {{network}}. Въведи Bitcoin адрес от мрежата {{expected}}.",
+    "prepareFailedWith": "Плащането не можа да се подготви: {{error}}"
   },
   "restore": {
     "restoring": "Възстановява се...",
@@ -612,11 +624,11 @@
     "txId": "Идентификатор на транзакцията за възстановяване",
     "loadFailed": "Отхвърлените депозити не се заредиха",
     "notOnchainAddress": "Това не е on-chain Bitcoin адрес",
-    "refundFailed": "Възстановяването на депозита не бе успешно",
     "getRefund": "Върни средства",
     "readingFeeRates": "Отчитане на текущите такси...",
     "feeRatesFailed": "Текущите такси не можаха да бъдат отчетени. Върнете се и опитайте отново.",
-    "loading": "Зареждане на отхвърлените депозити..."
+    "loading": "Зареждане на отхвърлените депозити...",
+    "refundFailedWith": "Възстановяването на депозита не бе успешно: {{error}}"
   },
   "deposit": {
     "title": "BTC превод",
@@ -632,13 +644,16 @@
     "unlocksIn": "Отключва се след {{wait}}",
     "beingClaimed": "Този превод се заявява в момента.",
     "claimDeferred": "Този превод не може да бъде заявен още. Опитай отново.",
-    "claimFailedGeneric": "Заявяването на превода не бе успешно",
     "earlyUnavailable": "Ранната доставка не е достъпна в момента, затова този превод ще бъде заявен автоматично.",
     "setupFailed": "Този превод не можа да бъде подготвен за заявяване. Опитай отново.",
     "checkingOptions": "Проверка на опциите за доставка",
     "countNotClaimed_one": "{{count}} депозит не можа да бъде заявен",
     "countNotClaimed_other": "{{count}} депозита не можаха да бъдат заявени",
-    "claimSubmitted": "Заявката е изпратена. Средствата ще пристигнат скоро."
+    "claimSubmitted": "Заявката е изпратена. Средствата ще пристигнат скоро.",
+    "confirmationsWait_one": "{{count}} потвърждение (~{{minutes}} мин.)",
+    "confirmationsWait_other": "{{count}} потвърждения (~{{minutes}} мин.)",
+    "claimFailedWith": "Заявяването на превода не бе успешно: {{error}}",
+    "autoClaimFailedWith": "Автоматичната заявка не бе успешна: {{error}}"
   },
   "startup": {
     "refreshFailed": "Данните ви не можаха да бъдат обновени.",
@@ -874,5 +889,11 @@
     "send": "Изпращане на обратната връзка",
     "sent": "Обратната връзка е изпратена. Благодарим ви.",
     "failed": "Обратната връзка не можа да бъде изпратена. Опитайте отново."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }

@@ -94,7 +94,7 @@ describe('when the failure is not a fee change', () => {
     await waitForSheetOpen();
 
     fireEvent.click(screen.getByText('Approve'));
-    await waitFor(() => expect(screen.getByText('Network error: timed out')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Failed to claim transfer: Network error: timed out')).toBeInTheDocument());
     expect(screen.queryByText('Approve')).toBeNull();
   });
 });
@@ -455,7 +455,7 @@ describe('a confirming deposit with both routes on offer', () => {
 
     await turnOnInstant();
     fireEvent.click(button('Claim'));
-    await screen.findByText('network unreachable');
+    await screen.findByText('Failed to claim transfer: network unreachable');
     // The row came from the first quote and still describes the deposit.
     expect(queryInstantRow()).not.toBeNull();
   });
@@ -752,7 +752,7 @@ describe('a fee that rises between quoting and claiming', () => {
     await turnOnInstant();
     fireEvent.click(button('Claim'));
 
-    expect(await screen.findByText('network unreachable')).toBeInTheDocument();
+    expect(await screen.findByText('Failed to claim transfer: network unreachable')).toBeInTheDocument();
     expect(screen.queryByText(/fee changed from/)).toBeNull();
   });
 });
@@ -902,7 +902,7 @@ describe('an automatic claim that fails under the sheet', () => {
     });
     stream.emitSynced();
 
-    await screen.findByText('operator unavailable');
+    await screen.findByText('Automatic claim failed: operator unavailable');
     expect(button('Reject')).toBeInTheDocument();
     expect(queryButton(/^Claim/)).toBeNull();
   });

@@ -151,7 +151,7 @@ export function useSendPayment(): UseSendPaymentReturn {
           ? invoiceExpired()
           : BALANCE_SETTLING.test(message)
             ? t('critical:send.balanceSettling')
-            : `Failed to prepare payment: ${message}`,
+            : t('common:send.prepareFailedWith', { error: message }),
       );
       // Clear any stale response so the confirm step renders its prepare-failed
       // fallback (error + disabled send) instead of an old success render.

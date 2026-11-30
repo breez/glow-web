@@ -234,7 +234,8 @@
     "loadFailed": "Kontakty se nepodařilo načíst",
     "deleteFailed": "Kontakt se nepodařilo smazat",
     "address": "Adresa",
-    "cashtagNotFound": "Cashtag nenalezen"
+    "cashtagNotFound": "Cashtag nenalezen",
+    "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
     "lightningInvoice": "Lightning žádost o platbu",
@@ -273,7 +274,17 @@
     "biometricUnlockFailed": "Biometrii se nepodařilo odemknout. Zkontroluj nastavení zařízení.",
     "enableBiometric": "Zapnout {{method}}",
     "enableBiometricReason": "Zapnout odemykání pomocí {{method}}",
-    "reEnableReason": "Znovu zapnout biometrické odemykání"
+    "reEnableReason": "Znovu zapnout biometrické odemykání",
+    "autoLockImmediately": "Okamžitě",
+    "autoLockSeconds_one": "{{count}} sekunda",
+    "autoLockSeconds_few": "{{count}} sekundy",
+    "autoLockSeconds_other": "{{count}} sekund",
+    "autoLockMinutes_one": "{{count}} minuta",
+    "autoLockMinutes_few": "{{count}} minuty",
+    "autoLockMinutes_other": "{{count}} minut",
+    "autoLockHours_one": "{{count}} hodina",
+    "autoLockHours_few": "{{count}} hodiny",
+    "autoLockHours_other": "{{count}} hodin"
   },
   "settings": {
     "security": "Zabezpečení",
@@ -367,7 +378,8 @@
     "signInFailedShort": "Přihlášení se nezdařilo. Zkus to znovu.",
     "createYourPasskey": "Vytvoř si passkey",
     "createYourPasskeyBody": "Na tvém zařízení se vytvoří passkey, který ochrání tvé prostředky.",
-    "shareDiagnosticLogs": "Sdílet diagnostické logy"
+    "shareDiagnosticLogs": "Sdílet diagnostické logy",
+    "cancelledPickPasskey": "Přihlášení zrušeno. Pokračuj výběrem svého passkey, nebo vytvoř nový."
   },
   "receive": {
     "title": "Přijmout",
@@ -376,8 +388,6 @@
     "sparkAddress": "Spark adresa",
     "bitcoinAddress": "Bitcoin adresa",
     "generatingThing": "Vytváří se {{thing}}...",
-    "sparkAddressFailed": "Spark adresu se nepodařilo vytvořit: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin adresu se nepodařilo vytvořit: {{error}}",
     "invoiceFailed": "Žádost o platbu se nepodařilo vytvořit: {{error}}",
     "generatingSpark": "Vytváří se Spark adresa...",
     "loadingLightningAddress": "Načítá se Lightning adresa...",
@@ -421,7 +431,9 @@
       "enterUsd": "Zadej částku v USD",
       "routeSummary": "{{asset}} na {{chain}} · přes {{provider}}",
       "usdDisabled": "Platby v USD jsou vypnuté"
-    }
+    },
+    "sparkAddressFailed": "Spark adresu se nepodařilo vytvořit: {{error}}",
+    "bitcoinAddressFailed": "Bitcoin adresu se nepodařilo vytvořit: {{error}}"
   },
   "buy": {
     "title": "Koupit Bitcoin",
@@ -435,7 +447,8 @@
     "moonpayOpenFailed": "MoonPay se nepodařilo otevřít. Zkus to znovu.",
     "arrivesUsdNote": "Dorazí na tvůj zůstatek v USD během několika minut. MoonPay ukáže své poplatky při placení.",
     "arrivesBtcNote": "Dorazí jako bitcoin během několika minut. MoonPay ukáže své poplatky při placení.",
-    "cashAppOpenNotice": "<open>Otevři Cash App</open>, nebo naskenuj z jiného zařízení."
+    "cashAppOpenNotice": "<open>Otevři Cash App</open>, nebo naskenuj z jiného zařízení.",
+    "amountBelowMinimum": "Částka musí být alespoň {{min}}"
   },
   "passkeyErrors": {
     "tryAnotherProvider": "Zkus to znovu s jiným správcem hesel, nebo pokračuj s obnovovací frází.",
@@ -483,12 +496,12 @@
       "hintBiometricBusy": "Dokonči ověření pomocí {{method}}",
       "methodFallback": "biometrické ověření",
       "methodFallbackShort": "biometrie"
-    }
+    },
+    "retrieveFailedWith": "Obnovovací frázi se nepodařilo získat: {{error}}"
   },
   "errors": {
     "deriveFailed": "Obnovovací frázi se nepodařilo odvodit",
-    "retrieveFailed": "Obnovovací frázi se nepodařilo získat",
-    "authFailed": "Ověření se nezdařilo"
+    "retrieveFailed": "Obnovovací frázi se nepodařilo získat"
   },
   "stableBalance": {
     "disclaimerTitle": "Stabilní zůstatek",
@@ -591,7 +604,9 @@
     },
     "changeAmount": "Změnit částku",
     "betweenSats": "Mezi {{min}} a {{max}} sat",
-    "enterAmountIn": "Zadejte částku v {{currency}}"
+    "enterAmountIn": "Zadejte částku v {{currency}}",
+    "foreignNetworkAddress": "To je adresa sítě {{network}}. Zadej Bitcoin adresu sítě {{expected}}.",
+    "prepareFailedWith": "Platbu se nepodařilo připravit: {{error}}"
   },
   "restore": {
     "restoring": "Obnovuje se...",
@@ -616,11 +631,11 @@
     "txId": "ID transakce vrácení",
     "loadFailed": "Nepodařilo se načíst odmítnuté vklady",
     "notOnchainAddress": "To není on-chain Bitcoin adresa",
-    "refundFailed": "Vrácení vkladu se nezdařilo",
     "getRefund": "Získat vrácení",
     "readingFeeRates": "Načítání aktuálních sazeb poplatků...",
     "feeRatesFailed": "Aktuální sazby poplatků se nepodařilo načíst. Vrať se a zkus to znovu.",
-    "loading": "Načítání odmítnutých vkladů..."
+    "loading": "Načítání odmítnutých vkladů...",
+    "refundFailedWith": "Vrácení vkladu se nezdařilo: {{error}}"
   },
   "deposit": {
     "title": "Převod BTC",
@@ -636,14 +651,18 @@
     "unlocksIn": "Odemkne se za {{wait}}",
     "beingClaimed": "Tento převod se právě vyzvedává.",
     "claimDeferred": "Tento převod zatím nelze vyzvednout. Zkus to znovu.",
-    "claimFailedGeneric": "Vyzvednutí převodu se nezdařilo",
     "earlyUnavailable": "Dřívější doručení teď není dostupné, takže tento převod bude vyzvednut automaticky.",
     "setupFailed": "Tento převod se nepodařilo připravit k vyzvednutí. Zkus to znovu.",
     "checkingOptions": "Kontrola možností doručení",
     "countNotClaimed_one": "{{count}} vklad se nepodařilo vyzvednout",
     "countNotClaimed_other": "{{count}} vkladů se nepodařilo vyzvednout",
     "claimSubmitted": "Žádost odeslána. Prostředky brzy dorazí.",
-    "countNotClaimed_few": "{{count}} vklady se nepodařilo vyzvednout"
+    "countNotClaimed_few": "{{count}} vklady se nepodařilo vyzvednout",
+    "confirmationsWait_one": "{{count}} potvrzení (~{{minutes}} min)",
+    "confirmationsWait_few": "{{count}} potvrzení (~{{minutes}} min)",
+    "confirmationsWait_other": "{{count}} potvrzení (~{{minutes}} min)",
+    "claimFailedWith": "Vyzvednutí převodu se nezdařilo: {{error}}",
+    "autoClaimFailedWith": "Automatický nárok se nezdařil: {{error}}"
   },
   "startup": {
     "refreshFailed": "Tvoje data se nepodařilo aktualizovat.",
@@ -883,5 +902,11 @@
     "send": "Odeslat zpětnou vazbu",
     "sent": "Zpětná vazba odeslána. Děkujeme.",
     "failed": "Zpětnou vazbu se nepodařilo odeslat. Zkuste to prosím znovu."
+  },
+  "networks": {
+    "mainnet": "mainnet",
+    "testnet": "testnet",
+    "signet": "signet",
+    "regtest": "regtest"
   }
 }
