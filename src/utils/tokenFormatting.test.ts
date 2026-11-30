@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi, afterEach } from 'vitest';
+
+const locale = vi.hoisted(() => ({ tag: 'en' }));
+vi.mock('../services/i18n', () => ({ formatLocale: () => locale.tag }));
 import type { Payment } from '@breeztech/breez-sdk-spark';
 import {
   pickQuickAmounts,
@@ -6,6 +9,8 @@ import {
   MIN_SATS_QUICK_AMOUNT,
   withAssetDecimals,
   formatTokenAmount,
+  formatQuickAmount,
+  formatTokenInput,
   getTokenAmountFromPayment,
   type TokenDisplayConfig,
 } from './tokenFormatting';
@@ -112,7 +117,6 @@ describe('fixedQuickAmounts', () => {
 const usdbConfig: TokenDisplayConfig = {
   symbol: '$',
   currencyCode: 'USD',
-  symbolPosition: 'before',
   fractionSize: 2,
   decimals: 6,
   fiatCurrencyId: 'USD',
@@ -272,5 +276,57 @@ describe('conversionInfo fallback when conversions are absent', () => {
   it('stays null on a receive, where conversionInfo is the source leg', () => {
     const recv = { ...crossChainSendNoLegs, paymentType: 'receive' } as unknown as Payment;
     expect(getTokenAmountFromPayment(recv)).toBeNull();
+  });
+});
+
+describe('symbol placement in the reader\'s locale', () => {
+  afterEach(() => { locale.tag = 'en'; });
+  const eur: TokenDisplayConfig = { ...usdbConfig, symbol: '\u20AC', currencyCode: 'EUR', fiatCurrencyId: 'EUR', decimals: 2 };
+  const sar: TokenDisplayConfig = { ...eur, symbol: '\u20C1', currencyCode: 'SAR', fiatCurrencyId: 'SAR' };
+
+  it('places the symbol the way each language does, keeping the app\'s digits', () => {
+    expect(formatTokenAmount(1_234_500_000n, usdbConfig)).toBe('$1234.50');
+    locale.tag = 'de';
+    expect(formatTokenAmount(123_450n, eur)).toBe('1234.50\u00A0\u20AC');
+    locale.tag = 'nl';
+    expect(formatTokenAmount(123_450n, eur)).toBe('\u20AC\u00A01234.50');
+    expect(formatTokenAmount(-123_450n, eur)).toBe('\u20AC\u00A0-1234.50');
+  });
+
+  it('spaces French with a no-break space the mono font carries', () => {
+    locale.tag = 'fr';
+    const text = formatTokenAmount(123_450n, eur);
+    expect(text).toBe('1234.50\u00A0\u20AC');
+    expect(text).not.toContain('\u202F');
+  });
+
+  it('keeps Latin digits in Arabic and the riyal sign the runtime lacks', () => {
+    locale.tag = 'ar';
+    const text = formatTokenAmount(123_450n, sar);
+    expect(text).toContain('1234.50');
+    expect(text).toContain('\u20C1');
+    expect(text).not.toContain('SAR');
+  });
+
+  it('keeps every digit of a high-precision amount', () => {
+    const eth: TokenDisplayConfig = { ...usdbConfig, decimals: 18 };
+    expect(formatTokenAmount(1_234_567_890_123_456_789n, eth, { fullPrecision: true })).toBe('$1.234567890123456789');
+  });
+
+  it('drops the symbol for displays that place it themselves', () => {
+    locale.tag = 'de';
+    expect(formatTokenAmount(123_450n, eur, { bare: true })).toBe('1234.50');
+  });
+
+  it('places quick amounts and typed input the same way', () => {
+    locale.tag = 'de';
+    expect(formatQuickAmount(20, eur)).toBe('20\u00A0\u20AC');
+    expect(formatTokenInput('1234.5', eur)).toBe('1234.50\u00A0\u20AC');
+  });
+
+  it('prefixes a ticker that is not a currency code', () => {
+    const usdb: TokenDisplayConfig = { ...usdbConfig, symbol: 'USDB', fiatCurrencyId: null };
+    locale.tag = 'de';
+    expect(formatTokenAmount(1_234_500_000n, usdb)).toBe('USDB 1234.50');
   });
 });

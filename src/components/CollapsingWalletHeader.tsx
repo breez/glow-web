@@ -9,7 +9,7 @@ import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { MenuIcon, AlertTriangleIcon, CurrencyIcon, CashAppIcon, SwapVerticalIcon, ChevronRightIcon } from './Icons';
 import { useStableBalance } from '../contexts/StableBalanceContext';
 import { useFiatData } from '../contexts/FiatDataContext';
-import { getTokenBalance, formatTokenAmount, buildTokenDisplayConfig } from '../utils/tokenFormatting';
+import { getTokenBalance, formatTokenAmount, formatFiat, buildTokenDisplayConfig } from '../utils/tokenFormatting';
 import { USDB_TOKEN_IDENTIFIER } from '../constants/stableBalance';
 import StableBalanceToggleFlow from './StableBalanceToggleFlow';
 import ConversionFailureSheet from './ConversionFailureSheet';
@@ -135,7 +135,6 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
       symbol: string;
       rate: number;
       fractionSize: number;
-      symbolPosition: 'before' | 'after';
     }> = [];
 
     for (const currencyId of settings.selectedCurrencies) {
@@ -149,7 +148,6 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
         symbol: symbolFor(currencyId, i18n.language, currency.info.symbol?.grapheme),
         rate: rateValue,
         fractionSize: currency.info.fractionSize ?? 2,
-        symbolPosition: currency.info.symbol?.rtl ? 'after' : 'before',
       });
     }
 
@@ -239,7 +237,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
 
     return {
       ...info,
-      value: fiatValue.toFixed(info.fractionSize),
+      text: formatFiat(fiatValue.toFixed(info.fractionSize), info.symbol, info.currencyId),
     };
   }, [stableBalance.isActive, fiatCurrencyInfo, activeFiatIndex, displayBalance, btcBalanceSat, hasSecondaryData]);
 
@@ -250,14 +248,11 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
     return btcBalanceSat > 0 ? btcBalanceSat : null;
   }, [stableBalance.isActive, btcBalanceSat]);
 
-  // Format primary balance display — strip the currency symbol so we can position it separately.
-  // Use a regular space (not thin-space) so the .balance-display word-spacing
-  // CSS can tighten the gap between thousand groups in JetBrains Mono.
+  // Bare: the symbol hangs to the left of the figure. Sats use a regular space so
+  // the .balance-display word-spacing can tighten groups in JetBrains Mono.
   const formattedPrimaryBalance = useMemo(() => {
     if (stableBalance.isActive && stableBalance.displayConfig) {
-      const full = formatTokenAmount(BigInt(displayBalance), stableBalance.displayConfig);
-      const sym = stableBalance.displayConfig.symbol;
-      return full.startsWith(sym) ? full.slice(sym.length).trimStart() : full;
+      return formatTokenAmount(BigInt(displayBalance), stableBalance.displayConfig, { bare: true });
     }
     return formatWithSpaces(displayBalance);
   }, [stableBalance.isActive, stableBalance.displayConfig, displayBalance]);
@@ -443,11 +438,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
                   <span className="invisible">$0.00</span>
                 )
               ) : currentFiat ? (
-                <>
-                  {currentFiat.symbolPosition === 'before' ? currentFiat.symbol : ''}
-                  {currentFiat.value}
-                  {currentFiat.symbolPosition === 'after' ? ` ${currentFiat.symbol}` : ''}
-                </>
+                currentFiat.text
               ) : (
                 <span className="invisible">$0.00</span>
               )}

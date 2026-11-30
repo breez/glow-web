@@ -3,13 +3,13 @@ import { toSats, type Sats } from '../types/sats';
 import { isCrossChainPayment } from './paymentDescription';
 import { currencySymbol } from './fiatDisplay';
 import i18n from 'i18next';
+import { formatLocale } from '../services/i18n';
 
 export interface TokenDisplayConfig {
   symbol: string;
   /** Code to name the unit in prose ("Enter amount in USD"), where the symbol
    *  reads as decoration rather than a unit. Falls back to the token ticker. */
   currencyCode: string;
-  symbolPosition: 'before' | 'after';
   fractionSize: number;
   decimals: number;
   fiatCurrencyId: string | null;
@@ -44,7 +44,6 @@ export function buildFiatDisplayConfig(
     return {
       symbol: currencySymbol(match.id, i18n.language, match.info.symbol?.grapheme),
       currencyCode: match.id,
-      symbolPosition: match.info.symbol?.rtl ? 'after' : 'before',
       fractionSize: match.info.fractionSize,
       decimals: match.info.fractionSize,
       fiatCurrencyId: match.id,
@@ -54,7 +53,6 @@ export function buildFiatDisplayConfig(
   return {
     symbol: currencyId === 'USD' ? '$' : currencyId,
     currencyCode: currencyId,
-    symbolPosition: 'before',
     fractionSize: 2,
     decimals: 2,
     fiatCurrencyId: currencyId,
@@ -87,7 +85,6 @@ export function buildTokenDisplayConfig(
     return {
       symbol: currencySymbol(bestMatch.id, i18n.language, bestMatch.info.symbol?.grapheme),
       currencyCode: bestMatch.id,
-      symbolPosition: bestMatch.info.symbol?.rtl ? 'after' : 'before',
       fractionSize: bestMatch.info.fractionSize,
       decimals: tokenMetadata.decimals,
       fiatCurrencyId: bestMatch.id,
@@ -102,7 +99,6 @@ export function buildTokenDisplayConfig(
   return {
     symbol: displayTicker,
     currencyCode: tokenMetadata.ticker,
-    symbolPosition: 'before',
     fractionSize: Math.min(tokenMetadata.decimals, 2),
     decimals: tokenMetadata.decimals,
     fiatCurrencyId: null,
@@ -129,7 +125,7 @@ export function withAssetDecimals(config: TokenDisplayConfig, decimals: number):
 export function formatTokenAmount(
   amount: bigint,
   config: TokenDisplayConfig,
-  options?: { fullPrecision?: boolean },
+  options?: { fullPrecision?: boolean; bare?: boolean },
 ): string {
   const isNegative = amount < 0n;
   const absAmount = isNegative ? -amount : amount;
@@ -153,14 +149,44 @@ export function formatTokenAmount(
   }
 
   const numberStr = `${isNegative ? '-' : ''}${wholePart}${fractionalStr ? `.${fractionalStr}` : ''}`;
+  return formatFiat(numberStr, config.symbol, config.fiatCurrencyId, options?.bare);
+}
 
-  if (config.symbolPosition === 'before') {
-    // Use a space between symbol and number for multi-char symbols (tickers like USDB)
-    // but not for single-char currency glyphs ($, €, etc.)
-    const sep = config.symbol.length > 1 ? ' ' : '';
-    return `${config.symbol}${sep}${numberStr}`;
+const NUMBER_PARTS = new Set(['minusSign', 'integer', 'group', 'decimal', 'fraction']);
+
+/**
+ * A plain decimal string ("-1234.5") with its symbol where the reader's locale
+ * puts it: `$1234.50` in English, `1234.50 €` in German. The digits stay the
+ * app's own (`.` decimal, no grouping); only placement and spacing come from
+ * CLDR. `symbol` stands in for the runtime's so the dirham and riyal signs win.
+ * `bare` drops the symbol, for displays that place it themselves. A ticker
+ * without an ISO code (USDB) leads, as Intl cannot place it.
+ */
+export function formatFiat(value: string, symbol: string, currencyId: string | null, bare = false): string {
+  if (bare) return value;
+  let parts: Intl.NumberFormatPart[] | null = null;
+  if (currencyId) {
+    try {
+      parts = new Intl.NumberFormat(formatLocale(), { style: 'currency', currency: currencyId, currencyDisplay: 'narrowSymbol' })
+        .formatToParts(Number(value));
+    } catch {
+      /* malformed code: fall through to a leading symbol */
+    }
   }
-  return `${numberStr} ${config.symbol}`;
+  // Multi-character tickers (USDB) get a space; single glyphs ($) sit flush.
+  if (!parts) return `${symbol}${symbol.length > 1 ? ' ' : ''}${value}`;
+  let out = '';
+  let placed = false;
+  for (const p of parts) {
+    if (NUMBER_PARTS.has(p.type)) {
+      if (!placed) out += value;
+      placed = true;
+    } else {
+      // JetBrains Mono has no U+202F, so it would draw from a fallback font.
+      out += p.type === 'currency' ? symbol : p.value.replace(/\u202F/g, '\u00A0');
+    }
+  }
+  return out;
 }
 
 /** Check if a token amount is positive but would display as zero (e.g. fee < $0.01). */
@@ -455,12 +481,9 @@ export function fixedQuickAmounts(scale: QuickAmountScale, usdPoints: number[]):
   return picked;
 }
 
-/** Format a token-denominated quick amount label, respecting symbol position.
- *  Sat-denominated buttons render `SatAmount` instead. */
+/** A token-denominated quick amount label. Sat-denominated buttons render `SatAmount` instead. */
 export function formatQuickAmount(amt: number, config: TokenDisplayConfig): string {
-  return config.symbolPosition === 'before'
-    ? `${config.symbol}${amt}`
-    : `${amt} ${config.symbol}`;
+  return formatFiat(String(amt), config.symbol, config.fiatCurrencyId);
 }
 
 /**

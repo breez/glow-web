@@ -432,7 +432,7 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
                 {effectiveTokenId && stableBalance.displayConfig ? (
                   <span className="inline-flex items-center">
                     <span className="text-[0.8em] opacity-70 mr-px">{stableBalance.displayConfig.symbol}</span>
-                    {formatTokenAmount(BigInt(quote.amountIn), { ...stableBalance.displayConfig, symbol: '', symbolPosition: 'after' })}
+                    {formatTokenAmount(BigInt(quote.amountIn), stableBalance.displayConfig, { bare: true })}
                   </span>
                 ) : (
                   <SatAmount sats={Number(quote.amountIn)} />
