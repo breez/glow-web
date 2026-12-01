@@ -212,12 +212,12 @@
      dock goes back first, as if the tap pushed it. */
   @keyframes qr-turn-out {
     to {
-      transform: perspective(900px) rotateY(-90deg);
+      transform: perspective(900px) rotateY(calc(-90deg * var(--qr-turn, 1)));
     }
   }
   @keyframes qr-turn-in {
     from {
-      transform: perspective(900px) rotateY(90deg);
+      transform: perspective(900px) rotateY(calc(90deg * var(--qr-turn, 1)));
     }
   }
   /* Wrong-PIN feedback: the dots row shudders horizontally, iOS
@@ -1242,7 +1242,7 @@ main {
    transition rather than a keyframe animation, because what ends the wait is
    the code arriving, at no fixed time. */
 .qr-turn-wait {
-  transform: perspective(900px) rotateY(-89deg);
+  transform: perspective(900px) rotateY(calc(-89deg * var(--qr-turn, 1)));
   transition: transform 900ms cubic-bezier(0.1, 0.8, 0.2, 1);
 }
 
@@ -1253,8 +1253,13 @@ main {
    transition only retimes when its end value changes, so an identical target
    would keep creeping at the wait's pace. */
 .qr-turn-close {
-  transform: perspective(900px) rotateY(-90deg);
+  transform: perspective(900px) rotateY(calc(-90deg * var(--qr-turn, 1)));
   transition: transform 120ms linear;
+}
+
+/* Right to left puts the dock on the right, so the card turns the other way. */
+[dir='rtl'] {
+  --qr-turn: -1;
 }
 
 /* The QR card, and the placeholder holding its footprint while a code loads:

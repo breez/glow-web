@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "翻译反馈",
-    "suggestion": "建议的措辞",
-    "context": "补充说明（可选）",
+    "current": "当前译文",
+    "suggested": "建议的译文",
+    "explanation": "说明",
+    "explanationPlaceholder": "为什么要修改？",
     "send": "发送反馈",
     "sent": "反馈已发送。谢谢。",
     "failed": "无法发送反馈。请重试。"

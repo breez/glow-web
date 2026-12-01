@@ -118,7 +118,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
         <div className="px-4 py-3 flex-1 overflow-hidden" style={{ maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)' }}>
           <div className="flex items-center gap-2 mb-3">
             <h2 className="text-sm font-semibold text-spark-text-muted tracking-wide uppercase">{t('transactions.title')}</h2>
-            <div className="flex-1 h-px bg-linear-to-r from-spark-border to-transparent" />
+            <div className="flex-1 h-px bg-linear-to-r rtl:bg-linear-to-l from-spark-border to-transparent" />
           </div>
           <ul className="space-y-2">
             {Array.from({ length: 20 }, (_, i) => (
@@ -317,7 +317,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
             <h2 className="text-sm font-semibold text-spark-text-muted tracking-wide uppercase">
               {exitGroupTitle ?? t('exit.unilateralExit')}
             </h2>
-            <div className="flex-1 h-px bg-linear-to-r from-spark-border to-transparent" />
+            <div className="flex-1 h-px bg-linear-to-r rtl:bg-linear-to-l from-spark-border to-transparent" />
           </div>
           <ul className="space-y-2 mb-6">{exitEntries.map(renderExitEntry)}</ul>
         </>
@@ -328,7 +328,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
             <h2 className="text-sm font-semibold text-spark-text-muted tracking-wide uppercase">
               {title}
             </h2>
-            <div className="flex-1 h-px bg-linear-to-r from-spark-border to-transparent" />
+            <div className="flex-1 h-px bg-linear-to-r rtl:bg-linear-to-l from-spark-border to-transparent" />
           </div>
           <ul className="space-y-2 not-last:mb-6">
             {items.map((tx, index) => renderTransactionItem(tx, index))}

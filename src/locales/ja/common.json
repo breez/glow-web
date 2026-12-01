@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "翻訳のフィードバック",
-    "suggestion": "修正案",
-    "context": "補足（任意）",
+    "current": "現在の翻訳",
+    "suggested": "翻訳の修正案",
+    "explanation": "説明",
+    "explanationPlaceholder": "なぜ変更が必要ですか？",
     "send": "フィードバックを送信",
     "sent": "フィードバックを送信しました。ありがとうございます。",
     "failed": "フィードバックを送信できませんでした。もう一度お試しください。"

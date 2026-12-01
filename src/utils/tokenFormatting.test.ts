@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 
 const locale = vi.hoisted(() => ({ tag: 'en' }));
-vi.mock('../services/i18n', () => ({ formatLocale: () => locale.tag }));
+vi.mock('../services/i18n', () => ({ formatLocale: () => locale.tag, isRtl: () => ['ar', 'he'].includes(locale.tag) }));
 import type { Payment } from '@breeztech/breez-sdk-spark';
 import {
   pickQuickAmounts,
@@ -306,6 +306,13 @@ describe('symbol placement in the reader\'s locale', () => {
     expect(text).toContain('1234.50');
     expect(text).toContain('\u20C1');
     expect(text).not.toContain('SAR');
+  });
+
+  it('leads with the symbol in Hebrew and Arabic, whose readers see it on the left', () => {
+    locale.tag = 'he';
+    expect(formatTokenAmount(765_720_000n, usdbConfig)).toBe('$765.72');
+    locale.tag = 'ar';
+    expect(formatTokenAmount(123_450n, sar)).toBe('\u20C11234.50');
   });
 
   it('keeps every digit of a high-precision amount', () => {

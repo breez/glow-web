@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Feedback op de vertaling",
-    "suggestion": "Voorgestelde formulering",
-    "context": "Extra context (optioneel)",
+    "current": "Huidige vertaling",
+    "suggested": "Voorgestelde vertaling",
+    "explanation": "Toelichting",
+    "explanationPlaceholder": "Waarom moet het anders?",
     "send": "Feedback versturen",
     "sent": "Feedback verstuurd. Bedankt.",
     "failed": "De feedback kon niet worden verstuurd. Probeer het opnieuw."

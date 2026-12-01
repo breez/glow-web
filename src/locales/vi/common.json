@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Phản hồi về bản dịch",
-    "suggestion": "Cách diễn đạt đề xuất",
-    "context": "Ngữ cảnh bổ sung (không bắt buộc)",
+    "current": "Bản dịch hiện tại",
+    "suggested": "Bản dịch đề xuất",
+    "explanation": "Giải thích",
+    "explanationPlaceholder": "Vì sao nên thay đổi?",
     "send": "Gửi phản hồi",
     "sent": "Đã gửi phản hồi. Cảm ơn bạn.",
     "failed": "Không thể gửi phản hồi. Vui lòng thử lại."

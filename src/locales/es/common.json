@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Comentarios sobre la traducción",
-    "suggestion": "Redacción sugerida",
-    "context": "Contexto adicional (opcional)",
+    "current": "Traducción actual",
+    "suggested": "Traducción sugerida",
+    "explanation": "Explicación",
+    "explanationPlaceholder": "¿Por qué debería cambiar?",
     "send": "Enviar comentarios",
     "sent": "Comentarios enviados. Gracias.",
     "failed": "No se pudieron enviar los comentarios. Inténtalo de nuevo."

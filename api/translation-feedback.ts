@@ -1,7 +1,8 @@
 // Forwards a translation feedback to Slack so the webhook URL stays out of the app bundle.
-import enCommon from '../src/locales/en/common.json';
-import enCritical from '../src/locales/en/critical.json';
-import shipping from '../src/locales/shipping.json';
+// Node's ESM loader refuses a JSON import without the attribute, and the function then fails on every request.
+import enCommon from '../src/locales/en/common.json' with { type: 'json' };
+import enCritical from '../src/locales/en/critical.json' with { type: 'json' };
+import shipping from '../src/locales/shipping.json' with { type: 'json' };
 
 // Anyone can POST here, so only a shipping language and keys that exist in the English bundles get through.
 const LANGUAGES = new Set((shipping as string[]).filter((l) => l !== 'en'));
@@ -66,7 +67,9 @@ export async function POST(request: Request): Promise<Response> {
   }
   const language = clip(body.language, 20);
   const text = clip(body.text, 500);
-  const suggestion = clip(body.suggestion, 1000);
+  const typed = clip(body.suggestion, 1000);
+  // The app prefills the suggestion with the text, so an unchanged one suggests nothing.
+  const suggestion = typed === text ? '' : typed;
   const context = clip(body.context, 1000);
   const keys = Array.isArray(body.keys)
     ? body.keys
@@ -74,15 +77,15 @@ export async function POST(request: Request): Promise<Response> {
         .map((k) => clip(k, 120))
         .filter(Boolean)
     : [];
-  if (!LANGUAGES.has(language) || !text || !suggestion || keys.length === 0 || !keys.every((k) => KEYS.has(k.replace(/_(zero|one|two|few|many|other)$/, ''))))
+  if (!LANGUAGES.has(language) || !text || (!suggestion && !context) || keys.length === 0 || !keys.every((k) => KEYS.has(k.replace(/_(zero|one|two|few|many|other)$/, ''))))
     return new Response('Bad request', { status: 400, headers });
 
   const message = [
     `*Translation feedback (${escapeSlack(language)})*`,
     `Keys: ${keys.map((k) => `\`${escapeSlack(k)}\``).join(', ')}`,
     `Shown text: ${escapeSlack(text)}`,
-    `Suggested wording: ${escapeSlack(suggestion)}`,
-    ...(context ? [`Context: ${escapeSlack(context)}`] : []),
+    ...(suggestion ? [`Suggested translation: ${escapeSlack(suggestion)}`] : []),
+    ...(context ? [`Explanation: ${escapeSlack(context)}`] : []),
   ].join('\n');
 
   try {

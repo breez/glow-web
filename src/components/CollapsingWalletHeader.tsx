@@ -405,8 +405,9 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
             </span>
           </div>
 
-          {/* Main balance */}
+          {/* Main balance. Left to right in every language, so the symbol hangs on the left: where Hebrew and Arabic readers expect it too. */}
           <div
+            dir="ltr"
             className="relative inline-block text-center"
             data-testid="wallet-balance"
           >
@@ -423,7 +424,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
             } ${!stableBalance.isActive && fiatCurrencyInfo.length > 1 ? 'cursor-pointer' : ''}`}
             onClick={!stableBalance.isActive && fiatCurrencyInfo.length > 1 ? handleFiatTap : undefined}
           >
-            <span className="w-6 h-0.5 bg-spark-primary" style={{
+            <span className="w-6 h-0.5 bg-spark-primary rtl:-scale-x-100" style={{
               maskImage: 'linear-gradient(to right, transparent, black)',
               WebkitMaskImage: 'linear-gradient(to right, transparent, black)'
             }} />
@@ -443,7 +444,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
                 <span className="invisible">$0.00</span>
               )}
             </span>
-            <span className="w-6 h-0.5 bg-spark-primary" style={{
+            <span className="w-6 h-0.5 bg-spark-primary rtl:-scale-x-100" style={{
               maskImage: 'linear-gradient(to left, transparent, black)',
               WebkitMaskImage: 'linear-gradient(to left, transparent, black)'
             }} />

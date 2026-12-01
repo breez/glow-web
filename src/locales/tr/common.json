@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Çeviri Geri Bildirimi",
-    "suggestion": "Önerilen ifade",
-    "context": "Ek bağlam (isteğe bağlı)",
+    "current": "Mevcut çeviri",
+    "suggested": "Önerilen çeviri",
+    "explanation": "Açıklama",
+    "explanationPlaceholder": "Neden değişmeli?",
     "send": "Geri Bildirim Gönder",
     "sent": "Geri bildirim gönderildi. Teşekkürler.",
     "failed": "Geri bildirim gönderilemedi. Lütfen tekrar deneyin."

@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Palaute käännöksestä",
-    "suggestion": "Ehdotettu sanamuoto",
-    "context": "Lisätietoja (valinnainen)",
+    "current": "Nykyinen käännös",
+    "suggested": "Ehdotettu käännös",
+    "explanation": "Selitys",
+    "explanationPlaceholder": "Miksi sitä pitäisi muuttaa?",
     "send": "Lähetä palaute",
     "sent": "Palaute lähetetty. Kiitos.",
     "failed": "Palautteen lähettäminen epäonnistui. Yritä uudelleen."

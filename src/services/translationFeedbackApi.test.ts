@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { POST, OPTIONS } from '../../api/translation-feedback';
 
 // A browser Request drops `origin` (a forbidden header), so the handler gets a stand-in.
@@ -15,24 +17,35 @@ describe('translation feedback endpoint', () => {
     );
   });
 
+  const slackText = () => JSON.parse((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body).text as string;
+
   it('forwards valid feedback with Slack markup escaped', async () => {
     const res = await POST(req(good));
     expect(res.status).toBe(204);
-    const sent = JSON.parse((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body);
-    expect(sent.text).toContain('&lt;!channel&gt;');
-    expect(sent.text).not.toContain('<!channel>');
-    expect(sent.text).not.toContain('Context:');
+    expect(slackText()).toContain('&lt;!channel&gt;');
+    expect(slackText()).not.toContain('<!channel>');
+    expect(slackText()).not.toContain('Explanation:');
   });
 
-  it('adds the optional context when present', async () => {
-    await POST(req({ ...good, context: 'Button on the send screen' }));
-    const sent = JSON.parse((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body);
-    expect(sent.text).toContain('Context: Button on the send screen');
+  it('takes an explanation alone, dropping a suggestion that repeats the text', async () => {
+    const res = await POST(req({ ...good, suggestion: good.text, context: 'Button on the send screen' }));
+    expect(res.status).toBe(204);
+    expect(slackText()).toContain('Explanation: Button on the send screen');
+    expect(slackText()).not.toContain('Suggested translation:');
   });
 
-  it('refuses unknown origins and incomplete feedback', async () => {
+  it('refuses unknown origins and feedback that changes nothing', async () => {
     expect((await POST(req(good, 'https://evil.example'))).status).toBe(403);
     expect((await POST(req({ ...good, suggestion: '' }))).status).toBe(400);
+    expect((await POST(req({ ...good, suggestion: good.text }))).status).toBe(400);
+  });
+
+  // Vitest bundles the JSON itself; production loads the file with Node's ESM loader, which needs the attribute.
+  it('imports JSON in a form Node can load', () => {
+    const source = readFileSync(join(__dirname, '../../api/translation-feedback.ts'), 'utf-8');
+    const imports = source.match(/^import .+\.json'.*$/gm) ?? [];
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter((line) => !line.includes("with { type: 'json' }"))).toEqual([]);
   });
 
   it('refuses made-up keys and languages', async () => {
