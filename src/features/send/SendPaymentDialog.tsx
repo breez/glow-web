@@ -150,7 +150,7 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
             className={`transition-all duration-200 ease-out ${
               showContactsView
                 ? 'relative opacity-100 translate-x-0'
-                : 'absolute inset-0 opacity-0 translate-x-full pointer-events-none'
+                : 'absolute inset-0 opacity-0 translate-x-full rtl:-translate-x-full pointer-events-none'
             }`}
           >
             {showContactsView && (
@@ -168,7 +168,7 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
           <div
             className={`transition-all duration-200 ease-out ${
               showContactsView
-                ? 'absolute inset-0 opacity-0 -translate-x-full pointer-events-none'
+                ? 'absolute inset-0 opacity-0 -translate-x-full rtl:translate-x-full pointer-events-none'
                 : 'relative opacity-100 translate-x-0'
             }`}
           >

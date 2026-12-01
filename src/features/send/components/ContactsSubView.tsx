@@ -104,7 +104,7 @@ const ContactsSubView: React.FC<ContactsSubViewProps> = ({ onSelect, onBack }) =
       <div
         className={`flex flex-col transition-all duration-200 ease-out ${
           isFormOpen
-            ? 'absolute inset-0 opacity-0 -translate-x-full pointer-events-none'
+            ? 'absolute inset-0 opacity-0 -translate-x-full rtl:translate-x-full pointer-events-none'
             : 'relative flex-1 opacity-100 translate-x-0'
         }`}
       >
@@ -243,7 +243,7 @@ const ContactsSubView: React.FC<ContactsSubViewProps> = ({ onSelect, onBack }) =
         className={`flex flex-col transition-all duration-200 ease-out ${
           isFormOpen
             ? 'relative flex-1 opacity-100 translate-x-0'
-            : 'absolute inset-0 opacity-0 translate-x-full pointer-events-none'
+            : 'absolute inset-0 opacity-0 translate-x-full rtl:-translate-x-full pointer-events-none'
         }`}
       >
         {/* Header */}

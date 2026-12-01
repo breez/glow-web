@@ -176,17 +176,18 @@ const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose, onLogout, onOpenSe
       {leftOffset !== null && (
         <div
           className="fixed top-0 bottom-0 w-72 overflow-hidden"
-          style={{ left: leftOffset }}
+          // The column is centred, so its left gap is also its right one.
+          style={{ insetInlineStart: leftOffset }}
         >
           <TransitionChild
             as="div"
             enter="transition transform ease-m3-emphasized-decelerate duration-150"
-            enterFrom="-translate-x-full"
+            enterFrom="-translate-x-full rtl:translate-x-full"
             enterTo="translate-x-0"
             leave="transition transform ease-m3-emphasized-accelerate duration-100"
             leaveFrom="translate-x-0"
-            leaveTo="-translate-x-full"
-            className="w-72 h-full bg-spark-surface border-r border-spark-border shadow-glass-lg px-6 flex flex-col"
+            leaveTo="-translate-x-full rtl:translate-x-full"
+            className="w-72 h-full bg-spark-surface border-e border-spark-border shadow-glass-lg px-6 flex flex-col"
             style={{ paddingTop: safeAreaTop, paddingBottom: safeAreaBottom }}
           >
             {/* Header */}

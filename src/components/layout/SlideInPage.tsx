@@ -14,15 +14,15 @@ interface SlideInPageProps {
   /** Close button style: 'close' shows X on right, 'back' shows < on left */
   closeStyle?: 'close' | 'back';
   onClose: () => void;
-  /** Direction the page slides in from (default: 'left') */
+  /** Direction the page slides in from (default: 'left'). Left and right swap in right-to-left languages. */
   slideFrom?: SlideDirection;
   /** Optional footer content */
   footer?: ReactNode;
 }
 
 const slideTransforms: Record<SlideDirection, { from: string; to: string }> = {
-  left: { from: '-translate-x-full', to: 'translate-x-0' },
-  right: { from: 'translate-x-full', to: 'translate-x-0' },
+  left: { from: '-translate-x-full rtl:translate-x-full', to: 'translate-x-0' },
+  right: { from: 'translate-x-full rtl:-translate-x-full', to: 'translate-x-0' },
   up: { from: 'translate-y-full', to: 'translate-y-0' },
   down: { from: '-translate-y-full', to: 'translate-y-0' },
 };
