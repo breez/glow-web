@@ -26,6 +26,7 @@ interface CollapsingWalletHeaderProps {
   scrollProgress: number;
   onOpenMenu: () => void;
   onOpenBuyBitcoin?: () => void;
+  onOpenSell?: () => void;
   isSyncing?: boolean;
   refreshWalletData?: () => Promise<boolean>;
   hasRejectedDeposits?: boolean;
@@ -37,6 +38,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
   scrollProgress,
   onOpenMenu,
   onOpenBuyBitcoin,
+  onOpenSell,
   isSyncing,
   refreshWalletData,
   hasRejectedDeposits,
@@ -359,6 +361,16 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
                   <CurrencyIcon size="sm" />
                 )}
                 {!isBuyIconOnly() && <span>{buyCopy(t('header.buy'))}</span>}
+              </button>
+            )}
+            {onOpenSell && (
+              <button
+                type="button"
+                className="flex items-center justify-center h-9 px-3 rounded-xl transition-colors text-sm font-medium text-spark-text-secondary hover:text-spark-text-primary border border-white/10 hover:border-white/20 hover:bg-white/5"
+                onClick={onOpenSell}
+                data-testid="sell-button"
+              >
+                {t('header.sell')}
               </button>
             )}
           </div>

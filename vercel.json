@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci",
+  "rewrites": [{ "source": "/sell", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",

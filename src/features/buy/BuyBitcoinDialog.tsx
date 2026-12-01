@@ -17,10 +17,15 @@ import type { Network } from '@breeztech/breez-sdk-spark';
 import { CurrencyIcon, MoonPayIcon, CashAppIcon, MtPelerinIcon } from '../../components/Icons';
 import { buyCopy, type BuyBitcoinProvider } from '../../services/settings';
 import { useToast } from '../../contexts/ToastContext';
+import { useWallet } from '../../contexts/WalletContext';
+import { logger, LogCategory } from '../../services/logger';
+import { formatError } from '../../utils/formatError';
 import { formatQuickAmount } from '../../utils/tokenFormatting';
 import { useBuyBitcoin } from './hooks/useBuyBitcoin';
 import MoonpayAmountStep from './MoonpayAmountStep';
 import MtPelerinAmountStep from './MtPelerinAmountStep';
+import { getMoonpayUrl, moonpayAmountError } from './moonpay';
+import { openBuyUrl } from './openBuyUrl';
 import { holdIdleLock } from '@/services/appLock';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -70,6 +75,7 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
 }) => {
   const { t } = useTranslation('common');
   const { showToast } = useToast();
+  const wallet = useWallet();
 
   const buy = useBuyBitcoin({
     isOpen,
@@ -85,6 +91,15 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
     if (!isOpen || buy.step !== 'link') return;
     return holdIdleLock();
   }, [isOpen, buy.step]);
+
+  const buyMoonpay = async (amount: bigint) => {
+    try {
+      await openBuyUrl(() => getMoonpayUrl(wallet, amount));
+    } catch (e) {
+      logger.error(LogCategory.SDK, 'Failed to open MoonPay', { error: formatError(e) });
+      throw e;
+    }
+  };
 
   return (
     <BottomSheetContainer isOpen={isOpen} onClose={onClose} showBackdrop>
@@ -118,7 +133,9 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
 
         {buy.step === 'moonpayAmount' && (
           <MoonpayAmountStep
-            isStableBalanceActive={buy.isStableBalanceActive}
+            amountError={moonpayAmountError}
+            onContinue={buyMoonpay}
+            note={buy.isStableBalanceActive ? t('buy.arrivesUsdNote') : t('buy.arrivesBtcNote')}
             onBack={buy.goBackToSelect ?? undefined}
             onClose={onClose}
           />

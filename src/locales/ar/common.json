@@ -116,6 +116,7 @@
   "header": {
     "refund": "الاسترداد",
     "buy": "شراء",
+    "sell": "بيع",
     "syncing": "جارٍ المزامنة",
     "bitcoin": "Bitcoin"
   },
@@ -939,5 +940,9 @@
     "describe": "صِف المشكلة بالتفصيل: الخطوات التي قمت بها، وما توقعت حدوثه، وما حدث فعلًا.",
     "version": "اذكر إصدار التطبيق (القائمة > {{settings}}، في الأسفل) وجهازك وإصدار نظام التشغيل.",
     "logs": "أرفق سجلات التشخيص: افتح القائمة، ثم {{settings}}، واستخدم <strong>{{downloadLogs}}</strong> ضمن {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "يجب أن يكون المبلغ {{max}} على الأكثر",
+    "depositSentBody": "يدفع لك MoonPay بمجرد أن يستلم USDC."
   }
 }
