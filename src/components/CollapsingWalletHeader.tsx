@@ -405,8 +405,9 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
             </span>
           </div>
 
-          {/* Main balance */}
+          {/* Main balance. Left to right in every language, so the symbol hangs on the left: where Hebrew and Arabic readers expect it too. */}
           <div
+            dir="ltr"
             className="relative inline-block text-center"
             data-testid="wallet-balance"
           >
