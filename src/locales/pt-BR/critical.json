@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Nunca envie a sua frase de recuperação para ninguém.</strong> A Breez nunca vai pedi-la, e quem tiver a frase pode gastar os seus fundos."
+  },
+  "sell": {
+    "depositAlreadySent": "Você já enviou os USDC desta venda."
   }
 }

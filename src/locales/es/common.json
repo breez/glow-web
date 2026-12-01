@@ -117,6 +117,7 @@
   "header": {
     "refund": "Reembolso",
     "buy": "Comprar",
+    "sell": "Vender",
     "syncing": "Sincronizando",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Describe el problema con detalle: los pasos que seguiste, lo que esperabas que pasara y lo que pasó en realidad.",
     "version": "Indica la versión de la app (menú > {{settings}}, al final) y tu dispositivo y versión del sistema.",
     "logs": "Adjunta los registros de diagnóstico: abre el menú, luego {{settings}}, y usa <strong>{{downloadLogs}}</strong> en {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "El importe debe ser de como máximo {{max}}",
+    "depositSentBody": "MoonPay te paga en cuanto recibe los USDC."
   }
 }

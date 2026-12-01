@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Schick niemandem deine Wiederherstellungsphrase.</strong> Breez wird nie danach fragen, und wer sie hat, kann dein Guthaben ausgeben."
+  },
+  "sell": {
+    "depositAlreadySent": "Du hast die USDC für diesen Verkauf schon gesendet."
   }
 }

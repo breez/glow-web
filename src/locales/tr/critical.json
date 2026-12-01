@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Anımsatıcı ifadeni asla kimseye gönderme.</strong> Breez bunu asla istemez ve ona sahip olan herkes varlıklarını harcayabilir."
+  },
+  "sell": {
+    "depositAlreadySent": "Bu satışın USDC'sini zaten gönderdin."
   }
 }

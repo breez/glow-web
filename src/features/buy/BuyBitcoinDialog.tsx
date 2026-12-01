@@ -20,6 +20,7 @@ import { useToast } from '../../contexts/ToastContext';
 import { formatQuickAmount } from '../../utils/tokenFormatting';
 import { useBuyBitcoin } from './hooks/useBuyBitcoin';
 import MoonpayAmountStep from './MoonpayAmountStep';
+import { moonpayAmountError } from './moonpay';
 import { holdIdleLock } from '@/services/appLock';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -111,8 +112,9 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
 
         {buy.step === 'moonpayAmount' && (
           <MoonpayAmountStep
-            isStableBalanceActive={buy.isStableBalanceActive}
-            onBuyMoonpay={onBuyMoonpay}
+            amountError={moonpayAmountError}
+            onContinue={onBuyMoonpay}
+            note={buy.isStableBalanceActive ? t('buy.arrivesUsdNote') : t('buy.arrivesBtcNote')}
             onBack={buy.goBackToSelect ?? undefined}
             onClose={onClose}
           />

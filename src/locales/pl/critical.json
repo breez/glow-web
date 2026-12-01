@@ -166,5 +166,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Nigdy nikomu nie wysyłaj swojej frazy odzyskiwania.</strong> Breez nigdy o nią nie poprosi, a każdy, kto ją ma, może wydać twoje środki."
+  },
+  "sell": {
+    "depositAlreadySent": "USDC dla tej sprzedaży zostały już wysłane."
   }
 }

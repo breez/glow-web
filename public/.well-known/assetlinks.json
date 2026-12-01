@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "technology.breez.glow",
+      "sha256_cert_fingerprints": [
+        "7A:F9:76:F7:E8:32:DD:5F:AD:CD:AD:9A:40:7D:08:A4:21:28:F2:75:ED:F4:E3:BA:3B:B3:CA:FE:73:CD:89:93"
+      ]
+    }
+  }
+]

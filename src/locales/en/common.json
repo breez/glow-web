@@ -117,6 +117,7 @@
   "header": {
     "refund": "Refund",
     "buy": "Buy",
+    "sell": "Sell",
     "syncing": "Syncing",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Describe the problem in detail: the steps you took, what you expected to happen, and what happened instead.",
     "version": "Include your app version (menu > {{settings}}, at the bottom) and your device and OS version.",
     "logs": "Attach diagnostic logs: open the menu, then {{settings}}, and use <strong>{{downloadLogs}}</strong> under {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Amount must be at most {{max}}",
+    "depositSentBody": "MoonPay pays you once it receives the USDC."
   }
 }

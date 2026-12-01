@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>N'envoyez jamais votre phrase de récupération à qui que ce soit.</strong> Breez ne vous la demandera jamais, et toute personne qui la possède peut dépenser vos fonds."
+  },
+  "sell": {
+    "depositAlreadySent": "Vous avez déjà envoyé les USDC de cette vente."
   }
 }

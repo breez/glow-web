@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Skicka aldrig din återställningsfras till någon.</strong> Breez kommer aldrig att be om den, och den som har den kan spendera dina pengar."
+  },
+  "sell": {
+    "depositAlreadySent": "Du har redan skickat USDC för den här försäljningen."
   }
 }

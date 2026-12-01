@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Usimtumie mtu yeyote kifungu chako cha kurejesha.</strong> Breez haitakiomba kamwe, na yeyote aliye nacho anaweza kutumia fedha zako."
+  },
+  "sell": {
+    "depositAlreadySent": "Tayari umetuma USDC ya mauzo haya."
   }
 }

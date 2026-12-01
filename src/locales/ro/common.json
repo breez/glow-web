@@ -117,6 +117,7 @@
   "header": {
     "refund": "Rambursare",
     "buy": "Cumpără",
+    "sell": "Vinde",
     "syncing": "Se sincronizează",
     "bitcoin": "Bitcoin"
   },
@@ -924,5 +925,9 @@
     "describe": "Descrie problema în detaliu: pașii pe care i-ai făcut, ce te așteptai să se întâmple și ce s-a întâmplat de fapt.",
     "version": "Menționează versiunea aplicației (meniu > {{settings}}, jos de tot), dispozitivul și versiunea sistemului de operare.",
     "logs": "Atașează jurnalele de diagnosticare: deschide meniul, apoi {{settings}}, și folosește <strong>{{downloadLogs}}</strong> din {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Suma trebuie să fie de cel mult {{max}}",
+    "depositSentBody": "MoonPay te plătește imediat ce primește USDC."
   }
 }

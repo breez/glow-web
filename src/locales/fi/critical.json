@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Älä koskaan lähetä palautuslausettasi kenellekään.</strong> Breez ei koskaan pyydä sitä, ja kuka tahansa, jolla se on, voi käyttää varasi."
+  },
+  "sell": {
+    "depositAlreadySent": "Olet jo lähettänyt tämän myynnin USDC:t."
   }
 }

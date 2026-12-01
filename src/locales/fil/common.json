@@ -117,6 +117,7 @@
   "header": {
     "refund": "Refund",
     "buy": "Bumili",
+    "sell": "Magbenta",
     "syncing": "Nagsi-sync",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Ilarawan nang detalyado ang problema: ang mga hakbang na ginawa mo, ang inaasahan mong mangyari, at ang talagang nangyari.",
     "version": "Isama ang bersyon ng app (menu > {{settings}}, sa pinakababa) at ang device at bersyon ng OS mo.",
     "logs": "Ilakip ang mga diagnostic log: buksan ang menu, pagkatapos ay {{settings}}, at gamitin ang <strong>{{downloadLogs}}</strong> sa ilalim ng {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Dapat hindi lalampas sa {{max}} ang halaga",
+    "depositSentBody": "Babayaran ka ng MoonPay kapag natanggap na nito ang USDC."
   }
 }

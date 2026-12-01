@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>切勿把恢复短语发给任何人。</strong> Breez 绝不会向你索要它，任何拿到它的人都能花掉你的资金。"
+  },
+  "sell": {
+    "depositAlreadySent": "这笔出售的 USDC 你已经发送过了。"
   }
 }

@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>リカバリーフレーズは誰にも送らないでください。</strong> Breez がそれを尋ねることはありません。リカバリーフレーズを知っている人は誰でもあなたの資金を使えます。"
+  },
+  "sell": {
+    "depositAlreadySent": "この売却の USDC はすでに送金済みです。"
   }
 }

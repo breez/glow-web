@@ -117,6 +117,7 @@
   "header": {
     "refund": "Marejesho",
     "buy": "Nunua",
+    "sell": "Uza",
     "syncing": "Inasawazisha",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Eleza tatizo kwa kina: hatua ulizochukua, ulichotarajia kitokee, na kilichotokea badala yake.",
     "version": "Taja toleo la programu (menyu > {{settings}}, chini kabisa) pamoja na kifaa chako na toleo la mfumo wake.",
     "logs": "Ambatisha kumbukumbu za uchunguzi: fungua menyu, kisha {{settings}}, na utumie <strong>{{downloadLogs}}</strong> chini ya {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Kiasi lazima kiwe {{max}} au pungufu",
+    "depositSentBody": "MoonPay itakulipa mara tu itakapopokea USDC."
   }
 }

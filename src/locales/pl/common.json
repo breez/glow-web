@@ -117,6 +117,7 @@
   "header": {
     "refund": "Zwrot",
     "buy": "Kup",
+    "sell": "Sprzedaj",
     "syncing": "Synchronizacja",
     "bitcoin": "Bitcoin"
   },
@@ -936,5 +937,9 @@
     "describe": "Opisz problem szczegółowo: jakie kroki wykonano, czego się spodziewano i co stało się zamiast tego.",
     "version": "Podaj wersję aplikacji (menu > {{settings}}, na samym dole) oraz urządzenie i wersję systemu.",
     "logs": "Dołącz logi diagnostyczne: otwórz menu, potem {{settings}}, i użyj opcji <strong>{{downloadLogs}}</strong> w sekcji {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Kwota może wynosić najwyżej {{max}}",
+    "depositSentBody": "MoonPay wypłaci ci pieniądze, gdy otrzyma USDC."
   }
 }

@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Đừng bao giờ gửi cụm từ khôi phục cho bất kỳ ai.</strong> Breez sẽ không bao giờ yêu cầu nó, và bất kỳ ai có nó đều có thể tiêu tiền của bạn."
+  },
+  "sell": {
+    "depositAlreadySent": "Bạn đã gửi USDC cho giao dịch bán này rồi."
   }
 }

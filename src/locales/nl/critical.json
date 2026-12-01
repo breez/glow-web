@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Stuur je herstelzin nooit naar iemand.</strong> Breez vraagt er nooit om, en iedereen die hem heeft, kan je geld uitgeven."
+  },
+  "sell": {
+    "depositAlreadySent": "Je hebt de USDC voor deze verkoop al verstuurd."
   }
 }

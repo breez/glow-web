@@ -3,23 +3,26 @@ import { DialogHeader, PrimaryButton, LoadingSpinner, FormError, AMOUNT_FIELD_CL
 import { MoonPayIcon } from '../../components/Icons';
 import { SimpleAlert } from '../../components/AlertCard';
 import { normalizeDecimalInput } from '../../utils/decimalInput';
-import { MOONPAY_QUICK_AMOUNTS_USD, moonpayAmountError, parseMoonpayAmount } from './moonpay';
+import { MOONPAY_QUICK_AMOUNTS_USD, parseMoonpayAmount } from './moonpay';
 import { useTranslation } from 'react-i18next';
 
 interface MoonpayAmountStepProps {
-  isStableBalanceActive: boolean;
-  onBuyMoonpay: (amount: bigint) => Promise<void>;
+  /** Why MoonPay would refuse the amount, or null when it takes it. */
+  amountError: (amount: bigint) => string | null;
+  /** Opens MoonPay for the amount, in USD at 6 decimals. */
+  onContinue: (amount: bigint) => Promise<void>;
+  note?: string;
   onBack?: () => void;
   onClose: () => void;
 }
 
-const moonpayHeaderIcon = (
+export const MoonpayHeaderIcon: React.FC = () => (
   <div className="w-5 h-5 rounded-sm bg-white flex items-center justify-center p-0.5">
     <MoonPayIcon className="w-full h-full text-[#7B36D9]" />
   </div>
 );
 
-const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceActive, onBuyMoonpay, onBack, onClose }) => {
+const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ amountError, onContinue, note, onBack, onClose }) => {
   const [usdInput, setUsdInput] = useState('');
   const { t } = useTranslation('common');
   const [isOpening, setIsOpening] = useState(false);
@@ -35,14 +38,14 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
 
   const handleContinue = async () => {
     if (amount === null) return;
-    const amountError = moonpayAmountError(amount);
-    if (amountError) {
-      setError(amountError);
+    const refusal = amountError(amount);
+    if (refusal) {
+      setError(refusal);
       return;
     }
     setIsOpening(true);
     try {
-      await onBuyMoonpay(amount);
+      await onContinue(amount);
       onClose();
     } catch {
       setError(t('buy.moonpayOpenFailed'));
@@ -53,7 +56,7 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
 
   return (
     <>
-      <DialogHeader title="MoonPay" onClose={onClose} onBack={onBack} icon={moonpayHeaderIcon} />
+      <DialogHeader title="MoonPay" onClose={onClose} onBack={onBack} icon={<MoonpayHeaderIcon />} />
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-spark-text-primary mb-2">{t('send.amount')}</label>
@@ -97,9 +100,11 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
           ))}
         </div>
 
-        <SimpleAlert variant="info" hideIcon>
-          {isStableBalanceActive ? t('buy.arrivesUsdNote') : t('buy.arrivesBtcNote')}
-        </SimpleAlert>
+        {note && (
+          <SimpleAlert variant="info" hideIcon>
+            {note}
+          </SimpleAlert>
+        )}
 
         <FormError error={error} />
 

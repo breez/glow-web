@@ -117,6 +117,7 @@
   "header": {
     "refund": "İade",
     "buy": "Al",
+    "sell": "Sat",
     "syncing": "Senkronize ediliyor",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Sorunu ayrıntılı anlat: hangi adımları izlediğini, ne olmasını beklediğini ve bunun yerine ne olduğunu yaz.",
     "version": "Uygulama sürümünü (menü > {{settings}}, en altta), cihazını ve işletim sistemi sürümünü ekle.",
     "logs": "Tanılama kayıtlarını ekle: menüyü aç, ardından {{settings}} bölümüne gir ve {{diagnostics}} altındaki <strong>{{downloadLogs}}</strong> seçeneğini kullan."
+  },
+  "sell": {
+    "amountAboveMaximum": "Tutar en fazla {{max}} olmalı",
+    "depositSentBody": "USDC MoonPay'e ulaşınca sana ödeme yapılır."
   }
 }

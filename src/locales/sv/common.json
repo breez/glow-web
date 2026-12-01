@@ -117,6 +117,7 @@
   "header": {
     "refund": "Återbetalning",
     "buy": "Köp",
+    "sell": "Sälj",
     "syncing": "Synkroniserar",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Beskriv problemet noggrant: vilka steg du tog, vad du förväntade dig skulle hända och vad som hände i stället.",
     "version": "Ange appversionen (menyn > {{settings}}, längst ned) samt din enhet och operativsystemets version.",
     "logs": "Bifoga diagnostikloggarna: öppna menyn, sedan {{settings}}, och använd <strong>{{downloadLogs}}</strong> under {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Beloppet får vara högst {{max}}",
+    "depositSentBody": "MoonPay betalar dig så snart USDC har kommit fram."
   }
 }

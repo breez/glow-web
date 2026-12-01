@@ -1,13 +1,15 @@
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { logger, LogCategory } from '@/services/logger';
+import { isSellRedirect } from '@/features/sell/moonpaySell';
 
 /**
  * Payment deep links on native builds.
  *
  * The shell registers `lightning`, `bitcoin`, `lnurlp`, `lnurlw`, `keyauth`
  * and `glow` (glow-app: `ios/App/App/Info.plist` +
- * `android/app/src/main/AndroidManifest.xml`).
+ * `android/app/src/main/AndroidManifest.xml`), and on Android the App Link
+ * for MoonPay's sell redirect (`SELL_REDIRECT_PATH` on glow-app.co).
  * Whatever the OS hands over lands here, gets normalised into something the
  * SDK parser accepts, and is delivered to whoever is listening (in practice
  * WalletPage, which opens the send sheet with it).
@@ -15,7 +17,7 @@ import { logger, LogCategory } from '@/services/logger';
  * An installed PWA gets a narrower version of the same thing through the
  * manifest's `protocol_handlers`, which is limited to `bitcoin:` by the
  * safelist. See `consumeProtocolHandlerLaunch` below. In a plain browser tab
- * nothing is wired at all.
+ * only the sell redirect is wired, since it launches the app at its own path.
  */
 
 type DeepLinkListener = (paymentInput: string) => void;
@@ -100,6 +102,11 @@ export function startDeepLinks(): void {
   started = true;
 
   consumeProtocolHandlerLaunch();
+
+  // MoonPay's sell redirect launches the web app at its own path. It stays in
+  // the address bar, so a reload offers the deposit again, which the deposit
+  // sheet will not send twice.
+  if (isSellRedirect(window.location.href)) deliver(window.location.href);
 
   if (!Capacitor.isNativePlatform()) return;
 

@@ -64,6 +64,10 @@ const ALLOWED = new Set([
   "SDK database 'X' does not exist",     // written into an exported log file
   'X failed with status X',              // block explorer failure, mapped by the exit flow
   'Failed to switch X. Please try again.', // passkey hub label and RP switches, developer-only
+  // MoonPay sell deposit: the sheet shows the translated quote failure instead.
+  'MoonPay deposit address is not a cross-chain address',
+  'No USDC route to Solana',
+  'Quote delivers less than MoonPay asked for',
   // Unilateral exit. The two retry sentinels are compared by identity and
   // ErrorCard translates by which one it is; the rest are caught by type or
   // are invariants, and none reaches a reader as written.

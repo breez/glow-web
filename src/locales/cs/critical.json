@@ -163,5 +163,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Nikdy nikomu neposílej svou obnovovací frázi.</strong> Breez o ni nikdy nepožádá a kdokoli ji má, může utratit tvé prostředky."
+  },
+  "sell": {
+    "depositAlreadySent": "USDC pro tento prodej už byly odeslány."
   }
 }

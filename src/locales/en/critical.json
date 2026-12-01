@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Never send anyone your recovery phrase.</strong> Breez will never ask for it, and anyone who has it can spend your funds."
+  },
+  "sell": {
+    "depositAlreadySent": "You already sent the USDC for this sale."
   }
 }

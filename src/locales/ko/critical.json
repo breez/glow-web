@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>복구 문구를 절대 다른 사람에게 보내지 마세요.</strong> Breez는 절대 복구 문구를 요청하지 않으며, 복구 문구를 가진 사람은 누구든 자금을 쓸 수 있습니다."
+  },
+  "sell": {
+    "depositAlreadySent": "이 판매의 USDC는 이미 보냈습니다."
   }
 }

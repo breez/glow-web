@@ -117,6 +117,7 @@
   "header": {
     "refund": "Hyvitys",
     "buy": "Osta",
+    "sell": "Myy",
     "syncing": "Synkronoidaan",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Kuvaile ongelma tarkasti: mitä teit, mitä odotit tapahtuvan ja mitä sen sijaan tapahtui.",
     "version": "Kerro sovelluksen versio (valikko > {{settings}}, alimpana) sekä laitteesi ja käyttöjärjestelmän versio.",
     "logs": "Liitä mukaan diagnostiikkalokit: avaa valikko, sitten {{settings}}, ja käytä kohdan {{diagnostics}} toimintoa <strong>{{downloadLogs}}</strong>."
+  },
+  "sell": {
+    "amountAboveMaximum": "Summan on oltava enintään {{max}}",
+    "depositSentBody": "MoonPay maksaa sinulle, kun se on vastaanottanut USDC:t."
   }
 }

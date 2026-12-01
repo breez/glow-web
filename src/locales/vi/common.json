@@ -117,6 +117,7 @@
   "header": {
     "refund": "Hoàn tiền",
     "buy": "Mua",
+    "sell": "Bán",
     "syncing": "Đang đồng bộ",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Mô tả chi tiết vấn đề: các bước bạn đã làm, điều bạn mong đợi sẽ xảy ra và điều đã thực sự xảy ra.",
     "version": "Ghi rõ phiên bản ứng dụng (menu > {{settings}}, ở dưới cùng) cùng thiết bị và phiên bản hệ điều hành của bạn.",
     "logs": "Đính kèm nhật ký chẩn đoán: mở menu, rồi {{settings}}, và dùng <strong>{{downloadLogs}}</strong> trong mục {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Số tiền không được vượt quá {{max}}",
+    "depositSentBody": "MoonPay sẽ thanh toán cho bạn ngay khi nhận được USDC."
   }
 }

@@ -117,6 +117,7 @@
   "header": {
     "refund": "환불",
     "buy": "구매",
+    "sell": "판매",
     "syncing": "동기화 중",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "문제를 자세히 설명하세요. 어떤 단계를 거쳤는지, 무엇을 기대했는지, 실제로 무슨 일이 일어났는지 적어 주세요.",
     "version": "앱 버전(메뉴 > {{settings}} 맨 아래)과 기기 및 OS 버전을 알려 주세요.",
     "logs": "진단 로그를 첨부하세요. 메뉴를 열고 {{settings}}에서 {{diagnostics}} 아래의 <strong>{{downloadLogs}}</strong>을(를) 사용하세요."
+  },
+  "sell": {
+    "amountAboveMaximum": "금액은 최대 {{max}} 이하여야 합니다",
+    "depositSentBody": "MoonPay는 USDC를 받는 즉시 대금을 지급합니다."
   }
 }

@@ -117,6 +117,7 @@
   "header": {
     "refund": "Rückerstattung",
     "buy": "Kaufen",
+    "sell": "Verkaufen",
     "syncing": "Synchronisieren",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Beschreibe das Problem genau: welche Schritte du gemacht hast, was du erwartet hast und was stattdessen passiert ist.",
     "version": "Gib deine App-Version an (Menü > {{settings}}, ganz unten) sowie dein Gerät und deine Betriebssystemversion.",
     "logs": "Häng die Diagnoseprotokolle an: Öffne das Menü, dann {{settings}}, und tippe unter {{diagnostics}} auf <strong>{{downloadLogs}}</strong>."
+  },
+  "sell": {
+    "amountAboveMaximum": "Der Betrag darf höchstens {{max}} sein",
+    "depositSentBody": "MoonPay zahlt dich aus, sobald die USDC ankommen."
   }
 }

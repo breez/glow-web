@@ -117,6 +117,7 @@
   "header": {
     "refund": "החזר",
     "buy": "קנייה",
+    "sell": "מכירה",
     "syncing": "מסתנכרן",
     "bitcoin": "Bitcoin"
   },
@@ -924,5 +925,9 @@
     "describe": "תאר את הבעיה בפירוט: הצעדים שביצעת, מה ציפית שיקרה ומה קרה בפועל.",
     "version": "ציין את גרסת האפליקציה (תפריט > {{settings}}, בתחתית) ואת המכשיר וגרסת מערכת ההפעלה שלך.",
     "logs": "צרף יומני אבחון: פתח את התפריט, אחר כך {{settings}}, והשתמש ב-<strong>{{downloadLogs}}</strong> תחת {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "הסכום חייב להיות {{max}} לכל היותר",
+    "depositSentBody": "MoonPay ישלם לך ברגע שיקבל את ה-USDC."
   }
 }

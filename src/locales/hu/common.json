@@ -117,6 +117,7 @@
   "header": {
     "refund": "Visszatérítés",
     "buy": "Vásárlás",
+    "sell": "Eladás",
     "syncing": "Szinkronizálás",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Írd le részletesen a problémát: milyen lépéseket tettél, mire számítottál, és mi történt helyette.",
     "version": "Add meg az alkalmazás verzióját (menü > {{settings}}, legalul), valamint az eszközöd és a rendszer verzióját.",
     "logs": "Csatold a diagnosztikai naplókat: nyisd meg a menüt, majd a(z) {{settings}} oldalt, és használd a(z) {{diagnostics}} alatti <strong>{{downloadLogs}}</strong> lehetőséget."
+  },
+  "sell": {
+    "amountAboveMaximum": "Az összeg legfeljebb {{max}} lehet",
+    "depositSentBody": "A MoonPay fizet neked, amint megkapja az USDC-t."
   }
 }

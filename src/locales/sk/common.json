@@ -117,6 +117,7 @@
   "header": {
     "refund": "Vrátenie",
     "buy": "Kúpiť",
+    "sell": "Predať",
     "syncing": "Synchronizuje sa",
     "bitcoin": "Bitcoin"
   },
@@ -926,5 +927,9 @@
     "describe": "Opíš problém podrobne: aký bol postup, čo sa malo stať a čo sa stalo namiesto toho.",
     "version": "Uveď verziu aplikácie (ponuka > {{settings}}, úplne dole) a svoje zariadenie a verziu systému.",
     "logs": "Prilož diagnostické záznamy: otvor ponuku, potom {{settings}}, a použi <strong>{{downloadLogs}}</strong> v časti {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Suma musí byť najviac {{max}}",
+    "depositSentBody": "MoonPay ti zaplatí, hneď ako dostane USDC."
   }
 }

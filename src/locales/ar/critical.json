@@ -169,5 +169,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>لا ترسل عبارة الاستعادة إلى أي أحد.</strong> لن تطلبها Breez منك أبدًا، ومن يملكها يستطيع إنفاق أموالك."
+  },
+  "sell": {
+    "depositAlreadySent": "لقد أرسلت بالفعل USDC الخاصة بعملية البيع هذه."
   }
 }

@@ -117,6 +117,7 @@
   "header": {
     "refund": "退款",
     "buy": "購買",
+    "sell": "出售",
     "syncing": "正在同步",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "詳細描述問題：您做了哪些操作、預期會發生什麼，以及實際發生了什麼。",
     "version": "註明應用程式版本（選單 > {{settings}}，在最底部），以及您的裝置和系統版本。",
     "logs": "附上診斷記錄：開啟選單，進入 {{settings}}，在 {{diagnostics}} 下使用 <strong>{{downloadLogs}}</strong>。"
+  },
+  "sell": {
+    "amountAboveMaximum": "金額最多為 {{max}}",
+    "depositSentBody": "MoonPay 收到 USDC 後就會向您付款。"
   }
 }

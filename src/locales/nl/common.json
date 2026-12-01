@@ -117,6 +117,7 @@
   "header": {
     "refund": "Terugbetaling",
     "buy": "Kopen",
+    "sell": "Verkopen",
     "syncing": "Synchroniseren",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Beschrijf het probleem precies: welke stappen je zette, wat je verwachtte en wat er in plaats daarvan gebeurde.",
     "version": "Vermeld je app-versie (menu > {{settings}}, helemaal onderaan) en je apparaat en besturingssysteemversie.",
     "logs": "Voeg de diagnostische logs toe: open het menu, dan {{settings}}, en gebruik <strong>{{downloadLogs}}</strong> onder {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Het bedrag mag maximaal {{max}} zijn",
+    "depositSentBody": "MoonPay betaalt je uit zodra het de USDC heeft ontvangen."
   }
 }

@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Huwag kailanman ipadala kahit kanino ang parirala sa pagbawi mo.</strong> Hindi ito kailanman hihingin ng Breez, at sinumang may hawak nito ay makakagastos ng pondo mo."
+  },
+  "sell": {
+    "depositAlreadySent": "Naipadala mo na ang USDC para sa bentang ito."
   }
 }

@@ -163,5 +163,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>לעולם אל תשלח לאף אחד את משפט השחזור שלך.</strong> Breez לעולם לא תבקש אותו, וכל מי שמחזיק בו יכול להוציא את הכספים שלך."
+  },
+  "sell": {
+    "depositAlreadySent": "ה-USDC של המכירה הזו כבר נשלח."
   }
 }

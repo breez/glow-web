@@ -33,6 +33,36 @@ export async function openExternalUrl(url: string): Promise<void> {
 }
 
 /**
+ * Open a URL that is still being fetched, from a tap. On web a blank tab
+ * opens during the gesture, so the popup blocker lets it through after the
+ * await. Native hands it to @capacitor/browser (Chrome Custom Tabs,
+ * SFSafariViewController): navigating the WebView to a provider page would
+ * strand the user there.
+ */
+export async function openPendingUrl(getUrl: () => Promise<string>): Promise<void> {
+  const isNative = Capacitor.isNativePlatform();
+  const newTab = isNative ? null : window.open('', '_blank');
+  try {
+    const url = await getUrl();
+    if (isNative) {
+      await Browser.open({ url });
+    } else if (newTab) {
+      newTab.location.href = url;
+    } else if (isStandalonePwa()) {
+      // window.open returns null in an installed PWA, so this is the normal
+      // path there, not a blocked-popup edge: navigating the standalone
+      // window itself would leave no way back.
+      await openExternalUrl(url);
+    } else {
+      window.location.href = url;
+    }
+  } catch (e) {
+    newTab?.close();
+    throw e;
+  }
+}
+
+/**
  * Installed-PWA display mode. A standalone window has no address bar and no
  * back affordance, so navigating it away from the app strands the user until
  * they relaunch.

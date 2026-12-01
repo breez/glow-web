@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Jangan pernah mengirim frasa pemulihan Anda kepada siapa pun.</strong> Breez tidak akan pernah memintanya, dan siapa pun yang memilikinya dapat membelanjakan dana Anda."
+  },
+  "sell": {
+    "depositAlreadySent": "Anda sudah mengirim USDC untuk penjualan ini."
   }
 }

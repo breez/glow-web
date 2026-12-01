@@ -117,6 +117,7 @@
   "header": {
     "refund": "Pengembalian",
     "buy": "Beli",
+    "sell": "Jual",
     "syncing": "Menyinkronkan",
     "bitcoin": "Bitcoin"
   },
@@ -912,5 +913,9 @@
     "describe": "Jelaskan masalahnya secara rinci: langkah yang Anda lakukan, apa yang Anda harapkan terjadi, dan apa yang sebenarnya terjadi.",
     "version": "Sertakan versi aplikasi Anda (menu > {{settings}}, di bagian bawah) serta perangkat dan versi OS Anda.",
     "logs": "Lampirkan log diagnostik: buka menu, lalu {{settings}}, dan gunakan <strong>{{downloadLogs}}</strong> di bagian {{diagnostics}}."
+  },
+  "sell": {
+    "amountAboveMaximum": "Jumlah maksimal harus {{max}}",
+    "depositSentBody": "MoonPay membayar Anda setelah menerima USDC."
   }
 }

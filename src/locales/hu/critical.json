@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>Soha senkinek ne küldd el a helyreállítási kifejezésedet.</strong> A Breez soha nem kéri el, és bárki, akinél megvan, elköltheti a pénzedet."
+  },
+  "sell": {
+    "depositAlreadySent": "Ennek az eladásnak az USDC-jét már elküldted."
   }
 }

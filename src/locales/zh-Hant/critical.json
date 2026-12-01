@@ -160,5 +160,8 @@
   },
   "supportPage": {
     "recoveryWarning": "<strong>切勿把復原片語傳給任何人。</strong> Breez 絕不會向您索取，任何取得它的人都能花掉您的資金。"
+  },
+  "sell": {
+    "depositAlreadySent": "這筆出售的 USDC 您已經送出了。"
   }
 }
