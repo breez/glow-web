@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, type ReactNode } from 'react';
 import type { BreezSdk, PrepareSendPaymentResponse } from '@breeztech/breez-sdk-spark';
 import { useTranslation } from 'react-i18next';
 import { BottomSheetCard, BottomSheetContainer, DialogHeader, PrimaryButton } from '../../components/ui';
+import { useSheetFullSnap, useSheetOwnsScroll } from '../../components/ui/sheets/BottomSheetCardContext';
 import { AlertCard, SimpleAlert } from '../../components/AlertCard';
 import { FeeBreakdownCard } from '../../components/FeeBreakdownCard';
 import { SatAmount } from '../../components/SatAmount';
@@ -34,6 +35,21 @@ async function btcUsdRate(sdk: BreezSdk): Promise<number> {
   if (!rate) throw new Error('No BTC/USD rate');
   return rate;
 }
+
+/**
+ * A step's body over its footer, capped in dvh like `UnclaimedDepositDetailsPage`:
+ * a body taller than the cap scrolls, so the call to action never leaves the sheet.
+ */
+const SheetWithFooter: React.FC<{ footer: ReactNode; children: ReactNode }> = ({ footer, children }) => {
+  const isSheetFull = useSheetFullSnap();
+  useSheetOwnsScroll();
+  return (
+    <div className="flex flex-col" style={{ maxHeight: isSheetFull ? '85dvh' : '74dvh' }}>
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-none touch-pan-y">{children}</div>
+      <div className="shrink-0 pt-4">{footer}</div>
+    </div>
+  );
+};
 
 interface SellDepositSheetProps {
   deposit: SellDeposit;
@@ -117,18 +133,27 @@ const SellDepositSheet: React.FC<SellDepositSheetProps> = ({ deposit, onClose })
         )}
 
         {step === 'failed' && (
-          <div className="space-y-4">
+          <SheetWithFooter
+            footer={
+              <PrimaryButton onClick={() => setStep('preparing')} className="w-full">
+                {t('common:actions.tryAgain')}
+              </PrimaryButton>
+            }
+          >
             <AlertCard variant="warning" title={t('common:send.crossChain.quoteFailed')}>
               {error}
             </AlertCard>
-            <PrimaryButton onClick={() => setStep('preparing')} className="w-full">
-              {t('common:actions.tryAgain')}
-            </PrimaryButton>
-          </div>
+          </SheetWithFooter>
         )}
 
         {step === 'confirm' && prepared && quote && (
-          <>
+          <SheetWithFooter
+            footer={
+              <PrimaryButton onClick={send} className="w-full" data-testid="sell-deposit-send">
+                {t('common:send.crossChain.send')}
+              </PrimaryButton>
+            }
+          >
             <div className="text-center py-4">
               <p className="text-spark-text-muted text-sm mb-2">{t('send.youAreSending')}</p>
               <span className="text-4xl font-mono font-bold text-spark-text-primary">
@@ -160,13 +185,8 @@ const SellDepositSheet: React.FC<SellDepositSheetProps> = ({ deposit, onClose })
                   value: `${formatCrossChainAmount(quote.feeAmount, quote.route.decimals)} ${quote.route.asset}`,
                 },
               ]}
-              className="mb-6"
             />
-
-            <PrimaryButton onClick={send} className="w-full" data-testid="sell-deposit-send">
-              {t('common:send.crossChain.send')}
-            </PrimaryButton>
-          </>
+          </SheetWithFooter>
         )}
 
         {step === 'sending' && <ProcessingStep />}
@@ -181,14 +201,17 @@ const SellDepositSheet: React.FC<SellDepositSheetProps> = ({ deposit, onClose })
         )}
 
         {step === 'alreadySent' && (
-          <div className="space-y-4">
+          <SheetWithFooter
+            footer={
+              <PrimaryButton onClick={onClose} className="w-full">
+                {t('common:actions.done')}
+              </PrimaryButton>
+            }
+          >
             <SimpleAlert variant="info" hideIcon>
               {t('sell.depositAlreadySent')}
             </SimpleAlert>
-            <PrimaryButton onClick={onClose} className="w-full">
-              {t('common:actions.done')}
-            </PrimaryButton>
-          </div>
+          </SheetWithFooter>
         )}
       </BottomSheetCard>
     </BottomSheetContainer>
