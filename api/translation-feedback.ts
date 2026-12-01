@@ -1,7 +1,8 @@
 // Forwards a translation feedback to Slack so the webhook URL stays out of the app bundle.
-import enCommon from '../src/locales/en/common.json';
-import enCritical from '../src/locales/en/critical.json';
-import shipping from '../src/locales/shipping.json';
+// Node's ESM loader refuses a JSON import without the attribute, and the function then fails on every request.
+import enCommon from '../src/locales/en/common.json' with { type: 'json' };
+import enCritical from '../src/locales/en/critical.json' with { type: 'json' };
+import shipping from '../src/locales/shipping.json' with { type: 'json' };
 
 // Anyone can POST here, so only a shipping language and keys that exist in the English bundles get through.
 const LANGUAGES = new Set((shipping as string[]).filter((l) => l !== 'en'));

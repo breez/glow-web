@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { POST, OPTIONS } from '../../api/translation-feedback';
 
 // A browser Request drops `origin` (a forbidden header), so the handler gets a stand-in.
@@ -33,6 +35,14 @@ describe('translation feedback endpoint', () => {
   it('refuses unknown origins and incomplete feedback', async () => {
     expect((await POST(req(good, 'https://evil.example'))).status).toBe(403);
     expect((await POST(req({ ...good, suggestion: '' }))).status).toBe(400);
+  });
+
+  // Vitest bundles the JSON itself; production loads the file with Node's ESM loader, which needs the attribute.
+  it('imports JSON in a form Node can load', () => {
+    const source = readFileSync(join(__dirname, '../../api/translation-feedback.ts'), 'utf-8');
+    const imports = source.match(/^import .+\.json'.*$/gm) ?? [];
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter((line) => !line.includes("with { type: 'json' }"))).toEqual([]);
   });
 
   it('refuses made-up keys and languages', async () => {
