@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Maoni kuhusu Tafsiri",
-    "suggestion": "Maneno yanayopendekezwa",
-    "context": "Muktadha wa ziada (si lazima)",
+    "current": "Tafsiri ya sasa",
+    "suggested": "Tafsiri inayopendekezwa",
+    "explanation": "Maelezo",
+    "explanationPlaceholder": "Kwa nini ibadilishwe?",
     "send": "Tuma Maoni",
     "sent": "Maoni yametumwa. Asante.",
     "failed": "Imeshindikana kutuma maoni. Tafadhali jaribu tena."

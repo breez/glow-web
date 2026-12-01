@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Feedback på översättningen",
-    "suggestion": "Föreslagen formulering",
-    "context": "Ytterligare sammanhang (valfritt)",
+    "current": "Nuvarande översättning",
+    "suggested": "Föreslagen översättning",
+    "explanation": "Förklaring",
+    "explanationPlaceholder": "Varför bör den ändras?",
     "send": "Skicka feedback",
     "sent": "Feedback skickad. Tack.",
     "failed": "Det gick inte att skicka feedbacken. Försök igen."

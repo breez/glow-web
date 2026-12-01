@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Masukan Terjemahan",
-    "suggestion": "Usulan kata-kata",
-    "context": "Konteks tambahan (opsional)",
+    "current": "Terjemahan saat ini",
+    "suggested": "Usulan terjemahan",
+    "explanation": "Penjelasan",
+    "explanationPlaceholder": "Mengapa perlu diubah?",
     "send": "Kirim Masukan",
     "sent": "Masukan terkirim. Terima kasih.",
     "failed": "Masukan tidak dapat dikirim. Silakan coba lagi."

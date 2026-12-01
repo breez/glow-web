@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Visszajelzés a fordításról",
-    "suggestion": "Javasolt megfogalmazás",
-    "context": "További háttér (nem kötelező)",
+    "current": "Jelenlegi fordítás",
+    "suggested": "Javasolt fordítás",
+    "explanation": "Magyarázat",
+    "explanationPlaceholder": "Miért kellene megváltoztatni?",
     "send": "Visszajelzés küldése",
     "sent": "A visszajelzés elküldve. Köszönjük.",
     "failed": "A visszajelzést nem sikerült elküldeni. Kérjük, próbálja újra."

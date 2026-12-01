@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Feedback sa Pagsasalin",
-    "suggestion": "Iminumungkahing pananalita",
-    "context": "Karagdagang konteksto (opsyonal)",
+    "current": "Kasalukuyang salin",
+    "suggested": "Iminumungkahing salin",
+    "explanation": "Paliwanag",
+    "explanationPlaceholder": "Bakit ito dapat baguhin?",
     "send": "Ipadala ang Feedback",
     "sent": "Naipadala ang feedback. Salamat.",
     "failed": "Hindi naipadala ang feedback. Pakisubukan muli."

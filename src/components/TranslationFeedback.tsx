@@ -10,11 +10,18 @@ import {
   FormTextarea,
   PrimaryButton,
 } from './ui';
+import { useSheetOwnsScroll } from './ui/sheets/BottomSheetCardContext';
 import { FlagIcon } from './Icons';
 import { findTranslatedText, sendFeedback } from '@/services/translationFeedback';
 
 const HOLD_MS = 2000;
 const MOVE_TOLERANCE = 8;
+
+// Rendered inside the sheet, where the hook can reach it: the text fields scroll, so the content must not drag.
+const OwnsScroll: React.FC = () => {
+  useSheetOwnsScroll();
+  return null;
+};
 
 interface Target {
   text: string;
@@ -89,8 +96,8 @@ const TranslationFeedback: React.FC = () => {
     return () => window.clearTimeout(id);
   }, [chip]);
 
-  // An unchanged text with an explanation is still feedback: the wording may be fine and the context wrong.
-  const hasChange = suggestion.trim() !== (target?.text.trim() ?? '') ? suggestion.trim() !== '' : context.trim() !== '';
+  // Either field is enough: a new wording, or why the current one is wrong.
+  const hasChange = (suggestion.trim() !== '' && suggestion.trim() !== target?.text) || context.trim() !== '';
   const close = () => setTarget(null);
   const openSheet = () => {
     if (!chip) return;
@@ -136,11 +143,19 @@ const TranslationFeedback: React.FC = () => {
       )}
       <BottomSheetContainer isOpen={target !== null} onClose={close} showBackdrop zIndex={210}>
         <BottomSheetCard>
+          <OwnsScroll />
           <div data-translation-feedback>
             <DialogHeader title={t('translationFeedback.title')} onClose={close} />
             <div className="space-y-4">
               <div>
-                <FormLabel htmlFor="translation-suggestion">{t('translationFeedback.suggestion')}</FormLabel>
+                <FormLabel htmlFor="translation-current">{t('translationFeedback.current')}</FormLabel>
+                {/* Three lines, the suggestion field's height: a longer text scrolls. */}
+                <div id="translation-current" className="selectable max-h-[calc(4.5rem+1.5rem+2px)] overflow-y-auto overscroll-y-none touch-pan-y px-4 py-3 rounded-xl border border-spark-border text-spark-text-secondary">
+                  {target?.text}
+                </div>
+              </div>
+              <div>
+                <FormLabel htmlFor="translation-suggestion">{t('translationFeedback.suggested')}</FormLabel>
                 <FormTextarea
                   id="translation-suggestion"
                   value={suggestion}
@@ -148,8 +163,13 @@ const TranslationFeedback: React.FC = () => {
                 />
               </div>
               <div>
-                <FormLabel htmlFor="translation-context">{t('translationFeedback.context')}</FormLabel>
-                <FormTextarea id="translation-context" value={context} onChange={(e) => setContext(e.target.value)} />
+                <FormLabel htmlFor="translation-explanation">{t('translationFeedback.explanation')}</FormLabel>
+                <FormTextarea
+                  id="translation-explanation"
+                  value={context}
+                  onChange={(e) => setContext(e.target.value)}
+                  placeholder={t('translationFeedback.explanationPlaceholder')}
+                />
               </div>
               <PrimaryButton onClick={send} disabled={!hasChange || sending} className="w-full">
                 {t('translationFeedback.send')}

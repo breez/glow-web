@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "번역 피드백",
-    "suggestion": "제안하는 표현",
-    "context": "추가 설명(선택)",
+    "current": "현재 번역",
+    "suggested": "제안하는 번역",
+    "explanation": "설명",
+    "explanationPlaceholder": "왜 바꿔야 하나요?",
     "send": "피드백 보내기",
     "sent": "피드백을 보냈습니다. 감사합니다.",
     "failed": "피드백을 보내지 못했습니다. 다시 시도해 주세요."

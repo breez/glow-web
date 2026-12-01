@@ -888,8 +888,10 @@
   },
   "translationFeedback": {
     "title": "Translation Feedback",
-    "suggestion": "Suggested wording",
-    "context": "Additional context (optional)",
+    "current": "Current translation",
+    "suggested": "Suggested translation",
+    "explanation": "Explanation",
+    "explanationPlaceholder": "Why should it change?",
     "send": "Send Feedback",
     "sent": "Feedback sent. Thank you.",
     "failed": "Could not send the feedback. Please try again."

@@ -902,8 +902,10 @@
   },
   "translationFeedback": {
     "title": "Zpětná vazba k překladu",
-    "suggestion": "Navrhované znění",
-    "context": "Další souvislosti (volitelné)",
+    "current": "Aktuální překlad",
+    "suggested": "Navrhovaný překlad",
+    "explanation": "Vysvětlení",
+    "explanationPlaceholder": "Proč by se měl změnit?",
     "send": "Odeslat zpětnou vazbu",
     "sent": "Zpětná vazba odeslána. Děkujeme.",
     "failed": "Zpětnou vazbu se nepodařilo odeslat. Zkuste to prosím znovu."
