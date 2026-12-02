@@ -718,7 +718,7 @@
     "unilateralExit": "Egyoldalú kilépés",
     "startUnilateralExit": "Egyoldalú kilépés indítása",
     "summary": "Vidd az egyenlegedet on-chain a Spark üzemeltetői nélkül.",
-    "lastResort": "Csak akkor használd, ha a Spark leáll. Ez egy végső megoldás.",
+    "lastResort": "Csak akkor használd, ha a Spark végleg megszűnik. Ez egy végső megoldás.",
     "whatYouNeed": "Mire van szükséged",
     "requirementFee": "A kilépési díjak kifizetése egy másik on-chain alkalmazásból",
     "requirementAddress": "Egy Bitcoin-cím, ahová a pénz megérkezik",

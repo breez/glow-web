@@ -718,7 +718,7 @@
     "unilateralExit": "एकपक्षीय निकासी",
     "startUnilateralExit": "एकपक्षीय निकासी शुरू करें",
     "summary": "Spark संचालकों के बिना अपना बैलेंस on-chain ले जाएँ।",
-    "lastResort": "इसका इस्तेमाल सिर्फ़ तब करें जब Spark काम करना बंद कर दे। यह आखिरी उपाय है।",
+    "lastResort": "इसका इस्तेमाल सिर्फ़ तब करें जब Spark हमेशा के लिए बंद हो जाए। यह आखिरी उपाय है।",
     "whatYouNeed": "आपको क्या चाहिए",
     "requirementFee": "किसी दूसरे on-chain ऐप से निकासी शुल्क चुकाना",
     "requirementAddress": "मिलने वाली धनराशि के लिए एक Bitcoin गंतव्य पता",

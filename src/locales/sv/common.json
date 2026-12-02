@@ -718,7 +718,7 @@
     "unilateralExit": "Ensidig exit",
     "startUnilateralExit": "Starta ensidig exit",
     "summary": "Flytta ditt saldo on-chain utan Spark-operatörerna.",
-    "lastResort": "Använd det här bara om Spark slutar fungera. Det är en sista utväg.",
+    "lastResort": "Använd det här bara om Spark lägger ner verksamheten. Det är en sista utväg.",
     "whatYouNeed": "Det här behöver du",
     "requirementFee": "Betala exitavgifter från en annan on-chain-app",
     "requirementAddress": "En Bitcoin-måladress för pengarna du får",

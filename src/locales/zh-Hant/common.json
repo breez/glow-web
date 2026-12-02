@@ -718,7 +718,7 @@
     "unilateralExit": "單方退出",
     "startUnilateralExit": "開始單方退出",
     "summary": "不經由 Spark 營運方，把您的餘額轉到 on-chain。",
-    "lastResort": "只有在 Spark 停止運作時才使用。這是最後的辦法。",
+    "lastResort": "只有在 Spark 永久停止營運時才使用。這是最後的辦法。",
     "whatYouNeed": "您需要準備",
     "requirementFee": "用另一個 on-chain 應用程式支付退出手續費",
     "requirementAddress": "一個用來接收資金的 Bitcoin 目標位址",

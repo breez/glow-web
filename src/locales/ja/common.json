@@ -718,7 +718,7 @@
     "unilateralExit": "一方的な退出",
     "startUnilateralExit": "一方的な退出を開始",
     "summary": "Spark の運営者を介さずに残高を on-chain へ移します。",
-    "lastResort": "Spark が停止した場合にのみ使ってください。これは最後の手段です。",
+    "lastResort": "Spark がサービスを終了した場合にのみ使ってください。これは最後の手段です。",
     "whatYouNeed": "必要なもの",
     "requirementFee": "別の on-chain アプリから退出手数料を支払うこと",
     "requirementAddress": "受け取る資金の送信先となる Bitcoin アドレス",

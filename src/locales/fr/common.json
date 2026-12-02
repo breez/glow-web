@@ -718,7 +718,7 @@
     "unilateralExit": "Sortie unilatérale",
     "startUnilateralExit": "Démarrer la sortie unilatérale",
     "summary": "Déplacez votre solde on-chain sans les opérateurs Spark.",
-    "lastResort": "À n’utiliser que si Spark cesse de fonctionner. C’est un dernier recours.",
+    "lastResort": "À n’utiliser que si Spark cesse définitivement ses activités. C’est un dernier recours.",
     "whatYouNeed": "Ce qu’il vous faut",
     "requirementFee": "Payer les frais de sortie depuis une autre application on-chain",
     "requirementAddress": "Une adresse Bitcoin de destination pour les fonds reçus",

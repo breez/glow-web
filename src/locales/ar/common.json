@@ -742,7 +742,7 @@
     "unilateralExit": "الخروج الأحادي",
     "startUnilateralExit": "بدء الخروج الأحادي",
     "summary": "انقل رصيدك إلى on-chain دون مشغّلي Spark.",
-    "lastResort": "لا تستخدم هذا إلا إذا توقّف Spark عن العمل. هذا هو الملاذ الأخير.",
+    "lastResort": "لا تستخدم هذا إلا إذا توقّف Spark عن العمل نهائيًا. هذا هو الملاذ الأخير.",
     "whatYouNeed": "ما تحتاجه",
     "requirementFee": "دفع رسوم الخروج من تطبيق on-chain آخر",
     "requirementAddress": "عنوان Bitcoin للجهة التي ستستلم الأموال",

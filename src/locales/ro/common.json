@@ -726,7 +726,7 @@
     "unilateralExit": "Ieșire unilaterală",
     "startUnilateralExit": "Începe ieșirea unilaterală",
     "summary": "Mută soldul tău on-chain fără operatorii Spark.",
-    "lastResort": "Folosește asta doar dacă Spark încetează să funcționeze. Este o măsură de ultimă instanță.",
+    "lastResort": "Folosește asta doar dacă Spark își încetează definitiv activitatea. Este o măsură de ultimă instanță.",
     "whatYouNeed": "De ce ai nevoie",
     "requirementFee": "Să plătești comisioanele de ieșire din altă aplicație on-chain",
     "requirementAddress": "O adresă Bitcoin de destinație pentru fondurile primite",

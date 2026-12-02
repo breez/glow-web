@@ -718,7 +718,7 @@
     "unilateralExit": "Eenzijdige exit",
     "startUnilateralExit": "Eenzijdige exit starten",
     "summary": "Verplaats je saldo on-chain zonder de Spark-operators.",
-    "lastResort": "Gebruik dit alleen als Spark stopt. Dit is een laatste redmiddel.",
+    "lastResort": "Gebruik dit alleen als Spark er definitief mee stopt. Dit is een laatste redmiddel.",
     "whatYouNeed": "Wat je nodig hebt",
     "requirementFee": "Exitkosten betalen vanuit een andere on-chain app",
     "requirementAddress": "Een Bitcoin-bestemmingsadres voor het geld dat je ontvangt",
