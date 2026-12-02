@@ -55,6 +55,8 @@ export default defineConfig(({ mode }) => {
       target: 'esnext',
       outDir: 'dist',
       assetsDir: 'assets',
+      // An inlined font becomes a data: URL, which the CSP's font-src 'self' refuses.
+      assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
       // Dev only. A production map ships the full unminified source of the
       // seed, app-lock and passkey services inside the IPA / AAB, readable
       // by unzipping the store binary.
