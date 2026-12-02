@@ -7,3 +7,10 @@
 - pending approval: "Onay bekliyor".
 - conversion to an asset: "{{asset}} cinsine dönüşüm", because Turkish suffixes depend on the name.
 - A label names the setting briefly. The explanation carries the detail.
+- funds: "varlıklar"; your funds: "varlıklarınız" (varlıklarınızı, varlıklarınıza). Never "para", which means cash. "Para birimi" and "bozuk para" stay.
+- regain access to funds: "yeniden erişmek".
+- on-chain as a destination takes the dative: "on-chain'e taşı", never "on-chain taşı".
+- funds held on Spark take the locative: "Spark ağında". Never a compound such as "Spark varlığı", which reads as a kind of asset.
+- Spark stops operating: "faaliyetini durdurur". Not "çalışmayı bırakır", which reads as an outage.
+- restore from backup: "Yedekten geri yükle", as iOS and Android write it.
+- Verbs stay informal ("Başla", "kullan"), while "varlıklarınız" keeps its plural possessive.

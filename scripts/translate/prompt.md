@@ -57,6 +57,8 @@ language would meet in Apple's or Google's own interface.
 - erase, delete: a button that destroys data names the object ("Erase data"),
   never a bare verb that sits beside Cancel and can be misread for it.
 - recoverable funds: money retrievable without the Spark operators
+- Spark stops operating: Spark shuts down for good. Do not phrase it as an
+  outage or a temporary fault.
 
 {{LANGUAGE_GLOSSARY}}
 ## Rules
