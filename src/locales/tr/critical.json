@@ -16,8 +16,8 @@
     "phraseLabel": "Anımsatıcı ifade"
   },
   "logout": {
-    "confirmPasskey": "Çıkış yapmak bu cihazdaki tüm Glow verilerini siler. Paranıza yeniden erişmek için geçiş anahtarına ihtiyacın olacak.",
-    "confirmMnemonic": "Çıkış yapmak bu cihazdaki tüm Glow verilerini siler. Anımsatıcı ifadeni kaydettiğinden emin ol: paranıza yeniden erişmek için gerekecek."
+    "confirmPasskey": "Çıkış yapmak bu cihazdaki tüm Glow verilerini siler. Varlıklarınıza yeniden erişmek için geçiş anahtarına ihtiyacın olacak.",
+    "confirmMnemonic": "Çıkış yapmak bu cihazdaki tüm Glow verilerini siler. Anımsatıcı ifadeni kaydettiğinden emin ol: varlıklarınıza yeniden erişmek için gerekecek."
   },
   "pinReset": {
     "bodyPasskey": "PIN kurtarılamaz. Geri dönmenin tek yolu bu cihazdaki tüm Glow verilerini silmek ve geçiş anahtarınla yeniden oturum açmak.",
@@ -37,7 +37,7 @@
     "switchToUsdFailed": "USD moduna geçilemedi. Tekrar dene.",
     "switchToBtcFailed": "BTC moduna geçilemedi. Tekrar dene.",
     "restoreTitle": "USD bakiyesi algılandı",
-    "restoreBody": "USD cinsinden para tespit ettik. USD moduna geçmek ister misin?\n\nBakiyen USD olarak tutulacak. Gelen BTC otomatik olarak USD’ye, giden ödemeler ise tekrar BTC’ye çevrilir.",
+    "restoreBody": "USD cinsinden varlıklar tespit ettik. USD moduna geçmek ister misin?\n\nBakiyen USD olarak tutulacak. Gelen BTC otomatik olarak USD'ye, giden ödemeler ise tekrar BTC'ye çevrilir.",
     "switchedNotConverted": "{{currency}} para birimine geçtin ama bakiyen henüz dönüştürülmedi. Glow otomatik olarak tekrar deneyecek."
   },
   "send": {
@@ -77,7 +77,7 @@
     "enterAmountIn": "Tutarı {{currency}} olarak gir",
     "amountRange": "{{min}} ile {{max}} sats arasında",
     "result": {
-      "notSentBody": "Ödeme gerçekleşmedi. Paran gönderilmedi."
+      "notSentBody": "Ödeme gerçekleşmedi. Varlıklarınız gönderilmedi."
     },
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",
@@ -85,8 +85,8 @@
   },
   "generate": {
     "title": "Gizli tut",
-    "body": "Bu kelimeleri sırayla yaz. Paranı geri almak için tek yedeğin bu.",
-    "warning": "Anımsatıcı ifadeni asla paylaşma. Bu kelimelere sahip olan herkes paranıza erişebilir.",
+    "body": "Bu kelimeleri sırayla yaz. Varlıklarınıza yeniden erişmenin tek yolu bu.",
+    "warning": "Anımsatıcı ifadeni asla paylaşma. Bu kelimelere sahip olan herkes varlıklarınıza erişebilir.",
     "copyToClipboard": "Panoya kopyala",
     "saved": "İfademi kaydettim"
   },
@@ -101,8 +101,8 @@
     "eraseAction": "Sil ve baştan başla",
     "erase": "Sil",
     "eraseReason": "Tüm Glow verilerini sil",
-    "eraseBodyPasskey": "Bu işlem bu cihazdaki tüm Glow verilerini siler. Paranıza yeniden erişmek için geçiş anahtarına ihtiyacın olacak.",
-    "eraseBodyMnemonic": "Bu işlem bu cihazdaki tüm Glow verilerini siler. Anımsatıcı ifadeni kaydettiğinden emin ol: paranıza yeniden erişmek için gerekecek."
+    "eraseBodyPasskey": "Bu işlem bu cihazdaki tüm Glow verilerini siler. Varlıklarınıza yeniden erişmek için geçiş anahtarına ihtiyacın olacak.",
+    "eraseBodyMnemonic": "Bu işlem bu cihazdaki tüm Glow verilerini siler. Anımsatıcı ifadeni kaydettiğinden emin ol: varlıklarınıza yeniden erişmek için gerekecek."
   },
   "refund": {
     "amount": "Tutar",
@@ -126,28 +126,28 @@
   "passkey": {
     "confirmDeleted": "Bu geçiş anahtarının silindiğini onaylıyorum.",
     "confirmDeletedHint": "İsteğe bağlı. Emin değilsen işaretlemeden devam et.",
-    "isHowYouAccess": "Geçiş anahtarın, paranıza erişme yolunuzdur",
-    "deletionWarning": "Geçiş anahtarını cihazından, tarayıcından ya da parola yöneticinden silmek paranı kalıcı olarak erişilemez hale getirebilir."
+    "isHowYouAccess": "Geçiş anahtarın, varlıklarınıza erişme yolunuzdur",
+    "deletionWarning": "Geçiş anahtarını cihazından, tarayıcından ya da parola yöneticinden silmek varlıklarınızı kalıcı olarak erişilemez hale getirebilir."
   },
   "migration": {
-    "switchFailed": "Yeni geçiş anahtarına geçişi tamamlayamadık. Paran güvende. Lütfen tekrar dene.",
+    "switchFailed": "Yeni geçiş anahtarına geçişi tamamlayamadık. Varlıklarınız güvende. Lütfen tekrar dene.",
     "keepWindowOpen": "Bu pencereyi açık tut",
     "verifyMultipleTimes": "Taşıma sırasında kimliğini birkaç kez doğrulaman istenecek: taşınan her etiket için bir kez, ardından yeni geçiş anahtarını oluşturmak için birkaç kez daha. Taşıma bitene kadar bu pencereyi açık tut.",
-    "explainBody": "Yeni bir geçiş anahtarı oluşturup paranı otomatik olarak aktaracağız. İşlem sırasında kimliğini birkaç kez doğrulaman istenecek.",
-    "singleTransaction": "Paran tek bir işlemde aktarılacak. Ödeme geçmişin taşınmayacak.",
-    "doneBody": "Paran yeni geçiş anahtarına taşındı.",
+    "explainBody": "Yeni bir geçiş anahtarı oluşturup varlıklarınızı otomatik olarak aktaracağız. İşlem sırasında kimliğini birkaç kez doğrulaman istenecek.",
+    "singleTransaction": "Varlıklarınız tek bir işlemde aktarılacak. Ödeme geçmişin taşınmayacak.",
+    "doneBody": "Varlıklarınız yeni geçiş anahtarına taşındı.",
     "addressPending_one": "Bu Lightning adresi aktarılamadı:",
     "addressPending_other": "Bu Lightning adresleri aktarılamadı:",
     "addressPendingBody_one": "Bu adrese gönderilen ödemeler, aktarım tamamlanana kadar eski geçiş anahtarına ulaşmaya devam edecek.",
     "addressPendingBody_other": "Bu adreslere gönderilen ödemeler, aktarımlar tamamlanana kadar eski geçiş anahtarına ulaşmaya devam edecek.",
-    "explainFirstTime": "Geçiş anahtarını Glow'un daha eski bir sürümüyle oluşturduysan, yenisini oluşturup paranı otomatik olarak aktaracağız. Glow'u ilk kez kullanıyorsan devam etmek için <skip/> seçeneğini seç.",
+    "explainFirstTime": "Geçiş anahtarını Glow'un daha eski bir sürümüyle oluşturduysan, yenisini oluşturup varlıklarınızı otomatik olarak aktaracağız. Glow'u ilk kez kullanıyorsan devam etmek için <skip/> seçeneğini seç.",
     "migrateLabels_one": "Etiketini yeni geçiş anahtarına taşıyacağız.",
     "migrateLabels_other": "{{count}} etiketin tümünü yeni geçiş anahtarına taşıyacağız."
   },
   "webNotice": {
     "preferPasskey": "Güvenliğin için bunun yerine geçiş anahtarı kullanmanı öneririz.",
     "preferApp": "Güvenliğin için Glow uygulamasını öneririz.",
-    "risk": "Web üzerindeki anımsatıcı ifade daha az güvenlidir ve paranın kaybolma ihtimali vardır. Web’de anımsatıcı ifadeyi yalnızca bu riski göze alıyorsan kullan."
+    "risk": "Web üzerindeki anımsatıcı ifade daha az güvenlidir ve varlıklarınızın kaybolma ihtimali vardır. Web'de anımsatıcı ifadeyi yalnızca bu riski göze alıyorsan kullan."
   },
   "conversion": {
     "nextAttempt": "Sıradaki deneme",
