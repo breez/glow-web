@@ -3,6 +3,9 @@
 import enCommon from '../src/locales/en/common.json' with { type: 'json' };
 import enCritical from '../src/locales/en/critical.json' with { type: 'json' };
 import shipping from '../src/locales/shipping.json' with { type: 'json' };
+import team from '../src/services/translationFeedbackTeam.json' with { type: 'json' };
+import { secp256k1 } from '@noble/curves/secp256k1.js';
+import { createHmac } from 'node:crypto';
 
 // Anyone can POST here, so only a shipping language and keys that exist in the English bundles get through.
 const LANGUAGES = new Set((shipping as string[]).filter((l) => l !== 'en'));
@@ -26,6 +29,33 @@ const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 10;
 let windowStart = 0;
 let count = 0;
+
+/** Sender tag to team member's name. */
+const TEAM = team as Record<string, string>;
+const SIGNATURE_MAX_AGE_MS = 10 * 60_000;
+const bytes = (hex: string) => Uint8Array.from(Buffer.from(hex, 'hex'));
+
+// Mirrors feedbackMessage in src/services/translationFeedback.ts. The round-trip test fails if they drift.
+const feedbackMessage = (b: Record<string, unknown>, at: number) =>
+  `glow-translation-feedback:v1\n${JSON.stringify([at, b.language, b.keys, b.text, b.suggestion, b.context])}`;
+
+/**
+ * A stable tag for the wallet that signed this feedback, checked against the raw fields as sent.
+ * Keyed with a server secret, so the tag in Slack cannot be traced back to the Spark identity.
+ */
+function senderTag(b: Record<string, unknown>): string | null {
+  const secret = process.env.TRANSLATION_FEEDBACK_TAG_SECRET;
+  const { at, pubkey, signature } = b;
+  if (!secret || typeof pubkey !== 'string' || typeof signature !== 'string' || typeof at !== 'number') return null;
+  if (Math.abs(Date.now() - at) > SIGNATURE_MAX_AGE_MS) return null;
+  try {
+    const message = new TextEncoder().encode(feedbackMessage(b, at));
+    if (!secp256k1.verify(bytes(signature), message, bytes(pubkey))) return null;
+    return createHmac('sha256', secret).update(pubkey).digest('hex').slice(0, 12);
+  } catch {
+    return null;
+  }
+}
 
 const clip = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const escapeSlack = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -80,8 +110,11 @@ export async function POST(request: Request): Promise<Response> {
   if (!LANGUAGES.has(language) || !text || (!suggestion && !context) || keys.length === 0 || !keys.every((k) => KEYS.has(k.replace(/_(zero|one|two|few|many|other)$/, ''))))
     return new Response('Bad request', { status: 400, headers });
 
+  // The review job trusts a verified mark only on this first line, which no submitted field can reach.
+  const tag = senderTag(body);
+  const sender = !tag ? '' : Object.prototype.hasOwnProperty.call(TEAM, tag) ? ` · verified: ${escapeSlack(TEAM[tag])}` : ` · sender: ${tag}`;
   const message = [
-    `*Translation feedback (${escapeSlack(language)})*`,
+    `*Translation feedback (${escapeSlack(language)})${sender}*`,
     `Keys: ${keys.map((k) => `\`${escapeSlack(k)}\``).join(', ')}`,
     `Shown text: ${escapeSlack(text)}`,
     ...(suggestion ? [`Suggested translation: ${escapeSlack(suggestion)}`] : []),
