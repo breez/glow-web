@@ -718,7 +718,7 @@
     "unilateralExit": "일방적 이탈",
     "startUnilateralExit": "일방적 이탈 시작",
     "summary": "Spark 운영자 없이 잔액을 on-chain으로 옮깁니다.",
-    "lastResort": "Spark가 멈춘 경우에만 사용하세요. 마지막 수단입니다.",
+    "lastResort": "Spark가 서비스를 종료한 경우에만 사용하세요. 마지막 수단입니다.",
     "whatYouNeed": "필요한 것",
     "requirementFee": "다른 on-chain 앱에서 이탈 수수료를 지불하기",
     "requirementAddress": "받을 자금을 보낼 Bitcoin 주소",

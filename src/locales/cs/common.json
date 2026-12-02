@@ -728,7 +728,7 @@
     "unilateralExit": "Jednostranný odchod",
     "startUnilateralExit": "Spustit jednostranný odchod",
     "summary": "Přesuň svůj zůstatek on-chain bez operátorů Sparku.",
-    "lastResort": "Použij to jen tehdy, když Spark přestane fungovat. Je to poslední možnost.",
+    "lastResort": "Použij to jen tehdy, když Spark ukončí provoz. Je to poslední možnost.",
     "whatYouNeed": "Co budeš potřebovat",
     "requirementFee": "Zaplatit poplatky za odchod z jiné on-chain aplikace",
     "requirementAddress": "Cílovou Bitcoin adresu pro přicházející prostředky",
