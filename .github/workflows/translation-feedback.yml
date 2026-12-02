@@ -6,14 +6,21 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: 'How many days of feedback to read (raise it to catch up after a missed run)'
-        default: '1'
+        description: 'How far back to look for unreviewed feedback, in days'
+        default: '30'
 
 # The run's own token: minted per job, nothing to rotate. A PR it opens does
 # not start other workflows, so the job runs the locale tests itself.
 permissions:
   contents: write
   pull-requests: write
+
+# A message carrying either reaction is skipped, whoever added it. The job adds
+# REVIEWED to what it judged; a person adds CLAIMED before reviewing by hand.
+env:
+  REVIEWED: glow-reviewed
+  CLAIMED: glow-claimed
+  CAP: 30
 
 jobs:
   review:
@@ -26,22 +33,36 @@ jobs:
         env:
           SLACK_TOKEN: ${{ secrets.TRANSLATION_FEEDBACK_SLACK_BOT_TOKEN }}
           CHANNEL: ${{ vars.TRANSLATION_FEEDBACK_SLACK_CHANNEL }}
-          DAYS: ${{ inputs.days || '1' }}
+          DAYS: ${{ inputs.days || '30' }}
         run: |
-          set -euo pipefail
-          # ponytail: a fixed lookback window, no cursor. A missed run is caught up with the days input.
-          OLDEST=$(( $(date +%s) - DAYS * 86400 ))
-          curl -sf -H "Authorization: Bearer $SLACK_TOKEN" \
-            "https://slack.com/api/conversations.history?channel=$CHANNEL&oldest=$OLDEST&limit=200" > history.json
-          node -e '
-            const h = require("./history.json");
-            if (!h.ok) { console.error("Slack:", h.error); process.exit(1); }
-            const items = h.messages.map((m) => m.text).filter((t) => /^\*?Translation feedback \(/.test(t ?? "")).reverse();
-            require("fs").writeFileSync(process.env.RUNNER_TEMP + "/feedback.txt", items.join("\n\n---\n\n"));
-            console.log(items.length + " feedback messages");
-            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "count=" + items.length + "\n");
+          # shellcheck disable=SC2016 # the quotes are the JS program's, nothing to expand
+          node --input-type=module -e '
+            import fs from "fs";
+            const { SLACK_TOKEN, CHANNEL, DAYS, REVIEWED, CLAIMED, CAP, RUNNER_TEMP, GITHUB_OUTPUT } = process.env;
+            const oldest = Math.floor(Date.now() / 1000) - DAYS * 86400;
+            const messages = [];
+            let cursor = "";
+            do {
+              const url = `https://slack.com/api/conversations.history?channel=${CHANNEL}&oldest=${oldest}&limit=200&cursor=${cursor}`;
+              const h = await (await fetch(url, { headers: { Authorization: `Bearer ${SLACK_TOKEN}` } })).json();
+              if (!h.ok) { console.error("Slack:", h.error); process.exit(1); }
+              messages.push(...h.messages);
+              cursor = h.response_metadata?.next_cursor ?? "";
+            } while (cursor);
+
+            const lang = (m) => m.text.match(/\(([^)]+)\)/)[1];
+            const open = messages
+              .filter((m) => /^\*?Translation feedback \(/.test(m.text ?? ""))
+              .filter((m) => !(m.reactions ?? []).some((r) => r.name === REVIEWED || r.name === CLAIMED))
+              .sort((a, b) => a.ts - b.ts);
+            // Oldest first, so a backlog drains over several runs. Grouped by language for the judge.
+            const batch = open.slice(0, CAP).sort((a, b) => lang(a).localeCompare(lang(b)) || a.ts - b.ts);
+
+            fs.writeFileSync(`${RUNNER_TEMP}/feedback.txt`, batch.map((m) => m.text).join("\n\n---\n\n"));
+            fs.writeFileSync(`${RUNNER_TEMP}/judged.txt`, batch.map((m) => `${m.ts}\n`).join(""));
+            console.log(`${batch.length} to judge, ${open.length - batch.length} left for later runs`);
+            fs.appendFileSync(GITHUB_OUTPUT, `count=${batch.length}\nleft=${open.length - batch.length}\n`);
           '
-          rm history.json
 
       # The feedback is free text from anyone, so Claude gets file tools only: no shell, no network.
       - uses: anthropics/claude-code-action@v1
@@ -78,7 +99,7 @@ jobs:
           TESTS=passed
           npx vitest run src/services/i18n.test.ts src/services/rtl.test.ts || TESTS=failed
 
-          BRANCH="translation-feedback/$(date +%F)"
+          BRANCH="translation-feedback/$(date +%F-%H%M)"
           git config user.name "translation-feedback[bot]"
           git config user.email "translation-feedback[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
@@ -88,5 +109,21 @@ jobs:
           BODY="$RUNNER_TEMP/review.md"
           [ -f "$BODY" ] || echo "Claude wrote no review." > "$BODY"
           [ "$TESTS" = failed ] && printf '\n\nThe i18n tests failed on this branch.\n' >> "$BODY"
+          [ "${{ steps.slack.outputs.left }}" != 0 ] && printf '\n\n%s more feedback messages wait for the next run.\n' "${{ steps.slack.outputs.left }}" >> "$BODY"
           gh pr create --draft --base main --head "$BRANCH" \
             --title "fix: translation feedback from $(date +%F)" --body-file "$BODY"
+
+      # Only after the PR is open, so a failed run leaves its batch for the next one.
+      - name: Mark the judged messages
+        if: steps.slack.outputs.count != '0'
+        env:
+          SLACK_TOKEN: ${{ secrets.TRANSLATION_FEEDBACK_SLACK_BOT_TOKEN }}
+          CHANNEL: ${{ vars.TRANSLATION_FEEDBACK_SLACK_CHANNEL }}
+        run: |
+          set -euo pipefail
+          while read -r TS; do
+            R=$(curl -sf -X POST -H "Authorization: Bearer $SLACK_TOKEN" \
+              --data-urlencode "channel=$CHANNEL" --data-urlencode "timestamp=$TS" --data-urlencode "name=$REVIEWED" \
+              https://slack.com/api/reactions.add)
+            echo "$R" | grep -qE '"ok":true|already_reacted' || { echo "Slack: $R"; exit 1; }
+          done < "$RUNNER_TEMP/judged.txt"
