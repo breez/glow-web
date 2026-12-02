@@ -134,6 +134,19 @@ a wallet or an account in any language, because the local word for "wallet" is
 almost always wrong for what Glow is. And the reader is addressed informally
 wherever the language distinguishes it, the way a phone's own interface does.
 
+## Team feedback
+
+Glow signs feedback with the wallet's identity key. The server checks the
+signature and shows Slack a sender tag in its place, one per wallet, which
+cannot be traced back to the Spark identity. The daily review counts senders
+by that tag.
+
+The team is [`translationFeedbackTeam.json`](../services/translationFeedbackTeam.json):
+sender tag to name. A team member's feedback shows as verified, and the review
+takes it first and applies it on one report, `critical.json` included. To join,
+send one feedback saying who you are, then add the tag Slack shows to that file
+in a PR.
+
 ## Fixing a string reported in one language
 
 A correction is rarely about one language. Before you merge a fix:

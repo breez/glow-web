@@ -1,4 +1,5 @@
 import i18next from 'i18next';
+import type { BreezSdk } from '@breeztech/breez-sdk-spark';
 
 const MAX_RECORDED = 3000;
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -56,13 +57,35 @@ export function findTranslatedText(el: Element | null): { text: string; keys: st
 /** Where feedback is posted. Needs an absolute URL because the native apps load from their own origin. */
 const FEEDBACK_URL = import.meta.env.VITE_TRANSLATION_FEEDBACK_URL || 'https://glow-app.co/api/translation-feedback';
 
-/** Posts feedback to the server. Resolves false on any failure. */
-export async function sendFeedback(r: { keys: string[]; text: string; suggestion: string; context: string }): Promise<boolean> {
+type Feedback = { language: string; keys: string[]; text: string; suggestion: string; context: string };
+
+/** What the wallet signs. The prefix keeps it from meaning anything else under the identity key. Mirrored in the API. */
+export const feedbackMessage = (f: Feedback, at: number) =>
+  `glow-translation-feedback:v1\n${JSON.stringify([at, f.language, f.keys, f.text, f.suggestion, f.context])}`;
+
+// Lets the review tell senders apart. The server keeps the pubkey: Slack only sees a tag it cannot be traced back from.
+async function signature(sdk: BreezSdk | undefined, f: Feedback) {
+  if (!sdk) return {};
   try {
+    const at = Date.now();
+    const { pubkey, signature } = await sdk.signMessage({ message: feedbackMessage(f, at), compact: true });
+    return { at, pubkey, signature };
+  } catch {
+    return {};
+  }
+}
+
+/** Posts feedback to the server. Resolves false on any failure. */
+export async function sendFeedback(
+  r: { keys: string[]; text: string; suggestion: string; context: string },
+  sdk?: BreezSdk,
+): Promise<boolean> {
+  try {
+    const f = { language: i18next.language, keys: r.keys, text: r.text, suggestion: r.suggestion.trim(), context: r.context.trim() };
     const res = await fetch(FEEDBACK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ language: i18next.language, keys: r.keys, text: r.text, suggestion: r.suggestion.trim(), context: r.context.trim() }),
+      body: JSON.stringify({ ...f, ...(await signature(sdk, f)) }),
     });
     return res.ok;
   } catch {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/contexts/ToastContext';
+import { useWalletConnection } from '@/contexts/WalletContext';
 import {
   BottomSheetContainer,
   BottomSheetCard,
@@ -32,6 +33,7 @@ interface Target {
 const TranslationFeedback: React.FC = () => {
   const { t } = useTranslation('common');
   const { showToast } = useToast();
+  const { sdk } = useWalletConnection();
   const [sending, setSending] = useState(false);
   const [target, setTarget] = useState<Target | null>(null);
   const [chip, setChip] = useState<(Target & { x: number; y: number }) | null>(null);
@@ -110,7 +112,7 @@ const TranslationFeedback: React.FC = () => {
     if (!target || sending) return;
     setSending(true);
     const feedback = { ...target, suggestion, context };
-    const sent = await sendFeedback(feedback);
+    const sent = await sendFeedback(feedback, sdk ?? undefined);
     setSending(false);
     if (!sent) {
       showToast('error', t('translationFeedback.failed'));
