@@ -32,6 +32,9 @@
     "src",
     "e2e"
   ],
+  "exclude": [
+    "src/supportPage/render.ts"
+  ],
   "references": [
     {
       "path": "./tsconfig.node.json"

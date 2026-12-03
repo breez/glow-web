@@ -160,5 +160,8 @@
   "passkeyCheck": {
     "title": "Tvůj passkey se nepodařilo ověřit",
     "body": "Zkontroluj, že tvoje obnovovací fráze je zapsaná a uložená na bezpečném místě. Ověř si, že tvůj passkey funguje, abys se dostal do Glow, pokud toto zařízení ztratíš."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Nikdy nikomu neposílej svou obnovovací frázi.</strong> Breez o ni nikdy nepožádá a kdokoli ji má, může utratit tvé prostředky."
   }
 }

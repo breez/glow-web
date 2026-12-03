@@ -937,5 +937,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "دعم Glow",
+    "description": "كيف تتواصل مع Breez للحصول على المساعدة في Glow.",
+    "back": "العودة إلى Glow",
+    "intro": "Glow تطبيق Bitcoin غير احتجازي من صنع Breez. إذا لم يعمل شيء كما ينبغي، أو أردت فقط أن تطرح سؤالًا، فإليك طريقة التواصل معنا.",
+    "contactHeading": "تواصل معنا",
+    "emailUs": "راسلنا على {{email}} و:",
+    "describe": "صِف المشكلة بالتفصيل: الخطوات التي قمت بها، وما توقعت حدوثه، وما حدث فعلًا.",
+    "version": "اذكر إصدار التطبيق (القائمة > {{settings}}، في الأسفل) وجهازك وإصدار نظام التشغيل.",
+    "logs": "أرفق سجلات التشخيص: افتح القائمة، ثم {{settings}}، واستخدم <strong>{{downloadLogs}}</strong> ضمن {{diagnostics}}."
   }
 }

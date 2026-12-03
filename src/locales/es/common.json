@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Soporte de Glow",
+    "description": "Cómo contactar con Breez para obtener ayuda con Glow.",
+    "back": "Volver a Glow",
+    "intro": "Glow es una app de Bitcoin sin custodia creada por Breez. Si algo no funciona, o solo quieres hacer una pregunta, así puedes contactarnos.",
+    "contactHeading": "Contáctanos",
+    "emailUs": "Escribe a {{email}} y:",
+    "describe": "Describe el problema con detalle: los pasos que seguiste, lo que esperabas que pasara y lo que pasó en realidad.",
+    "version": "Indica la versión de la app (menú > {{settings}}, al final) y tu dispositivo y versión del sistema.",
+    "logs": "Adjunta los registros de diagnóstico: abre el menú, luego {{settings}}, y usa <strong>{{downloadLogs}}</strong> en {{diagnostics}}."
   }
 }

@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow-Support",
+    "description": "So erreichst du Breez, wenn du Hilfe mit Glow brauchst.",
+    "back": "Zurück zu Glow",
+    "intro": "Glow ist eine Non-Custodial-Bitcoin-App von Breez. Wenn etwas nicht funktioniert oder du einfach eine Frage hast, erreichst du uns so.",
+    "contactHeading": "Kontakt",
+    "emailUs": "Schreib eine E-Mail an {{email}} und:",
+    "describe": "Beschreibe das Problem genau: welche Schritte du gemacht hast, was du erwartet hast und was stattdessen passiert ist.",
+    "version": "Gib deine App-Version an (Menü > {{settings}}, ganz unten) sowie dein Gerät und deine Betriebssystemversion.",
+    "logs": "Häng die Diagnoseprotokolle an: Öffne das Menü, dann {{settings}}, und tippe unter {{diagnostics}} auf <strong>{{downloadLogs}}</strong>."
   }
 }

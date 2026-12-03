@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}" dir="{{dir}}">
 
 <head>
   <meta charset="UTF-8" />
@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#13131d" media="(prefers-color-scheme: dark)" />
   <meta name="robots" content="index, follow" />
-  <title>Glow Support</title>
-  <meta name="description" content="Get help with Glow: contact Breez, save your recovery phrase, restore on a new device." />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
   <link rel="icon" href="/icons/Glow_favicon.png" />
   <!-- ponytail: style block copied from delete-account.html rather than
        shared. Extract to /legal.css if a fourth static page shows up. -->
@@ -81,7 +81,7 @@
 
     ol, ul {
       margin: 0 0 1rem;
-      padding-left: 1.25rem;
+      padding-inline-start: 1.25rem;
     }
 
     li { margin: 0 0 0.6rem; }
@@ -124,24 +124,20 @@
   <main>
     <button type="button" class="back-bar"
       onclick="if (history.length > 1) { history.back(); } else { location.href = '/'; }">
-      &larr; Back to Glow
+      {{back}}
     </button>
-    <h1>Glow Support</h1>
-    <p>Glow is a non-custodial Bitcoin app made by Breez. If something is not working, or you
-      just want to ask a question, here is how to reach us.</p>
 
-    <h2>Contact us</h2>
-    <p>Email <a href="mailto:contact@breez.technology">contact@breez.technology</a> and:</p>
+    <h1>{{title}}</h1>
+    <p>{{intro}}</p>
+
+    <h2>{{contactHeading}}</h2>
+    <p>{{emailUs}}</p>
     <ul>
-      <li>Describe the problem in detail: the steps you took, what you expected to happen, and
-        what happened instead.</li>
-      <li>Include your app version (menu &gt; Settings, at the bottom) and your device and OS
-        version.</li>
-      <li>Attach diagnostic logs: open the menu, then Settings, and use
-        <strong>Download Logs</strong> under Diagnostics.</li>
+      <li>{{describe}}</li>
+      <li>{{version}}</li>
+      <li>{{logs}}</li>
     </ul>
-    <p><strong>Never send anyone your recovery phrase.</strong> Breez will never ask for it, and
-      anyone who has it can spend your funds.</p>
+    <p>{{recoveryWarning}}</p>
   </main>
 </body>
 

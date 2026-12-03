@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Avainkoodiasi ei voitu tarkistaa",
     "body": "Varmista, että palautuslauseesi on kirjoitettu ylös ja tallessa turvallisessa paikassa. Tarkista, että avainkoodisi toimii, jotta pääset Glowiin, jos hukkaat tämän laitteen."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Älä koskaan lähetä palautuslausettasi kenellekään.</strong> Breez ei koskaan pyydä sitä, ja kuka tahansa, jolla se on, voi käyttää varasi."
   }
 }

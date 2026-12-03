@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Không kiểm tra được passkey của bạn",
     "body": "Hãy chắc chắn cụm từ khôi phục của bạn đã được ghi lại và giữ ở nơi an toàn. Kiểm tra xem passkey của bạn còn dùng được không, để bạn vẫn vào được Glow nếu mất thiết bị này."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Đừng bao giờ gửi cụm từ khôi phục cho bất kỳ ai.</strong> Breez sẽ không bao giờ yêu cầu nó, và bất kỳ ai có nó đều có thể tiêu tiền của bạn."
   }
 }

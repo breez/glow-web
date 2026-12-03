@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow 지원",
+    "description": "Glow 관련 도움을 받으려면 Breez에 연락하는 방법.",
+    "back": "Glow로 돌아가기",
+    "intro": "Glow는 Breez가 만든 비수탁형 Bitcoin 앱입니다. 문제가 있거나 궁금한 점이 있으면 다음 방법으로 연락하세요.",
+    "contactHeading": "문의하기",
+    "emailUs": "{{email}}(으)로 이메일을 보내고 다음을 포함하세요.",
+    "describe": "문제를 자세히 설명하세요. 어떤 단계를 거쳤는지, 무엇을 기대했는지, 실제로 무슨 일이 일어났는지 적어 주세요.",
+    "version": "앱 버전(메뉴 > {{settings}} 맨 아래)과 기기 및 OS 버전을 알려 주세요.",
+    "logs": "진단 로그를 첨부하세요. 메뉴를 열고 {{settings}}에서 {{diagnostics}} 아래의 <strong>{{downloadLogs}}</strong>을(를) 사용하세요."
   }
 }

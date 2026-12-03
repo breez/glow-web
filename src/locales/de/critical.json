@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Dein Passkey konnte nicht überprüft werden",
     "body": "Stelle sicher, dass deine Wiederherstellungsphrase aufgeschrieben und sicher aufbewahrt ist. Prüfe, ob dein Passkey funktioniert, damit du auf Glow zugreifen kannst, wenn du dieses Gerät verlierst."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Schick niemandem deine Wiederherstellungsphrase.</strong> Breez wird nie danach fragen, und wer sie hat, kann dein Guthaben ausgeben."
   }
 }

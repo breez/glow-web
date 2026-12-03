@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow-tuki",
+    "description": "Näin otat yhteyttä Breeziin, kun tarvitset apua Glow'n kanssa.",
+    "back": "Takaisin Glow'hun",
+    "intro": "Glow on Breezin tekemä ei-säilyttävä Bitcoin-sovellus. Jos jokin ei toimi tai haluat vain kysyä jotain, näin tavoitat meidät.",
+    "contactHeading": "Ota yhteyttä",
+    "emailUs": "Lähetä sähköpostia osoitteeseen {{email}} ja:",
+    "describe": "Kuvaile ongelma tarkasti: mitä teit, mitä odotit tapahtuvan ja mitä sen sijaan tapahtui.",
+    "version": "Kerro sovelluksen versio (valikko > {{settings}}, alimpana) sekä laitteesi ja käyttöjärjestelmän versio.",
+    "logs": "Liitä mukaan diagnostiikkalokit: avaa valikko, sitten {{settings}}, ja käytä kohdan {{diagnostics}} toimintoa <strong>{{downloadLogs}}</strong>."
   }
 }

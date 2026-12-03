@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Couldn't verify your passkey",
     "body": "Make sure your recovery phrase is written down and stored safely. Check that your passkey is working so you can access Glow if you lose this device."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Never send anyone your recovery phrase.</strong> Breez will never ask for it, and anyone who has it can spend your funds."
   }
 }

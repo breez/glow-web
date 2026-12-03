@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Msaada wa Glow",
+    "description": "Jinsi ya kuwasiliana na Breez kupata msaada kuhusu Glow.",
+    "back": "Rudi kwenye Glow",
+    "intro": "Glow ni programu ya Bitcoin isiyoshikilia fedha zako, iliyotengenezwa na Breez. Kama kuna kitu hakifanyi kazi, au unataka tu kuuliza swali, hivi ndivyo unavyoweza kutufikia.",
+    "contactHeading": "Wasiliana nasi",
+    "emailUs": "Tuma barua pepe kwa {{email}} na:",
+    "describe": "Eleza tatizo kwa kina: hatua ulizochukua, ulichotarajia kitokee, na kilichotokea badala yake.",
+    "version": "Taja toleo la programu (menyu > {{settings}}, chini kabisa) pamoja na kifaa chako na toleo la mfumo wake.",
+    "logs": "Ambatisha kumbukumbu za uchunguzi: fungua menyu, kisha {{settings}}, na utumie <strong>{{downloadLogs}}</strong> chini ya {{diagnostics}}."
   }
 }
