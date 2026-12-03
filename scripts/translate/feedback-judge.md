@@ -36,9 +36,8 @@ glossary, and changes there or nowhere. Keep the rest of the suggestion.
 
 ## Weigh the sender
 
-Feedback signed by a known team key counts at once. Unsigned feedback counts
-when several independent senders agree, or when you can already see the fault
-yourself. One unsigned message never changes a string alone.
+App feedback counts when several reports agree, or when you can already see
+the fault yourself. One app report never changes a string alone.
 
 ## Output
 
@@ -47,3 +46,20 @@ feedback, its decision (`apply`, `reject`, `needs-human`), the wording now in
 the file, a short reason, the languages you checked and changed, and any
 glossary line you added. A `needs-human` change is still made, so the
 reviewer sees it in the diff. Never merge anything.
+
+## An open review
+
+When a previous review is still open, its changes are already in the files and
+your review replaces its body. Carry its rows forward, and revise a row when
+newer feedback refines or contradicts it.
+
+The review is public. Write every row the same way wherever the feedback came
+from: never say an item came from the team or the QA tool, never name a sender,
+and quote only what the feedback says about the strings.
+
+## QA reports
+
+A QA report comes from the team's QA tool, not the app's feedback sheet. Many
+describe layout or code faults: change no code, and give those `needs-human`
+with one line on the fault. Apply its wording changes on that one report, as
+long as they keep placeholders, markup and product names.
