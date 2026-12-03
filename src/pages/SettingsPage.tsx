@@ -327,7 +327,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
                 {/* Both fields carry their own padding rather than
                     `FormInput`: its p-4 box is a keypad-sized amount
                     field, and a settings row is 44px. */}
-                <div className="w-40 shrink-0">
+                <div className="shrink-0">
                   <select
                     value={feeType}
                     onChange={(e) => setFeeType(e.currentTarget.value as DepositMaxFeeType)}

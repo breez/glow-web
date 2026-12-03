@@ -128,7 +128,7 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
       case 'intro':
         return (
           <PrimaryButton onClick={() => flow.goTo('destination')} className="w-full" data-testid="unilateral-exit-start">
-            Continue
+            {t('actions.continue')}
           </PrimaryButton>
         );
       case 'destination':
@@ -139,7 +139,7 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
             className="w-full"
             data-testid="unilateral-exit-destination-continue"
           >
-            Continue
+            {t('actions.continue')}
           </PrimaryButton>
         );
       case 'fee':

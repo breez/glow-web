@@ -21,9 +21,12 @@ const Row: React.FC<{ label: string; children: React.ReactNode }> = ({ label, ch
   </div>
 );
 
-/** `x/y`, tight: a spaced slash reads as two separate figures. */
+/**
+ * `x/y`, tight: a spaced slash reads as two separate figures. Left-to-right
+ * even in Arabic and Hebrew, or the digit groups trade places.
+ */
 const Ratio: React.FC<{ done: React.ReactNode; total: React.ReactNode }> = ({ done, total }) => (
-  <span className="font-mono [word-spacing:-0.4em]">
+  <span dir="ltr" className="font-mono [word-spacing:-0.4em]">
     {done}
     <span className="text-spark-text-muted">/</span>
     <span className="text-spark-text-secondary">{total}</span>
