@@ -71,7 +71,7 @@ jobs:
             const anonymous = (m) => m.text.replace(/<[@!#][^>]*>/g, "");
             const open = messages
               // Only the webhook and the QA tool: what people write in the channel is internal and never leaves it.
-              .filter((m) => isFeedback(m) || isQa(m))
+              .filter((m) => !m.subtype?.startsWith("channel_") && (isFeedback(m) || isQa(m)))
               .filter((m) => !(m.reactions ?? []).some((r) => [ADDRESSED, REJECTED, NOTE, HELP].includes(r.name)))
               .sort((a, b) => isQa(b) - isQa(a) || a.ts - b.ts);
             // QA reports first, then oldest, so a backlog drains over several runs. Grouped by language for the judge.
