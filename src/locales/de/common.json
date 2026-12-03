@@ -234,7 +234,7 @@
     "addressOrCashtagPlaceholder": "user@domain.com / $cashtag"
   },
   "methods": {
-    "lightningInvoice": "Lightning-Zahlungsanforderung",
+    "lightningInvoice": "Lightning-Invoice",
     "sparkAddress": "Spark-Adresse",
     "bitcoinAddress": "Bitcoin-Adresse",
     "lnurlPay": "LNURL Pay",
@@ -378,7 +378,7 @@
   },
   "receive": {
     "title": "Empfangen",
-    "lightningInvoice": "Lightning-Zahlungsanforderung",
+    "lightningInvoice": "Lightning-Invoice",
     "paymentRequest": "Zahlungsanforderung",
     "sparkAddress": "Spark-Adresse",
     "bitcoinAddress": "Bitcoin-Adresse",
@@ -388,7 +388,7 @@
     "loadingLightningAddress": "Lightning-Adresse wird geladen...",
     "confirmUsernameChange": "Änderung des Benutzernamens bestätigen",
     "change": "Ändern",
-    "createInvoice": "Zahlungsanforderung erstellen",
+    "createInvoice": "Invoice erstellen",
     "generateInvoice": "Zahlungsanforderung erzeugen",
     "descriptionPlaceholder": "Wofür ist das?",
     "specificAmount": "Zahlungsanforderung mit bestimmtem Betrag erstellen",
