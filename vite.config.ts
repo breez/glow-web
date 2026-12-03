@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react';
 import wasm from 'vite-plugin-wasm';
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import pkg from './package.json' with { type: 'json' }
+import { readFileSync } from 'node:fs';
+import i18next from 'i18next';
+import shipping from './src/locales/shipping.json' with { type: 'json' };
+import roster from './src/locales/languages.json' with { type: 'json' };
+import { renderSupportPage } from './src/supportPage/render';
 
 // https://vitejs.dev/config/
 // A locally-run Spark cluster is reached over plain http on localhost, which
@@ -18,6 +23,38 @@ const allowLocalClusterCsp = () => ({
     ),
 });
 
+// One support page per shipping language: support.html in English (the URL
+// the store listings point at) and support.<lang>.html for the rest.
+// ponytail: build only, so `npm run dev` has no support page.
+const supportPages = () => ({
+  name: 'support-pages',
+  apply: 'build' as const,
+  async generateBundle(this: { emitFile: (file: { type: 'asset'; fileName: string; source: string }) => void }) {
+    const template = readFileSync('src/supportPage/support.html', 'utf8');
+    const bundle = (lang: string) => ({
+      common: JSON.parse(readFileSync(`src/locales/${lang}/common.json`, 'utf8')),
+      critical: JSON.parse(readFileSync(`src/locales/${lang}/critical.json`, 'utf8')),
+    });
+    for (const lang of shipping) {
+      const i18n = i18next.createInstance();
+      await i18n.init({
+        lng: lang,
+        fallbackLng: 'en',
+        ns: ['common', 'critical'],
+        defaultNS: 'common',
+        resources: { en: bundle('en'), [lang]: bundle(lang) },
+        interpolation: { escapeValue: false },
+      });
+      const rtl = roster.languages.some((l: { tag: string; rtl?: boolean }) => l.tag === lang && l.rtl);
+      this.emitFile({
+        type: 'asset',
+        fileName: lang === 'en' ? 'support.html' : `support.${lang}.html`,
+        source: renderSupportPage(template, i18n.t, lang, rtl),
+      });
+    }
+  },
+});
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
@@ -31,6 +68,7 @@ export default defineConfig(({ mode }) => {
       wasm(),
       nodePolyfills(),
       allowLocalClusterCsp(),
+      supportPages(),
     ],
     server: {
       host: env.VITE_SERVER_HOST || 'localhost',

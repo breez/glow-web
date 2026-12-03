@@ -913,5 +913,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "תמיכה ב-Glow",
+    "description": "איך לפנות ל-Breez לקבלת עזרה עם Glow.",
+    "back": "חזרה ל-Glow",
+    "intro": "Glow היא אפליקציית Bitcoin ללא משמורת מבית Breez. אם משהו לא עובד, או שסתם יש לך שאלה, כך אפשר לפנות אלינו.",
+    "contactHeading": "צור קשר",
+    "emailUs": "שלח אימייל אל {{email}} ו:",
+    "describe": "תאר את הבעיה בפירוט: הצעדים שביצעת, מה ציפית שיקרה ומה קרה בפועל.",
+    "version": "ציין את גרסת האפליקציה (תפריט > {{settings}}, בתחתית) ואת המכשיר וגרסת מערכת ההפעלה שלך.",
+    "logs": "צרף יומני אבחון: פתח את התפריט, אחר כך {{settings}}, והשתמש ב-<strong>{{downloadLogs}}</strong> תחת {{diagnostics}}."
   }
 }

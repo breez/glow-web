@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Din passkey kunde inte kontrolleras",
     "body": "Se till att din återställningsfras är nedskriven och förvarad säkert. Kontrollera att din passkey fungerar, så att du kommer in i Glow om du förlorar den här enheten."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Skicka aldrig din återställningsfras till någon.</strong> Breez kommer aldrig att be om den, och den som har den kan spendera dina pengar."
   }
 }

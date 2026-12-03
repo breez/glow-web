@@ -163,5 +163,8 @@
   "passkeyCheck": {
     "title": "Nie udało się sprawdzić Twojego passkey",
     "body": "Upewnij się, że Twoja fraza odzyskiwania jest zapisana i przechowywana w bezpiecznym miejscu. Sprawdź, czy Twój passkey działa, żebyś mógł wejść do Glow, jeśli stracisz to urządzenie."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Nigdy nikomu nie wysyłaj swojej frazy odzyskiwania.</strong> Breez nigdy o nią nie poprosi, a każdy, kto ją ma, może wydać twoje środki."
   }
 }

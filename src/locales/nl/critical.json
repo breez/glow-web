@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Je passkey kon niet worden gecontroleerd",
     "body": "Zorg dat je herstelzin is opgeschreven en veilig bewaard. Controleer of je passkey werkt, zodat je bij Glow kunt als je dit apparaat kwijtraakt."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Stuur je herstelzin nooit naar iemand.</strong> Breez vraagt er nooit om, en iedereen die hem heeft, kan je geld uitgeven."
   }
 }

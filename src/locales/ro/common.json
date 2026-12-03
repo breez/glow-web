@@ -913,5 +913,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Asistență Glow",
+    "description": "Cum contactezi Breez pentru ajutor cu Glow.",
+    "back": "Înapoi la Glow",
+    "intro": "Glow este o aplicație Bitcoin non-custodială creată de Breez. Dacă ceva nu funcționează sau vrei doar să pui o întrebare, iată cum ne poți contacta.",
+    "contactHeading": "Contactează-ne",
+    "emailUs": "Scrie la {{email}} și:",
+    "describe": "Descrie problema în detaliu: pașii pe care i-ai făcut, ce te așteptai să se întâmple și ce s-a întâmplat de fapt.",
+    "version": "Menționează versiunea aplicației (meniu > {{settings}}, jos de tot), dispozitivul și versiunea sistemului de operare.",
+    "logs": "Atașează jurnalele de diagnosticare: deschide meniul, apoi {{settings}}, și folosește <strong>{{downloadLogs}}</strong> din {{diagnostics}}."
   }
 }

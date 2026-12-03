@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Tidak dapat memverifikasi kunci sandi Anda",
     "body": "Pastikan frasa pemulihan Anda sudah dicatat dan disimpan di tempat yang aman. Periksa apakah kunci sandi Anda berfungsi agar Anda tetap bisa masuk ke Glow jika perangkat ini hilang."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Jangan pernah mengirim frasa pemulihan Anda kepada siapa pun.</strong> Breez tidak akan pernah memintanya, dan siapa pun yang memilikinya dapat membelanjakan dana Anda."
   }
 }

@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Nem sikerült ellenőrizni az azonosítókulcsodat",
     "body": "Győződj meg róla, hogy a helyreállítási kifejezésed le van írva és biztos helyen van. Ellenőrizd, hogy az azonosítókulcsod működik, hogy be tudj jutni a Glow-ba, ha elveszítenéd ezt a készüléket."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Soha senkinek ne küldd el a helyreállítási kifejezésedet.</strong> A Breez soha nem kéri el, és bárki, akinél megvan, elköltheti a pénzedet."
   }
 }

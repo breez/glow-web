@@ -160,5 +160,8 @@
   "passkeyCheck": {
     "title": "Cheia ta de acces nu a putut fi verificată",
     "body": "Asigură-te că fraza de recuperare este scrisă și păstrată în siguranță. Verifică dacă cheia ta de acces funcționează, ca să poți intra în Glow dacă pierzi acest dispozitiv."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Nu trimite nimănui niciodată fraza de recuperare.</strong> Breez nu ți-o va cere niciodată, iar oricine o are îți poate cheltui fondurile."
   }
 }

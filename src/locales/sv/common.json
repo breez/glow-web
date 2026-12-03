@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow-support",
+    "description": "Så kontaktar du Breez för att få hjälp med Glow.",
+    "back": "Tillbaka till Glow",
+    "intro": "Glow är en icke-förvaltad Bitcoin-app från Breez. Om något inte fungerar, eller om du bara vill ställa en fråga, så når du oss här.",
+    "contactHeading": "Kontakta oss",
+    "emailUs": "Mejla {{email}} och:",
+    "describe": "Beskriv problemet noggrant: vilka steg du tog, vad du förväntade dig skulle hända och vad som hände i stället.",
+    "version": "Ange appversionen (menyn > {{settings}}, längst ned) samt din enhet och operativsystemets version.",
+    "logs": "Bifoga diagnostikloggarna: öppna menyn, sedan {{settings}}, och använd <strong>{{downloadLogs}}</strong> under {{diagnostics}}."
   }
 }

@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "無法驗證密碼金鑰",
     "body": "請確認復原片語已寫下並妥善保管。檢查密碼金鑰是否可用，這樣即使遺失這台裝置，您也能進入 Glow。"
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>切勿把復原片語傳給任何人。</strong> Breez 絕不會向您索取，任何取得它的人都能花掉您的資金。"
   }
 }

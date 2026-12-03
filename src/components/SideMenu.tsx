@@ -16,9 +16,12 @@ import { useTranslation } from 'react-i18next';
 
 // App Store Review Guidelines 5.1.1(i) requires the privacy policy to be
 // reachable from inside the app, not just from the store listing, and 1.5
-// requires a way to reach the developer. Both pages ship from public/.
+// requires a way to reach the developer. The privacy page ships from public/;
+// the support pages are built per language by vite.config.ts.
 const PRIVACY_POLICY_URL = 'https://glow-app.co/privacy.html';
 const SUPPORT_URL = 'https://glow-app.co/support.html';
+const supportUrl = (lang: string | undefined) =>
+  !lang || lang === 'en' ? SUPPORT_URL : SUPPORT_URL.replace(/\.html$/, `.${lang}.html`);
 
 // External-store measurement of the content-root's left offset, used
 // to anchor the drawer panel to the centered max-w-4xl column.
@@ -64,7 +67,7 @@ interface SideMenuProps {
 }
 
 const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose, onLogout, onOpenSettings, onOpenRefund, hasRejectedDeposits = false }) => {
-  const { t } = useTranslation(['common', 'critical']);
+  const { t, i18n } = useTranslation(['common', 'critical']);
   // While the drawer is open, push the solid spark-surface tone over
   // the wallet page's glass tint so the status bar matches the drawer
   // panel's solid bg. Tied to isOpen so popping happens on close.
@@ -239,7 +242,7 @@ const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose, onLogout, onOpenSe
                 <span aria-hidden="true">&middot;</span>
                 <button
                   type="button"
-                  onClick={() => { void openExternalUrl(SUPPORT_URL); }}
+                  onClick={() => { void openExternalUrl(supportUrl(i18n.resolvedLanguage)); }}
                   className="hover:text-spark-text-secondary transition-colors"
                 >
                   {t('menu.support')}

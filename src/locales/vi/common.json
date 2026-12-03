@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Hỗ trợ Glow",
+    "description": "Cách liên hệ Breez để được hỗ trợ về Glow.",
+    "back": "Quay lại Glow",
+    "intro": "Glow là ứng dụng Bitcoin không lưu ký do Breez phát triển. Nếu có gì không hoạt động, hoặc bạn chỉ muốn hỏi một câu, đây là cách liên hệ với chúng tôi.",
+    "contactHeading": "Liên hệ với chúng tôi",
+    "emailUs": "Gửi email đến {{email}} và:",
+    "describe": "Mô tả chi tiết vấn đề: các bước bạn đã làm, điều bạn mong đợi sẽ xảy ra và điều đã thực sự xảy ra.",
+    "version": "Ghi rõ phiên bản ứng dụng (menu > {{settings}}, ở dưới cùng) cùng thiết bị và phiên bản hệ điều hành của bạn.",
+    "logs": "Đính kèm nhật ký chẩn đoán: mở menu, rồi {{settings}}, và dùng <strong>{{downloadLogs}}</strong> trong mục {{diagnostics}}."
   }
 }

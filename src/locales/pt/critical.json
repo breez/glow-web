@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Não foi possível verificar a sua passkey",
     "body": "Certifique-se de que a sua frase de recuperação está escrita e guardada em segurança. Verifique se a sua passkey funciona para poder aceder ao Glow se perder este dispositivo."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Nunca envie a ninguém a sua frase de recuperação.</strong> A Breez nunca a vai pedir, e quem a tiver pode gastar os seus fundos."
   }
 }

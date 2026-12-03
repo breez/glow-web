@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow ügyfélszolgálat",
+    "description": "Így kérhetsz segítséget a Breeztől a Glow használatához.",
+    "back": "Vissza a Glow-ba",
+    "intro": "A Glow a Breez által készített, nem letétkezelő Bitcoin-alkalmazás. Ha valami nem működik, vagy csak kérdeznél valamit, így érhetsz el minket.",
+    "contactHeading": "Kapcsolat",
+    "emailUs": "Írj a(z) {{email}} címre, és:",
+    "describe": "Írd le részletesen a problémát: milyen lépéseket tettél, mire számítottál, és mi történt helyette.",
+    "version": "Add meg az alkalmazás verzióját (menü > {{settings}}, legalul), valamint az eszközöd és a rendszer verzióját.",
+    "logs": "Csatold a diagnosztikai naplókat: nyisd meg a menüt, majd a(z) {{settings}} oldalt, és használd a(z) {{diagnostics}} alatti <strong>{{downloadLogs}}</strong> lehetőséget."
   }
 }

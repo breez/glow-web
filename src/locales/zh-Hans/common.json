@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow 支持",
+    "description": "如何联系 Breez 获取 Glow 相关帮助。",
+    "back": "返回 Glow",
+    "intro": "Glow 是由 Breez 开发的非托管 Bitcoin 应用。如果有功能无法正常使用，或者你只是想问个问题，可以通过以下方式联系我们。",
+    "contactHeading": "联系我们",
+    "emailUs": "发送邮件至 {{email}}，并：",
+    "describe": "详细描述问题：你做了哪些操作、预期会发生什么，以及实际发生了什么。",
+    "version": "注明应用版本（菜单 > {{settings}}，在最底部），以及你的设备和系统版本。",
+    "logs": "附上诊断日志：打开菜单，进入 {{settings}}，在 {{diagnostics}} 下使用 <strong>{{downloadLogs}}</strong>。"
   }
 }

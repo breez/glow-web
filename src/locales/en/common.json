@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow Support",
+    "description": "How to contact Breez for help with Glow.",
+    "back": "Back to Glow",
+    "intro": "Glow is a non-custodial Bitcoin app made by Breez. If something is not working, or you just want to ask a question, here is how to reach us.",
+    "contactHeading": "Contact us",
+    "emailUs": "Email {{email}} and:",
+    "describe": "Describe the problem in detail: the steps you took, what you expected to happen, and what happened instead.",
+    "version": "Include your app version (menu > {{settings}}, at the bottom) and your device and OS version.",
+    "logs": "Attach diagnostic logs: open the menu, then {{settings}}, and use <strong>{{downloadLogs}}</strong> under {{diagnostics}}."
   }
 }

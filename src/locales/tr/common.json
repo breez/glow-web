@@ -901,5 +901,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Glow Destek",
+    "description": "Glow ile ilgili yardım için Breez'e nasıl ulaşırsın.",
+    "back": "Glow'a dön",
+    "intro": "Glow, Breez tarafından geliştirilen, varlıklarını kendin tuttuğun bir Bitcoin uygulamasıdır. Bir şey çalışmıyorsa ya da sadece bir soru sormak istiyorsan bize şöyle ulaşabilirsin.",
+    "contactHeading": "Bize ulaş",
+    "emailUs": "{{email}} adresine e-posta gönder ve:",
+    "describe": "Sorunu ayrıntılı anlat: hangi adımları izlediğini, ne olmasını beklediğini ve bunun yerine ne olduğunu yaz.",
+    "version": "Uygulama sürümünü (menü > {{settings}}, en altta), cihazını ve işletim sistemi sürümünü ekle.",
+    "logs": "Tanılama kayıtlarını ekle: menüyü aç, ardından {{settings}} bölümüne gir ve {{diagnostics}} altındaki <strong>{{downloadLogs}}</strong> seçeneğini kullan."
   }
 }

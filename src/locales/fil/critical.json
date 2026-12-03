@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Hindi masuri ang passkey mo",
     "body": "Tiyaking nakasulat at nakaingat sa ligtas na lugar ang parirala sa pagbawi mo. Suriin kung gumagana ang passkey mo para makapasok ka sa Glow kung mawala ang device na ito."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Huwag kailanman ipadala kahit kanino ang parirala sa pagbawi mo.</strong> Hindi ito kailanman hihingin ng Breez, at sinumang may hawak nito ay makakagastos ng pondo mo."
   }
 }

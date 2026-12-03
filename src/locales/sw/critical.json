@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "Imeshindwa kuthibitisha passkey yako",
     "body": "Hakikisha kifungu chako cha kurejesha kimeandikwa na kimewekwa mahali salama. Angalia kwamba passkey yako inafanya kazi ili uweze kufikia Glow ikiwa utapoteza kifaa hiki."
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>Usimtumie mtu yeyote kifungu chako cha kurejesha.</strong> Breez haitakiomba kamwe, na yeyote aliye nacho anaweza kutumia fedha zako."
   }
 }

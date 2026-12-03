@@ -157,5 +157,8 @@
   "passkeyCheck": {
     "title": "无法验证通行密钥",
     "body": "请确认恢复短语已写下并妥善保管。检查通行密钥是否可用，这样即使丢了这台设备，你也能进入 Glow。"
+  },
+  "supportPage": {
+    "recoveryWarning": "<strong>切勿把恢复短语发给任何人。</strong> Breez 绝不会向你索要它，任何拿到它的人都能花掉你的资金。"
   }
 }

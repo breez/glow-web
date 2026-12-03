@@ -915,5 +915,16 @@
     "testnet": "testnet",
     "signet": "signet",
     "regtest": "regtest"
+  },
+  "supportPage": {
+    "title": "Podpora Glow",
+    "description": "Jak kontaktovat Breez, když potřebuješ pomoc s Glow.",
+    "back": "Zpět do Glow",
+    "intro": "Glow je nekustodiální Bitcoin aplikace od společnosti Breez. Pokud něco nefunguje nebo se jen chceš na něco zeptat, takhle se nám ozveš.",
+    "contactHeading": "Kontaktuj nás",
+    "emailUs": "Napiš na {{email}} a:",
+    "describe": "Popiš problém podrobně: jaký byl postup, co mělo nastat a co se stalo místo toho.",
+    "version": "Uveď verzi aplikace (nabídka > {{settings}}, úplně dole) a své zařízení a verzi systému.",
+    "logs": "Přilož diagnostické záznamy: otevři nabídku, pak {{settings}}, a použij <strong>{{downloadLogs}}</strong> v části {{diagnostics}}."
   }
 }
