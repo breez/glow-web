@@ -3,6 +3,7 @@ import {
   LOCALES,
   SHIPPING_LANGUAGES,
   pickLanguage,
+  isolateAmounts,
   resolveLanguage,
   selectableLanguages,
   setLanguage,
@@ -26,6 +27,16 @@ describe('pickLanguage', () => {
     expect(pickLanguage(null, 'pt-BR', SHIPPING)).toBe('pt');
     expect(pickLanguage(null, 'hu_HU', SHIPPING)).toBe('hu');
     expect(pickLanguage(null, 'DE-de', SHIPPING)).toBe('de');
+  });
+
+  it('maps a Chinese region or script to the shipping script', () => {
+    const shipping = [...SHIPPING, 'zh-Hans', 'zh-Hant'];
+    expect(pickLanguage(null, 'zh-CN', shipping)).toBe('zh-Hans');
+    expect(pickLanguage(null, 'zh-SG', shipping)).toBe('zh-Hans');
+    expect(pickLanguage(null, 'zh-Hans-CN', shipping)).toBe('zh-Hans');
+    expect(pickLanguage(null, 'zh-TW', shipping)).toBe('zh-Hant');
+    expect(pickLanguage(null, 'zh_HK', shipping)).toBe('zh-Hant');
+    expect(pickLanguage(null, 'zh-MO', shipping)).toBe('zh-Hant');
   });
 
   it('falls back to English for a language that is not shipping', () => {
@@ -351,5 +362,13 @@ describe('blocked site data', () => {
       throw new DOMException('blocked', 'SecurityError');
     });
     await expect(setLanguage('en')).resolves.toBeUndefined();
+  });
+});
+
+describe('isolateAmounts', () => {
+  it('holds ₿ and its digits in one left-to-right run', () => {
+    expect(isolateAmounts('يجب ألا يقل المبلغ عن ₿10')).toBe('يجب ألا يقل المبلغ عن \u2066₿10\u2069');
+    expect(isolateAmounts('₿1 000 و ₿20')).toBe('\u2066₿1 000\u2069 و \u2066₿20\u2069');
+    expect(isolateAmounts('بدون مبلغ')).toBe('بدون مبلغ');
   });
 });

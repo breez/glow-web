@@ -121,10 +121,21 @@ export function pickLanguage(
   // matching on the base alone would hand a Chinese reader English.
   // Matched case-insensitively, since a platform may report zh-hans.
   const byLower = new Map(shipping.map((tag) => [tag.toLowerCase(), tag]));
+  // A Chinese device sends zh-TW or zh-Hans-CN, never the bare script tag the
+  // rosters use. The region's likely script decides: Taiwan, Hong Kong and
+  // Macau read Traditional, the rest Simplified.
+  const byScript = (tag: string): string | undefined => {
+    try {
+      const { language, script } = new Intl.Locale(tag).maximize();
+      return script ? byLower.get(`${language}-${script}`.toLowerCase()) : undefined;
+    } catch {
+      return undefined;
+    }
+  };
   const match = (tag: string): string | undefined => {
     const parts = tag.split(/[-_]/).filter(Boolean);
     if (parts.length === 0) return undefined;
-    return byLower.get(parts.join('-').toLowerCase()) ?? byLower.get(parts[0]!.toLowerCase());
+    return byLower.get(parts.join('-').toLowerCase()) ?? byLower.get(parts[0]!.toLowerCase()) ?? byScript(parts.join('-'));
   };
   return (stored && match(stored)) || (systemTag && match(systemTag)) || FALLBACK_LANGUAGE;
 }
@@ -197,6 +208,20 @@ async function loadBundles(language: string): Promise<void> {
 export const isRtl = (language: string): boolean => LOCALES[language]?.rtl === true;
 
 /**
+ * Keeps ₿ in front of its number in right-to-left text. After Arabic letters
+ * the digits resolve as Arabic numbers, which leaves the sign to the text's
+ * direction, so "₿10" draws as "10₿". A left-to-right isolate holds them together.
+ */
+export const isolateAmounts = (text: string): string => text.replace(/₿[\d\s]*\d/g, '\u2066$&\u2069');
+
+const amountIsolator = {
+  type: 'postProcessor' as const,
+  name: 'isolateAmounts',
+  process: (value: string, _key: unknown, _options: unknown, translator: { language?: string }) =>
+    translator.language && isRtl(translator.language) ? isolateAmounts(value) : value,
+};
+
+/**
  * Load-bearing, not cosmetic: `lang` is what makes `text-transform: uppercase`
  * produce İ rather than I in Turkish, drives hyphenation, and tells a screen
  * reader which voice to use.
@@ -225,8 +250,8 @@ export function warmupSample(): string {
 export async function initI18n(): Promise<string> {
   const language = await resolveLanguage();
 
-  await i18next.use(initReactI18next).use(keyRecorder).init({
-    postProcess: ['recordKey'],
+  await i18next.use(initReactI18next).use(keyRecorder).use(amountIsolator).init({
+    postProcess: ['recordKey', 'isolateAmounts'],
     postProcessPassResolved: true,
     lng: language,
     fallbackLng: FALLBACK_LANGUAGE,
