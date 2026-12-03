@@ -50,8 +50,6 @@ jobs:
               if (!h.ok) { console.error("Slack:", h.error); process.exit(1); }
               return h;
             };
-            // The webhook posts as this app, so its bot is the one that owns the token.
-            const { bot_id } = await api("auth.test");
             const messages = [];
             let cursor = "";
             do {
@@ -60,12 +58,13 @@ jobs:
               cursor = h.response_metadata?.next_cursor ?? "";
             } while (cursor);
 
-            const isFeedback = (m) => m.bot_id === bot_id && /^\*?Translation feedback \(/.test(m.text ?? "");
-            // The QA tool posts free-form reports as its own app, listed by bot ID or app name in the variable.
+            // The webhook can belong to another app than the token, so its posts are known by their header.
+            const isFeedback = (m) => !!m.bot_id && /^\*?Translation feedback \(/.test(m.text ?? "");
+            // The QA tool posts free-form reports, as an app or as its own Slack user, listed by member ID, bot ID or app name in the variable.
             const qaBots = QA_BOTS.split(",").map((b) => b.trim()).filter(Boolean);
-            const isQa = (m) => !!m.bot_id && (qaBots.includes(m.bot_id) || qaBots.includes(m.bot_profile?.name));
+            const isQa = (m) => [m.user, m.bot_id, m.bot_profile?.name].some((id) => id && qaBots.includes(id));
             // Names the other apps, so a QA tool can be added and a token from the wrong app shows.
-            const other = new Set(messages.filter((m) => m.bot_id && !isFeedback(m) && !isQa(m)).map((m) => `${m.bot_id} (${m.bot_profile?.name ?? m.username ?? "?"})`));
+            const other = new Set(messages.filter((m) => m.bot_id && !isFeedback(m) && !isQa(m)).map((m) => `${m.bot_id} (${m.bot_profile?.name ?? m.username ?? m.user ?? "?"})`));
             if (other.size) console.log(`Skipped posts from other apps: ${[...other].join(", ")}`);
             const lang = (m) => m.text.match(/^\*?Translation feedback \(([^)]+)\)/)?.[1] ?? "~";
             // Mentions are dropped: they name people in the team, and the review is public.
