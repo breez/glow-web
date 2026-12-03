@@ -1,9 +1,11 @@
+import i18next from 'i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   LOCALES,
   SHIPPING_LANGUAGES,
   pickLanguage,
   isolateAmounts,
+  amountIsolator,
   resolveLanguage,
   selectableLanguages,
   setLanguage,
@@ -370,5 +372,16 @@ describe('isolateAmounts', () => {
     expect(isolateAmounts('يجب ألا يقل المبلغ عن ₿10')).toBe('يجب ألا يقل المبلغ عن \u2066₿10\u2069');
     expect(isolateAmounts('₿1 000 و ₿20')).toBe('\u2066₿1 000\u2069 و \u2066₿20\u2069');
     expect(isolateAmounts('بدون مبلغ')).toBe('بدون مبلغ');
+  });
+
+  it('reaches an amount interpolated into a right-to-left translation', async () => {
+    const i18n = i18next.createInstance();
+    await i18n.use(amountIsolator).init({
+      lng: 'he',
+      postProcess: ['isolateAmounts'],
+      resources: { he: { translation: { start: 'שלח {{amount}} כדי להתחיל' } }, en: { translation: { start: 'Send {{amount}} to start' } } },
+    });
+    expect(i18n.t('start', { amount: '₿2 297' })).toBe('שלח \u2066₿2 297\u2069 כדי להתחיל');
+    expect(i18n.t('start', { amount: '₿2 297', lng: 'en' })).toBe('Send ₿2 297 to start');
   });
 });

@@ -214,11 +214,13 @@ export const isRtl = (language: string): boolean => LOCALES[language]?.rtl === t
  */
 export const isolateAmounts = (text: string): string => text.replace(/₿[\d\s]*\d/g, '\u2066$&\u2069');
 
-const amountIsolator = {
+export const amountIsolator = {
   type: 'postProcessor' as const,
   name: 'isolateAmounts',
-  process: (value: string, _key: unknown, _options: unknown, translator: { language?: string }) =>
-    translator.language && isRtl(translator.language) ? isolateAmounts(value) : value,
+  process: (value: string, _key: unknown, options: { lng?: string }, translator: { language?: string }) => {
+    const language = options.lng ?? translator.language;
+    return language && isRtl(language) ? isolateAmounts(value) : value;
+  },
 };
 
 /**
