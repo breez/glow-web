@@ -860,7 +860,7 @@
     "tapToStart": "Koppints az indításhoz",
     "btcTransfer": "BTC-átutalás",
     "tapToRecover": "Koppints a visszanyeréshez",
-    "transactionsInProgress": "Folyamatban lévő tranzakciók",
+    "transactionsInProgress": "Folyamatban",
     "balanceExited": "Kiléptetett egyenleg",
     "exitFeePaid": "Kifizetett kilépési díj",
     "networkFees": "Hálózati díjak",

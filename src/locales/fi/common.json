@@ -854,7 +854,7 @@
     "nothingShort_exit": "Ei mitään siirrettävää",
     "nothingShort_recover": "Ei mitään otettavaa talteen",
     "tapToCancel": "Napauta peruuttaaksesi",
-    "waitingForExitFee": "Odotetaan poistumismaksua",
+    "waitingForExitFee": "Odotetaan maksua",
     "sendMore": "Lähetä {{amount}} lisää",
     "sendToStart": "Lähetä {{amount}} aloittaaksesi",
     "tapToStart": "Napauta aloittaaksesi",

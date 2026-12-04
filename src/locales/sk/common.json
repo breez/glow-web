@@ -864,7 +864,7 @@
     "nothingShort_exit": "Nie je čo vyviesť",
     "nothingShort_recover": "Nie je čo zachrániť",
     "tapToCancel": "Klepnutím zruš",
-    "waitingForExitFee": "Čaká sa na poplatok za odchod",
+    "waitingForExitFee": "Čaká sa na poplatok",
     "sendMore": "Pošli ešte {{amount}}",
     "sendToStart": "Pošli {{amount}} a spusť to",
     "tapToStart": "Klepnutím spusť",

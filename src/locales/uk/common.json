@@ -870,7 +870,7 @@
     "nothingShort_exit": "Виводити нічого",
     "nothingShort_recover": "Рятувати нічого",
     "tapToCancel": "Торкніться, щоб скасувати",
-    "waitingForExitFee": "Очікування комісії за вихід",
+    "waitingForExitFee": "Очікування комісії",
     "sendMore": "Надішліть ще {{amount}}",
     "sendToStart": "Надішліть {{amount}}, щоб почати",
     "tapToStart": "Торкніться, щоб почати",

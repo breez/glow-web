@@ -854,7 +854,7 @@
     "nothingShort_exit": "Nada que sacar",
     "nothingShort_recover": "Nada que recuperar",
     "tapToCancel": "Toca para cancelar",
-    "waitingForExitFee": "Esperando la comisión de salida",
+    "waitingForExitFee": "Esperando la comisión",
     "sendMore": "Envía {{amount}} más",
     "sendToStart": "Envía {{amount}} para empezar",
     "tapToStart": "Toca para empezar",

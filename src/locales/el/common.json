@@ -854,7 +854,7 @@
     "nothingShort_exit": "Τίποτα για έξοδο",
     "nothingShort_recover": "Τίποτα για διάσωση",
     "tapToCancel": "Πατήστε για ακύρωση",
-    "waitingForExitFee": "Αναμονή της χρέωσης εξόδου",
+    "waitingForExitFee": "Αναμονή της χρέωσης",
     "sendMore": "Στείλτε {{amount}} ακόμη",
     "sendToStart": "Στείλτε {{amount}} για να ξεκινήσετε",
     "tapToStart": "Πατήστε για έναρξη",
