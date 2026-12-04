@@ -270,6 +270,9 @@ export async function initI18n(): Promise<string> {
   });
 
   await loadBundles(language);
+  // init ran with only English resident, so it set resolvedLanguage to 'en'.
+  // i18next works it out again only on a language change.
+  await i18next.changeLanguage(language);
   applyDocumentLanguage(language);
   return language;
 }
