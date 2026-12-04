@@ -860,7 +860,7 @@
     "tapToStart": "タップして開始",
     "btcTransfer": "BTC 送金",
     "tapToRecover": "タップして救出",
-    "transactionsInProgress": "トランザクションが進行中",
+    "transactionsInProgress": "取引が進行中",
     "balanceExited": "退出した残高",
     "exitFeePaid": "支払った退出手数料",
     "networkFees": "ネットワーク手数料",

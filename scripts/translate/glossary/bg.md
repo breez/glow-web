@@ -1,0 +1,7 @@
+- on-chain: "блокчейн" as a label, "в блокчейна" as a destination. Never "on-chain" or "във веригата".
+- recover, recovery: "възстановяване". Never "спасяване".
+- refund: "връщане" ("Връщане на средствата"). Never "възстановяване", which is recover.
+- invoice: "фактура", chosen by a native speaker. This overrides the general rule against the fiscal word, for Bulgarian only.
+- claim: "получаване" ("Получи", "Автоматично получаване"). Never "заявяване". "Заявката е изпратена" stays.
+- ID: "номер" ("Номер на транзакцията"). Never "идентификатор" or "ID".
+- sats: keep "sats". Never "сатоши".

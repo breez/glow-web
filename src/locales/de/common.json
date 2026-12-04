@@ -854,7 +854,7 @@
     "nothingShort_exit": "Nichts für einen Ausstieg",
     "nothingShort_recover": "Nichts wiederherzustellen",
     "tapToCancel": "Zum Abbrechen tippen",
-    "waitingForExitFee": "Warten auf die Ausstiegsgebühr",
+    "waitingForExitFee": "Warten auf die Gebühr",
     "sendMore": "Sende {{amount}} mehr",
     "sendToStart": "Sende {{amount}}, um zu starten",
     "tapToStart": "Zum Starten tippen",
