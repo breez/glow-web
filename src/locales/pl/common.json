@@ -870,7 +870,7 @@
     "nothingShort_exit": "Nie ma nic do wyprowadzenia",
     "nothingShort_recover": "Nie ma nic do uratowania",
     "tapToCancel": "Dotknij, aby anulować",
-    "waitingForExitFee": "Oczekiwanie na opłatę za wyjście",
+    "waitingForExitFee": "Oczekiwanie na opłatę",
     "sendMore": "Wyślij jeszcze {{amount}}",
     "sendToStart": "Wyślij {{amount}}, aby rozpocząć",
     "tapToStart": "Dotknij, aby rozpocząć",

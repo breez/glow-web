@@ -854,7 +854,7 @@
     "nothingShort_exit": "Rien à sortir",
     "nothingShort_recover": "Rien à récupérer",
     "tapToCancel": "Touchez pour annuler",
-    "waitingForExitFee": "En attente des frais de sortie",
+    "waitingForExitFee": "En attente des frais",
     "sendMore": "Envoyez {{amount}} de plus",
     "sendToStart": "Envoyez {{amount}} pour démarrer",
     "tapToStart": "Touchez pour démarrer",
