@@ -57,6 +57,14 @@ jobs:
       - name: Run TypeScript check
         run: npx tsc --noEmit
 
+      # The specs import app modules and run them in Node, not Vite, so one
+      # that reaches services/i18n stops every suite from loading. The E2E job
+      # runs too rarely to catch that, and listing needs no browser or server.
+      - name: Load the E2E specs
+        run: npx playwright test --list
+        env:
+          CI: true
+
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest
