@@ -1,8 +1,11 @@
 import i18next from 'i18next';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Preferences } from '@capacitor/preferences';
 import {
+  LANGUAGE_KEY,
   LOCALES,
   SHIPPING_LANGUAGES,
+  initI18n,
   pickLanguage,
   isolateAmounts,
   amountIsolator,
@@ -364,6 +367,22 @@ describe('blocked site data', () => {
       throw new DOMException('blocked', 'SecurityError');
     });
     await expect(setLanguage('en')).resolves.toBeUndefined();
+  });
+});
+
+describe('startup with a stored language', () => {
+  afterEach(async () => {
+    await Preferences.remove({ key: LANGUAGE_KEY });
+    await i18next.changeLanguage('en');
+    document.documentElement.lang = '';
+    document.documentElement.dir = '';
+  });
+
+  it('resolves to the stored language, not to English', async () => {
+    // The support link picks its page by resolvedLanguage.
+    await Preferences.set({ key: LANGUAGE_KEY, value: 'de' });
+    await expect(initI18n()).resolves.toBe('de');
+    expect(i18next.resolvedLanguage).toBe('de');
   });
 });
 

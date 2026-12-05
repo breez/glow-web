@@ -1,5 +1,8 @@
 import type { GetInfoResponse, StableBalanceConversionKind } from '@breeztech/breez-sdk-spark';
-import { getTokenBalance } from './tokenFormatting';
+
+// No app imports here: services/settings imports this file, and the e2e
+// suites load settings in Node, where services/i18n (via tokenFormatting)
+// cannot load.
 
 /** A Stable Balance conversion the SDK reported as failed. */
 export interface StableBalanceFailure {
@@ -30,7 +33,7 @@ export function unconvertedBalance(
   tokenIdentifier: string,
 ): bigint {
   if (failure.kind === 'deactivation') {
-    return getTokenBalance(walletInfo.tokenBalances, tokenIdentifier)?.balance ?? 0n;
+    return walletInfo.tokenBalances.get(tokenIdentifier)?.balance ?? 0n;
   }
   return BigInt(walletInfo.balanceSats);
 }
