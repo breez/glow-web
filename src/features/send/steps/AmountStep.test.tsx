@@ -6,6 +6,7 @@ import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { StableBalanceProvider } from '@/contexts/StableBalanceContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
 import AmountStep, { AmountStepProps } from './AmountStep';
+import { saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
 
 // The mock rate makes a dollar 1,000 sats.
 function renderAmountStep(props: Partial<AmountStepProps> = {}, client?: BreezSdk) {
@@ -141,7 +142,63 @@ describe('AmountStep USD entry (no stable balance)', () => {
     expect(buttonLabels()).toEqual(expect.arrayContaining(['₿1 000', '₿2 000']));
   });
 
+  it('offers the currency the balance header shows', async () => {
+    saveFiatSettings({ selectedCurrencies: ['USD', 'EUR'] });
+    setDisplayFiatCurrency('EUR');
+    try {
+      const { onNext } = renderAmountStep();
+      fireEvent.click(await screen.findByRole('button', { name: '₿' }));
+
+      const input = screen.getByTestId('amount-input');
+      expect(input).toHaveAttribute('placeholder', 'Enter amount in EUR');
+      // €9.20 at 92,000 EUR per BTC is 10,000 sats.
+      fireEvent.change(input, { target: { value: '9.20' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      await waitFor(() => expect(onNext).toHaveBeenCalledWith(10000n, false));
+    } finally {
+      saveFiatSettings({ selectedCurrencies: ['USD'] });
+      setDisplayFiatCurrency('USD');
+    }
+  });
+
+  it('steps through every selected currency, each at its own rate, then back to sats', async () => {
+    saveFiatSettings({ selectedCurrencies: ['USD', 'EUR'] });
+    setDisplayFiatCurrency('EUR');
+    try {
+      const { onNext } = renderAmountStep();
+      const input = screen.getByTestId('amount-input');
+
+      fireEvent.click(await screen.findByRole('button', { name: '₿' }));
+      expect(input).toHaveAttribute('placeholder', 'Enter amount in EUR');
+      fireEvent.click(screen.getByRole('button', { name: '€' }));
+      expect(input).toHaveAttribute('placeholder', 'Enter amount in USD');
+
+      // $10 at 100,000 USD per BTC is 10,000 sats.
+      fireEvent.change(input, { target: { value: '10' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      await waitFor(() => expect(onNext).toHaveBeenCalledWith(10000n, false));
+
+      fireEvent.click(screen.getByRole('button', { name: '$' }));
+      expect(input).toHaveAttribute('placeholder', 'Enter amount in sats');
+    } finally {
+      saveFiatSettings({ selectedCurrencies: ['USD'] });
+      setDisplayFiatCurrency('USD');
+    }
+  });
+
   it('keeps cross-chain (amountFirst) USD-only with no toggle', async () => {
+    saveFiatSettings({ selectedCurrencies: ['USD', 'EUR'] });
+    setDisplayFiatCurrency('EUR');
+    try {
+      renderAmountStep({ amountFirst: true });
+      expect(screen.getByTestId('amount-input')).toHaveAttribute('placeholder', 'Enter amount in USD');
+    } finally {
+      saveFiatSettings({ selectedCurrencies: ['USD'] });
+      setDisplayFiatCurrency('USD');
+    }
+  });
+
+  it('keeps cross-chain (amountFirst) USD-only with no toggle, by default', async () => {
     renderAmountStep({ amountFirst: true });
 
     expect(screen.getByTestId('amount-input')).toHaveAttribute(

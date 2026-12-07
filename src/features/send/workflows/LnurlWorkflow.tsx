@@ -11,7 +11,7 @@ import CurrencySwitcher from '../../../components/ui/CurrencySwitcher';
 import { SatAmount } from '../../../components/SatAmount';
 import { FiatAmount } from '../../../components/FiatAmount';
 import { formatWithSpaces } from '../../../utils/formatNumber';
-import { useAmountInput, useFiatOverride } from '../../../hooks/useAmountInput';
+import { useAmountInput, useFiatOverride, useFiatRotation } from '../../../hooks/useAmountInput';
 import { useBalanceValidation } from '../hooks/useBalanceValidation';
 import { useHasPendingConversion } from '../../../contexts/WalletContext';
 import { getLnurlPayAddress } from '../utils';
@@ -31,9 +31,10 @@ interface LnurlWorkflowProps {
 
 const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, balanceSats, tokenBalance, onBack, onRun, onPrepare, onPay }) => {
   const { t } = useTranslation(['critical', 'common']);
-  // USD as a secondary entry option on BTC sends (#253): starts in sats,
-  // toggleable to USD, converted to sats client-side.
-  const fiatOverride = useFiatOverride();
+  // The header's currency as a secondary entry option on BTC sends: starts in
+  // sats, toggleable to fiat, converted to sats client-side.
+  const fiat = useFiatRotation();
+  const fiatOverride = useFiatOverride(fiat.activeFiatId);
   const input = useAmountInput({ balanceSats, tokenBalance, fiatOverride });
   const {
     amountInput: amount,
@@ -41,7 +42,6 @@ const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, b
     setAmountInput,
     isTokenMode,
     setIsTokenMode,
-    toggleDenomination,
     isStableBalanceActive,
     tokenIdentifier,
     tokenSymbol,
@@ -116,7 +116,7 @@ const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, b
   }, [parsed]);
 
   const handleToggleDenomination = () => {
-    toggleDenomination();
+    fiat.step(input);
     setFeesIncluded(false);
   };
 
