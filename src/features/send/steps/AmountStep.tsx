@@ -6,7 +6,7 @@ import { useSheetBack } from '../../../components/ui/sheets/BottomSheetCardConte
 import { SpinnerIcon } from '../../../components/Icons';
 import { formatQuickAmount, pickQuickAmounts } from '../../../utils/tokenFormatting';
 import CurrencySwitcher from '../../../components/ui/CurrencySwitcher';
-import { useAmountInput, useFiatOverride } from '../../../hooks/useAmountInput';
+import { useAmountInput, useFiatOverride, useFiatRotation } from '../../../hooks/useAmountInput';
 import { useBalanceValidation } from '../hooks/useBalanceValidation';
 import { useHasPendingConversion } from '../../../contexts/WalletContext';
 import { dismissKeyboard } from '../../../utils/keyboard';
@@ -39,10 +39,11 @@ const AmountStep: React.FC<AmountStepProps> = ({
   amountFirst = false,
 }) => {
   const { t } = useTranslation(['critical', 'common']);
-  // USD entry without a stable-balance token, funded from BTC. Cross-chain
-  // ("Send USD", amountFirst) starts in USD; plain BTC sends start in sats
-  // with USD as a toggleable secondary option (#253).
-  const fiatOverride = useFiatOverride('USD', amountFirst);
+  // Fiat entry without a stable-balance token, funded from BTC. Cross-chain
+  // ("Send USD", amountFirst) delivers dollars, so it starts in USD; plain BTC
+  // sends start in sats with the header's currency as the toggle.
+  const fiat = useFiatRotation();
+  const fiatOverride = useFiatOverride(amountFirst ? 'USD' : fiat.activeFiatId, amountFirst);
 
   const input = useAmountInput({ initialAmount: amount, balanceSats, tokenBalance, fiatOverride });
   const {
@@ -51,7 +52,6 @@ const AmountStep: React.FC<AmountStepProps> = ({
     setAmountInput: setLocalAmount,
     isTokenMode,
     setIsTokenMode,
-    toggleDenomination,
     tokenIdentifier,
     tokenSymbol,
     config,
@@ -76,7 +76,7 @@ const AmountStep: React.FC<AmountStepProps> = ({
   }, [amount, setLocalAmount]);
 
   const handleToggleDenomination = () => {
-    toggleDenomination();
+    fiat.step(input);
     setFeesIncluded(false);
   };
 

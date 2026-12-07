@@ -13,6 +13,7 @@ import {
 } from '../utils/tokenFormatting';
 import { normalizeDecimalInput } from '../utils/decimalInput';
 import type { Sats } from '../types/sats';
+import { getDisplayFiatCurrency, getFiatSettings } from '../services/settings';
 
 export interface FiatOverride {
   config: TokenDisplayConfig;
@@ -38,6 +39,34 @@ export function useFiatOverride(currencyId = 'USD', startInFiat = false): FiatOv
     if (!startInFiat && btcFiatRate <= 0) return undefined;
     return { config: buildFiatDisplayConfig(currencyId, fiatCurrencies), btcFiatRate, startInFiat };
   }, [currencyId, startInFiat, fiatCurrencies, fiatRates]);
+}
+
+/**
+ * The fiat currency an amount input is entered in, starting from the one the
+ * balance header shows. `step` is the denomination switch: ₿, then each
+ * selected currency with a rate from the header's onward (wrapping), then ₿.
+ */
+export function useFiatRotation() {
+  const { fiatRates } = useFiatData();
+  const headerFiatId = getDisplayFiatCurrency();
+  // null follows the header, set once the user steps to another currency.
+  const [pickedFiatId, setPickedFiatId] = useState<string | null>(null);
+  const activeFiatId = pickedFiatId ?? headerFiatId;
+  const fiatIds = getFiatSettings().selectedCurrencies
+    .filter(id => fiatRates.some(r => r.coin === id && r.value > 0));
+
+  const step = (input: Pick<UseAmountInputResult, 'isTokenMode' | 'isStableBalanceActive' | 'resetAmount' | 'toggleDenomination'>) => {
+    const nextFiatId = fiatIds[(fiatIds.indexOf(activeFiatId) + 1) % fiatIds.length];
+    if (input.isTokenMode && !input.isStableBalanceActive && nextFiatId && nextFiatId !== headerFiatId) {
+      setPickedFiatId(nextFiatId);
+      input.resetAmount();
+      return;
+    }
+    setPickedFiatId(null);
+    input.toggleDenomination();
+  };
+
+  return { activeFiatId, step };
 }
 
 export interface UseAmountInputOptions {
