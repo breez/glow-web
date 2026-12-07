@@ -14,6 +14,7 @@ import { installUserAgentStrippingFetch } from '@/utils/stripUserAgentFetch';
 import { startDeepLinks } from '@/utils/deepLink';
 import { logStartupDeviceInfo } from '@/utils/deviceInfo';
 import { startSdkInit } from '@/services/sdkReady';
+import { loadRemoteConfig } from '@/services/remoteConfig';
 import { prfAvailability } from '@/services/passkeyService';
 import { initI18n, warmupSample } from '@/services/i18n';
 import { renderLockdownStep } from '@/utils/lockdownStep';
@@ -413,6 +414,9 @@ async function init() {
     // touch the SDK, so blocking first paint on it just delayed cold start.
     // Every SDK call site awaits sdkReady() instead (see services/sdkReady.ts).
     startSdkInit();
+
+    // Fire-and-forget: until it lands, every buy provider stays on.
+    void loadRemoteConfig();
 
     // Warm up the native KnownCredentialsStore so the iCloud-synced
     // Keychain (iOS) / Block Store (Android) read pays its first-touch

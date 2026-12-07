@@ -4,6 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { Preferences } from "@capacitor/preferences";
 import { STABLE_BALANCE_CONVERSION_KINDS, type StableBalanceFailure } from "../utils/stableBalanceFailure";
 import i18n from "i18next";
+import { isBuyProviderDisabled } from "./remoteConfig";
 /** Provider identifiers matching the SDK's BuyBitcoinRequest tagged union */
 export type BuyBitcoinProvider = 'moonpay' | 'cashApp';
 
@@ -13,13 +14,15 @@ export type BuyBitcoinProvider = 'moonpay' | 'cashApp';
  * App Review read as Glow operating an exchange (#281). MoonPay is that
  * purchase link, so it stays off iOS. Web and Android keep both providers.
  * `cashAppInstalled` comes from useCashAppInstalled() and is ignored off iOS.
+ * Providers the hosted config turns off are dropped everywhere (remoteConfig.ts).
  */
 export function filterProvidersByPlatform(
   providers: BuyBitcoinProvider[],
   cashAppInstalled: boolean,
 ): BuyBitcoinProvider[] {
-  if (Capacitor.getPlatform() !== 'ios') return providers;
-  return cashAppInstalled ? providers.filter((p) => p === 'cashApp') : [];
+  const available = providers.filter((p) => !isBuyProviderDisabled(p));
+  if (Capacitor.getPlatform() !== 'ios') return available;
+  return cashAppInstalled ? available.filter((p) => p === 'cashApp') : [];
 }
 
 /**
