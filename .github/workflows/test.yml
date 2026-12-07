@@ -75,6 +75,12 @@ jobs:
       - name: Run unit tests
         run: npm run test
 
+      # Playwright loads specs with Node's loader, not Vite's, and the E2E job
+      # below runs only on label or release. Listing needs no browser or server
+      # and fails when a spec imports app code that only loads under Vite.
+      - name: Check E2E specs load
+        run: npx playwright test --list
+
       # TODO: Enable after adding CODECOV_TOKEN secret
       # - name: Upload coverage reports
       #   uses: codecov/codecov-action@v4

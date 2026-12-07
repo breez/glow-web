@@ -1,5 +1,4 @@
 import type { GetInfoResponse, StableBalanceConversionKind } from '@breeztech/breez-sdk-spark';
-import { getTokenBalance } from './tokenFormatting';
 
 /** A Stable Balance conversion the SDK reported as failed. */
 export interface StableBalanceFailure {
@@ -30,7 +29,9 @@ export function unconvertedBalance(
   tokenIdentifier: string,
 ): bigint {
   if (failure.kind === 'deactivation') {
-    return getTokenBalance(walletInfo.tokenBalances, tokenIdentifier)?.balance ?? 0n;
+    // Not getTokenBalance: settings.ts imports this file and the Playwright specs
+    // load it under Node, where tokenFormatting's imports (i18n, React hooks) fail.
+    return walletInfo.tokenBalances.get(tokenIdentifier)?.balance ?? 0n;
   }
   return BigInt(walletInfo.balanceSats);
 }
