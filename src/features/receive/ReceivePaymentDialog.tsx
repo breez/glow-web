@@ -20,6 +20,7 @@ import { useLightningAddress } from './hooks/useLightningAddress';
 import { useReceivePayment, type InvoiceAmount } from './hooks/useReceivePayment';
 import { formatWithSpaces } from '../../utils/formatNumber';
 import { SatAmount } from '../../components/SatAmount';
+import { FiatAmount } from '../../components/FiatAmount';
 import SparkAddressDisplay from './SparkAddressDisplay';
 import BitcoinAddressDisplay from './BitcoinAddressDisplay';
 import LightningAddressDisplay from './LightningAddressDisplay';
@@ -67,7 +68,7 @@ const QRCodeDisplay: React.FC<QRCodeDisplayProps> = ({ paymentData, feeSats, amo
         <div className="text-center">
           <p className="text-spark-text-muted text-sm mb-2">{t('receive.scanToPayShort')}</p>
           <span className="text-3xl font-mono font-bold text-spark-text-primary">
-            {amount.display ?? <SatAmount sats={amount.sats} />}
+            {amount.display ? <FiatAmount text={amount.display} /> : <SatAmount sats={amount.sats} />}
           </span>
           {amount.display && (
             <p className="text-sm text-spark-text-secondary mt-1 font-mono">

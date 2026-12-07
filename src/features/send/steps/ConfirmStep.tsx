@@ -5,6 +5,7 @@ import { useSheetBack } from '../../../components/ui/sheets/BottomSheetCardConte
 import { FeeBreakdownCard, SimpleFeeBreakdown } from '../../../components/FeeBreakdownCard';
 import { SpinnerIcon } from '../../../components/Icons';
 import { SatAmount } from '../../../components/SatAmount';
+import { FiatAmount } from '../../../components/FiatAmount';
 import { formatTokenAmount, satsToFiat } from '../../../utils/tokenFormatting';
 import { truncateAddress } from '../../../utils/crossChainFormat';
 import { useStableBalance } from '../../../contexts/StableBalanceContext';
@@ -92,7 +93,7 @@ const ConfirmStep: React.FC<ConfirmStepProps> = ({ amountSats, feesSat, feesIncl
           <p dir="ltr" className="mt-2 text-spark-text-secondary text-sm font-mono" data-testid="send-fiat-equivalent">
             <span className="relative inline-block">
               <span className="absolute right-full">~</span>
-              {formatTokenAmount(fiatUnits, fiat.config)}
+              <FiatAmount text={formatTokenAmount(fiatUnits, fiat.config)} />
             </span>
           </p>
         )}

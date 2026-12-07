@@ -4,6 +4,7 @@ import { isCrossChainPayment } from './paymentDescription';
 import { currencySymbol } from './fiatDisplay';
 import i18n from 'i18next';
 import { formatLocale, isRtl } from '../services/i18n';
+import { formatWithSpaces } from './formatNumber';
 
 export interface TokenDisplayConfig {
   symbol: string;
@@ -156,21 +157,22 @@ const NUMBER_PARTS = new Set(['minusSign', 'integer', 'group', 'decimal', 'fract
 
 /**
  * A plain decimal string ("-1234.5") with its symbol where the reader's locale
- * puts it: `$1234.50` in English, `1234.50 €` in German. The digits stay the
- * app's own (`.` decimal, no grouping); only placement and spacing come from
- * CLDR. `symbol` stands in for the runtime's so the dirham and riyal signs win.
+ * puts it: `$1 234.50` in English, `1 234.50 €` in German. The digits stay the
+ * app's own (`.` decimal, space-grouped like sats); only placement and spacing
+ * come from CLDR. In mono, render it through `FiatAmount`. `symbol` stands in for the runtime's so the dirham and riyal signs win.
  * `bare` drops the symbol, for displays that place it themselves. A ticker
  * without an ISO code (USDB) leads, as Intl cannot place it. So does every
  * symbol in Arabic and Hebrew: CLDR's order there is meant for right-to-left
  * text, and the app sets amounts left to right, where it would trail.
  */
-export function formatFiat(value: string, symbol: string, currencyId: string | null, bare = false): string {
+export function formatFiat(raw: string, symbol: string, currencyId: string | null, bare = false): string {
+  const value = raw.replace(/^(-?)(\d+)/, (_, sign: string, whole: string) => sign + formatWithSpaces(BigInt(whole)));
   if (bare) return value;
   let parts: Intl.NumberFormatPart[] | null = null;
   if (currencyId && !isRtl(i18n.language)) {
     try {
       parts = new Intl.NumberFormat(formatLocale(), { style: 'currency', currency: currencyId, currencyDisplay: 'narrowSymbol' })
-        .formatToParts(Number(value));
+        .formatToParts(Number(raw));
     } catch {
       /* malformed code: fall through to a leading symbol */
     }

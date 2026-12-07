@@ -15,6 +15,7 @@ import { CrossChainChainStep } from '../../../components/crossChain/CrossChainCh
 import { useWallet } from '../../../contexts/WalletContext';
 import { useStableBalance } from '../../../contexts/StableBalanceContext';
 import { SatAmount } from '../../../components/SatAmount';
+import { FiatAmount } from '../../../components/FiatAmount';
 import { useCrossChainRouteGroups } from '../../../hooks/useCrossChainRouteGroups';
 import { formatTokenAmount } from '../../../utils/tokenFormatting';
 import { logger, LogCategory } from '@/services/logger';
@@ -432,7 +433,7 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
                 {effectiveTokenId && stableBalance.displayConfig ? (
                   <span className="inline-flex items-center">
                     <span className="text-[0.8em] opacity-70 mr-px">{stableBalance.displayConfig.symbol}</span>
-                    {formatTokenAmount(BigInt(quote.amountIn), stableBalance.displayConfig, { bare: true })}
+                    <FiatAmount text={formatTokenAmount(BigInt(quote.amountIn), stableBalance.displayConfig, { bare: true })} />
                   </span>
                 ) : (
                   <SatAmount sats={Number(quote.amountIn)} />

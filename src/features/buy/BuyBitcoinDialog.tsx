@@ -12,6 +12,7 @@ import {
 } from '../../components/ui';
 import CurrencySwitcher from '../../components/ui/CurrencySwitcher';
 import { SatAmount } from '../../components/SatAmount';
+import { FiatAmount } from '../../components/FiatAmount';
 import type { Network } from '@breeztech/breez-sdk-spark';
 import { CurrencyIcon, MoonPayIcon, CashAppIcon } from '../../components/Icons';
 import { buyCopy, type BuyBitcoinProvider } from '../../services/settings';
@@ -171,7 +172,7 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
                         : 'bg-transparent border border-spark-border text-spark-text-secondary hover:text-spark-text-primary hover:border-spark-border-light'
                     }`}
                   >
-                    {buy.isTokenMode && buy.tokenConfig ? formatQuickAmount(quickAmount, buy.tokenConfig) : <SatAmount sats={quickAmount} />}
+                    {buy.isTokenMode && buy.tokenConfig ? <FiatAmount text={formatQuickAmount(quickAmount, buy.tokenConfig)} /> : <SatAmount sats={quickAmount} />}
                   </button>
                 ))}
               </div>

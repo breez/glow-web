@@ -5,6 +5,7 @@ import { getFiatSettings, subscribeFiatSettings, getDisplayFiatCurrency, setDisp
 import { formatWithSpaces } from '../utils/formatNumber';
 import { currencySymbol as symbolFor } from '../utils/fiatDisplay';
 import { SatAmount } from './SatAmount';
+import { FiatAmount } from './FiatAmount';
 import { useAnimatedNumber } from '../hooks/useAnimatedNumber';
 import { MenuIcon, AlertTriangleIcon, CurrencyIcon, CashAppIcon, SwapVerticalIcon, ChevronRightIcon } from './Icons';
 import { useStableBalance } from '../contexts/StableBalanceContext';
@@ -269,7 +270,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
     if (conversionFailure.kind !== 'deactivation') return <SatAmount sats={Number(conversionFailure.amount)} />;
     const usd = walletInfo && getTokenBalance(walletInfo.tokenBalances, USDB_TOKEN_IDENTIFIER);
     if (!usd) return null;
-    return formatTokenAmount(conversionFailure.amount, buildTokenDisplayConfig(usd.metadata, fiatCurrencies));
+    return <FiatAmount text={formatTokenAmount(conversionFailure.amount, buildTokenDisplayConfig(usd.metadata, fiatCurrencies))} />;
   }, [conversionFailure, walletInfo, fiatCurrencies]);
 
   if (!walletInfo) return null;
@@ -439,7 +440,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
                   <span className="invisible">$0.00</span>
                 )
               ) : currentFiat ? (
-                currentFiat.text
+                <FiatAmount text={currentFiat.text} />
               ) : (
                 <span className="invisible">$0.00</span>
               )}
