@@ -876,7 +876,7 @@
     "tapToStart": "Нажмите, чтобы начать",
     "btcTransfer": "Перевод BTC",
     "tapToRecover": "Нажмите, чтобы спасти",
-    "transactionsInProgress": "Транзакции идут",
+    "transactionsInProgress": "Транзакции выполняются",
     "balanceExited": "Выведенный баланс",
     "exitFeePaid": "Оплаченная комиссия за выход",
     "networkFees": "Комиссии сети",
