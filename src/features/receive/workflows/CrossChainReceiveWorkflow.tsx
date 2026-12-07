@@ -19,6 +19,7 @@ import { useWallet } from '../../../contexts/WalletContext';
 import { useStableBalance } from '../../../contexts/StableBalanceContext';
 import { useToast } from '../../../contexts/ToastContext';
 import { SatAmount } from '../../../components/SatAmount';
+import { FiatAmount } from '../../../components/FiatAmount';
 import { useCrossChainRouteGroups } from '../../../hooks/useCrossChainRouteGroups';
 import { useSheetBack, useSheetFullSnap, useSheetOwnsScroll } from '../../../components/ui/sheets/BottomSheetCardContext';
 import {
@@ -244,7 +245,7 @@ const CrossChainReceiveWorkflow: React.FC<CrossChainReceiveWorkflowProps> = ({ a
     const amount = BigInt(info.expectedReceivedAmount);
     if (info.tokenIdentifier) {
       if (stableBalance.tokenIdentifier === info.tokenIdentifier && stableBalance.displayConfig) {
-        return `~${formatTokenAmount(amount, stableBalance.displayConfig)}`;
+        return <FiatAmount text={`~${formatTokenAmount(amount, stableBalance.displayConfig)}`} />;
       }
       return `~$${formatReceiveAmount(amount, 6)}`;
     }

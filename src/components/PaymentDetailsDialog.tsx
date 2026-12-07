@@ -5,6 +5,7 @@ import {
   CollapsibleCodeField, CollapsibleSection, BottomSheetContainer, BottomSheetCard
 } from './ui';
 import { SatAmount } from './SatAmount';
+import { FiatAmount } from './FiatAmount';
 import { useStableBalance } from '../contexts/StableBalanceContext';
 import { getTokenAmountFromPayment, formatTokenAmount, buildTokenDisplayConfig, withAssetDecimals } from '../utils/tokenFormatting';
 import { useFiatData } from '../contexts/FiatDataContext';
@@ -89,7 +90,7 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
       fiatCurrencies,
     );
     const config = withAssetDecimals(base, side.asset.decimals);
-    return formatTokenAmount(value, config, isFee ? { fullPrecision: true } : undefined);
+    return <FiatAmount text={formatTokenAmount(value, config, isFee ? { fullPrecision: true } : undefined)} />;
   };
 
   // Format a fee value in the payment's native denomination
@@ -97,7 +98,7 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
     if (payment.details?.type === 'token') {
       const base = stableBalance.displayConfig ?? buildTokenDisplayConfig(payment.details.metadata, fiatCurrencies);
       const config = withAssetDecimals(base, payment.details.metadata.decimals);
-      return formatTokenAmount(fee, config, { fullPrecision: true });
+      return <FiatAmount text={formatTokenAmount(fee, config, { fullPrecision: true })} />;
     }
     return <SatAmount sats={Number(fee)} />;
   };
@@ -119,7 +120,7 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
   const amountDisplay = (
     <span dir="ltr">
       {hasTokenDisplay
-        ? `${sign} ${formatTokenAmount(tokenInfo.amount, tokenDisplayConfig)}`
+        ? <>{sign} <FiatAmount text={formatTokenAmount(tokenInfo.amount, tokenDisplayConfig)} /></>
         : <>{sign} <SatAmount sats={payment.amount} /></>}
     </span>
   );

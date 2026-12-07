@@ -139,8 +139,8 @@ describe('withAssetDecimals', () => {
 describe('formatTokenAmount', () => {
   it('writes no decimal point for a currency without minor units', () => {
     const yen: TokenDisplayConfig = { ...usdbConfig, symbol: '\u00a5', fractionSize: 0, decimals: 0 };
-    expect(formatTokenAmount(7801n, yen)).toBe('\u00a57801');
-    expect(formatTokenAmount(7801n, yen, { fullPrecision: true })).toBe('\u00a57801');
+    expect(formatTokenAmount(7801n, yen)).toBe('\u00a57 801');
+    expect(formatTokenAmount(7801n, yen, { fullPrecision: true })).toBe('\u00a57 801');
   });
 });
 
@@ -199,7 +199,7 @@ describe('cross-chain amount under an active stable balance', () => {
     const config = withAssetDecimals(usdbConfig, info.metadata.decimals);
     expect(formatTokenAmount(info.amount, config)).toBe('$3.03');
     // What the un-adjusted stable config produced.
-    expect(formatTokenAmount(info.amount, usdbConfig)).toBe('$3036947715000.00');
+    expect(formatTokenAmount(info.amount, usdbConfig)).toBe('$3 036 947 715 000.00');
   });
 });
 
@@ -285,25 +285,25 @@ describe('symbol placement in the reader\'s locale', () => {
   const sar: TokenDisplayConfig = { ...eur, symbol: '\u20C1', currencyCode: 'SAR', fiatCurrencyId: 'SAR' };
 
   it('places the symbol the way each language does, keeping the app\'s digits', () => {
-    expect(formatTokenAmount(1_234_500_000n, usdbConfig)).toBe('$1234.50');
+    expect(formatTokenAmount(1_234_500_000n, usdbConfig)).toBe('$1 234.50');
     locale.tag = 'de';
-    expect(formatTokenAmount(123_450n, eur)).toBe('1234.50\u00A0\u20AC');
+    expect(formatTokenAmount(123_450n, eur)).toBe('1 234.50\u00A0\u20AC');
     locale.tag = 'nl';
-    expect(formatTokenAmount(123_450n, eur)).toBe('\u20AC\u00A01234.50');
-    expect(formatTokenAmount(-123_450n, eur)).toBe('\u20AC\u00A0-1234.50');
+    expect(formatTokenAmount(123_450n, eur)).toBe('\u20AC\u00A01 234.50');
+    expect(formatTokenAmount(-123_450n, eur)).toBe('\u20AC\u00A0-1 234.50');
   });
 
   it('spaces French with a no-break space the mono font carries', () => {
     locale.tag = 'fr';
     const text = formatTokenAmount(123_450n, eur);
-    expect(text).toBe('1234.50\u00A0\u20AC');
+    expect(text).toBe('1 234.50\u00A0\u20AC');
     expect(text).not.toContain('\u202F');
   });
 
   it('keeps Latin digits in Arabic and the riyal sign the runtime lacks', () => {
     locale.tag = 'ar';
     const text = formatTokenAmount(123_450n, sar);
-    expect(text).toContain('1234.50');
+    expect(text).toContain('1 234.50');
     expect(text).toContain('\u20C1');
     expect(text).not.toContain('SAR');
   });
@@ -312,7 +312,7 @@ describe('symbol placement in the reader\'s locale', () => {
     locale.tag = 'he';
     expect(formatTokenAmount(765_720_000n, usdbConfig)).toBe('$765.72');
     locale.tag = 'ar';
-    expect(formatTokenAmount(123_450n, sar)).toBe('\u20C11234.50');
+    expect(formatTokenAmount(123_450n, sar)).toBe('\u20C11 234.50');
   });
 
   it('keeps every digit of a high-precision amount', () => {
@@ -322,18 +322,18 @@ describe('symbol placement in the reader\'s locale', () => {
 
   it('drops the symbol for displays that place it themselves', () => {
     locale.tag = 'de';
-    expect(formatTokenAmount(123_450n, eur, { bare: true })).toBe('1234.50');
+    expect(formatTokenAmount(123_450n, eur, { bare: true })).toBe('1 234.50');
   });
 
   it('places quick amounts and typed input the same way', () => {
     locale.tag = 'de';
     expect(formatQuickAmount(20, eur)).toBe('20\u00A0\u20AC');
-    expect(formatTokenInput('1234.5', eur)).toBe('1234.50\u00A0\u20AC');
+    expect(formatTokenInput('1234.5', eur)).toBe('1 234.50\u00A0\u20AC');
   });
 
   it('prefixes a ticker that is not a currency code', () => {
     const usdb: TokenDisplayConfig = { ...usdbConfig, symbol: 'USDB', fiatCurrencyId: null };
     locale.tag = 'de';
-    expect(formatTokenAmount(1_234_500_000n, usdb)).toBe('USDB 1234.50');
+    expect(formatTokenAmount(1_234_500_000n, usdb)).toBe('USDB 1 234.50');
   });
 });

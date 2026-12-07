@@ -5,6 +5,7 @@ import { Payment } from '@breeztech/breez-sdk-spark';
 import { depositNeedsAction, type ExtendedPayment } from '../utils/depositHelpers';
 import { formatWithSpaces } from '../utils/formatNumber';
 import { SatAmount } from './SatAmount';
+import { FiatAmount } from './FiatAmount';
 import { ArrowDownIcon, ArrowUpIcon, LightningBoltIcon } from './Icons';
 import { useStableBalance } from '../contexts/StableBalanceContext';
 import { useFiatData } from '../contexts/FiatDataContext';
@@ -300,7 +301,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
                 // symbol-last format (no match) keeps its space before the ticker.
                 const match = formatted.match(/^([^\d-]+)(.*)/);
                 if (match) return <><span className="text-[0.8em] opacity-70">{match[1]}</span><span className="[word-spacing:-0.4em]">{match[2]}</span></>;
-                return formatted;
+                return <FiatAmount text={formatted} />;
               })()
             : <SatAmount sats={Number(tx.amount)} />
           }

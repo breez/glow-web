@@ -12,6 +12,7 @@ import { LightningBoltIcon } from '../../components/Icons';
 import { fixedQuickAmounts, formatQuickAmount, formatTokenInput } from '../../utils/tokenFormatting';
 import CurrencySwitcher from '../../components/ui/CurrencySwitcher';
 import { SatAmount } from '../../components/SatAmount';
+import { FiatAmount } from '../../components/FiatAmount';
 import { useAmountInput, useFiatOverride } from '../../hooks/useAmountInput';
 import { getDisplayFiatCurrency, getFiatSettings } from '../../services/settings';
 import { useFiatData } from '../../contexts/FiatDataContext';
@@ -226,7 +227,7 @@ const AmountPanel: React.FC<AmountPanelProps> = ({
                   }
                 `}
               >
-                {isTokenMode && config ? formatQuickAmount(quickAmount, config) : <SatAmount sats={quickAmount} />}
+                {isTokenMode && config ? <FiatAmount text={formatQuickAmount(quickAmount, config)} /> : <SatAmount sats={quickAmount} />}
               </button>
             ))}
           </div>

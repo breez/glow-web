@@ -1,5 +1,6 @@
 import React from 'react';
 import { SatAmount } from './SatAmount';
+import { FiatAmount } from './FiatAmount';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -65,7 +66,7 @@ export const FeeBreakdownCard: React.FC<FeeBreakdownCardProps> = ({
               {item.pending
                 ? <span className="text-spark-text-muted">&mdash;</span>
                 : useRawStrings || typeof item.value === 'string'
-                ? String(item.value)
+                ? <FiatAmount text={String(item.value)} />
                 : item.value === undefined || Number(item.value) === 0 ? '0' : (
                   <>
                     {item.subtract && '−'}

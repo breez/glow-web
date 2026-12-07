@@ -416,6 +416,7 @@ setError(`Amount must be at least ₿${formatWithSpaces(minSats)}`);
 - The tightening exists because mono gives every space a full character cell, which makes an untightened separator read as a break in the number. It is calibrated for mono, so never put it on proportional text, where it would pull the groups into each other
 - Apply it only to digits. `word-spacing` hits every space in the element, so a ticker (`USDC`), a chain name, or a trailing label like "change" belongs outside the amount, as a sibling
 - Two displays are deliberately hand-rolled: the balance header positions ₿ absolutely and tightens via `.balance-display`, and the transaction list's token rows carry a per-asset symbol split off a pre-formatted string
+- Fiat amounts use the same grouping: `formatFiat` writes `$3 000.50` in every language (`.` decimal, no locale separators). In mono, render the string through `FiatAmount`, which tightens only the digit groups so the gap before a trailing symbol stays whole
 - Input field labels can use "sats" as a unit name (e.g., "Amount (sats)")
 - Range displays and placeholders use "sats" text, not ₿
 

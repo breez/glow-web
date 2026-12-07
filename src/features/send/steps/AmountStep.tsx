@@ -11,6 +11,7 @@ import { useBalanceValidation } from '../hooks/useBalanceValidation';
 import { useHasPendingConversion } from '../../../contexts/WalletContext';
 import { dismissKeyboard } from '../../../utils/keyboard';
 import { SatAmount } from '../../../components/SatAmount';
+import { FiatAmount } from '../../../components/FiatAmount';
 import { useTranslation } from 'react-i18next';
 
 export interface AmountStepProps {
@@ -231,7 +232,7 @@ const AmountStep: React.FC<AmountStepProps> = ({
                     : 'bg-transparent border border-spark-border text-spark-text-secondary hover:text-spark-text-primary hover:border-spark-border-light'
                 }`}
               >
-                {isTokenMode && config ? formatQuickAmount(quickAmount, config) : <SatAmount sats={quickAmount} />}
+                {isTokenMode && config ? <FiatAmount text={formatQuickAmount(quickAmount, config)} /> : <SatAmount sats={quickAmount} />}
               </button>
             );
           })}
