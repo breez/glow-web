@@ -1,20 +1,20 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import type { BreezSdk } from '@breeztech/breez-sdk-spark';
+import { fireEvent, render, screen } from '@testing-library/react';
+import type { BreezSdk, Config } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
-import { setDevMode, saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
+import { getSettings, saveSettings, setDevMode, saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
 import SettingsPage from './SettingsPage';
 
-const renderSettings = () => render(
+const renderSettings = (config: Config | null = null) => render(
   <ToastProvider>
   <WalletProvider client={createMockClient() as unknown as BreezSdk} isConnected>
   <FiatDataProvider>
   <SettingsPage
     onBack={vi.fn()}
-    config={null}
+    config={config}
     onOpenFiatCurrencies={vi.fn()}
     onOpenLanguage={vi.fn()}
     onOpenBuyProviders={vi.fn()}
@@ -73,5 +73,48 @@ describe('the Fiat Currencies row symbol', () => {
   it('keeps the code for a currency that officially goes by it', () => {
     symbolFor('CHF');
     expect(screen.getByText('CHF').className).toContain('text-[10px]');
+  });
+});
+
+describe('saving with dev mode on', () => {
+  // The SDK's defaults as the connected config carries them.
+  const sdkDefaults = { lnurlDomain: 'breez.cash', syncIntervalSecs: 60, preferSparkOverLightning: false } as Config;
+
+  const save = () => {
+    vi.spyOn(window.location, 'reload').mockImplementation(() => {});
+    fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
+  };
+
+  it('stores no SDK override that nobody changed', () => {
+    setDevMode(true);
+    renderSettings(sdkDefaults);
+    save();
+
+    const { lnurlDomain, syncIntervalSecs, preferSparkOverLightning } = getSettings();
+    expect({ lnurlDomain, syncIntervalSecs, preferSparkOverLightning }).toEqual({
+      lnurlDomain: undefined,
+      syncIntervalSecs: undefined,
+      preferSparkOverLightning: undefined,
+    });
+  });
+
+  it('stores the overrides that were changed', () => {
+    setDevMode(true);
+    renderSettings(sdkDefaults);
+    fireEvent.change(screen.getByLabelText('Sync interval (seconds)'), { target: { value: '15' } });
+    fireEvent.click(screen.getByRole('switch'));
+    save();
+
+    expect(getSettings().syncIntervalSecs).toBe(15);
+    expect(getSettings().preferSparkOverLightning).toBe(true);
+  });
+
+  it('keeps an override saved earlier', () => {
+    setDevMode(true);
+    saveSettings({ ...getSettings(), preferSparkOverLightning: true });
+    renderSettings({ ...sdkDefaults, preferSparkOverLightning: true });
+    save();
+
+    expect(getSettings().preferSparkOverLightning).toBe(true);
   });
 });

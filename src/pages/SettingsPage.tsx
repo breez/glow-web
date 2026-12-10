@@ -90,26 +90,14 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
   const enteredFee = buildDepositMaxFee(feeType, feeValue);
   const feeError = feeType === 'fixed' ? t('settings.invalidAmount') : t('settings.invalidFeeRate');
 
-  // SettingsPage only mounts after wallet connect, so `config` is
-  // effectively stable for this lifetime; capture once via lazy init.
-  const [syncIntervalSecs, setSyncIntervalSecs] = useState<string>(() => {
-    const s = getSettings();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SDK config type doesn't expose all fields
-    const cfg: any = config ?? {};
-    if (typeof s.syncIntervalSecs === 'number') return String(s.syncIntervalSecs);
-    if (typeof cfg.syncIntervalSecs === 'number') return String(cfg.syncIntervalSecs);
-    return '';
-  });
-  // Not prefilled from config: saving would pin the current default as an override.
+  // The SDK overrides hold only what was saved, never the config's value:
+  // saving that would pin today's default past a later change to it.
+  const [syncIntervalSecs, setSyncIntervalSecs] = useState<string>(() => getSettings().syncIntervalSecs?.toString() ?? '');
   const [lnurlDomain, setLnurlDomain] = useState<string>(() => getSettings().lnurlDomain ?? '');
-  const [preferSparkOverLightning, setPreferSparkOverLightning] = useState<boolean>(() => {
-    const s = getSettings();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SDK config type doesn't expose all fields
-    const cfg: any = config ?? {};
-    if (typeof s.preferSparkOverLightning === 'boolean') return s.preferSparkOverLightning;
-    if (typeof cfg.preferSparkOverLightning === 'boolean') return cfg.preferSparkOverLightning;
-    return false;
-  });
+  const [preferSparkOverLightning, setPreferSparkOverLightning] = useState<boolean | undefined>(
+    () => getSettings().preferSparkOverLightning,
+  );
+  const shownPreferSpark = preferSparkOverLightning ?? config?.preferSparkOverLightning ?? false;
   const [isDownloadingLogs, setIsDownloadingLogs] = useState<boolean>(false);
   const [isExportingDb, setIsExportingDb] = useState<boolean>(false);
 
@@ -446,8 +434,8 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
                   <span className="text-sm text-spark-text-muted">{t('settings.preferSparkBody')}</span>
                 </div>
                 <Switch
-                  checked={preferSparkOverLightning}
-                  onChange={() => setPreferSparkOverLightning(!preferSparkOverLightning)}
+                  checked={shownPreferSpark}
+                  onChange={() => setPreferSparkOverLightning(!shownPreferSpark)}
                 />
               </div>
             </div>
@@ -467,7 +455,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
                   min={0}
                   value={syncIntervalSecs}
                   onChange={(e) => setSyncIntervalSecs(e.target.value)}
-                  placeholder="30"
+                  placeholder={config?.syncIntervalSecs?.toString() ?? '30'}
                 />
               </FormGroup>
             </div>
