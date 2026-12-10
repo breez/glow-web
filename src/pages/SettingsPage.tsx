@@ -100,14 +100,8 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
     if (typeof cfg.syncIntervalSecs === 'number') return String(cfg.syncIntervalSecs);
     return '';
   });
-  const [lnurlDomain, setLnurlDomain] = useState<string>(() => {
-    const s = getSettings();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SDK config type doesn't expose all fields
-    const cfg: any = config ?? {};
-    if (typeof s.lnurlDomain === 'string') return s.lnurlDomain;
-    if (typeof cfg.lnurlDomain === 'string') return cfg.lnurlDomain;
-    return '';
-  });
+  // Not prefilled from config: saving would pin the current default as an override.
+  const [lnurlDomain, setLnurlDomain] = useState<string>(() => getSettings().lnurlDomain ?? '');
   const [preferSparkOverLightning, setPreferSparkOverLightning] = useState<boolean>(() => {
     const s = getSettings();
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SDK config type doesn't expose all fields
@@ -492,7 +486,7 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
                   type="text"
                   value={lnurlDomain}
                   onChange={(e) => setLnurlDomain(e.target.value)}
-                  placeholder="example.com"
+                  placeholder={config?.lnurlDomain ?? 'example.com'}
                 />
               </FormGroup>
             </div>

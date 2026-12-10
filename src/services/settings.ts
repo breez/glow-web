@@ -196,7 +196,8 @@ export function getSettings(): UserSettings {
       depositMaxFee: depositMaxFee as MaxOnchainFee,
       depositMaxFeeByType: sanitizeFeeByType(byType),
       syncIntervalSecs: typeof parsed.syncIntervalSecs === 'number' ? parsed.syncIntervalSecs : undefined,
-      lnurlDomain: typeof parsed.lnurlDomain === 'string' ? parsed.lnurlDomain : undefined,
+      // Settings once saved the SDK default here, which pinned devices to breez.tips.
+      lnurlDomain: typeof parsed.lnurlDomain === 'string' && parsed.lnurlDomain !== 'breez.tips' ? parsed.lnurlDomain : undefined,
       preferSparkOverLightning: typeof parsed.preferSparkOverLightning === 'boolean' ? parsed.preferSparkOverLightning : undefined,
     };
     return out;
