@@ -29,4 +29,14 @@ describe('buildConnectConfig', () => {
     saveSettings({ depositMaxFee: { type: 'rate', satPerVbyte: 3 } });
     expect(buildConnectConfig('regtest').maxDepositClaimFee).toEqual({ onchain: { type: 'rate', satPerVbyte: 3 } });
   });
+
+  it('keeps breez.cash over a breez.tips that Settings saved before the switch', () => {
+    saveSettings({ depositMaxFee: { type: 'rate', satPerVbyte: 1 }, lnurlDomain: 'breez.tips' });
+    expect(buildConnectConfig('mainnet').lnurlDomain).toBe('breez.cash');
+  });
+
+  it('still applies a custom domain a developer saved', () => {
+    saveSettings({ depositMaxFee: { type: 'rate', satPerVbyte: 1 }, lnurlDomain: 'example.com' });
+    expect(buildConnectConfig('mainnet').lnurlDomain).toBe('example.com');
+  });
 });

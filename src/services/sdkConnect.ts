@@ -85,7 +85,8 @@ export function buildConnectConfig(overrideNetwork?: Network): Config {
     if (s.syncIntervalSecs != null) {
       config.syncIntervalSecs = s.syncIntervalSecs;
     }
-    if (s.lnurlDomain != null) {
+    // Settings once saved the SDK default here, which pinned devices to breez.tips.
+    if (s.lnurlDomain != null && s.lnurlDomain !== 'breez.tips') {
       config.lnurlDomain = s.lnurlDomain;
     }
     if (s.preferSparkOverLightning != null) {
