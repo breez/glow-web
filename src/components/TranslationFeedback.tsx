@@ -13,6 +13,7 @@ import {
 import { useSheetOwnsScroll } from './ui/sheets/BottomSheetCardContext';
 import { FlagIcon } from './Icons';
 import { findTranslatedText, sendFeedback } from '@/services/translationFeedback';
+import { safeAreaTop } from '@/utils/safeAreaInsets';
 
 const HOLD_MS = 2000;
 const MOVE_TOLERANCE = 8;
@@ -129,7 +130,8 @@ const TranslationFeedback: React.FC = () => {
           onClick={openSheet}
           style={{
             position: 'fixed',
-            top: Math.max(8, chip.y - 56),
+            // Taps over the status bar go to the system, so a chip under it cannot be pressed.
+            top: `max(${chip.y - 56}px, calc(${safeAreaTop} + 0.5rem))`,
             left: Math.min(Math.max(chip.x, 90), window.innerWidth - 90),
             transform: 'translateX(-50%)',
           }}
