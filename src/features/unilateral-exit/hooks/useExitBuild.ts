@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { BreezSdk, PrepareRecoverFundsResponse } from '@breeztech/breez-sdk-spark';
 import { holdIdleLock } from '@/services/appLock';
 import { logger, LogCategory } from '@/services/logger';
@@ -10,7 +10,15 @@ import { quoteLeaves } from '../quoting';
 import { requiredFundingOf, sentSince } from '../exitFee';
 import { keepRecovery, setUnilateralExitPlan } from '../engine/api';
 import { loadExitState, restoreExitState } from '../exitState';
-import { builtExitFeeRecord, exitFeeRecordOf, isCooperative, isCooperativeLeaf, willReceiveSat } from '../quote';
+import {
+  builtExitFeeRecord,
+  exitFeeRecordOf,
+  isCooperative,
+  isCooperativeLeaf,
+  needsFunding,
+  quoteFigures,
+  willReceiveSat,
+} from '../quote';
 import type { useContinueExit } from './useContinueExit';
 import type { useExitFeeAddress, useFeeKey } from './useExitFeeAddress';
 import type { useExitQuote } from './useExitQuote';
@@ -30,17 +38,20 @@ interface BuildInputs {
   goTo: (phase: UnilateralExitPhase) => void;
   quoting: Pick<
     ReturnType<typeof useExitQuote>,
-    'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote' | 'requote'
+    'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote' | 'quoteAgain' | 'showQuote'
   >;
   feeKey: Pick<ReturnType<typeof useFeeKey>, 'key' | 'holdsPhrase' | 'forgetPhrase'>;
   feeAddress: Pick<ReturnType<typeof useExitFeeAddress>, 'confirmedUtxos' | 'sent'>;
   continuing: Pick<ReturnType<typeof useContinueExit>, 'continueExit' | 'clearContinueError'>;
 }
 
+/** Builds a quote; `background` keeps the build behind the screen it started from. */
+type BuildQuote = (target: PrepareRecoverFundsResponse, background: boolean) => Promise<void>;
+
 export function useExitBuild(inputs: BuildInputs) {
   const { wallet, walletKey, network, plan, mode, takesIn, bumping, bumpTarget, phase, goTo } = inputs;
   const { quote, figures } = inputs.quoting.quote;
-  const { setStartError, setShortfall, setSplitOff, forgetQuote, requote } = inputs.quoting;
+  const { setStartError, setShortfall, setSplitOff, forgetQuote, quoteAgain, showQuote } = inputs.quoting;
   const { key: fundingKey, holdsPhrase, forgetPhrase } = inputs.feeKey;
   const { confirmedUtxos, sent } = inputs.feeAddress;
   const { continueExit, clearContinueError } = inputs.continuing;
@@ -49,116 +60,175 @@ export function useExitBuild(inputs: BuildInputs) {
   // A resumed exit tries its build once per quote before asking for anything.
   /** The last build attempt: its quote and the money that was at the address. */
   const tried = useRef<{ quote: PrepareRecoverFundsResponse; sat: number; inputs: number } | null>(null);
-  const isBuilding = useRef(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const refreshing = useRef(false);
+  const refreshAgain = useRef(false);
+  /** The last quote `refresh` took, which it builds itself. */
+  const ownQuote = useRef<PrepareRecoverFundsResponse | null>(null);
+  const isFunding = phase === 'fund' || phase === 'topUp';
+  // What `refresh` reads after each await, since it outlives the render that started it.
+  const latest = useRef({ isFunding, quote, plan, quoteAgain, showQuote, buildQuote: (async () => {}) as BuildQuote });
 
-  // Builds the reviewed quote: an exit under way from the coins at its fee
-  // address, or, when the quote needs no funding, any exit straight away. A
-  // leftover's fee screen has no quote: its button continues the exit. A bump
-  // keeps to its own recovery, whatever the exit beside it waits on.
+  // Builds `target`: an exit under way from the coins at its fee address, or,
+  // when the quote needs no funding, any exit straight away. A bump keeps to its
+  // own recovery, whatever the exit beside it waits on. In the background the
+  // build stays on the screen it started from, lands only while that screen and
+  // quote are still up, and changes the screen only to name a shortfall.
+  const buildQuote: BuildQuote = useCallback(
+    async (target, background) => {
+      if (!walletKey || (bumping && !bumpTarget)) return;
+      const funded = needsFunding(target);
+      if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
+      const lands = () => !background || (latest.current.isFunding && latest.current.quote === target);
+      if (!background) {
+        goTo('building');
+        setBuildError(null);
+        setStartError(null);
+      }
+      const release = holdIdleLock();
+      try {
+        // Before anything that reads the exit: a bump never writes to its slot.
+        if (bumping && bumpTarget) {
+          const next = await buildRecoveryBump(wallet, bumpTarget, target);
+          keepRecovery(walletKey, next);
+          setSentSat(willReceiveSat(next));
+          goTo('sent');
+          return;
+        }
+        // The funding an earlier attempt was built from still pays: the sdk
+        // follows a spent outpoint to what it became. Fresh coins at the same
+        // address are offered alongside it.
+        const funding =
+          funded && plan && fundingKey
+            ? {
+                inputs: mergeFunding(plan.exit.fundingInputs, fundingInputsOf(confirmedUtxos, fundingKey.publicKeyHex)),
+                secretKey: fundingKey.secretKey,
+              }
+            : null;
+        await restoreExitState(wallet, plan, await loadExitState(walletKey.identityPubkey));
+        const response = await buildFromQuote(wallet, target, funding);
+        // What was sent since the build this replaces adds to what that one was
+        // paid: a top-up for a higher fee, or the exit fee of an exit taking in a
+        // recovery. Without a plan only a build that needs no funding gets here.
+        const meta = {
+          network,
+          fundingAddressIndex: plan?.fundingAddressIndex ?? 0,
+          mode,
+          ...(plan ? builtExitFeeRecord(target, exitFeeRecordOf(plan), fundingKey?.address, sentSince(plan, confirmedUtxos)) : {}),
+        };
+        const built = takesIn && plan ? planTakingIn(target, response, plan, meta) : planFromBuild(target, response, plan, meta);
+        // Only co-signed funds: kept beside the plan slot, since they need no
+        // tracker of the exit's and hold up no exit.
+        if (!plan && mode === 'recover' && response.transactions.every(isCooperative)) {
+          keepRecovery(walletKey, built);
+          setSentSat(willReceiveSat(asKeptRecovery(built)));
+          goTo('sent');
+          return;
+        }
+        // Frozen against the leaves this exit moves: from here the operators stop
+        // reporting them, so a later export is worth less. An exit already
+        // holding a snapshot keeps it. One taking in a recovery moves the balance
+        // too, which the recovery's snapshot predates.
+        const exitStateSnapshot =
+          (takesIn ? undefined : plan?.exitStateSnapshot) ??
+          (await wallet
+            .exportUnilateralExitState()
+            .then(r => r.exitState)
+            .catch(() => plan?.exitStateSnapshot));
+        if (!lands()) return;
+        setUnilateralExitPlan(walletKey, { ...built, exitStateSnapshot });
+        forgetPhrase();
+        goTo('tracker');
+      } catch (e) {
+        const message = formatError(e);
+        logger.error(LogCategory.SDK, 'Failed to build unilateral exit', { error: message });
+        if (!lands()) return;
+        const required = requiredFundingOf(message);
+        // Any other failure leaves the last amount up, and the next change tries again.
+        if (background) {
+          if (required === null) return;
+          setBuildError(message);
+          setShortfall({ sat: required, inputs: sent.inputs });
+          return;
+        }
+        if (!funded) {
+          setStartError(message);
+          goTo('quote');
+          return;
+        }
+        setBuildError(message);
+        setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
+        goTo('fund');
+      } finally {
+        release();
+      }
+    },
+    [
+      wallet,
+      walletKey,
+      fundingKey,
+      confirmedUtxos,
+      sent,
+      network,
+      plan,
+      mode,
+      takesIn,
+      bumping,
+      bumpTarget,
+      holdsPhrase,
+      forgetPhrase,
+      goTo,
+      setStartError,
+      setShortfall,
+    ],
+  );
+  useLayoutEffect(() => {
+    latest.current = { isFunding, quote, plan, quoteAgain, showQuote, buildQuote };
+  });
+
+  // The reviewed quote, from the tap or the fee step. A leftover's fee screen
+  // has no quote: its button continues the exit.
   const build = useCallback(async () => {
     if (!bumping && !takesIn && !fundingKey && plan?.status.type === 'needsExitFee') return continueExit();
-    if (!walletKey || !quote || !figures || (bumping && !bumpTarget)) return;
-    const funded = figures.needsFunding;
-    if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
-    // A tap on Continue Exit can land while a build the fee address started runs.
-    if (isBuilding.current) return;
-    isBuilding.current = true;
-    // On the pay screen the build runs in place: the address and amount stay
-    // up, and only the amount changes.
-    const paying = phase === 'topUp';
-    if (!paying) goTo('building');
-    setBuildError(null);
-    setStartError(null);
-    const release = holdIdleLock();
-    try {
-      // Before anything that reads the exit: a bump never writes to its slot.
-      if (bumping && bumpTarget) {
-        const next = await buildRecoveryBump(wallet, bumpTarget, quote);
-        keepRecovery(walletKey, next);
-        setSentSat(willReceiveSat(next));
-        goTo('sent');
-        return;
-      }
-      // The funding an earlier attempt was built from still pays: the sdk
-      // follows a spent outpoint to what it became. Fresh coins at the same
-      // address are offered alongside it.
-      const funding =
-        funded && plan && fundingKey
-          ? {
-              inputs: mergeFunding(plan.exit.fundingInputs, fundingInputsOf(confirmedUtxos, fundingKey.publicKeyHex)),
-              secretKey: fundingKey.secretKey,
-            }
-          : null;
-      await restoreExitState(wallet, plan, await loadExitState(walletKey.identityPubkey));
-      const response = await buildFromQuote(wallet, quote, funding);
-      // What was sent since the build this replaces adds to what that one was
-      // paid: a top-up for a higher fee, or the exit fee of an exit taking in a
-      // recovery. Without a plan only a build that needs no funding gets here.
-      const meta = {
-        network,
-        fundingAddressIndex: plan?.fundingAddressIndex ?? 0,
-        mode,
-        ...(plan ? builtExitFeeRecord(quote, exitFeeRecordOf(plan), fundingKey?.address, sentSince(plan, confirmedUtxos)) : {}),
-      };
-      const built = takesIn && plan ? planTakingIn(quote, response, plan, meta) : planFromBuild(quote, response, plan, meta);
-      // Only co-signed funds: kept beside the plan slot, since they need no
-      // tracker of the exit's and hold up no exit.
-      if (!plan && mode === 'recover' && response.transactions.every(isCooperative)) {
-        keepRecovery(walletKey, built);
-        setSentSat(willReceiveSat(asKeptRecovery(built)));
-        goTo('sent');
-        return;
-      }
-      // Frozen against the leaves this exit moves: from here the operators stop
-      // reporting them, so a later export is worth less. An exit already
-      // holding a snapshot keeps it. One taking in a recovery moves the balance
-      // too, which the recovery's snapshot predates.
-      const exitStateSnapshot =
-        (takesIn ? undefined : plan?.exitStateSnapshot) ??
-        (await wallet
-          .exportUnilateralExitState()
-          .then(r => r.exitState)
-          .catch(() => plan?.exitStateSnapshot));
-      setUnilateralExitPlan(walletKey, { ...built, exitStateSnapshot });
-      forgetPhrase();
-      goTo('tracker');
-    } catch (e) {
-      logger.error(LogCategory.SDK, 'Failed to build unilateral exit', { error: formatError(e) });
-      if (!funded) {
-        setStartError(formatError(e));
-        goTo('quote');
-        return;
-      }
-      setBuildError(formatError(e));
-      const required = requiredFundingOf(formatError(e));
-      setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
-      goTo(paying ? 'topUp' : 'fund');
-    } finally {
-      isBuilding.current = false;
-      release();
+    if (quote) await buildQuote(quote, false);
+  }, [bumping, takesIn, fundingKey, plan, quote, continueExit, buildQuote]);
+
+  // The coins at the fee address moved under the same quote, and the exit's own
+  // steps may have confirmed with them. Quotes again and builds in the
+  // background, and goes round again while more changes land. A quote with
+  // nothing worth moving is not built: the last figures stay up.
+  const refresh = useCallback(async () => {
+    if (refreshing.current) {
+      refreshAgain.current = true;
+      return;
     }
-  }, [
-    wallet,
-    walletKey,
-    quote,
-    figures,
-    fundingKey,
-    confirmedUtxos,
-    sent,
-    network,
-    plan,
-    mode,
-    takesIn,
-    bumping,
-    bumpTarget,
-    phase,
-    continueExit,
-    holdsPhrase,
-    forgetPhrase,
-    goTo,
-    setStartError,
-    setShortfall,
-  ]);
+    refreshing.current = true;
+    setIsRefreshing(true);
+    try {
+      do {
+        refreshAgain.current = false;
+        const from = latest.current.quote;
+        if (!latest.current.isFunding || !from) break;
+        const fresh = await latest.current.quoteAgain();
+        if (!latest.current.isFunding) break;
+        const figured = fresh && quoteFigures(fresh, { resuming: latest.current.plan });
+        if (figured && (figured.isEmpty || !figured.isWorthMoving)) break;
+        if (fresh) {
+          ownQuote.current = fresh;
+          latest.current.showQuote(fresh);
+          // Current from here: any later render already holds it.
+          latest.current = { ...latest.current, quote: fresh };
+        }
+        // A quote that failed builds the last one, which the coins may already pay.
+        const target = fresh ?? (latest.current.quote === from ? from : null);
+        if (!target) break;
+        await latest.current.buildQuote(target, true);
+      } while (refreshAgain.current);
+    } finally {
+      refreshing.current = false;
+      setIsRefreshing(false);
+    }
+  }, []);
 
   // A quote that needs funding goes on to the phrase and the fee address. One
   // that needs none has nothing to sign and nothing to wait for, so it builds.
@@ -193,19 +263,20 @@ export function useExitBuild(inputs: BuildInputs) {
   }, [figures, quote, walletKey, mode, plan, build, wallet, network, goTo, setStartError, setSplitOff]);
 
   // Only a build can tell whether what a resumed exit holds pays the new rate,
-  // so it tries once per quote and per amount at the address, on the pay screen
-  // too. When the amount moves under the same quote, the exit's own steps may
-  // have confirmed, so it quotes again first and the new quote builds. Amounts,
-  // not objects, since every pass emits a fresh plan. A leftover's fee screen
-  // holds no unlocked key: it waits for the tap.
+  // so a reviewed quote builds once on arriving here. After that a change in
+  // the coins at the fee address refreshes, on the pay screen too. Amounts, not
+  // objects, since every pass emits a fresh plan. A leftover's fee screen holds
+  // no unlocked key: it waits for the tap.
   useEffect(() => {
-    if ((phase !== 'fund' && phase !== 'topUp') || !quote || !fundingKey) return;
-    const attempt = { quote, sat: sent.sat, inputs: sent.inputs };
+    if (!isFunding || !quote || !fundingKey) return;
     const last = tried.current;
-    if (last?.quote === quote && last.sat === attempt.sat && last.inputs === attempt.inputs) return;
-    tried.current = attempt;
-    void (last?.quote === quote ? requote() : build());
-  }, [phase, quote, fundingKey, sent.sat, sent.inputs, build, requote]);
+    tried.current = { quote, sat: sent.sat, inputs: sent.inputs };
+    if (quote === ownQuote.current || last?.quote === quote) {
+      if (last?.sat !== sent.sat || last?.inputs !== sent.inputs) void refresh();
+      return;
+    }
+    void build();
+  }, [isFunding, quote, fundingKey, sent.sat, sent.inputs, build, refresh]);
 
   // Keeps the destination and the leaves, and re-enters at the fee step: the
   // reason to rebuild by hand is almost always to pay more.
@@ -217,5 +288,5 @@ export function useExitBuild(inputs: BuildInputs) {
     goTo('fee');
   }, [forgetQuote, clearContinueError, goTo]);
 
-  return { build, buildError, continueFromQuote, sentSat, rebuild };
+  return { build, buildError, continueFromQuote, sentSat, rebuild, isRefreshing };
 }

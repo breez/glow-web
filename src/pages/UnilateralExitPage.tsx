@@ -210,11 +210,11 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
             )}
             <PrimaryButton
               onClick={() => void flow.build()}
-              disabled={!flow.funding?.isFunded || flow.isContinuing}
+              disabled={!flow.funding?.isFunded || flow.isContinuing || flow.isRefreshing}
               className="w-full"
               data-testid="unilateral-exit-build"
             >
-              {flow.isContinuing ? t('exit.updating') : t(`exit.continueCta_${flowMode}`)}
+              {flow.isContinuing || flow.isRefreshing ? t('exit.updating') : t(`exit.continueCta_${flowMode}`)}
             </PrimaryButton>
           </>
         );

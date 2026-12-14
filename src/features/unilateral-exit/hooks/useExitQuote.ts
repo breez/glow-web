@@ -185,24 +185,27 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
 
   // An exit whose fee is being raised keeps going: its own steps confirm and
   // pay from the same funding, and a build plans over the chain its quote read.
-  // So this quotes again at the same rate. Until that quote's build answers, the
-  // figures from the last one stay on screen.
-  const requote = useCallback(async () => {
-    if (!quote) return;
+  // So the fee step quotes it again at the same rate. Null when that fails, or
+  // when a quote asked for since replaces it.
+  const quoteAgain = useCallback(async (): Promise<PrepareRecoverFundsResponse | null> => {
+    if (!quote) return null;
     const request = ++quoteRequest.current;
     try {
       if (walletKey) {
         await restoreExitState(wallet, plan, await loadExitState(walletKey.identityPubkey));
       }
       const prepared = await quoteAt({ feeRateSatPerVbyte: quote.feeRateSatPerVbyte, destination: quote.destination });
-      if (request !== quoteRequest.current) return;
-      setQuote(prepared);
-      setQuotedAt(Date.now());
+      return request === quoteRequest.current ? prepared : null;
     } catch (e) {
-      // The last quote stands, and the next change at the fee address tries again.
       logger.warn(LogCategory.SDK, 'Failed to quote the exit again', { error: formatError(e) });
+      return null;
     }
   }, [quote, wallet, walletKey, plan, quoteAt]);
+
+  const showQuote = useCallback((next: PrepareRecoverFundsResponse) => {
+    setQuote(next);
+    setQuotedAt(Date.now());
+  }, []);
 
   const submitFee = useCallback(async () => {
     goTo('quote');
@@ -236,6 +239,7 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
     submitDestination,
     submitFee,
     forgetQuote,
-    requote,
+    quoteAgain,
+    showQuote,
   };
 }
