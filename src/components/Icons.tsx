@@ -435,6 +435,12 @@ export const MoonPayIcon: React.FC<IconProps> = ({ className = '', size = 'lg' }
   </svg>
 );
 
+export const MtPelerinIcon: React.FC<IconProps> = ({ className = '', size = 'lg' }) => (
+  <svg className={`${sizeClasses[size]} ${className}`} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M1 20 8.5 6l4.3 8 2.7-4.5L23 20z" />
+  </svg>
+);
+
 export const CashAppIcon: React.FC<IconProps> = ({ className = '', size = 'lg' }) => (
   <svg className={`${sizeClasses[size]} ${className}`} viewBox="0 0 24 24" fill="none">
     <rect width="24" height="24" rx="5" fill="currentColor" />

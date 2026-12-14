@@ -14,12 +14,13 @@ import CurrencySwitcher from '../../components/ui/CurrencySwitcher';
 import { SatAmount } from '../../components/SatAmount';
 import { FiatAmount } from '../../components/FiatAmount';
 import type { Network } from '@breeztech/breez-sdk-spark';
-import { CurrencyIcon, MoonPayIcon, CashAppIcon } from '../../components/Icons';
+import { CurrencyIcon, MoonPayIcon, CashAppIcon, MtPelerinIcon } from '../../components/Icons';
 import { buyCopy, type BuyBitcoinProvider } from '../../services/settings';
 import { useToast } from '../../contexts/ToastContext';
 import { formatQuickAmount } from '../../utils/tokenFormatting';
 import { useBuyBitcoin } from './hooks/useBuyBitcoin';
 import MoonpayAmountStep from './MoonpayAmountStep';
+import MtPelerinAmountStep from './MtPelerinAmountStep';
 import { holdIdleLock } from '@/services/appLock';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -37,6 +38,14 @@ const providerMeta: Record<BuyBitcoinProvider, { name: string; icon: React.React
     icon: (
       <div className="w-11 h-11 rounded-xl bg-[#00D632] flex items-center justify-center shrink-0 p-1">
         <CashAppIcon className="w-full h-full text-[#00D632]" />
+      </div>
+    ),
+  },
+  mtPelerin: {
+    name: 'Mt Pelerin',
+    icon: (
+      <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 p-2">
+        <MtPelerinIcon className="w-full h-full text-[#0B1F3A]" />
       </div>
     ),
   },
@@ -109,6 +118,14 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
 
         {buy.step === 'moonpayAmount' && (
           <MoonpayAmountStep
+            isStableBalanceActive={buy.isStableBalanceActive}
+            onBack={buy.goBackToSelect ?? undefined}
+            onClose={onClose}
+          />
+        )}
+
+        {buy.step === 'mtPelerinAmount' && (
+          <MtPelerinAmountStep
             isStableBalanceActive={buy.isStableBalanceActive}
             onBack={buy.goBackToSelect ?? undefined}
             onClose={onClose}

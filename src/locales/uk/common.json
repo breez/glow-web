@@ -85,6 +85,7 @@
     "moveUp": "Перемістити вгору",
     "moveDown": "Перемістити вниз",
     "lockAutomatically": "Блокувати автоматично",
+    "amountCurrency": "Валюта",
     "scanQr": "Сканувати QR-код"
   },
   "biometry": {
@@ -452,6 +453,9 @@
     "moonpayOpenFailed": "Не вдалося відкрити MoonPay. Спробуйте ще раз.",
     "arrivesUsdNote": "Надійде на ваш баланс у USD протягом кількох хвилин. MoonPay показує свої збори під час оплати.",
     "arrivesBtcNote": "Надійде у вигляді bitcoin протягом кількох хвилин. MoonPay показує свої збори під час оплати.",
+    "mtPelerinOpenFailed": "Не вдалося відкрити Mt Pelerin. Спробуйте ще раз.",
+    "mtPelerinArrivesUsdNote": "Надійде на ваш баланс у USD. Mt Pelerin показує свої збори під час оплати.",
+    "mtPelerinArrivesBtcNote": "Надійде у вигляді bitcoin. Mt Pelerin показує свої збори під час оплати.",
     "cashAppOpenNotice": "<open>Відкрийте Cash App</open> або відскануйте з іншого пристрою.",
     "amountBelowMinimum": "Сума має бути не менше {{min}}"
   },

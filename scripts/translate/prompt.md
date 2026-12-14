@@ -16,8 +16,8 @@ a plain sentence a worried person can read quickly over a polished one.
 
 Keep these exactly as written, in Latin script, whatever the target script:
 
-Glow, Breez, Spark, Lightning, Bitcoin, LNURL, Flashnet, MoonPay, Cash App,
-Face ID, Touch ID, Nostr, sats, BTC, USD, USDC, USDT.
+Glow, Breez, Spark, Lightning, Bitcoin, LNURL, Flashnet, MoonPay, Mt Pelerin,
+Cash App, Face ID, Touch ID, Nostr, sats, BTC, USD, USDC, USDT.
 
 ## Never used
 

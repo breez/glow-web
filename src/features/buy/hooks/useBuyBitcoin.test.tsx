@@ -1,12 +1,13 @@
 import React from 'react';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
+import { act, render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ToastProvider } from '@/contexts/ToastContext';
 import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { StableBalanceProvider } from '@/contexts/StableBalanceContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
+import { saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
 import { waitForSheetOpen } from '@/test/utils/waitForSheetOpen';
 import type { SdkEventHandler } from '@/hooks/useBreezSdk';
 import { useBuyBitcoin } from './useBuyBitcoin';
@@ -190,6 +191,87 @@ describe('MoonPay', () => {
 
     expect(await screen.findByText('Could not open MoonPay. Please try again.')).toBeInTheDocument();
     expect(screen.getByTestId('moonpay-amount-input')).toHaveValue('100');
+    expect(tab.close).toHaveBeenCalledOnce();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+});
+
+function renderMtPelerin(buyBitcoin: ReturnType<typeof vi.fn>, onClose = vi.fn()) {
+  render(
+    <ToastProvider>
+      <WalletProvider client={createMockClient({ buyBitcoin } as never)} isConnected>
+        <FiatDataProvider>
+          <StableBalanceProvider>
+            <BuyBitcoinDialog isOpen onClose={onClose} network="mainnet" />
+          </StableBalanceProvider>
+        </FiatDataProvider>
+      </WalletProvider>
+    </ToastProvider>,
+  );
+  return onClose;
+}
+
+describe('Mt Pelerin', () => {
+  beforeEach(() => {
+    saveFiatSettings({ selectedCurrencies: ['EUR'] });
+    setDisplayFiatCurrency('EUR');
+  });
+  afterEach(() => {
+    saveFiatSettings({ selectedCurrencies: ['USD'] });
+    setDisplayFiatCurrency('USD');
+  });
+
+  it('buys the typed amount in the currency the balance shows', async () => {
+    const tab = stubNewTab();
+    const buyBitcoin = vi.fn().mockResolvedValue({ url: 'https://widget.mtpelerin.com/?test' });
+    const onClose = renderMtPelerin(buyBitcoin);
+    await waitForSheetOpen();
+
+    await userEvent.click(await screen.findByText('Mt Pelerin'));
+    await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '100');
+    await userEvent.click(screen.getByTestId('mtpelerin-continue-button'));
+
+    expect(buyBitcoin).toHaveBeenCalledWith({
+      type: 'mtPelerin',
+      amount: { type: 'source', amount: 100, currency: 'EUR' },
+    });
+    await waitFor(() => expect(tab.location.href).toBe('https://widget.mtpelerin.com/?test'));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('buys a sats amount picked from the currency list', async () => {
+    saveFiatSettings({ selectedCurrencies: ['EUR', 'CHF'] });
+    stubNewTab();
+    const buyBitcoin = vi.fn().mockResolvedValue({ url: 'https://widget.mtpelerin.com/?test' });
+    renderMtPelerin(buyBitcoin);
+    await waitForSheetOpen();
+
+    await userEvent.click(await screen.findByText('Mt Pelerin'));
+    await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '100');
+    const picker = screen.getByRole('combobox', { name: 'Currency' });
+    expect(within(picker).getAllByRole('option').map((option) => option.textContent)).toEqual(['EUR', 'CHF', '₿']);
+    await userEvent.selectOptions(picker, '₿');
+    expect(screen.getByTestId('mtpelerin-amount-input')).toHaveValue('');
+    await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '50000');
+    await userEvent.click(screen.getByTestId('mtpelerin-continue-button'));
+
+    expect(buyBitcoin).toHaveBeenCalledWith({
+      type: 'mtPelerin',
+      amount: { type: 'destination', amountSats: 50_000 },
+    });
+  });
+
+  it('stays on the amount with an error when Mt Pelerin fails to open', async () => {
+    const tab = stubNewTab();
+    const onClose = renderMtPelerin(vi.fn().mockRejectedValue(new Error('no Lightning address')));
+    await waitForSheetOpen();
+
+    await userEvent.click(await screen.findByText('Mt Pelerin'));
+    await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '100');
+    await userEvent.click(screen.getByTestId('mtpelerin-continue-button'));
+
+    expect(await screen.findByText('Could not open Mt Pelerin. Please try again.')).toBeInTheDocument();
+    expect(screen.getByTestId('mtpelerin-amount-input')).toHaveValue('100');
     expect(tab.close).toHaveBeenCalledOnce();
     expect(onClose).not.toHaveBeenCalled();
   });

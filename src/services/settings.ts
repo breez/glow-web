@@ -5,13 +5,14 @@ import { Preferences } from "@capacitor/preferences";
 import { STABLE_BALANCE_CONVERSION_KINDS, type StableBalanceFailure } from "../utils/stableBalanceFailure";
 import i18n from "i18next";
 /** Provider identifiers matching the SDK's BuyBitcoinRequest tagged union */
-export type BuyBitcoinProvider = 'moonpay' | 'cashApp';
+export type BuyBitcoinProvider = 'moonpay' | 'cashApp' | 'mtPelerin';
 
 /**
  * iOS surfaces Cash App only, and only while it is installed: what is left
  * there is a hand-off to an app the user already has, not the purchase link
- * App Review read as Glow operating an exchange (#281). MoonPay is that
- * purchase link, so it stays off iOS. Web and Android keep both providers.
+ * App Review read as Glow operating an exchange (#281). MoonPay and Mt Pelerin
+ * are such purchase links, so they stay off iOS. Web and Android keep every
+ * provider.
  * `cashAppInstalled` comes from useCashAppInstalled() and is ignored off iOS.
  */
 export function filterProvidersByPlatform(
@@ -51,10 +52,15 @@ export function isBuyIconOnly(): boolean {
   return Capacitor.getPlatform() === 'ios';
 }
 
-/** Filter out providers unavailable on the current network (e.g. CashApp is mainnet-only) */
+/** Whether the SDK offers this provider on mainnet only. */
+export function isMainnetOnlyProvider(provider: BuyBitcoinProvider): boolean {
+  return provider === 'cashApp' || provider === 'mtPelerin';
+}
+
+/** Filter out providers unavailable on the current network */
 export function filterProvidersByNetwork(providers: BuyBitcoinProvider[], network?: Network): BuyBitcoinProvider[] {
   if (network === 'mainnet') return providers;
-  return providers.filter((p) => p !== 'cashApp');
+  return providers.filter((p) => !isMainnetOnlyProvider(p));
 }
 
 export interface UserSettings {
@@ -76,7 +82,7 @@ export interface FiatSettings {
 }
 
 /** All known buy bitcoin providers, in default display order */
-export const ALL_BUY_PROVIDERS: BuyBitcoinProvider[] = ['moonpay', 'cashApp'];
+export const ALL_BUY_PROVIDERS: BuyBitcoinProvider[] = ['moonpay', 'cashApp', 'mtPelerin'];
 
 const SETTINGS_KEY = 'user_settings_v1';
 const FIAT_SETTINGS_KEY = 'fiat_settings_v1';

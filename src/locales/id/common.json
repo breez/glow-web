@@ -85,6 +85,7 @@
     "moveUp": "Pindah ke atas",
     "moveDown": "Pindah ke bawah",
     "lockAutomatically": "Kunci otomatis",
+    "amountCurrency": "Mata uang",
     "scanQr": "Pindai Kode QR"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay tidak dapat dibuka. Silakan coba lagi.",
     "arrivesUsdNote": "Masuk ke saldo USD Anda dalam beberapa menit. MoonPay menampilkan biayanya saat pembayaran.",
     "arrivesBtcNote": "Masuk sebagai bitcoin dalam beberapa menit. MoonPay menampilkan biayanya saat pembayaran.",
+    "mtPelerinOpenFailed": "Mt Pelerin tidak dapat dibuka. Silakan coba lagi.",
+    "mtPelerinArrivesUsdNote": "Masuk ke saldo USD Anda. Mt Pelerin menampilkan biayanya saat pembayaran.",
+    "mtPelerinArrivesBtcNote": "Masuk sebagai bitcoin. Mt Pelerin menampilkan biayanya saat pembayaran.",
     "cashAppOpenNotice": "<open>Buka Cash App</open>, atau pindai dari perangkat lain.",
     "amountBelowMinimum": "Jumlah minimal harus {{min}}"
   },

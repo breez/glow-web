@@ -85,6 +85,7 @@
     "moveUp": "Itaas",
     "moveDown": "Ibaba",
     "lockAutomatically": "I-lock nang automatiko",
+    "amountCurrency": "Pera",
     "scanQr": "I-scan ang QR Code"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "Hindi mabuksan ang MoonPay. Subukan muli.",
     "arrivesUsdNote": "Darating sa USD na balanse mo sa loob ng ilang minuto. Ipinapakita ng MoonPay ang mga bayarin nito sa checkout.",
     "arrivesBtcNote": "Darating bilang bitcoin sa loob ng ilang minuto. Ipinapakita ng MoonPay ang mga bayarin nito sa checkout.",
+    "mtPelerinOpenFailed": "Hindi mabuksan ang Mt Pelerin. Subukan muli.",
+    "mtPelerinArrivesUsdNote": "Darating sa USD na balanse mo. Ipinapakita ng Mt Pelerin ang mga bayarin nito sa checkout.",
+    "mtPelerinArrivesBtcNote": "Darating bilang bitcoin. Ipinapakita ng Mt Pelerin ang mga bayarin nito sa checkout.",
     "cashAppOpenNotice": "<open>Buksan ang Cash App</open>, o i-scan mula sa ibang device.",
     "amountBelowMinimum": "Dapat hindi bababa sa {{min}} ang halaga"
   },

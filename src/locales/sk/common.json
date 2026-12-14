@@ -85,6 +85,7 @@
     "moveUp": "Posunúť nahor",
     "moveDown": "Posunúť nadol",
     "lockAutomatically": "Zamykať automaticky",
+    "amountCurrency": "Mena",
     "scanQr": "Naskenovať QR kód"
   },
   "biometry": {
@@ -449,6 +450,9 @@
     "moonpayOpenFailed": "MoonPay sa nepodarilo otvoriť. Skús to znova.",
     "arrivesUsdNote": "Dorazí na tvoj zostatok v USD do niekoľkých minút. MoonPay ukáže svoje poplatky pri platbe.",
     "arrivesBtcNote": "Dorazí ako bitcoin do niekoľkých minút. MoonPay ukáže svoje poplatky pri platbe.",
+    "mtPelerinOpenFailed": "Mt Pelerin sa nepodarilo otvoriť. Skús to znova.",
+    "mtPelerinArrivesUsdNote": "Dorazí na tvoj zostatok v USD. Mt Pelerin ukáže svoje poplatky pri platbe.",
+    "mtPelerinArrivesBtcNote": "Dorazí ako bitcoin. Mt Pelerin ukáže svoje poplatky pri platbe.",
     "cashAppOpenNotice": "<open>Otvor Cash App</open>, alebo naskenuj z iného zariadenia.",
     "amountBelowMinimum": "Suma musí byť aspoň {{min}}"
   },

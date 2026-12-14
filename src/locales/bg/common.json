@@ -85,6 +85,7 @@
     "moveUp": "Преместване нагоре",
     "moveDown": "Преместване надолу",
     "lockAutomatically": "Автоматично заключване",
+    "amountCurrency": "Валута",
     "scanQr": "Сканиране на QR код"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay не можа да се отвори. Опитайте отново.",
     "arrivesUsdNote": "Пристига в баланса ви в USD в рамките на минути. MoonPay показва своите такси при плащането.",
     "arrivesBtcNote": "Пристига като bitcoin в рамките на минути. MoonPay показва своите такси при плащането.",
+    "mtPelerinOpenFailed": "Mt Pelerin не можа да се отвори. Опитайте отново.",
+    "mtPelerinArrivesUsdNote": "Пристига в баланса ви в USD. Mt Pelerin показва своите такси при плащането.",
+    "mtPelerinArrivesBtcNote": "Пристига като bitcoin. Mt Pelerin показва своите такси при плащането.",
     "cashAppOpenNotice": "<open>Отворете Cash App</open> или сканирайте от друго устройство.",
     "amountBelowMinimum": "Сумата трябва да е поне {{min}}"
   },

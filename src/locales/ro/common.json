@@ -85,6 +85,7 @@
     "moveUp": "Mută mai sus",
     "moveDown": "Mută mai jos",
     "lockAutomatically": "Blochează automat",
+    "amountCurrency": "Monedă",
     "scanQr": "Scanează codul QR"
   },
   "biometry": {
@@ -447,6 +448,9 @@
     "moonpayOpenFailed": "MoonPay nu a putut fi deschis. Încearcă din nou.",
     "arrivesUsdNote": "Ajunge în soldul tău în USD în câteva minute. MoonPay își afișează comisioanele la plată.",
     "arrivesBtcNote": "Ajunge ca bitcoin în câteva minute. MoonPay își afișează comisioanele la plată.",
+    "mtPelerinOpenFailed": "Mt Pelerin nu a putut fi deschis. Încearcă din nou.",
+    "mtPelerinArrivesUsdNote": "Ajunge în soldul tău în USD. Mt Pelerin își afișează comisioanele la plată.",
+    "mtPelerinArrivesBtcNote": "Ajunge ca bitcoin. Mt Pelerin își afișează comisioanele la plată.",
     "cashAppOpenNotice": "<open>Deschide Cash App</open> sau scanează de pe alt dispozitiv.",
     "amountBelowMinimum": "Suma trebuie să fie de cel puțin {{min}}"
   },

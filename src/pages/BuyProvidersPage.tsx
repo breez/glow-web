@@ -1,9 +1,9 @@
 import React, { useState, useCallback } from 'react';
 import type { Network } from '@breeztech/breez-sdk-spark';
 import { Checkbox } from '../components/ui';
-import { ChevronUpIcon, ChevronDownIcon, DragHandleIcon, MoonPayIcon, CashAppIcon } from '../components/Icons';
+import { ChevronUpIcon, ChevronDownIcon, DragHandleIcon, MoonPayIcon, CashAppIcon, MtPelerinIcon } from '../components/Icons';
 import SlideInPage from '../components/layout/SlideInPage';
-import { getBuyProviderSettings, saveBuyProviderSettings, filterProvidersByPlatform, buyCopy, ALL_BUY_PROVIDERS, type BuyBitcoinProvider } from '../services/settings';
+import { getBuyProviderSettings, saveBuyProviderSettings, filterProvidersByPlatform, isMainnetOnlyProvider, buyCopy, ALL_BUY_PROVIDERS, type BuyBitcoinProvider } from '../services/settings';
 import { useCashAppInstalled } from '../hooks/useCashAppInstalled';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +24,14 @@ const providerMeta: Record<BuyBitcoinProvider, { name: string; icon: React.React
   cashApp: {
     name: 'Cash App',
     icon: <CashAppIcon size="lg" className="text-[#00D632]" />,
+  },
+  mtPelerin: {
+    name: 'Mt Pelerin',
+    icon: (
+      <div className="w-6 h-6 rounded-sm bg-white flex items-center justify-center p-1">
+        <MtPelerinIcon className="w-full h-full text-[#0B1F3A]" />
+      </div>
+    ),
   },
 };
 
@@ -120,7 +128,7 @@ const BuyProvidersPage: React.FC<BuyProvidersPageProps> = ({ onBack, network }) 
                 {meta.icon}
                 <div className="flex flex-col">
                   <span className="font-display font-semibold text-spark-text-primary">{meta.name}</span>
-                  {provider === 'cashApp' && !isMainnet && (
+                  {isMainnetOnlyProvider(provider) && !isMainnet && (
                     <span className="text-xs text-spark-text-muted">{t('labels.mainnetOnly')}</span>
                   )}
                 </div>
@@ -163,7 +171,7 @@ const BuyProvidersPage: React.FC<BuyProvidersPageProps> = ({ onBack, network }) 
                 {meta.icon}
                 <div className="flex flex-col">
                   <span className="font-display font-medium text-spark-text-secondary">{meta.name}</span>
-                  {provider === 'cashApp' && !isMainnet && (
+                  {isMainnetOnlyProvider(provider) && !isMainnet && (
                     <span className="text-xs text-spark-text-muted">{t('labels.mainnetOnly')}</span>
                   )}
                 </div>

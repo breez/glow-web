@@ -85,6 +85,7 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "lockAutomatically": "Otomatik kilitle",
+    "amountCurrency": "Para birimi",
     "scanQr": "QR kodu tara"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay açılamadı. Tekrar dene.",
     "arrivesUsdNote": "Birkaç dakika içinde USD bakiyene geçer. MoonPay kendi ücretlerini ödeme sırasında gösterir.",
     "arrivesBtcNote": "Birkaç dakika içinde bitcoin olarak gelir. MoonPay kendi ücretlerini ödeme sırasında gösterir.",
+    "mtPelerinOpenFailed": "Mt Pelerin açılamadı. Tekrar dene.",
+    "mtPelerinArrivesUsdNote": "USD bakiyene geçer. Mt Pelerin kendi ücretlerini ödeme sırasında gösterir.",
+    "mtPelerinArrivesBtcNote": "Bitcoin olarak gelir. Mt Pelerin kendi ücretlerini ödeme sırasında gösterir.",
     "cashAppOpenNotice": "<open>Cash App'i aç</open> ya da başka bir cihazdan tarat.",
     "amountBelowMinimum": "Tutar en az {{min}} olmalı"
   },

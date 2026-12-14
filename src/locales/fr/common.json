@@ -85,6 +85,7 @@
     "moveUp": "Déplacer vers le haut",
     "moveDown": "Déplacer vers le bas",
     "lockAutomatically": "Verrouiller automatiquement",
+    "amountCurrency": "Devise",
     "scanQr": "Scanner un code QR"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "Impossible d’ouvrir MoonPay. Réessayez.",
     "arrivesUsdNote": "Arrive sur votre solde en USD en quelques minutes. MoonPay affiche ses frais au moment du paiement.",
     "arrivesBtcNote": "Arrive en bitcoins en quelques minutes. MoonPay affiche ses frais au moment du paiement.",
+    "mtPelerinOpenFailed": "Impossible d’ouvrir Mt Pelerin. Réessayez.",
+    "mtPelerinArrivesUsdNote": "Arrive sur votre solde en USD. Mt Pelerin affiche ses frais au moment du paiement.",
+    "mtPelerinArrivesBtcNote": "Arrive en bitcoins. Mt Pelerin affiche ses frais au moment du paiement.",
     "cashAppOpenNotice": "<open>Ouvrez Cash App</open>, ou scannez depuis un autre appareil.",
     "amountBelowMinimum": "Le montant doit être d'au moins {{min}}"
   },

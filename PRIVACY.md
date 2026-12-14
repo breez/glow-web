@@ -1,6 +1,6 @@
 # Glow Privacy Policy
 
-**Effective date: July 6, 2026**
+**Effective date: December 14, 2026**
 
 Glow is a non-custodial Bitcoin app made by Breez, available at [glow-app.co](https://glow-app.co) and as a native app for iOS and Android. This policy explains what data Glow handles and where it goes.
 
@@ -20,7 +20,7 @@ To move funds, some data necessarily travels over the network:
 
 ## 3. Buying Bitcoin through partners
 
-If you choose to buy Bitcoin, Glow redirects you to a third-party provider such as MoonPay or Cash App. These are independent services with their own privacy policies, and they may require identity verification (KYC). Glow does not send them any of your personal information; whatever you provide to them is between you and the provider.
+If you choose to buy Bitcoin, Glow redirects you to a third-party provider such as MoonPay, Cash App or Mt Pelerin. These are independent services with their own privacy policies, and they may require identity verification (KYC). Glow does not send them any of your personal information, with one exception. Mt Pelerin only sends Bitcoin to a Lightning address whose owner has proven control of it. So Glow sends Mt Pelerin your Lightning address and a signature made with the key that identifies your Glow on the Spark network, and the Lightning address server confirms to Mt Pelerin that this key owns the address. Mt Pelerin thereby learns that key. Whatever else you provide to them is between you and the provider.
 
 ## 4. Data retention and deletion
 

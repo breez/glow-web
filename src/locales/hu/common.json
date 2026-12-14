@@ -85,6 +85,7 @@
     "moveUp": "Mozgatás felfelé",
     "moveDown": "Mozgatás lefelé",
     "lockAutomatically": "Automatikus zárolás",
+    "amountCurrency": "Pénznem",
     "scanQr": "QR-kód beolvasása"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "A MoonPay nem nyitható meg. Próbáld újra.",
     "arrivesUsdNote": "Percek alatt megérkezik az USD-egyenlegedre. A MoonPay a fizetésnél mutatja meg a díjait.",
     "arrivesBtcNote": "Percek alatt megérkezik bitcoinként. A MoonPay a fizetésnél mutatja meg a díjait.",
+    "mtPelerinOpenFailed": "A Mt Pelerin nem nyitható meg. Próbáld újra.",
+    "mtPelerinArrivesUsdNote": "Megérkezik az USD-egyenlegedre. A Mt Pelerin a fizetésnél mutatja meg a díjait.",
+    "mtPelerinArrivesBtcNote": "Megérkezik bitcoinként. A Mt Pelerin a fizetésnél mutatja meg a díjait.",
     "cashAppOpenNotice": "<open>Nyisd meg a Cash Appet</open>, vagy olvasd be másik eszközről.",
     "amountBelowMinimum": "Az összegnek legalább {{min}} kell lennie"
   },

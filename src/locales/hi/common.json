@@ -85,6 +85,7 @@
     "moveUp": "ऊपर ले जाएँ",
     "moveDown": "नीचे ले जाएँ",
     "lockAutomatically": "अपने आप लॉक करें",
+    "amountCurrency": "मुद्रा",
     "scanQr": "QR कोड स्कैन करें"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay खुल नहीं सका। कृपया फिर कोशिश करें।",
     "arrivesUsdNote": "कुछ मिनटों में आपके USD बैलेंस में पहुँच जाएगा। MoonPay भुगतान के समय अपने शुल्क दिखाता है।",
     "arrivesBtcNote": "कुछ मिनटों में bitcoin के रूप में पहुँच जाएगा। MoonPay भुगतान के समय अपने शुल्क दिखाता है।",
+    "mtPelerinOpenFailed": "Mt Pelerin खुल नहीं सका। कृपया फिर कोशिश करें।",
+    "mtPelerinArrivesUsdNote": "आपके USD बैलेंस में पहुँच जाएगा। Mt Pelerin भुगतान के समय अपने शुल्क दिखाता है।",
+    "mtPelerinArrivesBtcNote": "bitcoin के रूप में पहुँच जाएगा। Mt Pelerin भुगतान के समय अपने शुल्क दिखाता है।",
     "cashAppOpenNotice": "<open>Cash App खोलें</open>, या किसी दूसरे डिवाइस से स्कैन करें।",
     "amountBelowMinimum": "राशि कम से कम {{min}} होनी चाहिए"
   },

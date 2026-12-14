@@ -85,6 +85,7 @@
     "moveUp": "Flytta upp",
     "moveDown": "Flytta ner",
     "lockAutomatically": "Lås automatiskt",
+    "amountCurrency": "Valuta",
     "scanQr": "Skanna QR-kod"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay kunde inte öppnas. Försök igen.",
     "arrivesUsdNote": "Kommer in på ditt USD-saldo inom några minuter. MoonPay visar sina avgifter i kassan.",
     "arrivesBtcNote": "Kommer in som bitcoin inom några minuter. MoonPay visar sina avgifter i kassan.",
+    "mtPelerinOpenFailed": "Mt Pelerin kunde inte öppnas. Försök igen.",
+    "mtPelerinArrivesUsdNote": "Kommer in på ditt USD-saldo. Mt Pelerin visar sina avgifter i kassan.",
+    "mtPelerinArrivesBtcNote": "Kommer in som bitcoin. Mt Pelerin visar sina avgifter i kassan.",
     "cashAppOpenNotice": "<open>Öppna Cash App</open>, eller skanna från en annan enhet.",
     "amountBelowMinimum": "Beloppet måste vara minst {{min}}"
   },

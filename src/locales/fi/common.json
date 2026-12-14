@@ -85,6 +85,7 @@
     "moveUp": "Siirrä ylös",
     "moveDown": "Siirrä alas",
     "lockAutomatically": "Lukitse automaattisesti",
+    "amountCurrency": "Valuutta",
     "scanQr": "Skannaa QR-koodi"
   },
   "biometry": {
@@ -442,6 +443,9 @@
     "moonpayOpenFailed": "MoonPayta ei voitu avata. Yritä uudelleen.",
     "arrivesUsdNote": "Saapuu USD-saldoosi muutamassa minuutissa. MoonPay näyttää omat maksunsa kassalla.",
     "arrivesBtcNote": "Saapuu bitcoineina muutamassa minuutissa. MoonPay näyttää omat maksunsa kassalla.",
+    "mtPelerinOpenFailed": "Mt Pelerinia ei voitu avata. Yritä uudelleen.",
+    "mtPelerinArrivesUsdNote": "Saapuu USD-saldoosi. Mt Pelerin näyttää omat maksunsa kassalla.",
+    "mtPelerinArrivesBtcNote": "Saapuu bitcoineina. Mt Pelerin näyttää omat maksunsa kassalla.",
     "cashAppOpenNotice": "<open>Avaa Cash App</open> tai skannaa toisella laitteella.",
     "amountBelowMinimum": "Summan on oltava vähintään {{min}}"
   },
