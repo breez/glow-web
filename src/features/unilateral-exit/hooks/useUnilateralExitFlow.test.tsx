@@ -723,6 +723,17 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     return { ...hook, recoverFunds, prepareRecoverFunds };
   }
 
+  it('shows the building step for a tap on Continue Exit', async () => {
+    const recoverFunds = vi
+      .fn<ExitSdk['recoverFunds']>()
+      .mockRejectedValueOnce(short)
+      .mockReturnValueOnce(new Promise(() => {}));
+    const { result } = await fallsShort(recoverFunds);
+
+    await act(async () => void result.current.build());
+    expect(result.current.phase).toBe('building');
+  });
+
   it('quotes again and builds on the pay screen when the fee address changes, and asks for what that build names', async () => {
     const less = new Error('Insufficient CPFP funding: need at least 8000 sats');
     const recoverFunds = vi.fn<ExitSdk['recoverFunds']>().mockRejectedValueOnce(short).mockRejectedValue(less);
@@ -879,6 +890,75 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
       expect(setUnilateralExitPlan).not.toHaveBeenCalled();
     });
 
+    it('stores nothing when it goes through after the user went back', async () => {
+      const second = held();
+      const recoverFunds = vi.fn<ExitSdk['recoverFunds']>().mockRejectedValueOnce(short).mockReturnValueOnce(second.pending);
+      const { result } = await fallsShort(recoverFunds);
+
+      addressUtxos.mockResolvedValue([coin(4_000)]);
+      act(() => result.current.goTo('topUp'));
+      await waitFor(() => expect(recoverFunds).toHaveBeenCalledTimes(2));
+      act(() => result.current.goTo('quote'));
+
+      await act(async () => second.answer(checked([{ txid: 'rebuilt' }])));
+      expect(result.current.phase).toBe('quote');
+      expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+    });
+
+    it('stores nothing when it goes through after the sheet closed', async () => {
+      const second = held();
+      const recoverFunds = vi.fn<ExitSdk['recoverFunds']>().mockRejectedValueOnce(short).mockReturnValueOnce(second.pending);
+      const { result, unmount } = await fallsShort(recoverFunds);
+
+      addressUtxos.mockResolvedValue([coin(4_000)]);
+      act(() => result.current.goTo('topUp'));
+      await waitFor(() => expect(recoverFunds).toHaveBeenCalledTimes(2));
+      unmount();
+
+      await act(async () => second.answer(checked([{ txid: 'rebuilt' }])));
+      expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+    });
+
+    it('gives way to a tapped build, which shows the building step', async () => {
+      const second = held();
+      const recoverFunds = vi
+        .fn<ExitSdk['recoverFunds']>()
+        .mockRejectedValueOnce(short)
+        .mockReturnValueOnce(second.pending)
+        .mockRejectedValue(less);
+      const { result } = await fallsShort(recoverFunds);
+
+      addressUtxos.mockResolvedValue([coin(1_000)]);
+      act(() => result.current.goTo('topUp'));
+      await waitFor(() => expect(recoverFunds).toHaveBeenCalledTimes(2));
+      await act(async () => void result.current.build());
+      expect(result.current.isRefreshing).toBe(false);
+
+      // The refresh answers after the tap: it neither lands nor holds the button.
+      await act(async () => second.answer(checked([{ txid: 'rebuilt' }])));
+      await waitFor(() => expect(result.current.phase).toBe('fund'));
+      expect(result.current.isRefreshing).toBe(false);
+      expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+    });
+
+    it('shows the error of a quote that needs no funding, and opens Continue Exit for it', async () => {
+      const prepareRecoverFunds = vi
+        .fn<ExitSdk['prepareRecoverFunds']>()
+        .mockResolvedValueOnce({ ...higher })
+        .mockResolvedValue(prepared({ funding: undefined }));
+      const recoverFunds = vi
+        .fn<ExitSdk['recoverFunds']>()
+        .mockRejectedValueOnce(short)
+        .mockRejectedValue(new Error('signing failed'));
+      const { result } = await fallsShort(recoverFunds, prepareRecoverFunds);
+
+      addressUtxos.mockResolvedValue([coin(1_000)]);
+      act(() => result.current.goTo('topUp'));
+      await waitFor(() => expect(result.current.buildError).toBe('signing failed'));
+      expect(recoverFunds.mock.lastCall?.[0].fundingInputs).toBeUndefined();
+      expect(result.current.funding).toMatchObject({ topUp: null, isFunded: true });
+    });
+
     it('goes round again for a change that lands while it runs', async () => {
       const second = held();
       const recoverFunds = vi
@@ -1033,8 +1113,8 @@ describe('starting a unilateral exit beside a recovery that needs an exit fee', 
     await waitFor(() => expect(result.current.buildError).toBe(short.message));
     addressUtxos.mockResolvedValue([coin(4_000)]);
     act(() => result.current.goTo('topUp'));
-    await waitFor(() => expect(result.current.funding?.isFunded).toBe(true));
-    await act(() => result.current.build());
+    // The confirmed top-up quotes again and builds by itself.
+    await waitFor(() => expect(setUnilateralExitPlan).toHaveBeenCalledTimes(1));
 
     const sent = { type: 'p2wpkh', txid: 'coin-4000', vout: 0, valueSats: 4_000, pubkey: key.publicKeyHex };
     expect(recoverFunds.mock.lastCall?.[0].fundingInputs).toEqual([stored, sent]);

@@ -437,6 +437,12 @@ describe('the fee screen of an exit under way', () => {
     expect(screen.getByTestId('unilateral-exit-build')).toHaveTextContent(/^Updating\.\.\.$/);
   });
 
+  it('holds the button while the fee address quotes again and builds, and says it is under way', async () => {
+    await renderFund({ isRefreshing: true });
+    expect(screen.getByTestId('unilateral-exit-build')).toBeDisabled();
+    expect(screen.getByTestId('unilateral-exit-build')).toHaveTextContent(/^Updating\.\.\.$/);
+  });
+
   it('says why building a leftover failed, which the receipt has no room for', async () => {
     await renderOver(leftover, { continueError: 'operators unreachable' });
     expect(screen.getByText('Exit fee received')).toBeInTheDocument();

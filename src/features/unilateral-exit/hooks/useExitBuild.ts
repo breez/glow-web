@@ -46,7 +46,7 @@ interface BuildInputs {
 }
 
 /** Builds a quote; `background` keeps the build behind the screen it started from. */
-type BuildQuote = (target: PrepareRecoverFundsResponse, background: boolean) => Promise<void>;
+type BuildQuote = (target: PrepareRecoverFundsResponse, background: boolean) => Promise<boolean>;
 
 export function useExitBuild(inputs: BuildInputs) {
   const { wallet, walletKey, network, plan, mode, takesIn, bumping, bumpTarget, phase, goTo } = inputs;
@@ -57,30 +57,37 @@ export function useExitBuild(inputs: BuildInputs) {
   const { continueExit, clearContinueError } = inputs.continuing;
   const [buildError, setBuildError] = useState<string | null>(null);
   const [sentSat, setSentSat] = useState(0);
-  // A resumed exit tries its build once per quote before asking for anything.
-  /** The last build attempt: its quote and the money that was at the address. */
+  /** The quote and the money at the address the fee step last saw. */
   const tried = useRef<{ quote: PrepareRecoverFundsResponse; sat: number; inputs: number } | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const refreshing = useRef(false);
   const refreshAgain = useRef(false);
+  /** Moves on when a tapped build takes over, so a refresh still running gives way. */
+  const generation = useRef(0);
   /** The last quote `refresh` took, which it builds itself. */
   const ownQuote = useRef<PrepareRecoverFundsResponse | null>(null);
   const isFunding = phase === 'fund' || phase === 'topUp';
   // What `refresh` reads after each await, since it outlives the render that started it.
-  const latest = useRef({ isFunding, quote, plan, quoteAgain, showQuote, buildQuote: (async () => {}) as BuildQuote });
+  const latest = useRef({ isFunding, quote, plan, quoteAgain, showQuote, buildQuote: (async () => false) as BuildQuote });
 
   // Builds `target`: an exit under way from the coins at its fee address, or,
   // when the quote needs no funding, any exit straight away. A bump keeps to its
   // own recovery, whatever the exit beside it waits on. In the background the
-  // build stays on the screen it started from, lands only while that screen and
-  // quote are still up, and changes the screen only to name a shortfall.
+  // build stays on the screen it started from, and its outcome counts only while
+  // the sheet, that screen and that quote are still up and no tap has taken
+  // over. Says whether it left the fee step.
   const buildQuote: BuildQuote = useCallback(
     async (target, background) => {
-      if (!walletKey || (bumping && !bumpTarget)) return;
+      if (!walletKey || (bumping && !bumpTarget)) return false;
       const funded = needsFunding(target);
-      if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
-      const lands = () => !background || (latest.current.isFunding && latest.current.quote === target);
+      if (funded && (!plan || !fundingKey || !holdsPhrase())) return false;
+      const mine = generation.current;
+      const lands = () =>
+        !background || (generation.current === mine && latest.current.isFunding && latest.current.quote === target);
       if (!background) {
+        generation.current += 1;
+        refreshing.current = false;
+        setIsRefreshing(false);
         goTo('building');
         setBuildError(null);
         setStartError(null);
@@ -93,7 +100,7 @@ export function useExitBuild(inputs: BuildInputs) {
           keepRecovery(walletKey, next);
           setSentSat(willReceiveSat(next));
           goTo('sent');
-          return;
+          return true;
         }
         // The funding an earlier attempt was built from still pays: the sdk
         // follows a spent outpoint to what it became. Fresh coins at the same
@@ -123,7 +130,7 @@ export function useExitBuild(inputs: BuildInputs) {
           keepRecovery(walletKey, built);
           setSentSat(willReceiveSat(asKeptRecovery(built)));
           goTo('sent');
-          return;
+          return true;
         }
         // Frozen against the leaves this exit moves: from here the operators stop
         // reporting them, so a later export is worth less. An exit already
@@ -135,30 +142,34 @@ export function useExitBuild(inputs: BuildInputs) {
             .exportUnilateralExitState()
             .then(r => r.exitState)
             .catch(() => plan?.exitStateSnapshot));
-        if (!lands()) return;
+        if (!lands()) return false;
         setUnilateralExitPlan(walletKey, { ...built, exitStateSnapshot });
         forgetPhrase();
         goTo('tracker');
+        return true;
       } catch (e) {
         const message = formatError(e);
         logger.error(LogCategory.SDK, 'Failed to build unilateral exit', { error: message });
-        if (!lands()) return;
+        if (!lands()) return false;
         const required = requiredFundingOf(message);
-        // Any other failure leaves the last amount up, and the next change tries again.
         if (background) {
-          if (required === null) return;
+          // A failure that names no amount leaves the last one up, and the next
+          // change tries again. A quote that needs no funding has no amount to
+          // keep: its error shows, and the tap takes it to the quote step.
+          if (funded && required === null) return false;
           setBuildError(message);
-          setShortfall({ sat: required, inputs: sent.inputs });
-          return;
+          setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
+          return false;
         }
         if (!funded) {
           setStartError(message);
           goTo('quote');
-          return;
+          return true;
         }
         setBuildError(message);
         setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
         goTo('fund');
+        return false;
       } finally {
         release();
       }
@@ -185,6 +196,14 @@ export function useExitBuild(inputs: BuildInputs) {
   useLayoutEffect(() => {
     latest.current = { isFunding, quote, plan, quoteAgain, showQuote, buildQuote };
   });
+  // A sheet that closes takes no build that was still running.
+  useEffect(
+    () => () => {
+      latest.current = { ...latest.current, isFunding: false };
+      generation.current += 1;
+    },
+    [],
+  );
 
   // The reviewed quote, from the tap or the fee step. A leftover's fee screen
   // has no quote: its button continues the exit.
@@ -202,6 +221,8 @@ export function useExitBuild(inputs: BuildInputs) {
       refreshAgain.current = true;
       return;
     }
+    const mine = generation.current;
+    const current = () => generation.current === mine;
     refreshing.current = true;
     setIsRefreshing(true);
     try {
@@ -210,9 +231,8 @@ export function useExitBuild(inputs: BuildInputs) {
         const from = latest.current.quote;
         if (!latest.current.isFunding || !from) break;
         const fresh = await latest.current.quoteAgain();
-        if (!latest.current.isFunding) break;
-        const figured = fresh && quoteFigures(fresh, { resuming: latest.current.plan });
-        if (figured && (figured.isEmpty || !figured.isWorthMoving)) break;
+        if (!current() || !latest.current.isFunding) break;
+        if (fresh && !quoteFigures(fresh, { resuming: latest.current.plan }).isWorthMoving) continue;
         if (fresh) {
           ownQuote.current = fresh;
           latest.current.showQuote(fresh);
@@ -222,11 +242,14 @@ export function useExitBuild(inputs: BuildInputs) {
         // A quote that failed builds the last one, which the coins may already pay.
         const target = fresh ?? (latest.current.quote === from ? from : null);
         if (!target) break;
-        await latest.current.buildQuote(target, true);
+        const left = await latest.current.buildQuote(target, true);
+        if (left || !current()) break;
       } while (refreshAgain.current);
     } finally {
-      refreshing.current = false;
-      setIsRefreshing(false);
+      if (current()) {
+        refreshing.current = false;
+        setIsRefreshing(false);
+      }
     }
   }, []);
 
