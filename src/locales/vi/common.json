@@ -509,6 +509,7 @@
     "processingEllipsis": "Đang xử lý...",
     "sent": "Đã gửi thanh toán!",
     "failed": "Thanh toán thất bại",
+    "unconfirmed": "Đang xử lý thanh toán",
     "authenticated": "Đã xác thực!",
     "feeRate": {
       "title": "Chọn mức phí",
@@ -549,6 +550,7 @@
     "noDestination": "Vui lòng nhập đích thanh toán",
     "paymentFailed": "Thanh toán thất bại: {{error}}",
     "operationFailed": "Thao tác thất bại: {{error}}",
+    "networkError": "Không kết nối được với mạng. Hãy kiểm tra kết nối rồi thử lại.",
     "processingPhase": {
       "waitingForPayment": "Đang chờ thanh toán...",
       "converting": "Đang chuyển đổi...",

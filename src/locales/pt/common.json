@@ -509,6 +509,7 @@
     "processingEllipsis": "A processar...",
     "sent": "Pagamento enviado!",
     "failed": "O pagamento falhou",
+    "unconfirmed": "Pagamento em processamento",
     "authenticated": "Autenticado!",
     "feeRate": {
       "title": "Selecione a taxa",
@@ -549,6 +550,7 @@
     "noDestination": "Introduza um destino de pagamento",
     "paymentFailed": "O pagamento falhou: {{error}}",
     "operationFailed": "A operação falhou: {{error}}",
+    "networkError": "Não foi possível ligar à rede. Verifique a sua ligação e tente novamente.",
     "processingPhase": {
       "waitingForPayment": "A aguardar o pagamento...",
       "converting": "A converter...",

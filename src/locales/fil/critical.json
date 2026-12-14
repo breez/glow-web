@@ -77,7 +77,8 @@
     "enterAmountIn": "Ilagay ang halaga sa {{currency}}",
     "amountRange": "Sa pagitan ng {{min}} at {{max}} sats",
     "result": {
-      "notSentBody": "Hindi natuloy ang bayad. Hindi naipadala ang pera mo."
+      "notSentBody": "Hindi natuloy ang bayad. Hindi naipadala ang pera mo.",
+      "unconfirmedBody": "Hindi pa makumpirma ang bayad. Maghintay ng ilang minuto bago ito ipadala muli."
     },
     "alreadyPaid": "Nabayaran na ang invoice na ito.",
     "invoiceExpired": "Expired na ang invoice na ito. Humingi ng bago sa tatanggap.",

@@ -509,6 +509,7 @@
     "processingEllipsis": "처리 중...",
     "sent": "결제를 보냈습니다!",
     "failed": "결제에 실패했습니다",
+    "unconfirmed": "결제 처리 중",
     "authenticated": "인증했습니다!",
     "feeRate": {
       "title": "수수료율 선택",
@@ -549,6 +550,7 @@
     "noDestination": "결제 받는 곳을 입력해 주세요",
     "paymentFailed": "결제에 실패했습니다: {{error}}",
     "operationFailed": "작업에 실패했습니다: {{error}}",
+    "networkError": "네트워크에 연결할 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.",
     "processingPhase": {
       "waitingForPayment": "결제를 기다리는 중...",
       "converting": "전환 중...",

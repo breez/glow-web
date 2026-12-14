@@ -509,6 +509,7 @@
     "processingEllipsis": "Inachakatwa...",
     "sent": "Malipo Yametumwa!",
     "failed": "Malipo Yameshindikana",
+    "unconfirmed": "Malipo Yanachakatwa",
     "authenticated": "Imethibitishwa!",
     "feeRate": {
       "title": "Chagua Kiwango cha Ada",
@@ -549,6 +550,7 @@
     "noDestination": "Tafadhali weka lengo la malipo",
     "paymentFailed": "Malipo yameshindikana: {{error}}",
     "operationFailed": "Utendaji umeshindikana: {{error}}",
+    "networkError": "Haikuweza kufikia mtandao. Angalia muunganisho wako kisha jaribu tena.",
     "processingPhase": {
       "waitingForPayment": "Inasubiri malipo...",
       "converting": "Inabadilisha...",

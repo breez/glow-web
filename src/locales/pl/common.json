@@ -519,6 +519,7 @@
     "processingEllipsis": "Przetwarzanie...",
     "sent": "Płatność wysłana!",
     "failed": "Płatność nie powiodła się",
+    "unconfirmed": "Płatność w toku",
     "authenticated": "Uwierzytelniono!",
     "feeRate": {
       "title": "Wybierz stawkę opłaty",
@@ -559,6 +560,7 @@
     "noDestination": "Podaj odbiorcę płatności",
     "paymentFailed": "Płatność nie powiodła się: {{error}}",
     "operationFailed": "Operacja nie powiodła się: {{error}}",
+    "networkError": "Nie udało się połączyć z siecią. Sprawdź połączenie i spróbuj ponownie.",
     "processingPhase": {
       "waitingForPayment": "Oczekiwanie na płatność...",
       "converting": "Przeliczanie...",

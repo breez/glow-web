@@ -77,7 +77,8 @@
     "enterAmountIn": "Zadaj sumu v {{currency}}",
     "amountRange": "Medzi {{min}} a {{max}} sats",
     "result": {
-      "notSentBody": "Platba neprebehla. Tvoje prostriedky neboli odoslané."
+      "notSentBody": "Platba neprebehla. Tvoje prostriedky neboli odoslané.",
+      "unconfirmedBody": "Platbu zatiaľ nie je možné potvrdiť. Kým ju pošleš znova, počkaj niekoľko minút."
     },
     "alreadyPaid": "Táto žiadosť o platbu už bola zaplatená.",
     "invoiceExpired": "Táto žiadosť o platbu vypršala. Požiadaj príjemcu o novú.",

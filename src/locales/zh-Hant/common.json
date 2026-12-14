@@ -509,6 +509,7 @@
     "processingEllipsis": "正在處理...",
     "sent": "款項已送出！",
     "failed": "付款失敗",
+    "unconfirmed": "付款處理中",
     "authenticated": "已驗證！",
     "feeRate": {
       "title": "選擇費率",
@@ -549,6 +550,7 @@
     "noDestination": "請輸入付款目標",
     "paymentFailed": "付款失敗：{{error}}",
     "operationFailed": "操作失敗：{{error}}",
+    "networkError": "無法連線至網路。請檢查連線後重試。",
     "processingPhase": {
       "waitingForPayment": "正在等待付款...",
       "converting": "正在兌換...",

@@ -77,7 +77,8 @@
     "enterAmountIn": "金額を {{currency}} で入力",
     "amountRange": "{{min}} から {{max}} sats のあいだ",
     "result": {
-      "notSentBody": "支払いは完了しませんでした。資金は送られていません。"
+      "notSentBody": "支払いは完了しませんでした。資金は送られていません。",
+      "unconfirmedBody": "支払いをまだ確認できません。再度送信する前に、数分お待ちください。"
     },
     "alreadyPaid": "このインボイスはすでに支払われています。",
     "invoiceExpired": "このインボイスは期限切れです。受取人に新しいものを依頼してください。",

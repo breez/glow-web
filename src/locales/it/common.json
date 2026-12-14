@@ -509,6 +509,7 @@
     "processingEllipsis": "Elaborazione...",
     "sent": "Pagamento inviato!",
     "failed": "Pagamento non riuscito",
+    "unconfirmed": "Pagamento in elaborazione",
     "authenticated": "Autenticato!",
     "feeRate": {
       "title": "Seleziona la tariffa",
@@ -549,6 +550,7 @@
     "noDestination": "Inserisci una destinazione di pagamento",
     "paymentFailed": "Pagamento non riuscito: {{error}}",
     "operationFailed": "Operazione non riuscita: {{error}}",
+    "networkError": "Impossibile raggiungere la rete. Controlla la connessione e riprova.",
     "processingPhase": {
       "waitingForPayment": "In attesa del pagamento...",
       "converting": "Conversione...",

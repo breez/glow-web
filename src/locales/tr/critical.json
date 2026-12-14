@@ -77,7 +77,8 @@
     "enterAmountIn": "Tutarı {{currency}} olarak gir",
     "amountRange": "{{min}} ile {{max}} sats arasında",
     "result": {
-      "notSentBody": "Ödeme gerçekleşmedi. Varlıklarınız gönderilmedi."
+      "notSentBody": "Ödeme gerçekleşmedi. Varlıklarınız gönderilmedi.",
+      "unconfirmedBody": "Ödeme henüz onaylanamadı. Tekrar göndermeden önce birkaç dakika bekle."
     },
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",

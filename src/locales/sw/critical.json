@@ -77,7 +77,8 @@
     "enterAmountIn": "Weka kiasi kwa {{currency}}",
     "amountRange": "Kati ya {{min}} na {{max}} sats",
     "result": {
-      "notSentBody": "Malipo hayakupita. Fedha zako hazikutumwa."
+      "notSentBody": "Malipo hayakupita. Fedha zako hazikutumwa.",
+      "unconfirmedBody": "Haikuweza kuthibitisha malipo bado. Tafadhali subiri dakika kadhaa kabla ya kuyatuma tena."
     },
     "alreadyPaid": "Ombi hili la malipo limelipwa tayari.",
     "invoiceExpired": "Ombi hili la malipo limepitwa na wakati. Omba mpokeaji akupe jipya.",

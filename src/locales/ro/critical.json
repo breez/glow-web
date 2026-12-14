@@ -77,7 +77,8 @@
     "enterAmountIn": "Introdu suma în {{currency}}",
     "amountRange": "Între {{min}} și {{max}} sats",
     "result": {
-      "notSentBody": "Plata nu a trecut. Fondurile tale nu au fost trimise."
+      "notSentBody": "Plata nu a trecut. Fondurile tale nu au fost trimise.",
+      "unconfirmedBody": "Plata nu a putut fi confirmată încă. Așteaptă câteva minute înainte de a o trimite din nou."
     },
     "alreadyPaid": "Această cerere de plată a fost deja plătită.",
     "invoiceExpired": "Această cerere de plată a expirat. Cere destinatarului una nouă.",

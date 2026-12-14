@@ -77,7 +77,8 @@
     "enterAmountIn": "以 {{currency}} 輸入金額",
     "amountRange": "{{min}} 到 {{max}} sats 之間",
     "result": {
-      "notSentBody": "付款沒有成功。您的資金沒有送出。"
+      "notSentBody": "付款沒有成功。您的資金沒有送出。",
+      "unconfirmedBody": "暫時無法確認這筆付款。請等待幾分鐘後再重新傳送。"
     },
     "alreadyPaid": "這張帳單已經付過了。",
     "invoiceExpired": "這張帳單已過期。請向收款人要一張新的。",

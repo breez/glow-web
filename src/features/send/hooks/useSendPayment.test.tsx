@@ -7,6 +7,7 @@ import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { StableBalanceProvider } from '@/contexts/StableBalanceContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
 import { useSendPayment } from './useSendPayment';
+import { PaymentNotSentError, UnconfirmedPaymentError } from '../confirmSend';
 
 const BOLT11 = 'lnbc100n1test';
 
@@ -240,5 +241,105 @@ describe('prepare errors', () => {
     await act(() => result.current.onAmountNext(1000n, true));
 
     expect(result.current.error).toBe('Could not prepare the payment while your balance settles. Please try again in a few minutes.');
+  });
+});
+
+describe('a Lightning send that ends in a network error', () => {
+  const LOST = 'SparkSdkError: Service error: service provider error: network error: error sending request (code: None)';
+
+  /** Prepared as a bolt11 send, so it goes out with an idempotency key. */
+  async function sendFailing(error: Error, overrides: Record<string, unknown> = {}) {
+    const rendered = renderSendPayment(async (input) => bolt11Details(input), {
+      prepareSendPayment: vi.fn().mockResolvedValue({
+        paymentMethod: { type: 'bolt11Invoice', invoiceDetails: { invoice: { bolt11: BOLT11 } } },
+        amount: 10n,
+      }),
+      sendPayment: vi.fn().mockRejectedValue(error),
+      ...overrides,
+    });
+    await act(() => rendered.result.current.processInput(BOLT11));
+    await waitFor(() => expect(rendered.result.current.prepareResponse).not.toBeNull());
+    await act(() => rendered.result.current.handleSend());
+    return rendered;
+  }
+
+  it('looks the payment up by the key it was sent with, and shows it sent when it went through', async () => {
+    const getPayment = vi.fn().mockResolvedValue({ payment: { status: 'completed' } });
+    const { client, result } = await sendFailing(new Error(LOST), { getPayment });
+
+    const { idempotencyKey } = vi.mocked(client.sendPayment).mock.calls[0][0];
+    expect(idempotencyKey).toMatch(/^[0-9a-f-]{36}$/);
+    expect(client.syncWallet).toHaveBeenCalled();
+    expect(getPayment).toHaveBeenCalledWith({ paymentId: idempotencyKey });
+    expect(result.current.paymentResult).toBe('success');
+  });
+
+  it('is unconfirmed, not failed, while the payment cannot be found', async () => {
+    const { result } = await sendFailing(Object.assign(new Error('Network error: lost'), { kind: 'NetworkError' }), {
+      getPayment: vi.fn().mockRejectedValue(new Error('Invalid input: Not found')),
+    });
+
+    expect(result.current.paymentResult).toBe('unconfirmed');
+    expect(result.current.error).toBeNull();
+  });
+
+  it('is unconfirmed when the sync cannot finish either', async () => {
+    const getPayment = vi.fn();
+    const { result } = await sendFailing(new Error(LOST), {
+      syncWallet: vi.fn().mockResolvedValue({ lastSyncError: { type: 'network', message: 'offline' } }),
+      getPayment,
+    });
+
+    expect(result.current.paymentResult).toBe('unconfirmed');
+    expect(getPayment).not.toHaveBeenCalled();
+  });
+
+  it('says the funds were not sent when the payment failed', async () => {
+    const { result } = await sendFailing(new Error(LOST), {
+      getPayment: vi.fn().mockResolvedValue({ payment: { status: 'failed' } }),
+    });
+
+    expect(result.current.paymentResult).toBe('failure');
+    expect(result.current.error).toBe('The payment did not go through. Your funds were not sent.');
+  });
+
+  it('fails as before on an error that is not about the network', async () => {
+    const { client, result } = await sendFailing(new Error('SparkSdkError: Insufficient funds'));
+
+    expect(client.syncWallet).not.toHaveBeenCalled();
+    expect(result.current.paymentResult).toBe('failure');
+    expect(result.current.error).toBe('Payment failed: SparkSdkError: Insufficient funds');
+  });
+});
+
+describe('a network error while preparing', () => {
+  it('asks to check the connection instead of showing the SDK text', async () => {
+    const { result } = renderSendPayment(
+      async (address) => ({ type: 'bitcoinAddress', address, network: 'bitcoin' }) as unknown as InputType,
+      {
+        prepareSendPayment: vi
+          .fn()
+          .mockRejectedValue(new Error('Network error: error sending request: JsValue(TypeError: Load failed undefined)')),
+      },
+    );
+
+    await act(() => result.current.processInput('bc1qtest'));
+    await act(() => result.current.onAmountNext(1000n, true));
+
+    expect(result.current.error).toBe('Could not reach the network. Please check your connection and try again.');
+  });
+});
+
+describe('an LNURL send settled by its workflow', () => {
+  it.each([
+    [new UnconfirmedPaymentError(), 'unconfirmed', null],
+    [new PaymentNotSentError(), 'failure', 'The payment did not go through. Your funds were not sent.'],
+  ])('shows %s as its outcome', async (thrown, outcome, error) => {
+    const { result } = renderSendPayment(async (input) => bolt11Details(input));
+
+    await act(() => result.current.handleRun(() => Promise.reject(thrown)));
+
+    expect(result.current.paymentResult).toBe(outcome);
+    expect(result.current.error).toBe(error);
   });
 });

@@ -519,6 +519,7 @@
     "processingEllipsis": "Обробка...",
     "sent": "Платіж надіслано!",
     "failed": "Платіж не пройшов",
+    "unconfirmed": "Платіж обробляється",
     "authenticated": "Автентифікацію пройдено!",
     "feeRate": {
       "title": "Виберіть ставку комісії",
@@ -559,6 +560,7 @@
     "noDestination": "Вкажіть призначення платежу",
     "paymentFailed": "Платіж не пройшов: {{error}}",
     "operationFailed": "Операція не вдалася: {{error}}",
+    "networkError": "Не вдалося підключитися до мережі. Перевірте підключення та спробуйте ще раз.",
     "processingPhase": {
       "waitingForPayment": "Очікування платежу...",
       "converting": "Конвертація...",

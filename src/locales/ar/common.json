@@ -524,6 +524,7 @@
     "processingEllipsis": "جارٍ المعالجة...",
     "sent": "تم إرسال الدفعة!",
     "failed": "فشلت الدفعة",
+    "unconfirmed": "الدفعة قيد المعالجة",
     "authenticated": "تم التحقق!",
     "feeRate": {
       "title": "اختر معدّل الرسوم",
@@ -564,6 +565,7 @@
     "noDestination": "يُرجى إدخال جهة الدفع",
     "paymentFailed": "فشلت الدفعة: {{error}}",
     "operationFailed": "فشلت العملية: {{error}}",
+    "networkError": "تعذّر الوصول إلى الشبكة. تحقّق من اتصالك ثم أعد المحاولة.",
     "processingPhase": {
       "waitingForPayment": "بانتظار الدفعة...",
       "converting": "جارٍ التحويل...",

@@ -77,7 +77,8 @@
     "enterAmountIn": "Nhập số tiền bằng {{currency}}",
     "amountRange": "Từ {{min}} đến {{max}} sats",
     "result": {
-      "notSentBody": "Thanh toán không thành công. Tiền của bạn chưa bị gửi đi."
+      "notSentBody": "Thanh toán không thành công. Tiền của bạn chưa bị gửi đi.",
+      "unconfirmedBody": "Chưa xác nhận được thanh toán. Hãy đợi vài phút trước khi gửi lại."
     },
     "alreadyPaid": "Yêu cầu thanh toán này đã được thanh toán.",
     "invoiceExpired": "Yêu cầu thanh toán này đã hết hạn. Hãy xin người nhận một yêu cầu mới.",

@@ -514,6 +514,7 @@
     "processingEllipsis": "Se procesează...",
     "sent": "Plată trimisă!",
     "failed": "Plata a eșuat",
+    "unconfirmed": "Plata se procesează",
     "authenticated": "Autentificat!",
     "feeRate": {
       "title": "Alege rata comisionului",
@@ -554,6 +555,7 @@
     "noDestination": "Introdu o destinație de plată",
     "paymentFailed": "Plata a eșuat: {{error}}",
     "operationFailed": "Operațiunea a eșuat: {{error}}",
+    "networkError": "Rețeaua nu a putut fi accesată. Verifică conexiunea și încearcă din nou.",
     "processingPhase": {
       "waitingForPayment": "Se așteaptă plata...",
       "converting": "Se convertește...",

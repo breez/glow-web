@@ -77,7 +77,8 @@
     "enterAmountIn": "Masukkan jumlah dalam {{currency}}",
     "amountRange": "Antara {{min}} dan {{max}} sats",
     "result": {
-      "notSentBody": "Pembayaran tidak berhasil. Dana Anda tidak terkirim."
+      "notSentBody": "Pembayaran tidak berhasil. Dana Anda tidak terkirim.",
+      "unconfirmedBody": "Pembayaran belum dapat dikonfirmasi. Tunggu beberapa menit sebelum mengirimnya lagi."
     },
     "alreadyPaid": "Permintaan pembayaran ini sudah dibayar.",
     "invoiceExpired": "Permintaan pembayaran ini sudah kedaluwarsa. Minta yang baru dari penerima.",

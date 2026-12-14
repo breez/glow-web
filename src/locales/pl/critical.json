@@ -77,7 +77,8 @@
     "enterAmountIn": "Podaj kwotę w {{currency}}",
     "amountRange": "Od {{min}} do {{max}} sats",
     "result": {
-      "notSentBody": "Płatność nie przeszła. Twoje środki nie zostały wysłane."
+      "notSentBody": "Płatność nie przeszła. Twoje środki nie zostały wysłane.",
+      "unconfirmedBody": "Nie udało się jeszcze potwierdzić płatności. Odczekaj kilka minut, zanim wyślesz ją ponownie."
     },
     "alreadyPaid": "Ta prośba o płatność została już opłacona.",
     "invoiceExpired": "Ta prośba o płatność wygasła. Poproś odbiorcę o nową.",

@@ -77,7 +77,8 @@
     "enterAmountIn": "Digite o valor em {{currency}}",
     "amountRange": "Entre {{min}} e {{max}} sats",
     "result": {
-      "notSentBody": "O pagamento não foi concluído. Os seus fundos não foram enviados."
+      "notSentBody": "O pagamento não foi concluído. Os seus fundos não foram enviados.",
+      "unconfirmedBody": "Ainda não foi possível confirmar o pagamento. Aguarde alguns minutos antes de enviá-lo novamente."
     },
     "alreadyPaid": "Este pedido de pagamento já foi pago.",
     "invoiceExpired": "Este pedido de pagamento expirou. Peça um novo ao destinatário.",

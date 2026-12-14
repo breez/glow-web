@@ -77,7 +77,8 @@
     "enterAmountIn": "Saisissez le montant en {{currency}}",
     "amountRange": "Entre {{min}} et {{max}} sats",
     "result": {
-      "notSentBody": "Le paiement n’a pas abouti. Tes fonds n’ont pas été envoyés."
+      "notSentBody": "Le paiement n’a pas abouti. Tes fonds n’ont pas été envoyés.",
+      "unconfirmedBody": "Impossible de confirmer le paiement pour le moment. Attendez quelques minutes avant de le renvoyer."
     },
     "alreadyPaid": "Cette demande de paiement a déjà été payée.",
     "invoiceExpired": "Cette demande de paiement a expiré. Demandez-en une nouvelle au destinataire.",

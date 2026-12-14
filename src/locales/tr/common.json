@@ -509,6 +509,7 @@
     "processingEllipsis": "İşleniyor...",
     "sent": "Ödeme gönderildi!",
     "failed": "Ödeme başarısız",
+    "unconfirmed": "Ödeme İşleniyor",
     "authenticated": "Doğrulandı!",
     "feeRate": {
       "title": "Ücret oranını seç",
@@ -549,6 +550,7 @@
     "noDestination": "Bir ödeme hedefi gir",
     "paymentFailed": "Ödeme başarısız: {{error}}",
     "operationFailed": "İşlem başarısız: {{error}}",
+    "networkError": "Ağa ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
     "processingPhase": {
       "waitingForPayment": "Ödeme bekleniyor...",
       "converting": "Dönüştürülüyor...",
