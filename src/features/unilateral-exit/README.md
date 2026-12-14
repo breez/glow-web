@@ -12,8 +12,8 @@ Funds, which the wallet list offers as its own row.
 
 | call | you get | when |
 |---|---|---|
-| `prepareRecoverFunds` | a quote: which leaves, what it costs, how much to fund | once, to decide |
-| `recoverFunds` | the signed transactions | once, after funding |
+| `prepareRecoverFunds` | a quote: which leaves, what it costs, how much to fund | to decide, and again right before each build |
+| `recoverFunds` | the signed transactions | right after a prepare |
 | `checkRecoverFunds` | where it got to, and what to send next | every few seconds, for days |
 
 **Co-signed recoveries.** A leaf the operators moved on-chain comes back as a
@@ -38,7 +38,9 @@ the user has all of it to pay.
 
 **Pay the fees yourself.** The tree transactions are pre-signed with no fee, so
 each is bumped by a child paid from a Bitcoin UTXO you supply. It must be native
-SegWit. The quote tells you the amount.
+SegWit. For a new exit, the quote tells you the amount. For one under way,
+`recoverFunds` names the least its funding must hold in total, coins already
+sent included.
 
 **Store the response.** Both `recoverFunds` and `checkRecoverFunds` return the
 recovery; keep the latest. Lose it and you cannot finish, even though the money
