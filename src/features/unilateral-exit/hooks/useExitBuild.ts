@@ -28,7 +28,10 @@ interface BuildInputs {
   bumpTarget: UnilateralExitPlan | null;
   phase: UnilateralExitPhase;
   goTo: (phase: UnilateralExitPhase) => void;
-  quoting: Pick<ReturnType<typeof useExitQuote>, 'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote'>;
+  quoting: Pick<
+    ReturnType<typeof useExitQuote>,
+    'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote' | 'requote'
+  >;
   feeKey: Pick<ReturnType<typeof useFeeKey>, 'key' | 'holdsPhrase' | 'forgetPhrase'>;
   feeAddress: Pick<ReturnType<typeof useExitFeeAddress>, 'confirmedUtxos' | 'sent'>;
   continuing: Pick<ReturnType<typeof useContinueExit>, 'continueExit' | 'clearContinueError'>;
@@ -37,7 +40,7 @@ interface BuildInputs {
 export function useExitBuild(inputs: BuildInputs) {
   const { wallet, walletKey, network, plan, mode, takesIn, bumping, bumpTarget, phase, goTo } = inputs;
   const { quote, figures } = inputs.quoting.quote;
-  const { setStartError, setShortfall, setSplitOff, forgetQuote } = inputs.quoting;
+  const { setStartError, setShortfall, setSplitOff, forgetQuote, requote } = inputs.quoting;
   const { key: fundingKey, holdsPhrase, forgetPhrase } = inputs.feeKey;
   const { confirmedUtxos, sent } = inputs.feeAddress;
   const { continueExit, clearContinueError } = inputs.continuing;
@@ -46,6 +49,7 @@ export function useExitBuild(inputs: BuildInputs) {
   // A resumed exit tries its build once per quote before asking for anything.
   /** The last build attempt: its quote and the money that was at the address. */
   const tried = useRef<{ quote: PrepareRecoverFundsResponse; sat: number; inputs: number } | null>(null);
+  const isBuilding = useRef(false);
 
   // Builds the reviewed quote: an exit under way from the coins at its fee
   // address, or, when the quote needs no funding, any exit straight away. A
@@ -56,7 +60,13 @@ export function useExitBuild(inputs: BuildInputs) {
     if (!walletKey || !quote || !figures || (bumping && !bumpTarget)) return;
     const funded = figures.needsFunding;
     if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
-    goTo('building');
+    // A tap on Continue Exit can land while a build the fee address started runs.
+    if (isBuilding.current) return;
+    isBuilding.current = true;
+    // On the pay screen the build runs in place: the address and amount stay
+    // up, and only the amount changes.
+    const paying = phase === 'topUp';
+    if (!paying) goTo('building');
     setBuildError(null);
     setStartError(null);
     const release = holdIdleLock();
@@ -122,8 +132,9 @@ export function useExitBuild(inputs: BuildInputs) {
       setBuildError(formatError(e));
       const required = requiredFundingOf(formatError(e));
       setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
-      goTo('fund');
+      goTo(paying ? 'topUp' : 'fund');
     } finally {
+      isBuilding.current = false;
       release();
     }
   }, [
@@ -140,6 +151,7 @@ export function useExitBuild(inputs: BuildInputs) {
     takesIn,
     bumping,
     bumpTarget,
+    phase,
     continueExit,
     holdsPhrase,
     forgetPhrase,
@@ -181,23 +193,19 @@ export function useExitBuild(inputs: BuildInputs) {
   }, [figures, quote, walletKey, mode, plan, build, wallet, network, goTo, setStartError, setSplitOff]);
 
   // Only a build can tell whether what a resumed exit holds pays the new rate,
-  // so it tries once per quote and per amount at the address: a confirmation or
-  // any payment is worth another build. Amounts, not objects, since every pass
-  // emits a fresh plan. It cannot feed itself: a build leaves this phase at once.
-  // A leftover's fee screen holds no unlocked key: it waits for the tap.
+  // so it tries once per quote and per amount at the address, on the pay screen
+  // too. When the amount moves under the same quote, the exit's own steps may
+  // have confirmed, so it quotes again first and the new quote builds. Amounts,
+  // not objects, since every pass emits a fresh plan. A leftover's fee screen
+  // holds no unlocked key: it waits for the tap.
   useEffect(() => {
-    if (phase !== 'fund' || !quote || !fundingKey) return;
+    if ((phase !== 'fund' && phase !== 'topUp') || !quote || !fundingKey) return;
     const attempt = { quote, sat: sent.sat, inputs: sent.inputs };
-    if (
-      tried.current?.quote === attempt.quote &&
-      tried.current.sat === attempt.sat &&
-      tried.current.inputs === attempt.inputs
-    ) {
-      return;
-    }
+    const last = tried.current;
+    if (last?.quote === quote && last.sat === attempt.sat && last.inputs === attempt.inputs) return;
     tried.current = attempt;
-    void build();
-  }, [phase, quote, fundingKey, sent.sat, sent.inputs, build]);
+    void (last?.quote === quote ? requote() : build());
+  }, [phase, quote, fundingKey, sent.sat, sent.inputs, build, requote]);
 
   // Keeps the destination and the leaves, and re-enters at the fee step: the
   // reason to rebuild by hand is almost always to pay more.

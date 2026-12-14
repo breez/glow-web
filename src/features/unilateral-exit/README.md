@@ -82,6 +82,13 @@ rate, to the same address, and the build replaces it on the network. This app
 keeps such a build only when it holds every leaf, since a partial one beside
 the original would list the same leaf twice.
 
+**Quote again while they pay.** A build plans over the chain its quote read,
+and the exit keeps going while the user funds a higher fee: its steps confirm
+and pay from the same funding. So whenever the coins at the fee address change,
+this app quotes again at the same rate and builds. The amount it asks for is
+what that build says is missing, and the exit carries on once a build goes
+through.
+
 ## Reading this folder
 
 | | |
