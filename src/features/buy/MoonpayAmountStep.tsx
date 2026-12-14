@@ -2,13 +2,16 @@ import React, { useState } from 'react';
 import { DialogHeader, PrimaryButton, LoadingSpinner, FormError, AMOUNT_FIELD_CLASS } from '../../components/ui';
 import { MoonPayIcon } from '../../components/Icons';
 import { SimpleAlert } from '../../components/AlertCard';
+import { useWallet } from '../../contexts/WalletContext';
+import { logger, LogCategory } from '../../services/logger';
+import { formatError } from '../../utils/formatError';
 import { normalizeDecimalInput } from '../../utils/decimalInput';
-import { MOONPAY_QUICK_AMOUNTS_USD, moonpayAmountError, parseMoonpayAmount } from './moonpay';
+import { MOONPAY_QUICK_AMOUNTS_USD, getMoonpayUrl, moonpayAmountError, parseMoonpayAmount } from './moonpay';
+import { openBuyUrl } from './openBuyUrl';
 import { useTranslation } from 'react-i18next';
 
 interface MoonpayAmountStepProps {
   isStableBalanceActive: boolean;
-  onBuyMoonpay: (amount: bigint) => Promise<void>;
   onBack?: () => void;
   onClose: () => void;
 }
@@ -19,9 +22,10 @@ const moonpayHeaderIcon = (
   </div>
 );
 
-const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceActive, onBuyMoonpay, onBack, onClose }) => {
+const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceActive, onBack, onClose }) => {
   const [usdInput, setUsdInput] = useState('');
   const { t } = useTranslation('common');
+  const wallet = useWallet();
   const [isOpening, setIsOpening] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const amount = parseMoonpayAmount(usdInput);
@@ -42,9 +46,10 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
     }
     setIsOpening(true);
     try {
-      await onBuyMoonpay(amount);
+      await openBuyUrl(() => getMoonpayUrl(wallet, amount));
       onClose();
-    } catch {
+    } catch (e) {
+      logger.error(LogCategory.SDK, 'Failed to open MoonPay', { error: formatError(e) });
       setError(t('buy.moonpayOpenFailed'));
     } finally {
       setIsOpening(false);

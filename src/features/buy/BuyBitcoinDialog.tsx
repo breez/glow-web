@@ -51,14 +51,12 @@ const cashAppHeaderIcon = (
 interface BuyBitcoinDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onBuyMoonpay: (amount: bigint) => Promise<void>;
   network?: Network;
 }
 
 const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
   isOpen,
   onClose,
-  onBuyMoonpay,
   network,
 }) => {
   const { t } = useTranslation('common');
@@ -112,7 +110,6 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
         {buy.step === 'moonpayAmount' && (
           <MoonpayAmountStep
             isStableBalanceActive={buy.isStableBalanceActive}
-            onBuyMoonpay={onBuyMoonpay}
             onBack={buy.goBackToSelect ?? undefined}
             onClose={onClose}
           />

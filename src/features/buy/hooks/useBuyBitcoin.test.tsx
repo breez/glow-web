@@ -13,6 +13,7 @@ import { useBuyBitcoin } from './useBuyBitcoin';
 import BuyBitcoinDialog from '../BuyBitcoinDialog';
 
 const CASH_APP_URL = 'https://cash.app/launch/lightning/lnbc100n1test';
+const MOONPAY_URL = 'https://buy.moonpay.com/test';
 
 function renderBuy(onInvoicePaid = vi.fn()) {
   const client = createMockClient({
@@ -104,7 +105,6 @@ describe('the Cash App link', () => {
               <BuyBitcoinDialog
                 isOpen
                 onClose={vi.fn()}
-                onBuyMoonpay={vi.fn()}
                 network="mainnet"
               />
             </StableBalanceProvider>
@@ -130,47 +130,59 @@ describe('the Cash App link', () => {
   });
 });
 
-function renderMoonpay(onBuyMoonpay: (amount: bigint) => Promise<void>, onClose = vi.fn()) {
+/** The blank tab the click opens before the SDK returns the link. */
+function stubNewTab() {
+  const tab = { location: { href: '' }, close: vi.fn() };
+  vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window);
+  return tab;
+}
+
+function renderMoonpay(buyBitcoin = vi.fn().mockResolvedValue({ url: MOONPAY_URL }), onClose = vi.fn()) {
   render(
     <ToastProvider>
-      <WalletProvider client={createMockClient()} isConnected>
+      <WalletProvider client={createMockClient({ buyBitcoin } as never)} isConnected>
         <FiatDataProvider>
           <StableBalanceProvider>
-            <BuyBitcoinDialog isOpen onClose={onClose} onBuyMoonpay={onBuyMoonpay} />
+            <BuyBitcoinDialog isOpen onClose={onClose} />
           </StableBalanceProvider>
         </FiatDataProvider>
       </WalletProvider>
     </ToastProvider>,
   );
-  return onClose;
+  return { buyBitcoin, onClose };
 }
 
 describe('MoonPay', () => {
   it('opens on the amount when it is the only provider and buys the typed dollars', async () => {
-    const onBuyMoonpay = vi.fn().mockResolvedValue(undefined);
-    renderMoonpay(onBuyMoonpay);
+    const tab = stubNewTab();
+    const { buyBitcoin, onClose } = renderMoonpay();
     await waitForSheetOpen();
 
     await userEvent.type(await screen.findByTestId('moonpay-amount-input'), '100');
     await userEvent.click(screen.getByTestId('moonpay-continue-button'));
 
-    expect(onBuyMoonpay).toHaveBeenCalledWith(100_000_000n);
+    expect(buyBitcoin).toHaveBeenCalledWith({
+      type: 'moonpay',
+      delivery: { type: 'crossChain', amount: 100_000_000n },
+    });
+    await waitFor(() => expect(tab.location.href).toBe(MOONPAY_URL));
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it('asks for at least $20 before opening MoonPay', async () => {
-    const onBuyMoonpay = vi.fn().mockResolvedValue(undefined);
-    renderMoonpay(onBuyMoonpay);
+    const { buyBitcoin } = renderMoonpay();
     await waitForSheetOpen();
 
     await userEvent.type(await screen.findByTestId('moonpay-amount-input'), '5');
     await userEvent.click(screen.getByTestId('moonpay-continue-button'));
 
     expect(await screen.findByText('Amount must be at least $20')).toBeInTheDocument();
-    expect(onBuyMoonpay).not.toHaveBeenCalled();
+    expect(buyBitcoin).not.toHaveBeenCalled();
   });
 
   it('stays on the amount with an error when MoonPay fails to open', async () => {
-    const onClose = renderMoonpay(vi.fn().mockRejectedValue(new Error('nope')));
+    const tab = stubNewTab();
+    const { onClose } = renderMoonpay(vi.fn().mockRejectedValue(new Error('nope')));
     await waitForSheetOpen();
 
     await userEvent.type(await screen.findByTestId('moonpay-amount-input'), '100');
@@ -178,6 +190,7 @@ describe('MoonPay', () => {
 
     expect(await screen.findByText('Could not open MoonPay. Please try again.')).toBeInTheDocument();
     expect(screen.getByTestId('moonpay-amount-input')).toHaveValue('100');
+    expect(tab.close).toHaveBeenCalledOnce();
     expect(onClose).not.toHaveBeenCalled();
   });
 });

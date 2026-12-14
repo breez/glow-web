@@ -368,7 +368,6 @@ const AppContent: React.FC = () => {
             setExitBumpTxid(bumpTxid);
             setUserScreen('unilateralExit');
           }}
-          onBuyMoonpay={sdk.handleBuyMoonpay}
           network={sdk.config?.network}
           onDepositChanged={sdk.fetchUnclaimedDeposits}
         />
