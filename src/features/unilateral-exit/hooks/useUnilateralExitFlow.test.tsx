@@ -959,6 +959,26 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
       expect(result.current.funding).toMatchObject({ topUp: null, isFunded: true });
     });
 
+    it('builds nothing from a quote that answers after the user went back', async () => {
+      let answer: (quote: PrepareRecoverFundsResponse) => void = () => {};
+      const prepareRecoverFunds = vi
+        .fn<ExitSdk['prepareRecoverFunds']>()
+        .mockResolvedValueOnce({ ...higher })
+        .mockReturnValueOnce(new Promise(resolve => (answer = resolve)));
+      const { result, recoverFunds } = await fallsShort(undefined, prepareRecoverFunds);
+      const shown = result.current.quote.quote;
+
+      addressUtxos.mockResolvedValue([coin(1_000)]);
+      act(() => result.current.goTo('topUp'));
+      await waitFor(() => expect(prepareRecoverFunds).toHaveBeenCalledTimes(2));
+      act(() => result.current.goTo('quote'));
+
+      await act(async () => answer({ ...higher }));
+      expect(result.current.quote.quote).toBe(shown);
+      expect(recoverFunds).toHaveBeenCalledTimes(1);
+      expect(result.current.isRefreshing).toBe(false);
+    });
+
     it('goes round again for a change that lands while it runs', async () => {
       const second = held();
       const recoverFunds = vi

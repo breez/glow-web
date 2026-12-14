@@ -62,7 +62,7 @@ export function useExitBuild(inputs: BuildInputs) {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const refreshing = useRef(false);
   const refreshAgain = useRef(false);
-  /** Moves on when a tapped build takes over, so a refresh still running gives way. */
+  /** Moves on with every build on screen and when the sheet closes: a refresh from before gives way. */
   const generation = useRef(0);
   /** The last quote `refresh` took, which it builds itself. */
   const ownQuote = useRef<PrepareRecoverFundsResponse | null>(null);
@@ -70,12 +70,11 @@ export function useExitBuild(inputs: BuildInputs) {
   // What `refresh` reads after each await, since it outlives the render that started it.
   const latest = useRef({ isFunding, quote, plan, quoteAgain, showQuote, buildQuote: (async () => false) as BuildQuote });
 
-  // Builds `target`: an exit under way from the coins at its fee address, or,
-  // when the quote needs no funding, any exit straight away. A bump keeps to its
-  // own recovery, whatever the exit beside it waits on. In the background the
-  // build stays on the screen it started from, and its outcome counts only while
-  // the sheet, that screen and that quote are still up and no tap has taken
-  // over. Says whether it left the fee step.
+  // Builds `target`: an exit under way from its fee address's coins, or a quote
+  // that needs no funding straight away; a bump keeps to its own recovery. In the
+  // background it stays behind its screen and counts only while the sheet, that
+  // screen and that quote are up and no build on screen has started since. Says
+  // whether it left the fee step.
   const buildQuote: BuildQuote = useCallback(
     async (target, background) => {
       if (!walletKey || (bumping && !bumpTarget)) return false;
