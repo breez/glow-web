@@ -24,7 +24,7 @@ import { SatAmount } from '@/components/SatAmount';
 import { recoveryTxid } from '@/features/unilateral-exit/storage/archive';
 import { cancelPendingExit, startPendingExit } from '@/features/unilateral-exit/engine/api';
 import { startDeadEnded } from '@/features/unilateral-exit/engine/state';
-import { isPendingFunded } from '@/features/unilateral-exit/exitFee';
+import { isPendingFunded, requiredFundingOf } from '@/features/unilateral-exit/exitFee';
 import { awaitsUpdate, type ExitMode } from '@/features/unilateral-exit/model/plan';
 
 interface UnilateralExitPageProps {
@@ -358,7 +358,10 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
                   onTopUp={() => flow.goTo('topUp')}
                   mode={flowMode}
                 />
-                {/* FundStep shows no error beside a top-up, so a leftover's failed build says so here. */}
+                {/* FundStep shows no error beside a top-up, so the page shows a failed build's error here. */}
+                {flow.funding.topUp && flow.buildError && requiredFundingOf(flow.buildError) === null && (
+                  <ErrorCard title={t(`exit.couldNotContinue_${flowMode}`)} error={flow.buildError} testId="unilateral-exit-build-error" />
+                )}
                 {flow.engine.plan?.status.type === 'needsExitFee' && flow.continueError && (
                   <ErrorCard title={t(`exit.couldNotContinue_${flowMode}`)} error={flow.continueError} testId="unilateral-exit-leftover-error" />
                 )}

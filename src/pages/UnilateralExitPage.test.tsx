@@ -400,6 +400,25 @@ describe('the fee screen of an exit under way', () => {
     expect(flow.current.build).toHaveBeenCalled();
   });
 
+  it.each([
+    ['shows why a build failed beside the amount still to send', 'operators unreachable', true],
+    ['shows no error for a shortfall, which the amount already says', 'Insufficient CPFP funding: need at least 9500 sats', false],
+  ])('%s', async (_, buildError, shown) => {
+    const funding = {
+      address: 'bcrt1qfee',
+      isFunded: false,
+      topUp: { neededSat: 3_000, sentSat: 1_000, stillToSendSat: 2_000 },
+      waitsForConfirmation: false,
+      feeRate: 4,
+      currentFeeRate: 4,
+      networkFloorFeeRate: null,
+      quotedAt: null,
+    };
+    await renderFund({ phase: 'topUp', funding, buildError });
+    expect(screen.getByTestId('unilateral-exit-funding-address')).toBeInTheDocument();
+    expect(screen.queryByTestId('unilateral-exit-build-error') !== null).toBe(shown);
+  });
+
   it('says why continuing waits while the payment has yet to confirm', async () => {
     const funding = {
       address: 'bcrt1qfee',

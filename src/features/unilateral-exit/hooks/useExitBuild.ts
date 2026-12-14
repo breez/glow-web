@@ -59,6 +59,7 @@ export function useExitBuild(inputs: BuildInputs) {
     if (!walletKey || !quote || !figures || (bumping && !bumpTarget)) return;
     const funded = figures.needsFunding;
     if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
+    const returnTo = phase === 'topUp' ? 'topUp' : 'fund';
     goTo('building');
     setBuildError(null);
     setStartError(null);
@@ -132,8 +133,8 @@ export function useExitBuild(inputs: BuildInputs) {
       }
       setBuildError(formatError(e));
       const required = requiredFundingOf(formatError(e));
-      setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
-      goTo('fund');
+      setShortfall(prev => (required === null ? prev : { sat: required, inputs: sent.inputs }));
+      goTo(returnTo);
     } finally {
       release();
     }
@@ -151,6 +152,7 @@ export function useExitBuild(inputs: BuildInputs) {
     takesIn,
     bumping,
     bumpTarget,
+    phase,
     continueExit,
     holdsPhrase,
     forgetPhrase,
@@ -198,7 +200,7 @@ export function useExitBuild(inputs: BuildInputs) {
   // emits a fresh plan. It cannot feed itself: a build leaves this phase at once.
   // A leftover's fee screen holds no unlocked key: it waits for the tap.
   useEffect(() => {
-    if (phase !== 'fund' || !quote || !fundingKey) return;
+    if ((phase !== 'fund' && phase !== 'topUp') || !quote || !fundingKey) return;
     const attempt = { quote, sat: sent.sat, inputs: sent.inputs };
     if (
       tried.current?.quote === attempt.quote &&
