@@ -6,6 +6,7 @@ import type { ExitAccounting } from '../storage/accounting';
 import type { ArchivedExit } from '../storage/archive';
 import type { ExitMode, PendingExit, UnilateralExitPlan } from '../model/plan';
 import type { ExitSdk } from '../quoting';
+import { GENERIC_RETRY } from '../exitFee';
 import { checked, coin, confirmed, funding, MNEMONIC, pendingExit, plan, prepared, rawTx, ready, sdk, tx, txidOf } from '../testFixtures';
 
 const wallet = vi.hoisted(() => ({ current: null as unknown }));
@@ -705,9 +706,11 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     saved.plan = underWay();
   });
 
-  /** Rebuilds at 2 sat/vB through the phrase, whose first build tries the exit's own funding and falls short. */
-  async function fallsShort(recoverFunds = vi.fn<ExitSdk['recoverFunds']>(async () => Promise.reject(short))) {
-    wallet.current = sdk({ prepareRecoverFunds: async () => higher, recoverFunds });
+  async function raiseFee(
+    recoverFunds: Mock<ExitSdk['recoverFunds']>,
+    prepareRecoverFunds: Mock<ExitSdk['prepareRecoverFunds']>,
+  ) {
+    wallet.current = sdk({ prepareRecoverFunds, recoverFunds });
     const hook = renderHook(() => useUnilateralExitFlow('regtest'));
     act(() => hook.result.current.rebuild());
     await waitFor(() => expect(hook.result.current.fee.feeRates).not.toBeNull());
@@ -715,9 +718,63 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     await act(() => hook.result.current.continueFromQuote());
     vi.mocked(readWalletMnemonic).mockResolvedValueOnce(MNEMONIC);
     await act(() => hook.result.current.unlock());
+    return hook;
+  }
+
+  /** Rebuilds at 2 sat/vB through the phrase, whose first build tries the exit's own funding and falls short. */
+  async function fallsShort(
+    recoverFunds = vi.fn<ExitSdk['recoverFunds']>(async () => Promise.reject(short)),
+    prepareRecoverFunds = vi.fn<ExitSdk['prepareRecoverFunds']>(async () => higher),
+  ) {
+    const hook = await raiseFee(recoverFunds, prepareRecoverFunds);
     await waitFor(() => expect(hook.result.current.buildError).toBe(short.message));
     return { ...hook, recoverFunds };
   }
+
+  it('prepares the exit again at the reviewed rate right before its build, and builds that quote', async () => {
+    const quotes: PrepareRecoverFundsResponse[] = [];
+    const prepareRecoverFunds = vi.fn<ExitSdk['prepareRecoverFunds']>(async ({ feeRateSatPerVbyte, destination }) => {
+      quotes.push(prepared({ feeRateSatPerVbyte, destination, funding: funding(9_000) }));
+      return quotes[quotes.length - 1];
+    });
+    const { recoverFunds } = await fallsShort(undefined, prepareRecoverFunds);
+
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+    expect(prepareRecoverFunds.mock.calls[1]).toEqual(prepareRecoverFunds.mock.calls[0]);
+    expect(recoverFunds.mock.calls[0][0].prepared).toBe(quotes[1]);
+  });
+
+  it('builds nothing, forgets the phrase and shows the tracker when what the exit names landed before its build', async () => {
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(prepared({ leaves: [], funding: undefined }));
+    const recoverFunds = vi.fn<ExitSdk['recoverFunds']>();
+    const { result } = await raiseFee(recoverFunds, prepareRecoverFunds);
+
+    await waitFor(() => expect(result.current.phase).toBe('tracker'));
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+    expect(recoverFunds).not.toHaveBeenCalled();
+    expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+    await act(() => result.current.build());
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+  });
+
+  it('offers to try again, building nothing, when the SDK skips what the exit names only for now', async () => {
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(
+        prepared({ leaves: [], funding: undefined, skipped: [{ leafId: 'leaf-1', valueSats: 100_000, reason: { type: 'operatorsUnavailable' } }] }),
+      );
+    const recoverFunds = vi.fn<ExitSdk['recoverFunds']>();
+    const { result } = await raiseFee(recoverFunds, prepareRecoverFunds);
+
+    await waitFor(() => expect(result.current.buildError).toBe(GENERIC_RETRY));
+    expect(result.current.phase).toBe('fund');
+    expect(recoverFunds).not.toHaveBeenCalled();
+    expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+  });
 
   it('asks for the shortfall the build names, counting the funding the exit was built with', async () => {
     const { result } = await fallsShort();
