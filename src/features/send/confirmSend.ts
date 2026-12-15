@@ -29,7 +29,7 @@ export class PaymentNotSentError extends Error {
  *  "Network error". */
 export function isNetworkError(err: unknown): boolean {
   if (!(err instanceof Error)) return false;
-  if ((err as Error & { kind?: string }).kind === 'NetworkError') return true;
+  if ((err as Error & { kind?: string }).kind === 'networkError') return true;
   return /network error/i.test(err.message);
 }
 

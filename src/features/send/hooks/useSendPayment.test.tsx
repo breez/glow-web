@@ -275,7 +275,7 @@ describe('a Lightning send that ends in a network error', () => {
   });
 
   it('is unconfirmed, not failed, while the payment cannot be found', async () => {
-    const { result } = await sendFailing(Object.assign(new Error('Network error: lost'), { kind: 'NetworkError' }), {
+    const { result } = await sendFailing(Object.assign(new Error('Load failed'), { kind: 'networkError' }), {
       getPayment: vi.fn().mockRejectedValue(new Error('Invalid input: Not found')),
     });
 
