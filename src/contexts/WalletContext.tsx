@@ -3,13 +3,13 @@ import type { BreezSdk, GetInfoResponse, Payment } from '@breeztech/breez-sdk-sp
 import type { SdkEventHandler, SdkEventUnsubscribe } from '../hooks/useBreezSdk';
 import { selectedNetwork } from '../services/sdkConnect';
 import { withNetworkCheckedParse } from '../utils/destinationAddress';
+import { CONVERSION_MAX_SECS } from '../constants/stableBalance';
 
 /**
- * How long a `pending` conversion status is trusted to mean "in flight".
- * Matches the SDK's `DEFAULT_CONVERSION_TIMEOUT_SECS`, the longest one
- * conversion attempt may take. Observed attempts settle in under 10s.
+ * How long a `pending` conversion status is trusted to mean "in flight". Most
+ * conversions settle in about 6 s, but some take 40 s.
  */
-const PENDING_CONVERSION_MAX_AGE_SECS = 30;
+const PENDING_CONVERSION_MAX_AGE_SECS = CONVERSION_MAX_SECS;
 
 /**
  * Whether a conversion is in flight right now, so balance-dependent actions
