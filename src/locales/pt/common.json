@@ -152,6 +152,7 @@
     "processing": "A processar",
     "pendingConfirmation": "A aguardar confirmação",
     "pendingApproval": "A aguardar aprovação",
+    "unconfirmed": "Não confirmados",
     "tapToClaim": "Toque para resgatar",
     "confirming": "A confirmar",
     "fee": "taxa {{amount}}"

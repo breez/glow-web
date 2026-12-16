@@ -152,6 +152,7 @@
     "processing": "Wird verarbeitet",
     "pendingConfirmation": "Wartet auf Bestätigung",
     "pendingApproval": "Wartet auf Freigabe",
+    "unconfirmed": "Unbestätigt",
     "tapToClaim": "Zum Einlösen tippen",
     "confirming": "Wird bestätigt",
     "fee": "Gebühr {{amount}}"

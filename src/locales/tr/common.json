@@ -152,6 +152,7 @@
     "processing": "İşleniyor",
     "pendingConfirmation": "Onay bekliyor",
     "pendingApproval": "Onay bekliyor",
+    "unconfirmed": "Onaylanmamış",
     "tapToClaim": "Tahsil etmek için dokun",
     "confirming": "Onaylanıyor",
     "fee": "ücret {{amount}}"

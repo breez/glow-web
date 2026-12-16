@@ -152,6 +152,7 @@
     "processing": "Đang xử lý",
     "pendingConfirmation": "Chờ xác nhận",
     "pendingApproval": "Chờ chấp nhận",
+    "unconfirmed": "Chưa xác nhận",
     "tapToClaim": "Chạm để nhận",
     "confirming": "Đang xác nhận",
     "fee": "phí {{amount}}"

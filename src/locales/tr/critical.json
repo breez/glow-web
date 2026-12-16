@@ -78,7 +78,7 @@
     "amountRange": "{{min}} ile {{max}} sats arasında",
     "result": {
       "notSentBody": "Ödeme gerçekleşmedi. Varlıklarınız gönderilmedi.",
-      "unconfirmedBody": "Ödeme henüz onaylanamadı. Tekrar göndermeden önce birkaç dakika bekle."
+      "unconfirmedBody": "Ödemenin durumu henüz bilinmiyor. Doğrulayana kadar ödeme geçmişinde onaylanmamış olarak görünecek. Lütfen tekrar gönderme."
     },
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",

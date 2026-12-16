@@ -152,6 +152,7 @@
     "processing": "Обработва се",
     "pendingConfirmation": "Чака потвърждение",
     "pendingApproval": "Чака одобрение",
+    "unconfirmed": "Непотвърдени",
     "tapToClaim": "Докоснете, за да получите",
     "confirming": "Потвърждава се",
     "fee": "такса {{amount}}"

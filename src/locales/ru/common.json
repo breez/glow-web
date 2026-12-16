@@ -156,6 +156,7 @@
     "processing": "Обработка",
     "pendingConfirmation": "Ожидает подтверждения",
     "pendingApproval": "Ожидает одобрения",
+    "unconfirmed": "Неподтверждённые",
     "tapToClaim": "Нажмите, чтобы забрать",
     "confirming": "Подтверждение",
     "fee": "комиссия {{amount}}"

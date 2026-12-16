@@ -152,6 +152,7 @@
     "processing": "In elaborazione",
     "pendingConfirmation": "In attesa di conferma",
     "pendingApproval": "In attesa di approvazione",
+    "unconfirmed": "Non confermati",
     "tapToClaim": "Tocca per incassare",
     "confirming": "Conferma in corso",
     "fee": "commissione {{amount}}"

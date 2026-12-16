@@ -152,6 +152,7 @@
     "processing": "प्रोसेस हो रहा है",
     "pendingConfirmation": "पुष्टि बाकी",
     "pendingApproval": "मंज़ूरी बाकी",
+    "unconfirmed": "अपुष्ट",
     "tapToClaim": "क्लेम करने के लिए टैप करें",
     "confirming": "पुष्टि हो रही है",
     "fee": "शुल्क {{amount}}"

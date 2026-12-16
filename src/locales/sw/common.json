@@ -152,6 +152,7 @@
     "processing": "Inachakatwa",
     "pendingConfirmation": "Inasubiri Uthibitisho",
     "pendingApproval": "Inasubiri Idhini",
+    "unconfirmed": "Hayajathibitishwa",
     "tapToClaim": "Gusa ili kudai",
     "confirming": "Inathibitisha",
     "fee": "ada {{amount}}"

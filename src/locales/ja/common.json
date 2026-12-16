@@ -152,6 +152,7 @@
     "processing": "処理中",
     "pendingConfirmation": "承認待ち",
     "pendingApproval": "承認を待っています",
+    "unconfirmed": "未確認",
     "tapToClaim": "タップして受領",
     "confirming": "確認中",
     "fee": "手数料 {{amount}}"

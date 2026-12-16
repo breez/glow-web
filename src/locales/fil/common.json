@@ -152,6 +152,7 @@
     "processing": "Pinoproseso",
     "pendingConfirmation": "Hinihintay ang Kumpirmasyon",
     "pendingApproval": "Hinihintay ang Pag-apruba",
+    "unconfirmed": "Hindi pa kumpirmado",
     "tapToClaim": "I-tap para i-claim",
     "confirming": "Kinukumpirma",
     "fee": "bayad {{amount}}"

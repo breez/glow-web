@@ -152,6 +152,7 @@
     "processing": "Processing",
     "pendingConfirmation": "Pending Confirmation",
     "pendingApproval": "Pending Approval",
+    "unconfirmed": "Unconfirmed",
     "tapToClaim": "Tap to claim",
     "confirming": "Confirming",
     "fee": "fee {{amount}}"

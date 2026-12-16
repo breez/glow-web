@@ -78,7 +78,7 @@
     "amountRange": "{{min}} 到 {{max}} sats 之间",
     "result": {
       "notSentBody": "付款没有成功。你的资金没有发出。",
-      "unconfirmedBody": "暂时无法确认这笔付款。请等待几分钟后再重新发送。"
+      "unconfirmedBody": "付款状态暂时未知。在我们核实之前，它会在付款记录中显示为未确认。请不要重新发送。"
     },
     "alreadyPaid": "这张账单已经付过了。",
     "invoiceExpired": "这张账单已过期。请向收款人要一张新的。",

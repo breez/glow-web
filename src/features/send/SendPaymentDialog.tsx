@@ -268,7 +268,12 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                       try {
                         await wallet.lnurlPay({ prepareResponse, idempotencyKey: paymentId });
                       } catch (err) {
-                        await settleSendError(wallet, paymentId, err);
+                        await settleSendError(wallet, paymentId, err, {
+                          invoice: prepareResponse.invoiceDetails.invoice.bolt11,
+                          amountSats: prepareResponse.amountSats,
+                          lnAddress: prepareResponse.payRequest.address,
+                          description: prepareResponse.comment,
+                        });
                       }
                     }}
                   />

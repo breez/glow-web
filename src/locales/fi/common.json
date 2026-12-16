@@ -152,6 +152,7 @@
     "processing": "Käsitellään",
     "pendingConfirmation": "Odottaa vahvistusta",
     "pendingApproval": "Odottaa hyväksyntää",
+    "unconfirmed": "Vahvistamattomat",
     "tapToClaim": "Napauta lunastaaksesi",
     "confirming": "Vahvistetaan",
     "fee": "kulu {{amount}}"

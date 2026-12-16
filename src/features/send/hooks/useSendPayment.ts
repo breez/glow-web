@@ -343,13 +343,18 @@ export function useSendPayment(): UseSendPaymentReturn {
 
     // A Lightning send's payment id is its idempotency key, which is what lets
     // a send whose response was lost be looked up afterwards.
-    const paymentId = prepareResponse.paymentMethod.type === 'bolt11Invoice' ? crypto.randomUUID() : undefined;
+    const method = prepareResponse.paymentMethod;
+    const paymentId = method.type === 'bolt11Invoice' ? crypto.randomUUID() : undefined;
     try {
       try {
         await wallet.sendPayment({ prepareResponse, options, idempotencyKey: paymentId });
       } catch (err) {
-        if (!paymentId) throw err;
-        await settleSendError(wallet, paymentId, err);
+        if (!paymentId || method.type !== 'bolt11Invoice') throw err;
+        await settleSendError(wallet, paymentId, err, {
+          invoice: method.invoiceDetails.invoice.bolt11,
+          amountSats: Number(prepareResponse.amount),
+          description: method.invoiceDetails.description,
+        });
       }
       setPaymentResult('success');
     } catch (err) {

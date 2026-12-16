@@ -78,7 +78,7 @@
     "amountRange": "Entre {{min}} e {{max}} sats",
     "result": {
       "notSentBody": "O pagamento não foi concluído. Os seus fundos não foram enviados.",
-      "unconfirmedBody": "Ainda não foi possível confirmar o pagamento. Aguarde alguns minutos antes de enviá-lo novamente."
+      "unconfirmedBody": "O status do pagamento ainda é desconhecido. Ele vai aparecer como não confirmado no seu histórico de pagamentos até que possamos verificá-lo. Por favor, não envie de novo."
     },
     "alreadyPaid": "Este pedido de pagamento já foi pago.",
     "invoiceExpired": "Este pedido de pagamento expirou. Peça um novo ao destinatário.",

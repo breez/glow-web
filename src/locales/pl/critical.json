@@ -78,7 +78,7 @@
     "amountRange": "Od {{min}} do {{max}} sats",
     "result": {
       "notSentBody": "Płatność nie przeszła. Twoje środki nie zostały wysłane.",
-      "unconfirmedBody": "Nie udało się jeszcze potwierdzić płatności. Odczekaj kilka minut, zanim wyślesz ją ponownie."
+      "unconfirmedBody": "Status płatności jest jeszcze nieznany. Do czasu weryfikacji będzie widoczna w historii płatności jako niepotwierdzona. Nie wysyłaj jej ponownie."
     },
     "alreadyPaid": "Ta prośba o płatność została już opłacona.",
     "invoiceExpired": "Ta prośba o płatność wygasła. Poproś odbiorcę o nową.",

@@ -14,6 +14,8 @@ import { formatError } from '../utils/formatError';
 import { isStandalonePwa, openExternalUrl } from '../utils/externalLink';
 import { splitClaimedDeposits } from '../utils/depositClaimQuote';
 import { isDepositRejected, clearRejectedDeposits, clearClaimFees } from '../services/depositState';
+import { clearUnconfirmedSends } from '../services/unconfirmedSends';
+import { settleUnconfirmedSends } from '../features/send/confirmSend';
 import { setCachedStableTicker, clearNetworkOverride, clearStableRestorePrompted, setStableConversionFailure, ensureSparkPrivateMode } from '../services/settings';
 import { wipeAllLocalData } from '../services/accountDeletion';
 import { hideSplash } from '../main';
@@ -309,6 +311,9 @@ export function useBreezSdk(
       ]);
       setWalletInfo(info);
       setTransactions(filterOngoingConversionPayments(txns.payments));
+      // Left to run on its own: it asks the operators about each send, and the
+      // list shows the sends as unconfirmed until it settles them.
+      void settleUnconfirmedSends(s, info.lastSyncedAt).catch(() => {});
       return true;
     } catch (e) {
       logger.error(LogCategory.SDK, 'Error refreshing wallet data', { error: formatError(e) });
@@ -661,6 +666,7 @@ export function useBreezSdk(
     clearStableRestorePrompted();
     setStableConversionFailure(null);
     clearRejectedDeposits();
+    clearUnconfirmedSends();
     clearClaimFees();
     shownPaymentIdsRef.current.clear();
     setIsConnected(false);

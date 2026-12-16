@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { InputType } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
@@ -8,6 +8,7 @@ import { StableBalanceProvider } from '@/contexts/StableBalanceContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
 import { useSendPayment } from './useSendPayment';
 import { PaymentNotSentError, UnconfirmedPaymentError } from '../confirmSend';
+import { clearUnconfirmedSends, getUnconfirmedSends } from '@/services/unconfirmedSends';
 
 const BOLT11 = 'lnbc100n1test';
 
@@ -245,6 +246,7 @@ describe('prepare errors', () => {
 });
 
 describe('a Lightning send that ends in a network error', () => {
+  beforeEach(() => clearUnconfirmedSends());
   const LOST = 'SparkSdkError: Service error: service provider error: network error: error sending request (code: None)';
 
   /** Prepared as a bolt11 send, so it goes out with an idempotency key. */
@@ -281,6 +283,17 @@ describe('a Lightning send that ends in a network error', () => {
 
     expect(result.current.paymentResult).toBe('unconfirmed');
     expect(result.current.error).toBeNull();
+    expect(getUnconfirmedSends()).toEqual([
+      expect.objectContaining({ invoice: BOLT11, amountSats: 10 }),
+    ]);
+  });
+
+  it('is not remembered as unconfirmed once it is found', async () => {
+    await sendFailing(new Error(LOST), {
+      getPayment: vi.fn().mockResolvedValue({ payment: { status: 'completed' } }),
+    });
+
+    expect(getUnconfirmedSends()).toEqual([]);
   });
 
   it('is unconfirmed when the sync cannot finish either', async () => {

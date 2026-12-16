@@ -152,6 +152,7 @@
     "processing": "Σε επεξεργασία",
     "pendingConfirmation": "Σε αναμονή επιβεβαίωσης",
     "pendingApproval": "Σε αναμονή έγκρισης",
+    "unconfirmed": "Μη επιβεβαιωμένες",
     "tapToClaim": "Πατήστε για διεκδίκηση",
     "confirming": "Επιβεβαίωση",
     "fee": "προμήθεια {{amount}}"

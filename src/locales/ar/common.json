@@ -158,6 +158,7 @@
     "processing": "جارٍ المعالجة",
     "pendingConfirmation": "بانتظار التأكيد",
     "pendingApproval": "بانتظار الموافقة",
+    "unconfirmed": "غير مؤكدة",
     "tapToClaim": "انقر للاستلام",
     "confirming": "جارٍ التأكيد",
     "fee": "الرسوم {{amount}}"

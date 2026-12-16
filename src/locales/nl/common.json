@@ -152,6 +152,7 @@
     "processing": "Wordt verwerkt",
     "pendingConfirmation": "Wacht op bevestiging",
     "pendingApproval": "Wacht op goedkeuring",
+    "unconfirmed": "Onbevestigd",
     "tapToClaim": "Tik om te claimen",
     "confirming": "Bevestigen",
     "fee": "kosten {{amount}}"

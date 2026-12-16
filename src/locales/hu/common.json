@@ -152,6 +152,7 @@
     "processing": "Feldolgozás",
     "pendingConfirmation": "Megerősítésre vár",
     "pendingApproval": "Jóváhagyásra vár",
+    "unconfirmed": "Nem megerősített",
     "tapToClaim": "Koppints az igényléshez",
     "confirming": "Megerősítés",
     "fee": "díj {{amount}}"

@@ -152,6 +152,7 @@
     "processing": "กำลังดำเนินการ",
     "pendingConfirmation": "รอการยืนยัน",
     "pendingApproval": "รอการอนุมัติ",
+    "unconfirmed": "ยังไม่ยืนยัน",
     "tapToClaim": "แตะเพื่อเคลม",
     "confirming": "กำลังยืนยัน",
     "fee": "ค่าธรรมเนียม {{amount}}"

@@ -78,7 +78,7 @@
     "amountRange": "Antara {{min}} dan {{max}} sats",
     "result": {
       "notSentBody": "Pembayaran tidak berhasil. Dana Anda tidak terkirim.",
-      "unconfirmedBody": "Pembayaran belum dapat dikonfirmasi. Tunggu beberapa menit sebelum mengirimnya lagi."
+      "unconfirmedBody": "Status pembayaran masih belum diketahui. Pembayaran ini akan muncul sebagai belum dikonfirmasi di riwayat pembayaran Anda sampai kami dapat memverifikasinya. Mohon jangan mengirimnya lagi."
     },
     "alreadyPaid": "Permintaan pembayaran ini sudah dibayar.",
     "invoiceExpired": "Permintaan pembayaran ini sudah kedaluwarsa. Minta yang baru dari penerima.",

@@ -152,6 +152,7 @@
     "processing": "Memproses",
     "pendingConfirmation": "Menunggu Konfirmasi",
     "pendingApproval": "Menunggu Persetujuan",
+    "unconfirmed": "Belum dikonfirmasi",
     "tapToClaim": "Ketuk untuk mengklaim",
     "confirming": "Mengonfirmasi",
     "fee": "biaya {{amount}}"

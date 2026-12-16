@@ -156,6 +156,7 @@
     "processing": "Zpracovává se",
     "pendingConfirmation": "Čeká na potvrzení",
     "pendingApproval": "Čeká na schválení",
+    "unconfirmed": "Nepotvrzené",
     "tapToClaim": "Klepnutím nárokuj",
     "confirming": "Potvrzuje se",
     "fee": "poplatek {{amount}}"

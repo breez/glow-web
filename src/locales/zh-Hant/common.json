@@ -152,6 +152,7 @@
     "processing": "正在處理",
     "pendingConfirmation": "等待確認",
     "pendingApproval": "等待核准",
+    "unconfirmed": "未確認",
     "tapToClaim": "點一下即可領取",
     "confirming": "正在確認",
     "fee": "手續費 {{amount}}"

@@ -152,6 +152,7 @@
     "processing": "Bearbetas",
     "pendingConfirmation": "Väntar på bekräftelse",
     "pendingApproval": "Väntar på godkännande",
+    "unconfirmed": "Obekräftade",
     "tapToClaim": "Tryck för att lösa in",
     "confirming": "Bekräftar",
     "fee": "avgift {{amount}}"

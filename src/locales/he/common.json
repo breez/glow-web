@@ -154,6 +154,7 @@
     "processing": "בעיבוד",
     "pendingConfirmation": "ממתין לאישור",
     "pendingApproval": "ממתין לאישורך",
+    "unconfirmed": "לא מאושרים",
     "tapToClaim": "הקש למימוש",
     "confirming": "מאשר",
     "fee": "עמלה {{amount}}"
