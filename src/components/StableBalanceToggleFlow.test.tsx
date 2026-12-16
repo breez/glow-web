@@ -14,9 +14,8 @@ const wallet = vi.hoisted(() => ({
   prepareSendPayment: vi.fn(),
 }));
 
-// At USD 45 000 per BTC the mainnet minimum, about USD 0.82, is 1 830 sats.
 const fiat = vi.hoisted(() => ({
-  refreshFiatData: async () => ({ fiatRates: [{ coin: 'USD', value: 45_000 }], fiatCurrencies: [] }),
+  refreshFiatData: vi.fn(),
 }));
 
 vi.mock('../contexts/WalletContext', () => ({
@@ -62,10 +61,14 @@ const quote = (amountIn: bigint, fee: bigint): { conversionEstimate: ConversionE
 });
 
 const TOO_LOW = 'Balance too low to convert: it will remain as change';
+const FEE_UNKNOWN = "Couldn't estimate fee";
+const NO_RATES = { fiatRates: [], fiatCurrencies: [] };
 
 beforeEach(() => {
   cleanup();
   toggleStableBalance.mockReset();
+  // At USD 45 000 per BTC the mainnet minimum, about USD 0.82, is 1 830 sats.
+  fiat.refreshFiatData.mockReset().mockResolvedValue({ fiatRates: [{ coin: 'USD', value: 45_000 }], fiatCurrencies: [] });
   wallet.getInfo.mockReset().mockResolvedValue(holding(0));
   wallet.getTokensMetadata.mockReset().mockResolvedValue({ tokensMetadata: [USDB] });
   wallet.fetchConversionLimits.mockReset().mockImplementation(async ({ conversionType }) =>
@@ -151,6 +154,17 @@ describe('switching to USD', () => {
 
     expect(await screen.findByText(TOO_LOW)).toBeInTheDocument();
   });
+
+  it('says the fee is unknown, not the balance too low, when no rate has loaded', async () => {
+    fiat.refreshFiatData.mockResolvedValue(NO_RATES);
+    wallet.getInfo.mockResolvedValue(holding(1_000_000));
+    wallet.prepareSendPayment.mockResolvedValue(quote(1_850n, 7n));
+    renderFlow();
+
+    expect(await screen.findByText(FEE_UNKNOWN)).toBeInTheDocument();
+    expect(screen.queryByText(TOO_LOW)).not.toBeInTheDocument();
+    expect(wallet.prepareSendPayment).not.toHaveBeenCalled();
+  });
 });
 
 describe('switching back to BTC', () => {
@@ -162,5 +176,15 @@ describe('switching back to BTC', () => {
     renderFlow('toBitcoin');
 
     expect(await screen.findByText(TOO_LOW)).toBeInTheDocument();
+  });
+
+  it('says the fee is unknown, not the balance too low, when no rate has loaded', async () => {
+    fiat.refreshFiatData.mockResolvedValue(NO_RATES);
+    wallet.getInfo.mockResolvedValue(holding(0, 5_000_000n));
+    renderFlow('toBitcoin');
+
+    expect(await screen.findByText(FEE_UNKNOWN)).toBeInTheDocument();
+    expect(screen.queryByText(TOO_LOW)).not.toBeInTheDocument();
+    expect(wallet.prepareSendPayment).not.toHaveBeenCalled();
   });
 });

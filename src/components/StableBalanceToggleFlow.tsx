@@ -97,6 +97,12 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
         return;
       }
 
+      // Sizing needs the rate. Without one the fee is unknown, not the balance too low.
+      if (btcRate <= 0) {
+        setStep('confirm');
+        return;
+      }
+
       const receiveResponse = await wallet.receivePayment({
         paymentMethod: { type: 'sparkAddress' },
       });
@@ -127,7 +133,7 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
         amount = BigInt(fiatToSats(fiatValue * FEE_HEADROOM, btcRate));
       }
 
-      // If amount rounds to zero (e.g. fiat rate not loaded yet), skip fee dialog
+      // A balance too small to size rounds to zero: skip the fee dialog
       if (amount <= 0n) {
         setInfo(t('stableBalance.balanceTooLow'));
         setStep('confirm');
