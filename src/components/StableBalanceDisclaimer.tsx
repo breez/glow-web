@@ -29,7 +29,7 @@ const StableBalanceDisclaimer: React.FC<StableBalanceDisclaimerProps> = ({
           <h3 className="font-display text-lg font-bold text-spark-text-primary mb-3">
             {resolvedTitle}
           </h3>
-          <div className="text-sm text-spark-text-secondary mb-6 space-y-3">
+          <div className="text-sm text-spark-text-secondary text-start mb-6 space-y-3">
             {resolvedDescription.split('\n\n').map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
