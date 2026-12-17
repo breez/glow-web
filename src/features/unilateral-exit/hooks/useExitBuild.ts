@@ -100,7 +100,7 @@ export function useExitBuild(inputs: BuildInputs) {
         network,
         fundingAddressIndex: plan?.fundingAddressIndex ?? 0,
         mode,
-        ...(plan ? builtExitFeeRecord(prepared, exitFeeRecordOf(plan), fundingKey?.address, sentSince(plan, confirmedUtxos)) : {}),
+        ...(plan ? builtExitFeeRecord(quote, exitFeeRecordOf(plan), fundingKey?.address, sentSince(plan, confirmedUtxos)) : {}),
       };
       const built = takesIn && plan ? planTakingIn(prepared, response, plan, meta) : planFromBuild(prepared, response, plan, meta);
       // Only co-signed funds: kept beside the plan slot, since they need no
