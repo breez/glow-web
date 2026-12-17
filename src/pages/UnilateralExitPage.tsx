@@ -199,6 +199,7 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
       case 'topUp': {
         const funding = flow.funding;
         const isWaiting = !!funding?.topUp && funding.topUp.stillToSendSat > 0;
+        const canRetry = !!flow.buildError && requiredFundingOf(flow.buildError) === null;
         // A top-up starts from the box that explains it.
         if (flow.phase === 'fund' && isWaiting) return null;
         return (
@@ -210,7 +211,7 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
             )}
             <PrimaryButton
               onClick={() => void flow.build()}
-              disabled={!flow.funding?.isFunded || flow.isContinuing}
+              disabled={(!flow.funding?.isFunded && !canRetry) || flow.isContinuing}
               className="w-full"
               data-testid="unilateral-exit-build"
             >

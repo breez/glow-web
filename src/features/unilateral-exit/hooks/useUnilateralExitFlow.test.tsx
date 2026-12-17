@@ -915,13 +915,18 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     expect(result.current.funding?.topUp?.stillToSendSat).toBe(2_772);
   });
 
-  it('adds the top-up sent for the higher fee to what the exit fee address was paid', async () => {
+  it('adds the top-up sent for the higher fee to what the exit fee address was paid, also when no more funding is needed', async () => {
     saved.plan = underWay({ quotedExitFeeSat: 6_000, exitFeeAddress: key.address });
     const recoverFunds = vi
       .fn<ExitSdk['recoverFunds']>()
       .mockRejectedValueOnce(short)
       .mockResolvedValue(checked([{ txid: 'rebuilt' }]));
-    const { result } = await fallsShort(recoverFunds);
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(prepared({ funding: undefined }));
+    const { result } = await fallsShort(recoverFunds, prepareRecoverFunds);
 
     addressUtxos.mockResolvedValue([coin(4_000)]);
     act(() => result.current.goTo('topUp'));
