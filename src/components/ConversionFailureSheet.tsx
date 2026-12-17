@@ -4,7 +4,6 @@ import { SimpleAlert } from './AlertCard';
 import type { VisibleConversionFailure } from '../contexts/StableBalanceContext';
 import { formatRetryIn } from '../utils/stableBalanceFailure';
 import { useTranslation } from 'react-i18next';
-import i18n from 'i18next';
 
 interface ConversionFailureSheetProps {
   isOpen: boolean;
@@ -16,6 +15,7 @@ interface ConversionFailureSheetProps {
 // The sheet renders its content only while open, so this clock restarts on
 // every open and then ticks while the sheet stays up.
 const NextAttemptRow: React.FC<{ retryAt: number }> = ({ retryAt }) => {
+  const { t } = useTranslation('critical');
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -23,7 +23,7 @@ const NextAttemptRow: React.FC<{ retryAt: number }> = ({ retryAt }) => {
     return () => clearInterval(timer);
   }, []);
 
-  return <PaymentInfoRow label={i18n.t('conversion.nextAttempt')} value={formatRetryIn(retryAt, now)} />;
+  return <PaymentInfoRow label={t('conversion.nextAttempt')} value={formatRetryIn(retryAt, now)} />;
 };
 
 const ConversionFailureSheet: React.FC<ConversionFailureSheetProps> = ({ isOpen, onClose, failure, amount }) => {
