@@ -10,6 +10,7 @@ import { Browser } from '@capacitor/browser';
 import { useLatest } from './useLatest';
 import { buildConnectConfig, connectSdk } from '../services/sdkConnect';
 import { logger, LogCategory, logSdkMessage } from '../services/logger';
+import { startLifecycleLogging } from '../services/lifecycleLogging';
 import { formatError } from '../utils/formatError';
 import { isStandalonePwa, openExternalUrl } from '../utils/externalLink';
 import { splitClaimedDeposits } from '../utils/depositClaimQuote';
@@ -1226,6 +1227,7 @@ export function useBreezSdk(
     logger.initSession().catch((e) => {
       logger.warn(LogCategory.SESSION, 'Failed to initialize log session', { error: formatError(e) });
     });
+    startLifecycleLogging();
 
     const checkForExistingWallet = async () => {
       // (A) Legacy plaintext-mnemonic migration (native only).
