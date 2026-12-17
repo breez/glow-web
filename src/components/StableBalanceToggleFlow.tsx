@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import type { ConversionEstimate } from '@breeztech/breez-sdk-spark';
+import type { ConversionEstimate, FetchConversionLimitsRequest } from '@breeztech/breez-sdk-spark';
 import { useSdkEvents, useWallet } from '../contexts/WalletContext';
 import { useStableBalance } from '../contexts/StableBalanceContext';
 import { useFiatData } from '../contexts/FiatDataContext';
-import { USDB_TICKER, USDB_TOKEN_IDENTIFIER } from '../constants/stableBalance';
+import { CONVERSION_MAX_SECS, USDB_TICKER, USDB_TOKEN_IDENTIFIER } from '../constants/stableBalance';
 import { getTokenBalance, fiatToSats, buildTokenDisplayConfig, type TokenDisplayConfig } from '../utils/tokenFormatting';
 import { hasAcceptedStableDisclaimer, setStableDisclaimerAccepted } from '../services/settings';
 import { logger, LogCategory } from '../services/logger';
@@ -35,7 +35,10 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
   const stableBalance = useStableBalance();
   const { refreshFiatData } = useFiatData();
 
-  const [step, setStep] = useState<FlowStep>('disclaimer');
+  // Once the disclaimer is accepted, opens on the fee sheet's spinner: the
+  // quote takes seconds to load, and the disclaimer must not show meanwhile.
+  const [step, setStep] = useState<FlowStep>(() =>
+    restorePrompt || !hasAcceptedStableDisclaimer() ? 'disclaimer' : 'estimating');
   const [conversionEstimate, setConversionEstimate] = useState<ConversionEstimate | null>(null);
   const [resolvedDisplayConfig, setResolvedDisplayConfig] = useState<TokenDisplayConfig | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -43,15 +46,33 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
 
   const startEstimation = useCallback(async () => {
     setError(null);
+    setStep('estimating');
+
+    // Only the switch to USD needs limits: switching back, prepare itself
+    // refuses a balance under the minimum. Unknown limits gate nothing.
+    const fetchLimits = async (request: FetchConversionLimitsRequest) => {
+      if (direction !== 'toToken') return null;
+      return wallet.fetchConversionLimits(request).catch((e) => {
+        logger.warn(LogCategory.SDK, 'Failed to fetch conversion limits', {
+          error: e instanceof Error ? e.message : String(e),
+        });
+        return null;
+      });
+    };
 
     try {
       // The rate sizes the conversion's minimum output below, so it is fetched
       // rather than read off the 60s refresh: a price move since the last tick
       // would size the request against a price that no longer holds.
-      const [freshInfo, fiatData, metadataResult] = await Promise.all([
+      const [freshInfo, fiatData, metadataResult, fromBitcoinLimits, toBitcoinLimits] = await Promise.all([
         wallet.getInfo({}),
         refreshFiatData(),
         wallet.getTokensMetadata({ tokenIdentifiers: [USDB_TOKEN_IDENTIFIER] }),
+        fetchLimits({ conversionType: { type: 'fromBitcoin' }, tokenIdentifier: USDB_TOKEN_IDENTIFIER }),
+        fetchLimits({
+          conversionType: { type: 'toBitcoin', fromTokenIdentifier: USDB_TOKEN_IDENTIFIER },
+          tokenIdentifier: USDB_TOKEN_IDENTIFIER,
+        }),
       ]);
 
       // Build display config from fresh data
@@ -68,9 +89,16 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
       const hasBalance = direction === 'toToken'
         ? freshInfo.balanceSats > 0
         : (tokenBal !== null && tokenBal.balance > 0n);
+      const underMinimum = BigInt(freshInfo.balanceSats) < (fromBitcoinLimits?.minFromAmount ?? 0n);
 
-      if (!hasBalance) {
+      if (!hasBalance || underMinimum) {
         setInfo(t('stableBalance.balanceTooLow'));
+        setStep('confirm');
+        return;
+      }
+
+      // Sizing needs the rate. Without one the fee is unknown, not the balance too low.
+      if (btcRate <= 0) {
         setStep('confirm');
         return;
       }
@@ -92,20 +120,25 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
         const btcValue = freshInfo.balanceSats / 100_000_000;
         const fiatValue = btcValue * btcRate * FEE_HEADROOM;
         amount = BigInt(Math.round(fiatValue * Math.pow(10, decimals)));
+        // 90% of a balance just over the minimum falls short of it. Raise it to
+        // the least the SDK converts, and the least that leaves USD it can
+        // convert back.
+        const leastOut = [
+          fromBitcoinLimits?.minToAmount ?? 0n,
+          (toBitcoinLimits?.minFromAmount ?? 0n) - (tokenBal?.balance ?? 0n),
+        ].reduce((a, b) => (a > b ? a : b));
+        if (amount < leastOut) amount = leastOut;
       } else {
         const fiatValue = Number(tokenBal?.balance ?? 0n) / Math.pow(10, decimals);
         amount = BigInt(fiatToSats(fiatValue * FEE_HEADROOM, btcRate));
       }
 
-      // If amount rounds to zero (e.g. fiat rate not loaded yet), skip fee dialog
+      // A balance too small to size rounds to zero: skip the fee dialog
       if (amount <= 0n) {
         setInfo(t('stableBalance.balanceTooLow'));
         setStep('confirm');
         return;
       }
-
-      // Show modal now — all quick checks passed, preparing fee estimate
-      setStep('estimating');
 
       const prepareResponse = await wallet.prepareSendPayment({
         paymentRequest: { type: 'input', input: sparkAddress },
@@ -114,13 +147,18 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
         conversionOptions: { conversionType },
       });
 
-      if (prepareResponse.conversionEstimate) {
-        setConversionEstimate(prepareResponse.conversionEstimate);
+      // Prepare doesn't check the sats balance: a quote it can't fund is a
+      // conversion the SDK won't make.
+      const estimate = prepareResponse.conversionEstimate;
+      if (direction === 'toToken' && estimate && estimate.amountIn > BigInt(freshInfo.balanceSats)) {
+        setInfo(t('stableBalance.balanceTooLow'));
+      } else if (estimate) {
+        setConversionEstimate(estimate);
       }
       setStep('confirm');
     } catch (e) {
       const errorMsg = e instanceof Error ? e.message : String(e);
-      if (errorMsg.includes('less than minimum required')) {
+      if (errorMsg.includes('below the minimum')) {
         setInfo(t('stableBalance.balanceTooLow'));
         setStep('confirm');
         return;
@@ -132,19 +170,14 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
   // Use refs so the isOpen effect snapshots the latest props/callbacks
   // without re-firing when they change mid-flow.
   const startEstimationRef = useLatest(startEstimation);
-  const restorePromptRef = useLatest(restorePrompt);
 
-  // No reset-in-effect needed — parent (CollapsingWalletHeader) bumps
+  // No reset-in-effect needed: parent (CollapsingWalletHeader) bumps
   // `toggleFlowSession` on every open and passes it as `key`, so each
   // open is a fresh mount with all useState at defaults. We only need to
-  // route into the right initial step on first mount.
+  // start the quote on first mount when there is no disclaimer to show.
   useEffect(() => {
-    if (!isOpen) return;
-    if (restorePromptRef.current || !hasAcceptedStableDisclaimer()) {
-      setStep('disclaimer');
-    } else {
-      startEstimationRef.current();
-    }
+    if (!isOpen || step === 'disclaimer') return;
+    startEstimationRef.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -199,7 +232,8 @@ const StableBalanceToggleFlow: React.FC<StableBalanceToggleFlowProps> = ({
       // If we had a conversion estimate, poll until the new-mode balance increases
       if (conversionEstimate) {
         logger.debug(LogCategory.SDK, 'executeToggle: starting balance poll');
-        const maxAttempts = 30;
+        // One check a second.
+        const maxAttempts = CONVERSION_MAX_SECS;
         for (let i = 0; i < maxAttempts; i++) {
           await new Promise(r => setTimeout(r, 1000));
           if (conversionFailed) {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { DialogContainer, DialogCard } from './ui';
 import { SpinnerIcon } from './Icons';
+import { SatAmount } from './SatAmount';
 import { formatTokenAmount, type TokenDisplayConfig } from '../utils/tokenFormatting';
 import type { ConversionEstimate } from '@breeztech/breez-sdk-spark';
 import { useTranslation } from 'react-i18next';
@@ -44,9 +45,14 @@ const StableBalanceFeeConfirm: React.FC<StableBalanceFeeConfirmProps> = ({
     ? t('stableBalance.toUsd')
     : t('stableBalance.toBtc');
 
-  const feeText = conversionEstimate && displayConfig
-    ? formatTokenAmount(conversionEstimate.fee, displayConfig, { fullPrecision: true })
-    : null;
+  // The fee is in what the conversion spends: sats into USD, tokens back to BTC.
+  const feeText = !conversionEstimate
+    ? null
+    : direction === 'toToken'
+      ? <SatAmount sats={conversionEstimate.fee} />
+      : displayConfig
+        ? formatTokenAmount(conversionEstimate.fee, displayConfig, { fullPrecision: true })
+        : null;
 
   return (
     <DialogContainer>

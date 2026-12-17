@@ -1,12 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import type { BreezSdk } from '@breeztech/breez-sdk-spark';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
+import type { BreezSdk, TokenMetadata } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { FiatDataProvider } from '@/contexts/FiatDataContext';
 import { StableBalanceProvider } from '@/contexts/StableBalanceContext';
 import { createMockClient } from '@/test/mocks/mockWalletApi';
 import AmountStep, { AmountStepProps } from './AmountStep';
 import { saveFiatSettings, setDisplayFiatCurrency } from '@/services/settings';
+import { USDB_TICKER, USDB_TOKEN_IDENTIFIER } from '@/constants/stableBalance';
 
 // The mock rate makes a dollar 1,000 sats.
 function renderAmountStep(props: Partial<AmountStepProps> = {}, client?: BreezSdk) {
@@ -207,5 +208,53 @@ describe('AmountStep USD entry (no stable balance)', () => {
     );
     expect(screen.queryByRole('button', { name: '₿' })).toBeNull();
     expect(screen.queryByRole('button', { name: '$' })).toBeNull();
+  });
+});
+
+describe('AmountStep cross-chain with stable balance saved as USDB', () => {
+  const USDB: TokenMetadata = {
+    identifier: USDB_TOKEN_IDENTIFIER,
+    issuerPublicKey: '',
+    name: 'USDB',
+    ticker: 'USDB',
+    decimals: 6,
+    maxSupply: 0n,
+    isFreezable: false,
+  };
+
+  const stableClient = (getTokensMetadata: ReturnType<typeof vi.fn>) => createMockClient({
+    getUserSettings: vi.fn().mockResolvedValue({ sparkPrivateModeEnabled: false, stableBalanceActiveLabel: USDB_TICKER }),
+    getTokensMetadata,
+  } as unknown as Partial<BreezSdk>);
+
+  const sendFiveDollars = async () => {
+    fireEvent.change(screen.getByTestId('amount-input'), { target: { value: '5' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  };
+
+  it('sends dollars as sats when the token metadata fails to load', async () => {
+    const getTokensMetadata = vi.fn().mockRejectedValue(new Error('network'));
+    const { onNext } = renderAmountStep({ amountFirst: true }, stableClient(getTokensMetadata));
+    // The request goes out only once the saved label has resolved to the token.
+    await waitFor(() => expect(getTokensMetadata).toHaveBeenCalled());
+    await act(async () => {});
+
+    await sendFiveDollars();
+
+    await waitFor(() => expect(onNext).toHaveBeenLastCalledWith(5000n, false));
+  });
+
+  it('sends dollars as the token once stable balance is on', async () => {
+    const getTokensMetadata = vi.fn().mockResolvedValue({ tokensMetadata: [USDB] });
+    const { onNext } = renderAmountStep(
+      { amountFirst: true, tokenBalance: 10_000_000n },
+      stableClient(getTokensMetadata),
+    );
+    await waitFor(() => expect(getTokensMetadata).toHaveBeenCalled());
+    await act(async () => {});
+
+    await sendFiveDollars();
+
+    await waitFor(() => expect(onNext).toHaveBeenLastCalledWith(5_000_000n, false, USDB_TOKEN_IDENTIFIER));
   });
 });
