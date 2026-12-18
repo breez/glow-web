@@ -154,3 +154,31 @@ describe('deposit claim limit helpers', () => {
     expect(getSettings().depositMaxFeeByType).toBeUndefined();
   });
 });
+
+describe('buy provider settings', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.resetModules();
+  });
+
+  it('offers every provider before any are saved', async () => {
+    const { getBuyProviderSettings } = await import('./settings');
+    expect(getBuyProviderSettings()).toEqual(['moonpay', 'cashApp', 'mtPelerin']);
+  });
+
+  it('adds Mt Pelerin last, switched on, to a list saved before it existed', async () => {
+    localStorage.setItem('buy_providers_v1', JSON.stringify(['cashApp']));
+    const { getBuyProviderSettings } = await import('./settings');
+    expect(getBuyProviderSettings()).toEqual(['cashApp', 'mtPelerin']);
+  });
+
+  it('keeps Mt Pelerin off once the user turns it off', async () => {
+    localStorage.setItem('buy_providers_v1', JSON.stringify(['cashApp', 'moonpay']));
+    const first = await import('./settings');
+    first.getBuyProviderSettings();
+    first.saveBuyProviderSettings(['cashApp', 'moonpay']);
+    vi.resetModules();
+    const { getBuyProviderSettings } = await import('./settings');
+    expect(getBuyProviderSettings()).toEqual(['cashApp', 'moonpay']);
+  });
+});
