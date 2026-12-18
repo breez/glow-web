@@ -107,7 +107,7 @@ export function pluralNote(tag) {
 
 const placeholders = (s) => (s.match(/\{\{\s*\w+\s*\}\}/g) ?? []).map((m) => m.replace(/\s/g, '')).sort();
 const markup = (s) => (s.match(/<\/?[a-zA-Z]+\/?>/g) ?? []).sort();
-const NEVER_TRANSLATED = ['Glow', 'Breez', 'Spark', 'Lightning', 'Bitcoin', 'LNURL', 'Cash App', 'Face ID', 'Touch ID', 'Nostr'];
+const NEVER_TRANSLATED = ['Glow', 'Breez', 'Spark', 'Lightning', 'Bitcoin', 'LNURL', 'Mt Pelerin', 'Cash App', 'Face ID', 'Touch ID', 'Nostr'];
 
 /** Rejects a translation that would render wrong, so a bad response is retried
  *  rather than written. Everything here is cheaper to catch now than in review. */

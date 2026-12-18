@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Capacitor } from '@capacitor/core';
 import {
+  filterProvidersByNetwork,
   filterProvidersByPlatform,
   hasBuyProviderSettings,
   buyCopy,
@@ -36,5 +37,12 @@ describe('buy availability by platform', () => {
   it('has no provider settings to show on iOS', () => {
     onPlatform('ios');
     expect(hasBuyProviderSettings()).toBe(false);
+  });
+});
+
+describe('buy availability by network', () => {
+  it('offers Cash App and Mt Pelerin on mainnet only', () => {
+    expect(filterProvidersByNetwork(ALL_BUY_PROVIDERS, 'mainnet')).toEqual(ALL_BUY_PROVIDERS);
+    expect(filterProvidersByNetwork(ALL_BUY_PROVIDERS, 'regtest')).toEqual(['moonpay']);
   });
 });

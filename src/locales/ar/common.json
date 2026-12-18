@@ -457,6 +457,9 @@
     "moonpayOpenFailed": "تعذّر فتح MoonPay. يُرجى إعادة المحاولة.",
     "arrivesUsdNote": "يصل إلى رصيدك بـ USD في دقائق. يعرض MoonPay رسومه عند الدفع.",
     "arrivesBtcNote": "يصل بصيغة bitcoin في دقائق. يعرض MoonPay رسومه عند الدفع.",
+    "mtPelerinOpenFailed": "تعذّر فتح Mt Pelerin. يُرجى إعادة المحاولة.",
+    "mtPelerinArrivesUsdNote": "يصل إلى رصيدك بـ USD. يعرض Mt Pelerin رسومه عند الدفع.",
+    "mtPelerinArrivesBtcNote": "يصل بصيغة bitcoin. يعرض Mt Pelerin رسومه عند الدفع.",
     "cashAppOpenNotice": "<open>افتح Cash App</open>، أو امسح الرمز من جهاز آخر.",
     "amountBelowMinimum": "يجب أن يكون المبلغ {{min}} على الأقل"
   },

@@ -442,6 +442,9 @@
     "moonpayOpenFailed": "无法打开 MoonPay。请重试。",
     "arrivesUsdNote": "几分钟内到你的 USD 余额。MoonPay 会在结账时显示它的费用。",
     "arrivesBtcNote": "几分钟内以 bitcoin 到账。MoonPay 会在结账时显示它的费用。",
+    "mtPelerinOpenFailed": "无法打开 Mt Pelerin。请重试。",
+    "mtPelerinArrivesUsdNote": "存入你的 USD 余额。Mt Pelerin 会在结账时显示它的费用。",
+    "mtPelerinArrivesBtcNote": "以 bitcoin 到账。Mt Pelerin 会在结账时显示它的费用。",
     "cashAppOpenNotice": "<open>打开 Cash App</open>，或用其他设备扫描。",
     "amountBelowMinimum": "金额至少为 {{min}}"
   },

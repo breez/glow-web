@@ -5,13 +5,14 @@ import { Preferences } from "@capacitor/preferences";
 import { STABLE_BALANCE_CONVERSION_KINDS, type StableBalanceFailure } from "../utils/stableBalanceFailure";
 import i18n from "i18next";
 /** Provider identifiers matching the SDK's BuyBitcoinRequest tagged union */
-export type BuyBitcoinProvider = 'moonpay' | 'cashApp';
+export type BuyBitcoinProvider = 'moonpay' | 'cashApp' | 'mtPelerin';
 
 /**
  * iOS surfaces Cash App only, and only while it is installed: what is left
  * there is a hand-off to an app the user already has, not the purchase link
- * App Review read as Glow operating an exchange (#281). MoonPay is that
- * purchase link, so it stays off iOS. Web and Android keep both providers.
+ * App Review read as Glow operating an exchange (#281). MoonPay and Mt Pelerin
+ * are such purchase links, so they stay off iOS. Web and Android keep every
+ * provider.
  * `cashAppInstalled` comes from useCashAppInstalled() and is ignored off iOS.
  */
 export function filterProvidersByPlatform(
@@ -51,10 +52,15 @@ export function isBuyIconOnly(): boolean {
   return Capacitor.getPlatform() === 'ios';
 }
 
-/** Filter out providers unavailable on the current network (e.g. CashApp is mainnet-only) */
+/** Whether the SDK offers this provider on mainnet only. */
+export function isMainnetOnlyProvider(provider: BuyBitcoinProvider): boolean {
+  return provider === 'cashApp' || provider === 'mtPelerin';
+}
+
+/** Filter out providers unavailable on the current network */
 export function filterProvidersByNetwork(providers: BuyBitcoinProvider[], network?: Network): BuyBitcoinProvider[] {
   if (network === 'mainnet') return providers;
-  return providers.filter((p) => p !== 'cashApp');
+  return providers.filter((p) => !isMainnetOnlyProvider(p));
 }
 
 export interface UserSettings {
@@ -76,12 +82,15 @@ export interface FiatSettings {
 }
 
 /** All known buy bitcoin providers, in default display order */
-export const ALL_BUY_PROVIDERS: BuyBitcoinProvider[] = ['moonpay', 'cashApp'];
+export const ALL_BUY_PROVIDERS: BuyBitcoinProvider[] = ['moonpay', 'cashApp', 'mtPelerin'];
 
 const SETTINGS_KEY = 'user_settings_v1';
 const FIAT_SETTINGS_KEY = 'fiat_settings_v1';
 const ACTIVE_FIAT_KEY = 'fiat_active_currency';
 const BUY_PROVIDERS_KEY = 'buy_providers_v1';
+const BUY_PROVIDERS_KNOWN_KEY = 'buy_providers_known_v1';
+/** The providers a stored list written before the known key could have held. */
+const BUY_PROVIDERS_BEFORE_KNOWN_KEY: BuyBitcoinProvider[] = ['moonpay', 'cashApp'];
 
 export type DepositMaxFeeType = MaxOnchainFee['type'];
 
@@ -385,6 +394,11 @@ export function setStableConversionFailure(failure: StableBalanceFailure | null)
 }
 
 /** Ordered list of enabled providers. Providers not in the list are disabled. */
+/**
+ * The enabled providers, in the user's order. A provider added since the list
+ * was saved joins it switched on and last, once: the known key records that it
+ * was offered, so turning it off afterwards sticks.
+ */
 export function getBuyProviderSettings(): BuyBitcoinProvider[] {
   try {
     const raw = getCachedItem(BUY_PROVIDERS_KEY);
@@ -392,9 +406,16 @@ export function getBuyProviderSettings(): BuyBitcoinProvider[] {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [...ALL_BUY_PROVIDERS];
     // Filter to only known providers, preserving order
-    return parsed.filter((p: unknown): p is BuyBitcoinProvider =>
+    const stored = parsed.filter((p: unknown): p is BuyBitcoinProvider =>
       typeof p === 'string' && ALL_BUY_PROVIDERS.includes(p as BuyBitcoinProvider)
     );
+    const knownRaw = getCachedItem(BUY_PROVIDERS_KNOWN_KEY);
+    const known: unknown[] = knownRaw ? JSON.parse(knownRaw) : BUY_PROVIDERS_BEFORE_KNOWN_KEY;
+    const added = ALL_BUY_PROVIDERS.filter((p) => !known.includes(p) && !stored.includes(p));
+    if (added.length === 0 && knownRaw) return stored;
+    const next = [...stored, ...added];
+    saveBuyProviderSettings(next);
+    return next;
   } catch {
     return [...ALL_BUY_PROVIDERS];
   }
@@ -402,6 +423,7 @@ export function getBuyProviderSettings(): BuyBitcoinProvider[] {
 
 export function saveBuyProviderSettings(enabledProviders: BuyBitcoinProvider[]): void {
   setCachedItem(BUY_PROVIDERS_KEY, JSON.stringify(enabledProviders));
+  setCachedItem(BUY_PROVIDERS_KNOWN_KEY, JSON.stringify(ALL_BUY_PROVIDERS));
 }
 
 /** Clear the network URL parameter, resetting to mainnet on next load. */

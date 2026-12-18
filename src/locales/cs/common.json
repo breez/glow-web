@@ -449,6 +449,9 @@
     "moonpayOpenFailed": "MoonPay se nepodařilo otevřít. Zkus to znovu.",
     "arrivesUsdNote": "Dorazí na tvůj zůstatek v USD během několika minut. MoonPay ukáže své poplatky při placení.",
     "arrivesBtcNote": "Dorazí jako bitcoin během několika minut. MoonPay ukáže své poplatky při placení.",
+    "mtPelerinOpenFailed": "Mt Pelerin se nepodařilo otevřít. Zkus to znovu.",
+    "mtPelerinArrivesUsdNote": "Dorazí na tvůj zůstatek v USD. Mt Pelerin ukáže své poplatky při placení.",
+    "mtPelerinArrivesBtcNote": "Dorazí jako bitcoin. Mt Pelerin ukáže své poplatky při placení.",
     "cashAppOpenNotice": "<open>Otevři Cash App</open>, nebo naskenuj z jiného zařízení.",
     "amountBelowMinimum": "Částka musí být alespoň {{min}}"
   },

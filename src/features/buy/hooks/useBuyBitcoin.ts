@@ -19,11 +19,12 @@ import {
 import { useCashAppInstalled } from '../../../hooks/useCashAppInstalled';
 import { useTranslation } from 'react-i18next';
 
-export type BuyStep = 'select' | 'cashAppAmount' | 'moonpayAmount' | 'link';
+export type BuyStep = 'select' | 'cashAppAmount' | 'moonpayAmount' | 'mtPelerinAmount' | 'link';
 
 const AMOUNT_STEP: Record<BuyBitcoinProvider, BuyStep> = {
   cashApp: 'cashAppAmount',
   moonpay: 'moonpayAmount',
+  mtPelerin: 'mtPelerinAmount',
 };
 
 /** What a Cash App quick amount is worth, in dollars. They start where a

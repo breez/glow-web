@@ -54,7 +54,6 @@ interface WalletPageProps {
    * on a new fee for that kept co-signed recovery.
    */
   onOpenUnilateralExit: (mode?: ExitMode, bumpTxid?: string) => void;
-  onBuyMoonpay: (amount: bigint) => Promise<void>;
   network?: Network;
   onDepositChanged?: () => void;
 }
@@ -70,7 +69,6 @@ const WalletPage: React.FC<WalletPageProps> = ({
   onOpenGetRefund,
   onOpenSettings,
   onOpenUnilateralExit,
-  onBuyMoonpay,
   network,
   onDepositChanged,
 }) => {
@@ -354,7 +352,6 @@ const WalletPage: React.FC<WalletPageProps> = ({
         key={`buy-${buyBitcoinSession}`}
         isOpen={isBuyBitcoinOpen}
         onClose={() => setIsBuyBitcoinOpen(false)}
-        onBuyMoonpay={onBuyMoonpay}
         network={network}
       />
 

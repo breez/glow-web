@@ -447,6 +447,9 @@
     "moonpayOpenFailed": "לא ניתן לפתוח את MoonPay. נסה שוב.",
     "arrivesUsdNote": "מגיע ליתרה שלך ב-USD בתוך דקות. MoonPay מציג את העמלות שלו בתשלום.",
     "arrivesBtcNote": "מגיע כ-bitcoin בתוך דקות. MoonPay מציג את העמלות שלו בתשלום.",
+    "mtPelerinOpenFailed": "לא ניתן לפתוח את Mt Pelerin. נסה שוב.",
+    "mtPelerinArrivesUsdNote": "מגיע ליתרה שלך ב-USD. Mt Pelerin מציג את העמלות שלו בתשלום.",
+    "mtPelerinArrivesBtcNote": "מגיע כ-bitcoin. Mt Pelerin מציג את העמלות שלו בתשלום.",
     "cashAppOpenNotice": "<open>פתח את Cash App</open>, או סרוק ממכשיר אחר.",
     "amountBelowMinimum": "הסכום חייב להיות {{min}} לפחות"
   },

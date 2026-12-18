@@ -14,12 +14,13 @@ import CurrencySwitcher from '../../components/ui/CurrencySwitcher';
 import { SatAmount } from '../../components/SatAmount';
 import { FiatAmount } from '../../components/FiatAmount';
 import type { Network } from '@breeztech/breez-sdk-spark';
-import { CurrencyIcon, MoonPayIcon, CashAppIcon } from '../../components/Icons';
+import { CurrencyIcon, MoonPayIcon, CashAppIcon, MtPelerinIcon } from '../../components/Icons';
 import { buyCopy, type BuyBitcoinProvider } from '../../services/settings';
 import { useToast } from '../../contexts/ToastContext';
 import { formatQuickAmount } from '../../utils/tokenFormatting';
 import { useBuyBitcoin } from './hooks/useBuyBitcoin';
 import MoonpayAmountStep from './MoonpayAmountStep';
+import MtPelerinAmountStep from './MtPelerinAmountStep';
 import { holdIdleLock } from '@/services/appLock';
 import { Trans, useTranslation } from 'react-i18next';
 
@@ -40,6 +41,14 @@ const providerMeta: Record<BuyBitcoinProvider, { name: string; icon: React.React
       </div>
     ),
   },
+  mtPelerin: {
+    name: 'Mt Pelerin',
+    icon: (
+      <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 p-2">
+        <MtPelerinIcon className="w-full h-full text-[#59C6F2]" />
+      </div>
+    ),
+  },
 };
 
 const cashAppHeaderIcon = (
@@ -51,14 +60,12 @@ const cashAppHeaderIcon = (
 interface BuyBitcoinDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  onBuyMoonpay: (amount: bigint) => Promise<void>;
   network?: Network;
 }
 
 const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
   isOpen,
   onClose,
-  onBuyMoonpay,
   network,
 }) => {
   const { t } = useTranslation('common');
@@ -112,7 +119,14 @@ const BuyBitcoinDialog: React.FC<BuyBitcoinDialogProps> = ({
         {buy.step === 'moonpayAmount' && (
           <MoonpayAmountStep
             isStableBalanceActive={buy.isStableBalanceActive}
-            onBuyMoonpay={onBuyMoonpay}
+            onBack={buy.goBackToSelect ?? undefined}
+            onClose={onClose}
+          />
+        )}
+
+        {buy.step === 'mtPelerinAmount' && (
+          <MtPelerinAmountStep
+            isStableBalanceActive={buy.isStableBalanceActive}
             onBack={buy.goBackToSelect ?? undefined}
             onClose={onClose}
           />

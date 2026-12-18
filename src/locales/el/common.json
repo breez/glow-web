@@ -442,6 +442,9 @@
     "moonpayOpenFailed": "Δεν ήταν δυνατό να ανοίξει το MoonPay. Δοκιμάστε ξανά.",
     "arrivesUsdNote": "Φτάνει στο υπόλοιπό σας σε USD μέσα σε λίγα λεπτά. Το MoonPay δείχνει τις χρεώσεις του κατά την πληρωμή.",
     "arrivesBtcNote": "Φτάνει ως bitcoin μέσα σε λίγα λεπτά. Το MoonPay δείχνει τις χρεώσεις του κατά την πληρωμή.",
+    "mtPelerinOpenFailed": "Δεν ήταν δυνατό να ανοίξει το Mt Pelerin. Δοκιμάστε ξανά.",
+    "mtPelerinArrivesUsdNote": "Φτάνει στο υπόλοιπό σας σε USD. Το Mt Pelerin δείχνει τις χρεώσεις του κατά την πληρωμή.",
+    "mtPelerinArrivesBtcNote": "Φτάνει ως bitcoin. Το Mt Pelerin δείχνει τις χρεώσεις του κατά την πληρωμή.",
     "cashAppOpenNotice": "<open>Ανοίξτε το Cash App</open> ή σαρώστε από άλλη συσκευή.",
     "amountBelowMinimum": "Το ποσό πρέπει να είναι τουλάχιστον {{min}}"
   },

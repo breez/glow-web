@@ -42,6 +42,7 @@ const ALLOWED = new Set([
   // Product, company and network names.
   'Cash App',
   'MoonPay',
+  'Mt Pelerin',
   'BNB Smart Chain',
   'Download on the App Store',  // alt text of an English store badge
   'Get it on Google Play',

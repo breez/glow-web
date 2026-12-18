@@ -442,6 +442,9 @@
     "moonpayOpenFailed": "MoonPay haikuweza kufunguka. Tafadhali jaribu tena.",
     "arrivesUsdNote": "Inafika kwenye salio lako la USD ndani ya dakika chache. MoonPay huonyesha ada zake wakati wa kulipa.",
     "arrivesBtcNote": "Inafika kama bitcoin ndani ya dakika chache. MoonPay huonyesha ada zake wakati wa kulipa.",
+    "mtPelerinOpenFailed": "Mt Pelerin haikuweza kufunguka. Tafadhali jaribu tena.",
+    "mtPelerinArrivesUsdNote": "Inafika kwenye salio lako la USD. Mt Pelerin huonyesha ada zake wakati wa kulipa.",
+    "mtPelerinArrivesBtcNote": "Inafika kama bitcoin. Mt Pelerin huonyesha ada zake wakati wa kulipa.",
     "cashAppOpenNotice": "<open>Fungua Cash App</open>, au changanua kutoka kifaa kingine.",
     "amountBelowMinimum": "Kiasi lazima kiwe angalau {{min}}"
   },
