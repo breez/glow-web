@@ -1,4 +1,5 @@
 import type { BreezSdk, MtPelerinAmount } from '@breeztech/breez-sdk-spark';
+import { ensureLightningAddress } from '../../services/lightningAddress';
 
 /** The currencies Mt Pelerin sells bitcoin for. The SDK refuses any other. */
 const MT_PELERIN_CURRENCIES = new Set([
@@ -31,14 +32,20 @@ export function parseMtPelerinAmount(input: string): number | null {
   return amount > 0 && Number.isSafeInteger(amount) ? amount : null;
 }
 
+/**
+ * Mt Pelerin pays to the wallet's Lightning address, and the SDK refuses the
+ * purchase without one, so one is registered first if the Receive sheet's
+ * preload has not done it.
+ */
 export async function getMtPelerinUrl(
-  sdk: Pick<BreezSdk, 'buyBitcoin'>,
+  sdk: Pick<BreezSdk, 'buyBitcoin' | 'getLightningAddress' | 'checkLightningAddressAvailable' | 'registerLightningAddress'>,
   amount: number,
   unit: MtPelerinUnit,
 ): Promise<string> {
   const request: MtPelerinAmount = unit.type === 'sats'
     ? { type: 'destination', amountSats: amount }
     : { type: 'source', amount, currency: unit.currency };
+  await ensureLightningAddress(sdk);
   const response = await sdk.buyBitcoin({ type: 'mtPelerin', amount: request });
   return response.url;
 }
