@@ -85,7 +85,6 @@
     "moveUp": "Siirrä ylös",
     "moveDown": "Siirrä alas",
     "lockAutomatically": "Lukitse automaattisesti",
-    "amountCurrency": "Valuutta",
     "scanQr": "Skannaa QR-koodi"
   },
   "biometry": {

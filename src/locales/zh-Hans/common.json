@@ -85,7 +85,6 @@
     "moveUp": "上移",
     "moveDown": "下移",
     "lockAutomatically": "自动锁定",
-    "amountCurrency": "货币",
     "scanQr": "扫描二维码"
   },
   "biometry": {

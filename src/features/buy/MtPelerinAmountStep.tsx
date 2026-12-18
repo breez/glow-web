@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { DialogHeader, PrimaryButton, LoadingSpinner, FormError, AMOUNT_FIELD_CLASS } from '../../components/ui';
 import { MtPelerinIcon } from '../../components/Icons';
+import CurrencySwitcher from '../../components/ui/CurrencySwitcher';
 import { SimpleAlert } from '../../components/AlertCard';
 import { FiatAmount } from '../../components/FiatAmount';
 import { SatAmount } from '../../components/SatAmount';
@@ -22,7 +23,7 @@ interface MtPelerinAmountStepProps {
 
 const mtPelerinHeaderIcon = (
   <div className="w-5 h-5 rounded-sm bg-white flex items-center justify-center p-0.5">
-    <MtPelerinIcon className="w-full h-full text-[#0B1F3A]" />
+    <MtPelerinIcon className="w-full h-full text-[#59C6F2]" />
   </div>
 );
 
@@ -95,22 +96,15 @@ const MtPelerinAmountStep: React.FC<MtPelerinAmountStepProps> = ({ isStableBalan
               }}
               placeholder={unit.type === 'fiat' ? t('send.enterAmountIn', { currency: unit.currency }) : t('receive.enterAmountSats')}
               disabled={isOpening}
-              className={`${AMOUNT_FIELD_CLASS} pe-28`}
+              className={`${AMOUNT_FIELD_CLASS} pe-16`}
               data-testid="mtpelerin-amount-input"
             />
-            <select
-              value={unitIndex}
-              onChange={(e) => handleUnitChange(Number(e.currentTarget.value))}
-              disabled={isOpening}
-              aria-label={t('a11y.amountCurrency')}
-              className="absolute end-3 top-1/2 -translate-y-1/2 bg-spark-surface border border-spark-border rounded-xl px-2 py-1.5 text-spark-text-primary text-sm font-medium focus:border-spark-primary focus:ring-2 focus:ring-spark-primary/20 disabled:opacity-50"
-            >
-              {units.map((option, index) => (
-                <option className="bg-spark-surface" key={option.type === 'fiat' ? option.currency : 'sats'} value={index}>
-                  {option.type === 'fiat' ? option.currency : '₿'}
-                </option>
-              ))}
-            </select>
+            <CurrencySwitcher
+              isTokenMode={unit.type === 'fiat'}
+              tokenSymbol={displayConfig?.symbol ?? ''}
+              onSwitch={() => handleUnitChange((unitIndex + 1) % units.length)}
+              disabled={isOpening || units.length < 2}
+            />
           </div>
         </div>
 

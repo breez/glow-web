@@ -85,7 +85,6 @@
     "moveUp": "Преместване нагоре",
     "moveDown": "Преместване надолу",
     "lockAutomatically": "Автоматично заключване",
-    "amountCurrency": "Валута",
     "scanQr": "Сканиране на QR код"
   },
   "biometry": {

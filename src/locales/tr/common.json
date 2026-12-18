@@ -85,7 +85,6 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "lockAutomatically": "Otomatik kilitle",
-    "amountCurrency": "Para birimi",
     "scanQr": "QR kodu tara"
   },
   "biometry": {

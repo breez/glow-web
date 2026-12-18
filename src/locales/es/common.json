@@ -85,7 +85,6 @@
     "moveUp": "Mover arriba",
     "moveDown": "Mover abajo",
     "lockAutomatically": "Bloquear automáticamente",
-    "amountCurrency": "Moneda",
     "scanQr": "Escanear código QR"
   },
   "biometry": {

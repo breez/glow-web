@@ -85,7 +85,6 @@
     "moveUp": "Omhoog",
     "moveDown": "Omlaag",
     "lockAutomatically": "Automatisch vergrendelen",
-    "amountCurrency": "Valuta",
     "scanQr": "QR-code scannen"
   },
   "biometry": {

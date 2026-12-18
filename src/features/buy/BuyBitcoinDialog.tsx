@@ -45,7 +45,7 @@ const providerMeta: Record<BuyBitcoinProvider, { name: string; icon: React.React
     name: 'Mt Pelerin',
     icon: (
       <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center shrink-0 p-2">
-        <MtPelerinIcon className="w-full h-full text-[#0B1F3A]" />
+        <MtPelerinIcon className="w-full h-full text-[#59C6F2]" />
       </div>
     ),
   },

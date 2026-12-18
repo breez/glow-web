@@ -85,7 +85,6 @@
     "moveUp": "Μετακίνηση επάνω",
     "moveDown": "Μετακίνηση κάτω",
     "lockAutomatically": "Αυτόματο κλείδωμα",
-    "amountCurrency": "Νόμισμα",
     "scanQr": "Σάρωση κωδικού QR"
   },
   "biometry": {

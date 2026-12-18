@@ -85,7 +85,6 @@
     "moveUp": "Переместить вверх",
     "moveDown": "Переместить вниз",
     "lockAutomatically": "Блокировать автоматически",
-    "amountCurrency": "Валюта",
     "scanQr": "Сканировать QR-код"
   },
   "biometry": {

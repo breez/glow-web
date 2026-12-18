@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest';
-import { act, render, renderHook, screen, waitFor, within } from '@testing-library/react';
+import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ToastProvider } from '@/contexts/ToastContext';
@@ -239,7 +239,7 @@ describe('Mt Pelerin', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it('buys a sats amount picked from the currency list', async () => {
+  it('buys a sats amount after stepping through the currencies', async () => {
     saveFiatSettings({ selectedCurrencies: ['EUR', 'CHF'] });
     stubNewTab();
     const buyBitcoin = vi.fn().mockResolvedValue({ url: 'https://widget.mtpelerin.com/?test' });
@@ -248,9 +248,11 @@ describe('Mt Pelerin', () => {
 
     await userEvent.click(await screen.findByText('Mt Pelerin'));
     await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '100');
-    const picker = screen.getByRole('combobox', { name: 'Currency' });
-    expect(within(picker).getAllByRole('option').map((option) => option.textContent)).toEqual(['EUR', 'CHF', '₿']);
-    await userEvent.selectOptions(picker, '₿');
+    const switcher = screen.getByRole('button', { name: '€' });
+    await userEvent.click(switcher);
+    expect(switcher).not.toHaveTextContent('€');
+    await userEvent.click(switcher);
+    expect(switcher).toHaveTextContent('₿');
     expect(screen.getByTestId('mtpelerin-amount-input')).toHaveValue('');
     await userEvent.type(screen.getByTestId('mtpelerin-amount-input'), '50000');
     await userEvent.click(screen.getByTestId('mtpelerin-continue-button'));
