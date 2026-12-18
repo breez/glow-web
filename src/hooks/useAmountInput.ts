@@ -110,7 +110,11 @@ export interface UseAmountInputResult {
   // ----- Stable balance state (encapsulated; no need to call useStableBalance) -----
   /** True when stable balance is currently active — gates the CurrencySwitcher. */
   isStableBalanceActive: boolean;
-  /** SDK token identifier (e.g. for routing token send-all payments). */
+  /**
+   * The stable token `config` describes. Null while stable balance is off,
+   * even with a saved label: `config` is then a plain fiat currency, so an
+   * amount in its units must not be sent as the token's.
+   */
   tokenIdentifier: string | null;
   /** Token symbol for display (e.g. "$"). Null when not configured. */
   tokenSymbol: string | null;
@@ -278,7 +282,7 @@ export function useAmountInput(options: UseAmountInputOptions = {}): UseAmountIn
     setIsTokenMode,
     toggleDenomination,
     isStableBalanceActive: stableBalance.isActive,
-    tokenIdentifier: stableBalance.tokenIdentifier,
+    tokenIdentifier: stableBalance.isActive ? stableBalance.tokenIdentifier : null,
     tokenSymbol: config?.symbol ?? null,
     config,
     btcFiatRate,

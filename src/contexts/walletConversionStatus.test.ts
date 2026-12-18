@@ -21,8 +21,8 @@ describe('hasConversionInFlight', () => {
   });
 
   it('still gates at the edge of the window', () => {
-    expect(hasConversionInFlight([payment(NOW - 29, 'pending')], NOW)).toBe(true);
-    expect(hasConversionInFlight([payment(NOW - 31, 'pending')], NOW)).toBe(false);
+    expect(hasConversionInFlight([payment(NOW - 89, 'pending')], NOW)).toBe(true);
+    expect(hasConversionInFlight([payment(NOW - 91, 'pending')], NOW)).toBe(false);
   });
 
   it('ignores a pending status the SDK stranded (#367)', () => {

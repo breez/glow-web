@@ -12,12 +12,13 @@ import { SpinnerIcon } from '../../../components/Icons';
 import { FeeBreakdownCard } from '../../../components/FeeBreakdownCard';
 import { CrossChainAssetStep } from '../../../components/crossChain/CrossChainAssetStep';
 import { CrossChainChainStep } from '../../../components/crossChain/CrossChainChainStep';
-import { useWallet } from '../../../contexts/WalletContext';
+import { useWallet, useWalletInfo } from '../../../contexts/WalletContext';
 import { useStableBalance } from '../../../contexts/StableBalanceContext';
+import { useFiatData } from '../../../contexts/FiatDataContext';
 import { SatAmount } from '../../../components/SatAmount';
 import { FiatAmount } from '../../../components/FiatAmount';
 import { useCrossChainRouteGroups } from '../../../hooks/useCrossChainRouteGroups';
-import { formatTokenAmount } from '../../../utils/tokenFormatting';
+import { buildTokenDisplayConfig, formatTokenAmount } from '../../../utils/tokenFormatting';
 import { logger, LogCategory } from '@/services/logger';
 import { getProviderDisplayName } from '../../../utils/paymentDescription';
 import { truncateAddress, formatChainName, formatCrossChainAmount, formatReceiveAmount } from '../../../utils/crossChainFormat';
@@ -60,7 +61,9 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
 }) => {
   const { t } = useTranslation(['critical', 'common']);
   const wallet = useWallet();
+  const walletInfo = useWalletInfo();
   const stableBalance = useStableBalance();
+  const { fiatCurrencies } = useFiatData();
   const [step, setStep] = useState<WorkflowStep>('loading');
   const [routes, setRoutes] = useState<CrossChainRoutePair[]>([]);
   const [selectedAsset, setSelectedAsset] = useState<string | null>(null);
@@ -277,6 +280,20 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
   const quote = method?.type === 'crossChainAddress' ? method : null;
   const confirmedRoute = quote?.route ?? null;
 
+  // The quote's amountIn is in the token whenever the send spends one: the
+  // request's (a conversion to sats clears it from the response), or the stable
+  // token the SDK pays in when a sats request falls short. It spends only a
+  // token the wallet holds, so its metadata is at hand.
+  const sourceTokenId = effectiveTokenId ?? prepareResponse?.tokenIdentifier ?? null;
+  const sourceTokenConfig = useMemo(() => {
+    if (!sourceTokenId) return null;
+    if (sourceTokenId === stableBalance.tokenIdentifier && stableBalance.displayConfig) {
+      return stableBalance.displayConfig;
+    }
+    const metadata = walletInfo?.tokenBalances.get(sourceTokenId)?.tokenMetadata;
+    return metadata ? buildTokenDisplayConfig(metadata, fiatCurrencies) : null;
+  }, [sourceTokenId, stableBalance.tokenIdentifier, stableBalance.displayConfig, walletInfo, fiatCurrencies]);
+
   // Provider-step derived state. Failed providers are hidden from the list; if
   // *every* provider fails we surface a single reason + retry instead of a list
   // of dead cards.
@@ -430,12 +447,12 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
             <p className="text-spark-text-muted text-sm mb-2">{t('send.youAreSending')}</p>
             <div className="flex items-baseline justify-center gap-2">
               <span className="text-4xl font-mono font-bold text-spark-text-primary">
-                {effectiveTokenId && stableBalance.displayConfig ? (
+                {sourceTokenConfig ? (
                   <span className="inline-flex items-center">
-                    <span className="text-[0.8em] opacity-70 mr-px">{stableBalance.displayConfig.symbol}</span>
-                    <FiatAmount text={formatTokenAmount(BigInt(quote.amountIn), stableBalance.displayConfig, { bare: true })} />
+                    <span className="text-[0.8em] opacity-70 mr-px">{sourceTokenConfig.symbol}</span>
+                    <FiatAmount text={formatTokenAmount(BigInt(quote.amountIn), sourceTokenConfig, { bare: true })} />
                   </span>
-                ) : (
+                ) : !sourceTokenId && (
                   <SatAmount sats={Number(quote.amountIn)} />
                 )}
               </span>
