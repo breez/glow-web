@@ -1,5 +1,5 @@
 import type { BreezSdk, LightningAddressInfo } from '@breeztech/breez-sdk-spark';
-import { generateRandomName } from '../utils/randomName';
+import { generateRandomName, randomInt } from '../utils/randomName';
 
 type LightningAddressSdk = Pick<BreezSdk, 'getLightningAddress' | 'checkLightningAddressAvailable' | 'registerLightningAddress'>;
 
@@ -25,7 +25,7 @@ async function register(sdk: LightningAddressSdk): Promise<LightningAddressInfo 
   // A base name, then the same name with a random 4-digit suffix on collision.
   const baseName = generateRandomName();
   for (let attempt = 0; attempt < 3; attempt++) {
-    const suffix = attempt === 0 ? '' : String(Math.floor(1000 + Math.random() * 9000));
+    const suffix = attempt === 0 ? '' : String(1000 + randomInt(9000));
     const username = baseName + suffix;
     if (await sdk.checkLightningAddressAvailable({ username })) {
       await sdk.registerLightningAddress({ username });

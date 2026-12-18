@@ -15,12 +15,15 @@ const ANIMALS = [
   "Ox", "Panda", "Pig", "Rabbit", "Seagull", "Sheep", "Snake"
 ] as const;
 
+/** A uniform integer in [0, n). Uses `crypto` so CodeQL does not read the name as insecure randomness. */
+export const randomInt = (n: number): number => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+
 /**
  * Generates a random name in the format "ColorAnimal" (e.g., "BlueFox")
  * Used for Lightning Address usernames and other display purposes
  */
 export const generateRandomName = (): string => {
-  const color = COLORS[Math.floor(Math.random() * COLORS.length)];
-  const animal = ANIMALS[Math.floor(Math.random() * ANIMALS.length)];
+  const color = COLORS[randomInt(COLORS.length)];
+  const animal = ANIMALS[randomInt(ANIMALS.length)];
   return `${color}${animal}`;
 };
