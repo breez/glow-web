@@ -98,6 +98,8 @@ export interface UnilateralExitFlow {
   unlockError: string | null;
   build: () => Promise<void>;
   buildError: string | null;
+  /** A build the coins at the fee address started is running behind the fee step. */
+  isRefreshing: boolean;
   /** What the co-signed recovery just sent will deliver. */
   sentSat: number;
   /** Raises the fee of a kept co-signed recovery, and starts nothing. */
@@ -200,6 +202,7 @@ export function useUnilateralExitFlow(network: string, openedMode?: ExitMode, bu
     unlockError: feeAddress.unlockError,
     build: building.build,
     buildError: building.buildError,
+    isRefreshing: building.isRefreshing,
     sentSat: building.sentSat,
     bumping,
     bumpedTxid,

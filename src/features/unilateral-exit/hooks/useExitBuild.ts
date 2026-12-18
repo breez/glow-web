@@ -7,10 +7,10 @@ import { asKeptRecovery, type ExitMode, type UnilateralExitPlan, type WalletKey 
 import { buildFromQuote, fundingInputsOf, mergeFunding, planFromBuild, planTakingIn } from '../building';
 import { buildRecoveryBump } from '../recoveries';
 import { quoteLeaves } from '../quoting';
-import { requiredFundingOf, sentSince } from '../exitFee';
+import { GENERIC_RETRY, requiredFundingOf, sentSince } from '../exitFee';
 import { keepRecovery, setUnilateralExitPlan } from '../engine/api';
 import { loadExitState, restoreExitState } from '../exitState';
-import { builtExitFeeRecord, exitFeeRecordOf, isCooperative, isCooperativeLeaf, willReceiveSat } from '../quote';
+import { builtExitFeeRecord, exitFeeRecordOf, isCooperative, isCooperativeLeaf, isProvisionalSkip, willReceiveSat } from '../quote';
 import type { useContinueExit } from './useContinueExit';
 import type { useExitFeeAddress, useFeeKey } from './useExitFeeAddress';
 import type { useExitQuote } from './useExitQuote';
@@ -28,7 +28,10 @@ interface BuildInputs {
   bumpTarget: UnilateralExitPlan | null;
   phase: UnilateralExitPhase;
   goTo: (phase: UnilateralExitPhase) => void;
-  quoting: Pick<ReturnType<typeof useExitQuote>, 'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote'>;
+  quoting: Pick<
+    ReturnType<typeof useExitQuote>,
+    'quote' | 'setStartError' | 'setShortfall' | 'setSplitOff' | 'forgetQuote' | 'prepare'
+  >;
   feeKey: Pick<ReturnType<typeof useFeeKey>, 'key' | 'holdsPhrase' | 'forgetPhrase'>;
   feeAddress: Pick<ReturnType<typeof useExitFeeAddress>, 'confirmedUtxos' | 'sent'>;
   continuing: Pick<ReturnType<typeof useContinueExit>, 'continueExit' | 'clearContinueError'>;
@@ -37,28 +40,32 @@ interface BuildInputs {
 export function useExitBuild(inputs: BuildInputs) {
   const { wallet, walletKey, network, plan, mode, takesIn, bumping, bumpTarget, phase, goTo } = inputs;
   const { quote, figures } = inputs.quoting.quote;
-  const { setStartError, setShortfall, setSplitOff, forgetQuote } = inputs.quoting;
+  const { setStartError, setShortfall, setSplitOff, forgetQuote, prepare } = inputs.quoting;
   const { key: fundingKey, holdsPhrase, forgetPhrase } = inputs.feeKey;
   const { confirmedUtxos, sent } = inputs.feeAddress;
   const { continueExit, clearContinueError } = inputs.continuing;
   const [buildError, setBuildError] = useState<string | null>(null);
   const [sentSat, setSentSat] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   // A resumed exit tries its build once per quote before asking for anything.
   /** The last build attempt: its quote and the money that was at the address. */
   const tried = useRef<{ quote: PrepareRecoverFundsResponse; sat: number; inputs: number } | null>(null);
 
-  // Builds the reviewed quote: an exit under way from the coins at its fee
+  // Builds what the user reviewed: an exit under way from the coins at its fee
   // address, or, when the quote needs no funding, any exit straight away. A
   // leftover's fee screen has no quote: its button continues the exit. A bump
   // keeps to its own recovery, whatever the exit beside it waits on.
-  const build = useCallback(async () => {
+  const build = useCallback(async (background = false) => {
     if (!bumping && !takesIn && !fundingKey && plan?.status.type === 'needsExitFee') return continueExit();
     if (!walletKey || !quote || !figures || (bumping && !bumpTarget)) return;
     const funded = figures.needsFunding;
     if (funded && (!plan || !fundingKey || !holdsPhrase())) return;
-    goTo('building');
-    setBuildError(null);
-    setStartError(null);
+    const returnTo = phase === 'topUp' ? 'topUp' : 'fund';
+    if (!background) {
+      goTo('building');
+      setBuildError(null);
+      setStartError(null);
+    }
     const release = holdIdleLock();
     try {
       // Before anything that reads the exit: a bump never writes to its slot.
@@ -80,7 +87,15 @@ export function useExitBuild(inputs: BuildInputs) {
             }
           : null;
       await restoreExitState(wallet, plan, await loadExitState(walletKey.identityPubkey));
-      const response = await buildFromQuote(wallet, quote, funding);
+      // The review's quote can be blocks old, and the SDK builds on the chain
+      // state it read when preparing.
+      const prepared = plan ? await prepare(quote.feeRateSatPerVbyte) : quote;
+      if (prepared.leaves.length === 0) {
+        if (prepared.skipped.some(leaf => isProvisionalSkip(leaf, prepared))) throw new Error(GENERIC_RETRY);
+        forgetPhrase();
+        return goTo('tracker');
+      }
+      const response = await buildFromQuote(wallet, prepared, funding);
       // What was sent since the build this replaces adds to what that one was
       // paid: a top-up for a higher fee, or the exit fee of an exit taking in a
       // recovery. Without a plan only a build that needs no funding gets here.
@@ -90,7 +105,7 @@ export function useExitBuild(inputs: BuildInputs) {
         mode,
         ...(plan ? builtExitFeeRecord(quote, exitFeeRecordOf(plan), fundingKey?.address, sentSince(plan, confirmedUtxos)) : {}),
       };
-      const built = takesIn && plan ? planTakingIn(quote, response, plan, meta) : planFromBuild(quote, response, plan, meta);
+      const built = takesIn && plan ? planTakingIn(prepared, response, plan, meta) : planFromBuild(prepared, response, plan, meta);
       // Only co-signed funds: kept beside the plan slot, since they need no
       // tracker of the exit's and hold up no exit.
       if (!plan && mode === 'recover' && response.transactions.every(isCooperative)) {
@@ -121,8 +136,8 @@ export function useExitBuild(inputs: BuildInputs) {
       }
       setBuildError(formatError(e));
       const required = requiredFundingOf(formatError(e));
-      setShortfall(required === null ? null : { sat: required, inputs: sent.inputs });
-      goTo('fund');
+      setShortfall(prev => (required === null ? prev : { sat: required, inputs: sent.inputs }));
+      if (!background) goTo(returnTo);
     } finally {
       release();
     }
@@ -140,12 +155,14 @@ export function useExitBuild(inputs: BuildInputs) {
     takesIn,
     bumping,
     bumpTarget,
+    phase,
     continueExit,
     holdsPhrase,
     forgetPhrase,
     goTo,
     setStartError,
     setShortfall,
+    prepare,
   ]);
 
   // A quote that needs funding goes on to the phrase and the fee address. One
@@ -183,10 +200,11 @@ export function useExitBuild(inputs: BuildInputs) {
   // Only a build can tell whether what a resumed exit holds pays the new rate,
   // so it tries once per quote and per amount at the address: a confirmation or
   // any payment is worth another build. Amounts, not objects, since every pass
-  // emits a fresh plan. It cannot feed itself: a build leaves this phase at once.
+  // emits a fresh plan. It builds behind the pay screen, one at a time, and
+  // looks again once the last one ends.
   // A leftover's fee screen holds no unlocked key: it waits for the tap.
   useEffect(() => {
-    if (phase !== 'fund' || !quote || !fundingKey) return;
+    if ((phase !== 'fund' && phase !== 'topUp') || !quote || !fundingKey || isRefreshing) return;
     const attempt = { quote, sat: sent.sat, inputs: sent.inputs };
     if (
       tried.current?.quote === attempt.quote &&
@@ -196,8 +214,9 @@ export function useExitBuild(inputs: BuildInputs) {
       return;
     }
     tried.current = attempt;
-    void build();
-  }, [phase, quote, fundingKey, sent.sat, sent.inputs, build]);
+    setIsRefreshing(true);
+    void build(true).finally(() => setIsRefreshing(false));
+  }, [phase, quote, fundingKey, sent.sat, sent.inputs, build, isRefreshing]);
 
   // Keeps the destination and the leaves, and re-enters at the fee step: the
   // reason to rebuild by hand is almost always to pay more.
@@ -209,5 +228,5 @@ export function useExitBuild(inputs: BuildInputs) {
     goTo('fee');
   }, [forgetQuote, clearContinueError, goTo]);
 
-  return { build, buildError, continueFromQuote, sentSat, rebuild };
+  return { build, buildError, continueFromQuote, sentSat, rebuild, isRefreshing };
 }
