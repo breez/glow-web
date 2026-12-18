@@ -4,7 +4,7 @@ import i18n from 'i18next';
 import { ToastProvider } from '@/contexts/ToastContext';
 import TranslationFeedback from './TranslationFeedback';
 
-vi.mock('@/utils/safeAreaInsets', () => ({ safeAreaTop: '40px', safeAreaBottom: '0px' }));
+vi.mock('@/utils/safeAreaInsets', () => ({ safeAreaTop: '40px', safeAreaTopInset: '40px', safeAreaBottom: '0px' }));
 vi.mock('@/services/translationFeedback', () => ({
   findTranslatedText: () => ({ text: 'Settings', keys: ['common:settings.title'] }),
   sendFeedback: vi.fn(),
