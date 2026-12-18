@@ -9,6 +9,7 @@ import { formatError } from '@/utils/formatError';
 import { destinationErrorMessage } from '@/utils/destinationAddress';
 import { useTranslation } from 'react-i18next';
 import i18n from 'i18next';
+import { isNetworkError, PaymentNotSentError, settleSendError, UnconfirmedPaymentError } from '../confirmSend';
 
 /** The destination string inside a parsed input, or null for the types that
  *  are paid through their own workflow rather than a prepared destination. */
@@ -55,6 +56,7 @@ const BALANCE_SETTLING = /Failed to select leaves/;
 
 export type SendStep ='input' | 'amount' | 'workflow' | 'processing' | 'result';
 export type ProcessingPhase = 'sending' | 'converting';
+export type PaymentResult = 'success' | 'failure' | 'unconfirmed';
 
 export interface UseSendPaymentReturn {
   // State
@@ -64,7 +66,7 @@ export interface UseSendPaymentReturn {
   error: string | null;
   isLoading: boolean;
   prepareResponse: PrepareSendPaymentResponse | null;
-  paymentResult: 'success' | 'failure' | null;
+  paymentResult: PaymentResult | null;
   balanceSats: number | undefined;
   tokenBalance: bigint | undefined;
   feesIncluded: boolean;
@@ -97,7 +99,7 @@ export function useSendPayment(): UseSendPaymentReturn {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [prepareResponse, setPrepareResponse] = useState<PrepareSendPaymentResponse | null>(null);
-  const [paymentResult, setPaymentResult] = useState<'success' | 'failure' | null>(null);
+  const [paymentResult, setPaymentResult] = useState<PaymentResult | null>(null);
   const [feesIncluded, setFeesIncluded] = useState(false);
   const [processingPhase, setProcessingPhase] = useState<ProcessingPhase>('sending');
   const [amountFixed, setAmountFixed] = useState(false);
@@ -151,7 +153,9 @@ export function useSendPayment(): UseSendPaymentReturn {
           ? invoiceExpired()
           : BALANCE_SETTLING.test(message)
             ? t('critical:send.balanceSettling')
-            : t('common:send.prepareFailedWith', { error: message }),
+            : isNetworkError(err)
+              ? t('common:send.networkError')
+              : t('common:send.prepareFailedWith', { error: message }),
       );
       // Clear any stale response so the confirm step renders its prepare-failed
       // fallback (error + disabled send) instead of an old success render.
@@ -337,18 +341,40 @@ export function useSendPayment(): UseSendPaymentReturn {
       }
     }
 
+    // A Lightning send's payment id is its idempotency key, which is what lets
+    // a send whose response was lost be looked up afterwards.
+    const method = prepareResponse.paymentMethod;
+    const paymentId = method.type === 'bolt11Invoice' ? crypto.randomUUID() : undefined;
     try {
-      await wallet.sendPayment({ prepareResponse, options });
+      try {
+        await wallet.sendPayment({ prepareResponse, options, idempotencyKey: paymentId });
+      } catch (err) {
+        if (!paymentId || method.type !== 'bolt11Invoice') throw err;
+        await settleSendError(wallet, paymentId, err, {
+          invoice: method.invoiceDetails.invoice.bolt11,
+          amountSats: Number(prepareResponse.amount),
+          description: method.invoiceDetails.description,
+        });
+      }
       setPaymentResult('success');
     } catch (err) {
-      logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
-      const message = formatError(err);
-      setError(ALREADY_EXISTS.test(message)
-        ? alreadyPaid()
-        : EXPIRED.test(message)
-          ? invoiceExpired()
-          : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
-      setPaymentResult('failure');
+      if (err instanceof UnconfirmedPaymentError) {
+        setPaymentResult('unconfirmed');
+      } else if (err instanceof PaymentNotSentError) {
+        setError(t('send.result.notSentBody'));
+        setPaymentResult('failure');
+      } else {
+        logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
+        const message = formatError(err);
+        setError(ALREADY_EXISTS.test(message)
+          ? alreadyPaid()
+          : EXPIRED.test(message)
+            ? invoiceExpired()
+            : isNetworkError(err)
+              ? t('common:send.networkError')
+              : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setPaymentResult('failure');
+      }
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});
@@ -394,9 +420,18 @@ export function useSendPayment(): UseSendPaymentReturn {
       await runner();
       setPaymentResult('success');
     } catch (err) {
-      logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
-      setError(t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
-      setPaymentResult('failure');
+      if (err instanceof UnconfirmedPaymentError) {
+        setPaymentResult('unconfirmed');
+      } else if (err instanceof PaymentNotSentError) {
+        setError(t('send.result.notSentBody'));
+        setPaymentResult('failure');
+      } else {
+        logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
+        setError(isNetworkError(err)
+          ? t('common:send.networkError')
+          : t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setPaymentResult('failure');
+      }
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});

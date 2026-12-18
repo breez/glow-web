@@ -152,6 +152,7 @@
     "processing": "Σε επεξεργασία",
     "pendingConfirmation": "Σε αναμονή επιβεβαίωσης",
     "pendingApproval": "Σε αναμονή έγκρισης",
+    "unconfirmed": "Μη επιβεβαιωμένες",
     "tapToClaim": "Πατήστε για διεκδίκηση",
     "confirming": "Επιβεβαίωση",
     "fee": "προμήθεια {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Γίνεται επεξεργασία...",
     "sent": "Η πληρωμή στάλθηκε!",
     "failed": "Η πληρωμή απέτυχε",
+    "unconfirmed": "Η πληρωμή είναι σε επεξεργασία",
     "authenticated": "Ταυτοποιήθηκε!",
     "feeRate": {
       "title": "Επιλέξτε συντελεστή χρέωσης",
@@ -549,6 +551,7 @@
     "noDestination": "Εισαγάγετε προορισμό πληρωμής",
     "paymentFailed": "Η πληρωμή απέτυχε: {{error}}",
     "operationFailed": "Η ενέργεια απέτυχε: {{error}}",
+    "networkError": "Δεν ήταν δυνατή η σύνδεση με το δίκτυο. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
     "processingPhase": {
       "waitingForPayment": "Αναμονή πληρωμής...",
       "converting": "Μετατροπή...",
