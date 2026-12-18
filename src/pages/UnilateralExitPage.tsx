@@ -360,7 +360,7 @@ const UnilateralExitPage: React.FC<UnilateralExitPageProps> = ({ network, mode, 
                   mode={flowMode}
                 />
                 {/* FundStep shows no error beside a top-up, so the page shows a failed build's error here. */}
-                {flow.funding.topUp && flow.buildError && requiredFundingOf(flow.buildError) === null && (
+                {flow.funding.topUp && flow.buildError && !flow.isRefreshing && requiredFundingOf(flow.buildError) === null && (
                   <ErrorCard title={t(`exit.couldNotContinue_${flowMode}`)} error={flow.buildError} testId="unilateral-exit-build-error" />
                 )}
                 {flow.engine.plan?.status.type === 'needsExitFee' && flow.continueError && (
