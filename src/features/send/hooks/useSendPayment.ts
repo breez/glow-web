@@ -364,6 +364,12 @@ export function useSendPayment(): UseSendPaymentReturn {
       } else if (err instanceof PaymentNotSentError) {
         setError(t('send.result.notSentBody'));
         setPaymentResult('failure');
+      } else if (isNetworkError(err)) {
+        // The send may have gone out, and without a key Glow cannot look it
+        // up, so it says the status is unknown rather than inviting a retry.
+        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
+        setError(t('send.result.unknownBody'));
+        setPaymentResult('unconfirmed');
       } else {
         logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
         const message = formatError(err);
@@ -371,9 +377,7 @@ export function useSendPayment(): UseSendPaymentReturn {
           ? alreadyPaid()
           : EXPIRED.test(message)
             ? invoiceExpired()
-            : isNetworkError(err)
-              ? t('common:send.networkError')
-              : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+            : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }
     } finally {
@@ -426,11 +430,13 @@ export function useSendPayment(): UseSendPaymentReturn {
       } else if (err instanceof PaymentNotSentError) {
         setError(t('send.result.notSentBody'));
         setPaymentResult('failure');
+      } else if (isNetworkError(err)) {
+        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
+        setError(t('send.result.unknownBody'));
+        setPaymentResult('unconfirmed');
       } else {
         logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
-        setError(isNetworkError(err)
-          ? t('common:send.networkError')
-          : t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setError(t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }
     } finally {

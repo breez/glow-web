@@ -79,7 +79,7 @@ const ResultStep: React.FC<ResultStepProps> = ({ result, error, onClose, operati
         </h3>
 
         <p className="text-spark-text-secondary text-center max-w-xs mb-8">
-          {isUnconfirmed ? t('send.result.unconfirmedBody') : error || getDefaultErrorMessage()}
+          {isUnconfirmed ? error || t('send.result.unconfirmedBody') : error || getDefaultErrorMessage()}
         </p>
 
         <PrimaryButton onClick={onClose} className="min-w-[200px]">

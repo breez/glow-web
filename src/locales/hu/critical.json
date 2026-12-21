@@ -78,7 +78,8 @@
     "amountRange": "{{min}} és {{max}} sats között",
     "result": {
       "notSentBody": "A fizetés nem ment át. A pénzed nem lett elküldve.",
-      "unconfirmedBody": "A fizetés állapota még nem ismert. A fizetési előzményeidben nem megerősítettként jelenik meg, amíg ellenőrizni nem tudjuk. Kérjük, ne küldd el újra."
+      "unconfirmedBody": "A fizetés állapota még nem ismert. A fizetési előzményeidben nem megerősítettként jelenik meg, amíg ellenőrizni nem tudjuk. Kérjük, ne küldd el újra.",
+      "unknownBody": "A fizetés állapota még nem ismert. Mielőtt újra elküldöd, nézd meg a fizetési előzményeidet."
     },
     "alreadyPaid": "Ezt a fizetési kérelmet már kifizették.",
     "invoiceExpired": "Ez a fizetési kérelem lejárt. Kérj a címzettől újat.",
