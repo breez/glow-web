@@ -152,6 +152,7 @@
     "processing": "Wordt verwerkt",
     "pendingConfirmation": "Wacht op bevestiging",
     "pendingApproval": "Wacht op goedkeuring",
+    "unconfirmed": "Onbevestigd",
     "tapToClaim": "Tik om te claimen",
     "confirming": "Bevestigen",
     "fee": "kosten {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Wordt verwerkt...",
     "sent": "Betaling verstuurd!",
     "failed": "Betaling mislukt",
+    "unconfirmed": "Betaling wordt verwerkt",
     "authenticated": "Geverifieerd!",
     "feeRate": {
       "title": "Kies het kostentarief",
@@ -552,6 +554,7 @@
     "noDestination": "Voer een betaalbestemming in",
     "paymentFailed": "Betaling mislukt: {{error}}",
     "operationFailed": "Bewerking mislukt: {{error}}",
+    "networkError": "Het netwerk is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
     "processingPhase": {
       "waitingForPayment": "Wachten op de betaling...",
       "converting": "Bezig met omzetten...",

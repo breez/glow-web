@@ -77,7 +77,9 @@
     "enterAmountIn": "Introduce el importe en {{currency}}",
     "amountRange": "Entre {{min}} y {{max}} sats",
     "result": {
-      "notSentBody": "El pago no se completó. Tus fondos no se enviaron."
+      "notSentBody": "El pago no se completó. Tus fondos no se enviaron.",
+      "unconfirmedBody": "El estado del pago aún es desconocido. Aparecerá como sin confirmar en tu historial de pagos hasta que podamos verificarlo. Por favor, no lo envíes de nuevo.",
+      "unknownBody": "El estado del pago aún es desconocido. Revisa tu historial de pagos antes de enviarlo de nuevo."
     },
     "alreadyPaid": "Esta solicitud de pago ya se ha pagado.",
     "invoiceExpired": "Esta solicitud de pago ha caducado. Pide una nueva al destinatario.",

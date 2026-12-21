@@ -152,6 +152,7 @@
     "processing": "Procesando",
     "pendingConfirmation": "Pendiente de confirmación",
     "pendingApproval": "Pendiente de aprobación",
+    "unconfirmed": "Sin confirmar",
     "tapToClaim": "Toca para reclamar",
     "confirming": "Confirmando",
     "fee": "comisión {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Procesando...",
     "sent": "¡Pago enviado!",
     "failed": "El pago ha fallado",
+    "unconfirmed": "Pago en proceso",
     "authenticated": "¡Autenticado!",
     "feeRate": {
       "title": "Selecciona la tarifa",
@@ -552,6 +554,7 @@
     "noDestination": "Introduce un destino de pago",
     "paymentFailed": "El pago ha fallado: {{error}}",
     "operationFailed": "La operación ha fallado: {{error}}",
+    "networkError": "No se pudo conectar con la red. Comprueba tu conexión e inténtalo de nuevo.",
     "processingPhase": {
       "waitingForPayment": "Esperando el pago...",
       "converting": "Convirtiendo...",

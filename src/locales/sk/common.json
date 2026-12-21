@@ -156,6 +156,7 @@
     "processing": "Spracúva sa",
     "pendingConfirmation": "Čaká na potvrdenie",
     "pendingApproval": "Čaká na schválenie",
+    "unconfirmed": "Nepotvrdené",
     "tapToClaim": "Klepnutím nárokuj",
     "confirming": "Potvrdzuje sa",
     "fee": "poplatok {{amount}}"
@@ -519,6 +520,7 @@
     "processingEllipsis": "Spracúva sa...",
     "sent": "Platba odoslaná!",
     "failed": "Platba sa nepodarila",
+    "unconfirmed": "Platba sa spracúva",
     "authenticated": "Overené!",
     "feeRate": {
       "title": "Vyber sadzbu poplatku",
@@ -559,6 +561,7 @@
     "noDestination": "Zadaj príjemcu platby",
     "paymentFailed": "Platba sa nepodarila: {{error}}",
     "operationFailed": "Operácia sa nepodarila: {{error}}",
+    "networkError": "Nepodarilo sa pripojiť k sieti. Skontroluj pripojenie a skús to znova.",
     "processingPhase": {
       "waitingForPayment": "Čaká sa na platbu...",
       "converting": "Prevádza sa...",

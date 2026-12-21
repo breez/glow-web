@@ -152,6 +152,7 @@
     "processing": "Käsitellään",
     "pendingConfirmation": "Odottaa vahvistusta",
     "pendingApproval": "Odottaa hyväksyntää",
+    "unconfirmed": "Vahvistamattomat",
     "tapToClaim": "Napauta lunastaaksesi",
     "confirming": "Vahvistetaan",
     "fee": "kulu {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Käsitellään...",
     "sent": "Maksu lähetetty!",
     "failed": "Maksu epäonnistui",
+    "unconfirmed": "Maksua käsitellään",
     "authenticated": "Tunnistautuminen onnistui!",
     "feeRate": {
       "title": "Valitse maksutaso",
@@ -552,6 +554,7 @@
     "noDestination": "Anna maksun kohde",
     "paymentFailed": "Maksu epäonnistui: {{error}}",
     "operationFailed": "Toiminto epäonnistui: {{error}}",
+    "networkError": "Verkkoon ei saatu yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
     "processingPhase": {
       "waitingForPayment": "Odotetaan maksua...",
       "converting": "Muunnetaan...",

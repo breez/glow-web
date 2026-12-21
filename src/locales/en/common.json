@@ -152,6 +152,7 @@
     "processing": "Processing",
     "pendingConfirmation": "Pending Confirmation",
     "pendingApproval": "Pending Approval",
+    "unconfirmed": "Unconfirmed",
     "tapToClaim": "Tap to claim",
     "confirming": "Confirming",
     "fee": "fee {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Processing...",
     "sent": "Payment Sent!",
     "failed": "Payment Failed",
+    "unconfirmed": "Payment Processing",
     "authenticated": "Authenticated!",
     "feeRate": {
       "title": "Select Fee Rate",
@@ -552,6 +554,7 @@
     "noDestination": "Please enter a payment destination",
     "paymentFailed": "Payment failed: {{error}}",
     "operationFailed": "Operation failed: {{error}}",
+    "networkError": "Could not reach the network. Please check your connection and try again.",
     "processingPhase": {
       "waitingForPayment": "Waiting for payment...",
       "converting": "Converting...",

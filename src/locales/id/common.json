@@ -152,6 +152,7 @@
     "processing": "Memproses",
     "pendingConfirmation": "Menunggu Konfirmasi",
     "pendingApproval": "Menunggu Persetujuan",
+    "unconfirmed": "Belum dikonfirmasi",
     "tapToClaim": "Ketuk untuk mengklaim",
     "confirming": "Mengonfirmasi",
     "fee": "biaya {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Memproses...",
     "sent": "Pembayaran Terkirim!",
     "failed": "Pembayaran Gagal",
+    "unconfirmed": "Pembayaran Sedang Diproses",
     "authenticated": "Terautentikasi!",
     "feeRate": {
       "title": "Pilih Tarif Biaya",
@@ -552,6 +554,7 @@
     "noDestination": "Masukkan tujuan pembayaran",
     "paymentFailed": "Pembayaran gagal: {{error}}",
     "operationFailed": "Operasi gagal: {{error}}",
+    "networkError": "Tidak dapat terhubung ke jaringan. Periksa koneksi Anda lalu coba lagi.",
     "processingPhase": {
       "waitingForPayment": "Menunggu pembayaran...",
       "converting": "Mengonversi...",

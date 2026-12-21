@@ -154,6 +154,7 @@
     "processing": "בעיבוד",
     "pendingConfirmation": "ממתין לאישור",
     "pendingApproval": "ממתין לאישורך",
+    "unconfirmed": "לא מאושרים",
     "tapToClaim": "הקש למימוש",
     "confirming": "מאשר",
     "fee": "עמלה {{amount}}"
@@ -517,6 +518,7 @@
     "processingEllipsis": "בעיבוד...",
     "sent": "התשלום נשלח!",
     "failed": "התשלום נכשל",
+    "unconfirmed": "התשלום בעיבוד",
     "authenticated": "אומת!",
     "feeRate": {
       "title": "בחירת תעריף העמלה",
@@ -557,6 +559,7 @@
     "noDestination": "הזן יעד לתשלום",
     "paymentFailed": "התשלום נכשל: {{error}}",
     "operationFailed": "הפעולה נכשלה: {{error}}",
+    "networkError": "לא ניתן להתחבר לרשת. בדוק את החיבור שלך ונסה שוב.",
     "processingPhase": {
       "waitingForPayment": "ממתין לתשלום...",
       "converting": "ממיר...",

@@ -152,6 +152,7 @@
     "processing": "प्रोसेस हो रहा है",
     "pendingConfirmation": "पुष्टि बाकी",
     "pendingApproval": "मंज़ूरी बाकी",
+    "unconfirmed": "अपुष्ट",
     "tapToClaim": "क्लेम करने के लिए टैप करें",
     "confirming": "पुष्टि हो रही है",
     "fee": "शुल्क {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "प्रोसेस हो रहा है...",
     "sent": "भुगतान भेजा गया!",
     "failed": "भुगतान विफल",
+    "unconfirmed": "भुगतान प्रोसेस हो रहा है",
     "authenticated": "प्रमाणित हुआ!",
     "feeRate": {
       "title": "शुल्क दर चुनें",
@@ -552,6 +554,7 @@
     "noDestination": "कृपया भुगतान का गंतव्य डालें",
     "paymentFailed": "भुगतान विफल: {{error}}",
     "operationFailed": "कार्रवाई विफल: {{error}}",
+    "networkError": "नेटवर्क से जुड़ा नहीं जा सका। अपना कनेक्शन देखें और फिर कोशिश करें।",
     "processingPhase": {
       "waitingForPayment": "भुगतान का इंतज़ार...",
       "converting": "बदला जा रहा है...",

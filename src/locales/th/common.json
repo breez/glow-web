@@ -152,6 +152,7 @@
     "processing": "กำลังดำเนินการ",
     "pendingConfirmation": "รอการยืนยัน",
     "pendingApproval": "รอการอนุมัติ",
+    "unconfirmed": "ยังไม่ยืนยัน",
     "tapToClaim": "แตะเพื่อเคลม",
     "confirming": "กำลังยืนยัน",
     "fee": "ค่าธรรมเนียม {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "กำลังดำเนินการ...",
     "sent": "ส่งการชำระเงินแล้ว!",
     "failed": "การชำระเงินไม่สำเร็จ",
+    "unconfirmed": "กำลังดำเนินการชำระเงิน",
     "authenticated": "ยืนยันตัวตนแล้ว!",
     "feeRate": {
       "title": "เลือกอัตราค่าธรรมเนียม",
@@ -552,6 +554,7 @@
     "noDestination": "โปรดใส่ปลายทางการชำระเงิน",
     "paymentFailed": "การชำระเงินไม่สำเร็จ: {{error}}",
     "operationFailed": "การดำเนินการไม่สำเร็จ: {{error}}",
+    "networkError": "เชื่อมต่อเครือข่ายไม่ได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "processingPhase": {
       "waitingForPayment": "กำลังรอการชำระเงิน...",
       "converting": "กำลังแปลง...",

@@ -13,6 +13,8 @@ import { useContactsContext } from '../contexts/ContactsContext';
 import { formatTokenAmount, buildTokenDisplayConfig, tokenAmountDisplaysAsZero, withAssetDecimals } from '../utils/tokenFormatting';
 import { getPaymentDescription, isRefundedConversion } from '../utils/paymentDescription';
 import { getCrossChainOutcome } from '../utils/crossChainFormat';
+import { splitUnconfirmedSends } from '../utils/unconfirmedSendHelpers';
+import { useUnconfirmedSends } from '../hooks/useUnconfirmedSends';
 import type { UnilateralExitEntry } from '../features/unilateral-exit/listEntries';
 
 // Hoisted static JSX elements (rendering-hoist-jsx optimization)
@@ -86,13 +88,15 @@ const TransactionList: React.FC<TransactionListProps> = ({
   const stableBalance = useStableBalance();
   const { fiatCurrencies } = useFiatData();
   const { findContactByAddress } = useContactsContext();
-  // Split transactions into pending deposits and regular payments
+  const unconfirmedSends = useUnconfirmedSends();
+  // Split transactions into unconfirmed sends, pending deposits and regular payments
   const sections = useMemo(() => {
+    const { unconfirmed, rest } = splitUnconfirmedSends(transactions, unconfirmedSends);
     const confirming: Payment[] = [];
     const pendingApproval: Payment[] = [];
     const regular: Payment[] = [];
 
-    for (const tx of transactions) {
+    for (const tx of rest) {
       if (tx.method === 'deposit' && tx.status === 'pending') {
         // Approval means a decision to make. A deposit that is merely waiting,
         // for confirmations or for its own claim to go through, is not one.
@@ -107,13 +111,14 @@ const TransactionList: React.FC<TransactionListProps> = ({
     }
 
     return [
+      { title: t('transactions.unconfirmed'), items: unconfirmed },
       { title: t('transactions.pendingConfirmation'), items: confirming },
       { title: t('transactions.pendingApproval'), items: pendingApproval },
       { title: t('transactions.title'), items: regular },
     ];
-  }, [transactions, t]);
+  }, [transactions, unconfirmedSends, t]);
 
-  if (!transactions.length && exitEntries.length === 0) {
+  if (!transactions.length && !unconfirmedSends.length && exitEntries.length === 0) {
     if (isSyncing) {
       return (
         <div className="px-4 py-3 flex-1 overflow-hidden" style={{ maskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 50%, transparent 100%)' }}>
@@ -188,6 +193,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
     const isRefunded = isRefundedConversion(tx);
     const isReceive = tx.paymentType === 'receive' && !isRefunded;
     const isFailed = tx.status === 'failed';
+    const isRemembered = (tx as ExtendedPayment).isUnconfirmedSend === true;
     // A refunded cross-chain receive is a failed payment, and its chip says
     // where the deposit went.
     const crossChainOutcome = getCrossChainOutcome(tx);
@@ -218,9 +224,10 @@ const TransactionList: React.FC<TransactionListProps> = ({
     return (
       <li
         key={tx.id || `${tx.timestamp}-${tx.amount}-${index}`}
-        className="transaction-item flex items-center gap-3 px-3 py-3 rounded-xl cursor-pointer animate-list-item"
+        className={`transaction-item flex items-center gap-3 px-3 py-3 rounded-xl animate-list-item ${isRemembered ? '' : 'cursor-pointer'}`}
         style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
-        onClick={() => onPaymentSelected(tx)}
+        // A send the SDK does not list yet has no details to open.
+        onClick={isRemembered ? undefined : () => onPaymentSelected(tx)}
         data-testid="transaction-item"
       >
         {/* Transaction type icon */}

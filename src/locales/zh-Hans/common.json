@@ -152,6 +152,7 @@
     "processing": "正在处理",
     "pendingConfirmation": "等待确认",
     "pendingApproval": "等待批准",
+    "unconfirmed": "未确认",
     "tapToClaim": "点按即可领取",
     "confirming": "正在确认",
     "fee": "手续费 {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "正在处理...",
     "sent": "付款已发送！",
     "failed": "付款失败",
+    "unconfirmed": "付款处理中",
     "authenticated": "已验证！",
     "feeRate": {
       "title": "选择费率",
@@ -552,6 +554,7 @@
     "noDestination": "请输入付款目标",
     "paymentFailed": "付款失败：{{error}}",
     "operationFailed": "操作失败：{{error}}",
+    "networkError": "无法连接网络。请检查连接后重试。",
     "processingPhase": {
       "waitingForPayment": "正在等待付款...",
       "converting": "正在兑换...",

@@ -77,7 +77,9 @@
     "enterAmountIn": "Enter amount in {{currency}}",
     "amountRange": "Between {{min}} and {{max}} sats",
     "result": {
-      "notSentBody": "The payment did not go through. Your funds were not sent."
+      "notSentBody": "The payment did not go through. Your funds were not sent.",
+      "unconfirmedBody": "The payment status is still unknown. It will appear as unconfirmed in your payment history until we can verify it. Please don't send it again.",
+      "unknownBody": "The payment status is still unknown. Check your payment history before you send it again."
     },
     "alreadyPaid": "This invoice has already been paid.",
     "invoiceExpired": "This invoice has expired. Ask the recipient for a new one.",

@@ -5,6 +5,8 @@ import { isDepositRejected } from '../services/depositState';
 export interface ExtendedPayment extends Payment {
   isUnclaimedDeposit?: boolean;
   depositInfo?: DepositInfo;
+  /** A send the SDK does not list yet, shown from what the wallet remembered. */
+  isUnconfirmedSend?: boolean;
 }
 
 /**

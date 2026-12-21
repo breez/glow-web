@@ -152,6 +152,7 @@
     "processing": "Pinoproseso",
     "pendingConfirmation": "Hinihintay ang Kumpirmasyon",
     "pendingApproval": "Hinihintay ang Pag-apruba",
+    "unconfirmed": "Hindi pa kumpirmado",
     "tapToClaim": "I-tap para i-claim",
     "confirming": "Kinukumpirma",
     "fee": "bayad {{amount}}"
@@ -512,6 +513,7 @@
     "processingEllipsis": "Pinoproseso...",
     "sent": "Naipadala ang Bayad!",
     "failed": "Hindi Natuloy ang Bayad",
+    "unconfirmed": "Pinoproseso ang Bayad",
     "authenticated": "Na-authenticate!",
     "feeRate": {
       "title": "Pumili ng Fee Rate",
@@ -552,6 +554,7 @@
     "noDestination": "Maglagay ng patutunguhan ng bayad",
     "paymentFailed": "Hindi natuloy ang bayad: {{error}}",
     "operationFailed": "Hindi natuloy ang operasyon: {{error}}",
+    "networkError": "Hindi maabot ang network. Tingnan ang koneksyon mo at subukan muli.",
     "processingPhase": {
       "waitingForPayment": "Hinihintay ang bayad...",
       "converting": "Nagko-convert...",
