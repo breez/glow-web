@@ -6,6 +6,7 @@ import type { ExitAccounting } from '../storage/accounting';
 import type { ArchivedExit } from '../storage/archive';
 import type { ExitMode, PendingExit, UnilateralExitPlan } from '../model/plan';
 import type { ExitSdk } from '../quoting';
+import { GENERIC_RETRY } from '../exitFee';
 import { checked, coin, confirmed, funding, MNEMONIC, pendingExit, plan, prepared, rawTx, ready, sdk, tx, txidOf } from '../testFixtures';
 
 const wallet = vi.hoisted(() => ({ current: null as unknown }));
@@ -692,8 +693,8 @@ describe('a leaf the exit left out, waiting on more exit fee', () => {
 describe('rebuilding an exit under way at a higher fee that needs more exit fee', () => {
   const higher = prepared({ funding: funding(9_000) });
 
-  const underWay = (over: Parameters<typeof plan>[1] = {}) =>
-    plan([tx({ txid: 'stuck' })], {
+  const underWay = (over: Parameters<typeof plan>[1] = {}, stuck = tx({ txid: 'stuck' })) =>
+    plan([stuck], {
       network: 'regtest',
       feeRateSatPerVbyte: 1,
       fundingAddressIndex: 2,
@@ -705,9 +706,11 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     saved.plan = underWay();
   });
 
-  /** Rebuilds at 2 sat/vB through the phrase, whose first build tries the exit's own funding and falls short. */
-  async function fallsShort(recoverFunds = vi.fn<ExitSdk['recoverFunds']>(async () => Promise.reject(short))) {
-    wallet.current = sdk({ prepareRecoverFunds: async () => higher, recoverFunds });
+  async function raiseFee(
+    recoverFunds: Mock<ExitSdk['recoverFunds']>,
+    prepareRecoverFunds: Mock<ExitSdk['prepareRecoverFunds']>,
+  ) {
+    wallet.current = sdk({ prepareRecoverFunds, recoverFunds });
     const hook = renderHook(() => useUnilateralExitFlow('regtest'));
     act(() => hook.result.current.rebuild());
     await waitFor(() => expect(hook.result.current.fee.feeRates).not.toBeNull());
@@ -715,9 +718,63 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     await act(() => hook.result.current.continueFromQuote());
     vi.mocked(readWalletMnemonic).mockResolvedValueOnce(MNEMONIC);
     await act(() => hook.result.current.unlock());
+    return hook;
+  }
+
+  /** Rebuilds at 2 sat/vB through the phrase, whose first build tries the exit's own funding and falls short. */
+  async function fallsShort(
+    recoverFunds = vi.fn<ExitSdk['recoverFunds']>(async () => Promise.reject(short)),
+    prepareRecoverFunds = vi.fn<ExitSdk['prepareRecoverFunds']>(async () => higher),
+  ) {
+    const hook = await raiseFee(recoverFunds, prepareRecoverFunds);
     await waitFor(() => expect(hook.result.current.buildError).toBe(short.message));
     return { ...hook, recoverFunds };
   }
+
+  it('prepares the exit again at the reviewed rate right before its build, and builds that quote', async () => {
+    const quotes: PrepareRecoverFundsResponse[] = [];
+    const prepareRecoverFunds = vi.fn<ExitSdk['prepareRecoverFunds']>(async ({ feeRateSatPerVbyte, destination }) => {
+      quotes.push(prepared({ feeRateSatPerVbyte, destination, funding: funding(9_000) }));
+      return quotes[quotes.length - 1];
+    });
+    const { recoverFunds } = await fallsShort(undefined, prepareRecoverFunds);
+
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+    expect(prepareRecoverFunds.mock.calls[1]).toEqual(prepareRecoverFunds.mock.calls[0]);
+    expect(recoverFunds.mock.calls[0][0].prepared).toBe(quotes[1]);
+  });
+
+  it('builds nothing, forgets the phrase and shows the tracker when what the exit names landed before its build', async () => {
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(prepared({ leaves: [], funding: undefined }));
+    const recoverFunds = vi.fn<ExitSdk['recoverFunds']>();
+    const { result } = await raiseFee(recoverFunds, prepareRecoverFunds);
+
+    await waitFor(() => expect(result.current.phase).toBe('tracker'));
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+    expect(recoverFunds).not.toHaveBeenCalled();
+    expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+    await act(() => result.current.build());
+    expect(prepareRecoverFunds).toHaveBeenCalledTimes(2);
+  });
+
+  it('offers to try again, building nothing, when the SDK skips what the exit names only for now', async () => {
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(
+        prepared({ leaves: [], funding: undefined, skipped: [{ leafId: 'leaf-1', valueSats: 100_000, reason: { type: 'operatorsUnavailable' } }] }),
+      );
+    const recoverFunds = vi.fn<ExitSdk['recoverFunds']>();
+    const { result } = await raiseFee(recoverFunds, prepareRecoverFunds);
+
+    await waitFor(() => expect(result.current.buildError).toBe(GENERIC_RETRY));
+    expect(result.current.phase).toBe('fund');
+    expect(recoverFunds).not.toHaveBeenCalled();
+    expect(setUnilateralExitPlan).not.toHaveBeenCalled();
+  });
 
   it('asks for the shortfall the build names, counting the funding the exit was built with', async () => {
     const { result } = await fallsShort();
@@ -779,7 +836,7 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     addressUtxos.mockResolvedValue([coin(5_000, false, txidOf(9)), coin(1_000)]);
     act(() => result.current.goTo('topUp'));
     await waitFor(() => expect(result.current.funding?.topUp?.sentSat).toBe(7_000));
-    expect(result.current.funding?.topUp?.stillToSendSat).toBe(2_772);
+    expect(result.current.funding?.topUp?.stillToSendSat).toBe(2_636);
   });
 
   it.each([
@@ -801,8 +858,7 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
 
     addressUtxos.mockResolvedValue([coin(4_000)]);
     act(() => result.current.goTo('topUp'));
-    await waitFor(() => expect(result.current.funding?.isFunded).toBe(true));
-    await act(() => result.current.build());
+    await waitFor(() => expect(result.current.phase).toBe('tracker'));
 
     const sent = { type: 'p2wpkh', txid: 'coin-4000', vout: 0, valueSats: 4_000, pubkey: key.publicKeyHex };
     expect(recoverFunds.mock.calls.map(([request]) => request.fundingInputs)).toEqual([[stored], [stored, sent]]);
@@ -812,18 +868,69 @@ describe('rebuilding an exit under way at a higher fee that needs more exit fee'
     expect(result.current.phase).toBe('tracker');
   });
 
-  it('adds the top-up sent for the higher fee to what the exit fee address was paid', async () => {
+  it('builds from the pay screen once a step of the exit is mined and the payment confirms, asking for nothing more', async () => {
+    const paid = coin(3_636);
+    const recoverFunds = vi.fn<ExitSdk['recoverFunds']>(async ({ fundingInputs }) =>
+      fundingInputs?.some(input => input.txid === paid.txid) ? checked([{ txid: 'rebuilt' }]) : Promise.reject(short),
+    );
+    const { result } = await fallsShort(recoverFunds);
+    expect(result.current.funding?.topUp?.stillToSendSat).toBe(3_636);
+
+    saved.plan = underWay({}, tx({ txid: 'stuck', status: confirmed(9) }));
+    addressUtxos.mockResolvedValue([coin(5_600, true, 'stuck-child-change'), paid]);
+    act(() => result.current.goTo('topUp'));
+
+    await waitFor(() => expect(result.current.phase).toBe('tracker'));
+    expect(recoverFunds.mock.lastCall?.[0].fundingInputs).toContainEqual(expect.objectContaining({ txid: paid.txid }));
+    expect(setUnilateralExitPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays on the pay screen with what the new shortfall leaves to send when that build is still short', async () => {
+    const recoverFunds = vi
+      .fn<ExitSdk['recoverFunds']>()
+      .mockRejectedValueOnce(short)
+      .mockRejectedValue(new Error('Insufficient CPFP funding: need at least 9000 sats'));
+    const { result } = await fallsShort(recoverFunds);
+
+    saved.plan = underWay({}, tx({ txid: 'stuck', status: confirmed(9) }));
+    addressUtxos.mockResolvedValue([coin(5_600, true, 'stuck-child-change')]);
+    act(() => result.current.goTo('topUp'));
+
+    await waitFor(() => expect(result.current.funding?.topUp?.stillToSendSat).toBe(3_536));
+    expect(result.current.phase).toBe('topUp');
+  });
+
+  it('keeps the amount on the pay screen when a build there fails for another reason', async () => {
+    const recoverFunds = vi
+      .fn<ExitSdk['recoverFunds']>()
+      .mockRejectedValueOnce(short)
+      .mockRejectedValue(new Error('operators unreachable'));
+    const { result } = await fallsShort(recoverFunds);
+
+    addressUtxos.mockResolvedValue([coin(1_000)]);
+    act(() => result.current.goTo('topUp'));
+
+    await waitFor(() => expect(result.current.buildError).toBe('operators unreachable'));
+    expect(result.current.phase).toBe('topUp');
+    expect(result.current.funding?.topUp?.stillToSendSat).toBe(2_772);
+  });
+
+  it('adds the top-up sent for the higher fee to what the exit fee address was paid, also when no more funding is needed', async () => {
     saved.plan = underWay({ quotedExitFeeSat: 6_000, exitFeeAddress: key.address });
     const recoverFunds = vi
       .fn<ExitSdk['recoverFunds']>()
       .mockRejectedValueOnce(short)
       .mockResolvedValue(checked([{ txid: 'rebuilt' }]));
-    const { result } = await fallsShort(recoverFunds);
+    const prepareRecoverFunds = vi
+      .fn<ExitSdk['prepareRecoverFunds']>()
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValueOnce(higher)
+      .mockResolvedValue(prepared({ funding: undefined }));
+    const { result } = await fallsShort(recoverFunds, prepareRecoverFunds);
 
     addressUtxos.mockResolvedValue([coin(4_000)]);
     act(() => result.current.goTo('topUp'));
-    await waitFor(() => expect(result.current.funding?.isFunded).toBe(true));
-    await act(() => result.current.build());
+    await waitFor(() => expect(setUnilateralExitPlan).toHaveBeenCalled());
 
     // Not the 9 000 the higher fee was quoted at.
     expect(vi.mocked(setUnilateralExitPlan).mock.calls[0][1]).toMatchObject({ quotedExitFeeSat: 10_000, exitFeeAddress: key.address });
@@ -893,8 +1000,7 @@ describe('starting a unilateral exit beside a recovery that needs an exit fee', 
     await waitFor(() => expect(result.current.buildError).toBe(short.message));
     addressUtxos.mockResolvedValue([coin(4_000)]);
     act(() => result.current.goTo('topUp'));
-    await waitFor(() => expect(result.current.funding?.isFunded).toBe(true));
-    await act(() => result.current.build());
+    await waitFor(() => expect(setUnilateralExitPlan).toHaveBeenCalled());
 
     const sent = { type: 'p2wpkh', txid: 'coin-4000', vout: 0, valueSats: 4_000, pubkey: key.publicKeyHex };
     expect(recoverFunds.mock.lastCall?.[0].fundingInputs).toEqual([stored, sent]);

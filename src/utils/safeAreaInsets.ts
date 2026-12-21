@@ -63,6 +63,17 @@ export const safeAreaTop = isAndroidNative
   : 'var(--safe-area-inset-top, env(safe-area-inset-top, 0px))';
 
 /**
+ * CSS value for the status bar / notch inset alone, without the Android
+ * 0.5rem floor, for elements that add their own gap below it.
+ *
+ * - Android native: var(--safe-area-inset-top, 0px)
+ * - iOS / web     : same as safeAreaTop
+ */
+export const safeAreaTopInset = isAndroidNative
+  ? 'var(--safe-area-inset-top, 0px)'
+  : safeAreaTop;
+
+/**
  * CSS value for bottom padding that clears the home indicator /
  * navigation bar. Mirrors safeAreaTop on the Android path.
  */

@@ -76,6 +76,37 @@ describe('getLnurlPayAddress', () => {
     }))).toBeUndefined();
   });
 
+  it('ignores an identifier on another domain', () => {
+    expect(getLnurlPayAddress(details({
+      metadataStr: '[["text/identifier","alice@walletofsatoshi.com"]]',
+    }))).toBeUndefined();
+    expect(getLnurlPayAddress(details({
+      metadataStr: '[["text/email","alice@walletofsatoshi.com"]]',
+    }))).toBeUndefined();
+  });
+
+  it('ignores an identifier on a parent or sub domain', () => {
+    expect(getLnurlPayAddress(details({
+      domain: 'pay.breez.tips',
+      metadataStr: '[["text/identifier","alice@breez.tips"]]',
+    }))).toBeUndefined();
+    expect(getLnurlPayAddress(details({
+      metadataStr: '[["text/identifier","alice@pay.breez.tips"]]',
+    }))).toBeUndefined();
+  });
+
+  it('matches the domain case-insensitively', () => {
+    expect(getLnurlPayAddress(details({
+      metadataStr: '[["text/identifier","alice@Breez.Tips"]]',
+    }))).toBe('alice@Breez.Tips');
+  });
+
+  it('skips a foreign identifier for one on the endpoint domain', () => {
+    expect(getLnurlPayAddress(details({
+      metadataStr: '[["text/identifier","alice@walletofsatoshi.com"],["text/email","alice@breez.tips"]]',
+    }))).toBe('alice@breez.tips');
+  });
+
   it('survives metadata from a hostile host', () => {
     for (const metadataStr of ['not json', '{}', '[42]', '[["text/identifier"]]', '[["text/identifier",7]]', 'null']) {
       expect(getLnurlPayAddress(details({ metadataStr }))).toBeUndefined();
