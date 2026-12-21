@@ -183,6 +183,34 @@ describe('save-as-contact prompt after a send', () => {
     expect(await screen.findByText('Pay to Alice')).toBeTruthy();
   });
 
+  // Any host can publish any identifier, so one on another domain must not
+  // read as that address or match the contact who owns it.
+  const foreignIdentifier = {
+    type: 'lnurlPay',
+    ...payRequest(undefined),
+    metadataStr: '[["text/identifier","bob@walletofsatoshi.com"]]',
+  };
+
+  it('shows the domain, not a contact, for an identifier on another domain', async () => {
+    await renderSend(foreignIdentifier, [{ id: 'c1', name: 'Bob', paymentIdentifier: 'bob@walletofsatoshi.com' }]);
+
+    fireEvent.change(await screen.findByTestId('payment-input'), { target: { value: LNURL } });
+    fireEvent.click(screen.getByTestId('continue-button'));
+    fireEvent.change(await screen.findByPlaceholderText(/Between/i), { target: { value: '1000' } });
+    expect(screen.queryByText(/Pay to/)).toBeNull();
+    fireEvent.click(screen.getByText('Continue'));
+
+    const destination = await screen.findByTestId('send-destination');
+    expect(destination.textContent).toBe('example.com');
+  });
+
+  it('offers no save for an identifier on another domain', async () => {
+    const { onSuccessfulSend } = await renderSend(foreignIdentifier);
+
+    await payAndClose(LNURL);
+    expect(onSuccessfulSend).not.toHaveBeenCalled();
+  });
+
   it('stays quiet for a bare LNURL that resolves to no address', async () => {
     const { onSuccessfulSend } = await renderSend({ type: 'lnurlPay', ...payRequest(undefined) });
 

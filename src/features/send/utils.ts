@@ -64,8 +64,9 @@ export function getLnurlPayRequestDetails(input: SendInput | null): LnurlPayRequ
  *  `address` is populated only when the SDK parsed a `user@domain` input, so a
  *  scanned lnurl1... blob arrives without it and the address has to come from
  *  the LUD-16 `text/identifier` / `text/email` metadata entry the host
- *  publishes. `undefined` means this endpoint is not a lightning address (a
- *  plain tipping LNURL), so callers show the domain and offer no contact. */
+ *  publishes. That entry is trusted only on the endpoint's own domain.
+ *  `undefined` means no address applies, so callers show the domain and offer
+ *  no contact. */
 export function getLnurlPayAddress(details: LnurlPayRequestDetails): string | undefined {
   if (details.address) return details.address;
   // metadataStr comes from a third-party host, so an unguarded parse here
@@ -78,7 +79,11 @@ export function getLnurlPayAddress(details: LnurlPayRequestDetails): string | un
       if (entry[0] !== 'text/identifier' && entry[0] !== 'text/email') continue;
       // Validated against the same predicate the contacts form uses, so a
       // recovered identifier is never one contacts would then reject.
-      if (typeof entry[1] === 'string' && isValidLightningAddress(entry[1])) return entry[1];
+      if (typeof entry[1] !== 'string' || !isValidLightningAddress(entry[1])) continue;
+      // Any host can claim any identifier, so one naming another domain
+      // (or a parent or sub domain) would show and save someone else's address.
+      const domain = entry[1].slice(entry[1].lastIndexOf('@') + 1);
+      if (domain.toLowerCase() === details.domain.toLowerCase()) return entry[1];
     }
   } catch {
     // Malformed metadata: nothing to recover.
