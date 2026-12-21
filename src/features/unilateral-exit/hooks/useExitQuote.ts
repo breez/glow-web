@@ -126,6 +126,18 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
   // so the exit fee pays for the rest alone.
   const [splitOff, setSplitOff] = useState(false);
 
+  const prepare = useCallback(
+    (feeRateSatPerVbyte: number) => {
+      const at = { feeRateSatPerVbyte, destination: destination.trim() };
+      const kept = excludedLeafIds({ recoveries, archive, accounting });
+      if (bumping && bumpTarget) return quoteRecoveryBump(wallet, bumpTarget, feeRateSatPerVbyte);
+      if (!plan) return quoteFresh(wallet, at, mode, kept);
+      // A resumed exit names its leaves: a fresh selection can drop one part-way out.
+      return takesIn ? quoteTakingIn(wallet, plan, at, kept) : quoteNamed(wallet, plan, at);
+    },
+    [wallet, destination, plan, mode, takesIn, recoveries, archive, accounting, bumping, bumpTarget],
+  );
+
   const refreshQuote = useCallback(async () => {
     if (effectiveFeeRate <= 0 || (bumping && !bumpTarget)) return;
     // Back is open while a quote is out, so a slower, older one can land last.
@@ -140,18 +152,10 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
       if (walletKey) {
         await restoreExitState(wallet, plan, await loadExitState(walletKey.identityPubkey));
       }
-      const at = { feeRateSatPerVbyte: effectiveFeeRate, destination: destination.trim() };
-      const kept = excludedLeafIds({ recoveries, archive, accounting });
       const recovering = !!walletKey && mode === 'recover' && !plan && !bumping;
       // Dates the leaves the quote stops. Without a tip, each counts as one that may yet move.
       const tip = recovering ? chain.tipHeight().catch(() => null) : null;
-      // A resumed exit names its leaves: a fresh selection can drop one part-way out.
-      const prepared =
-        bumping && bumpTarget
-          ? await quoteRecoveryBump(wallet, bumpTarget, effectiveFeeRate)
-          : plan
-            ? await (takesIn ? quoteTakingIn(wallet, plan, at, kept) : quoteNamed(wallet, plan, at))
-            : await quoteFresh(wallet, at, mode, kept);
+      const prepared = await prepare(effectiveFeeRate);
       const tipHeight = await tip;
       if (request !== quoteRequest.current) return;
       const clock = walletKey && tipHeight !== null ? { since: noteStopped(walletKey, prepared, tipHeight), tipHeight } : undefined;
@@ -177,7 +181,7 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
     } finally {
       if (request === quoteRequest.current) setIsQuoting(false);
     }
-  }, [wallet, chain, destination, effectiveFeeRate, walletKey, plan, mode, takesIn, recoveries, archive, accounting, bumping, bumpTarget]);
+  }, [wallet, chain, effectiveFeeRate, walletKey, plan, mode, prepare, bumping, bumpTarget]);
 
   const submitFee = useCallback(async () => {
     goTo('quote');
@@ -211,5 +215,6 @@ export function useExitQuote({ wallet, walletKey, chain, engine, mode, takesIn, 
     submitDestination,
     submitFee,
     forgetQuote,
+    prepare,
   };
 }

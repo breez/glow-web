@@ -28,6 +28,11 @@ describe('safeAreaInsets on Android native', () => {
     expect(safeAreaBottom).toBe('max(var(--safe-area-inset-bottom, 0px), 0.5rem)');
   });
 
+  it('gives the bare inset without the floor, so a gap added below it is not doubled', async () => {
+    const { safeAreaTopInset } = await loadOnAndroidWebView(150);
+    expect(safeAreaTopInset).toBe('var(--safe-area-inset-top, 0px)');
+  });
+
   it('is independent of the WebView version (env() misreports on both old and new)', async () => {
     const oldWebView = await loadOnAndroidWebView(139);
     const newWebView = await loadOnAndroidWebView(150);
