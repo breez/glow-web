@@ -152,6 +152,7 @@
     "processing": "Wird verarbeitet",
     "pendingConfirmation": "Wartet auf Bestätigung",
     "pendingApproval": "Wartet auf Freigabe",
+    "unconfirmed": "Unbestätigt",
     "tapToClaim": "Zum Einlösen tippen",
     "confirming": "Wird bestätigt",
     "fee": "Gebühr {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Wird verarbeitet...",
     "sent": "Zahlung gesendet!",
     "failed": "Zahlung fehlgeschlagen",
+    "unconfirmed": "Zahlung wird verarbeitet",
     "authenticated": "Authentifiziert!",
     "feeRate": {
       "title": "Gebührenrate wählen",
@@ -549,6 +551,7 @@
     "noDestination": "Bitte gib ein Zahlungsziel ein",
     "paymentFailed": "Zahlung fehlgeschlagen: {{error}}",
     "operationFailed": "Vorgang fehlgeschlagen: {{error}}",
+    "networkError": "Das Netzwerk ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "processingPhase": {
       "waitingForPayment": "Warten auf die Zahlung...",
       "converting": "Umwandlung...",

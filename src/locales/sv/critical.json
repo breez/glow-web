@@ -77,7 +77,8 @@
     "enterAmountIn": "Ange beloppet i {{currency}}",
     "amountRange": "Mellan {{min}} och {{max}} sats",
     "result": {
-      "notSentBody": "Betalningen gick inte igenom. Dina pengar skickades inte."
+      "notSentBody": "Betalningen gick inte igenom. Dina pengar skickades inte.",
+      "unconfirmedBody": "Betalningens status är fortfarande okänd. Den visas som obekräftad i din betalningshistorik tills vi kan verifiera den. Skicka den inte igen."
     },
     "alreadyPaid": "Den här betalningsförfrågan är redan betald.",
     "invoiceExpired": "Den här betalningsförfrågan har gått ut. Be mottagaren om en ny.",

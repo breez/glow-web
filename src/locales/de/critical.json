@@ -77,7 +77,8 @@
     "enterAmountIn": "Betrag in {{currency}} eingeben",
     "amountRange": "Zwischen {{min}} und {{max}} Sats",
     "result": {
-      "notSentBody": "Die Zahlung ist nicht durchgegangen. Dein Guthaben wurde nicht gesendet."
+      "notSentBody": "Die Zahlung ist nicht durchgegangen. Dein Guthaben wurde nicht gesendet.",
+      "unconfirmedBody": "Der Status der Zahlung ist noch unbekannt. Sie wird in deinem Zahlungsverlauf als unbestätigt angezeigt, bis wir sie überprüfen können. Bitte sende sie nicht erneut."
     },
     "alreadyPaid": "Diese Zahlungsanforderung wurde schon bezahlt.",
     "invoiceExpired": "Diese Zahlungsanforderung ist abgelaufen. Bitte den Empfänger um eine neue.",

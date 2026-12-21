@@ -152,6 +152,7 @@
     "processing": "En cours",
     "pendingConfirmation": "En attente de confirmation",
     "pendingApproval": "En attente d'approbation",
+    "unconfirmed": "Non confirmés",
     "tapToClaim": "Touchez pour réclamer",
     "confirming": "Confirmation",
     "fee": "frais {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Traitement...",
     "sent": "Paiement envoyé !",
     "failed": "Échec du paiement",
+    "unconfirmed": "Paiement en cours",
     "authenticated": "Authentifié !",
     "feeRate": {
       "title": "Choisissez le taux de frais",
@@ -549,6 +551,7 @@
     "noDestination": "Saisissez une destination de paiement",
     "paymentFailed": "Échec du paiement : {{error}}",
     "operationFailed": "Échec de l'opération : {{error}}",
+    "networkError": "Impossible de joindre le réseau. Vérifiez votre connexion et réessayez.",
     "processingPhase": {
       "waitingForPayment": "En attente du paiement...",
       "converting": "Conversion...",

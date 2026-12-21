@@ -24,6 +24,7 @@ import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
 import { ArrowUpIcon, ArrowDownIcon } from '@/components/Icons';
 import { useSendPayment } from './hooks/useSendPayment';
+import { settleSendError } from './confirmSend';
 import { getPaymentMethodName, getLnurlPayRequestDetails, getSendLightningAddress, getLnurlAuthRequestDetails, getLnurlWithdrawRequestDetails } from './utils';
 import { useTranslation } from 'react-i18next';
 
@@ -263,7 +264,20 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                       return await wallet.prepareLnurlPay(prepareRequest);
                     }}
                     onPay={async (prepareResponse) => {
-                      await wallet.lnurlPay({ prepareResponse });
+                      // The SDK takes no idempotency key for a pay through a
+                      // conversion, so only a plain pay can be looked up later.
+                      const paymentId = prepareResponse.conversionEstimate ? undefined : crypto.randomUUID();
+                      try {
+                        await wallet.lnurlPay({ prepareResponse, idempotencyKey: paymentId });
+                      } catch (err) {
+                        if (!paymentId) throw err;
+                        await settleSendError(wallet, paymentId, err, {
+                          invoice: prepareResponse.invoiceDetails.invoice.bolt11,
+                          amountSats: prepareResponse.amountSats,
+                          lnAddress: prepareResponse.payRequest.address,
+                          description: prepareResponse.comment,
+                        });
+                      }
                     }}
                   />
                 )}
@@ -321,7 +335,7 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
 
             {send.currentStep === 'result' && (
               <ResultStep
-                result={send.paymentResult === 'success' ? 'success' : 'failure'}
+                result={send.paymentResult ?? 'failure'}
                 error={send.error}
                 onClose={handleClose}
               />

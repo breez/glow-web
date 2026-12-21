@@ -152,6 +152,7 @@
     "processing": "Обработва се",
     "pendingConfirmation": "Чака потвърждение",
     "pendingApproval": "Чака одобрение",
+    "unconfirmed": "Непотвърдени",
     "tapToClaim": "Докоснете, за да получите",
     "confirming": "Потвърждава се",
     "fee": "такса {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Обработва се...",
     "sent": "Плащането е изпратено!",
     "failed": "Плащането не бе успешно",
+    "unconfirmed": "Плащането се обработва",
     "authenticated": "Удостоверено!",
     "feeRate": {
       "title": "Изберете ставка на таксата",
@@ -549,6 +551,7 @@
     "noDestination": "Въведете получател на плащането",
     "paymentFailed": "Плащането не бе успешно: {{error}}",
     "operationFailed": "Операцията не бе успешна: {{error}}",
+    "networkError": "Мрежата не можа да бъде достигната. Проверете връзката си и опитайте отново.",
     "processingPhase": {
       "waitingForPayment": "Изчакване на плащането...",
       "converting": "Преобразуване...",

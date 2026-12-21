@@ -77,7 +77,8 @@
     "enterAmountIn": "Zadej částku v {{currency}}",
     "amountRange": "Mezi {{min}} a {{max}} sats",
     "result": {
-      "notSentBody": "Platba neproběhla. Tvé prostředky nebyly odeslány."
+      "notSentBody": "Platba neproběhla. Tvé prostředky nebyly odeslány.",
+      "unconfirmedBody": "Stav platby zatím není známý. V historii plateb se bude zobrazovat jako nepotvrzená, dokud ji nebudeme moct ověřit. Prosím, neposílej ji znovu."
     },
     "alreadyPaid": "Tato žádost o platbu už byla zaplacena.",
     "invoiceExpired": "Tato žádost o platbu vypršela. Požádej příjemce o novou.",

@@ -77,7 +77,8 @@
     "enterAmountIn": "Anna summa valuutassa {{currency}}",
     "amountRange": "{{min}} ja {{max}} satin väliltä",
     "result": {
-      "notSentBody": "Maksu ei mennyt läpi. Varojasi ei lähetetty."
+      "notSentBody": "Maksu ei mennyt läpi. Varojasi ei lähetetty.",
+      "unconfirmedBody": "Maksun tila on vielä tuntematon. Se näkyy maksuhistoriassasi vahvistamattomana, kunnes voimme tarkistaa sen. Älä lähetä sitä uudelleen."
     },
     "alreadyPaid": "Tämä maksupyyntö on jo maksettu.",
     "invoiceExpired": "Tämä maksupyyntö on vanhentunut. Pyydä saajalta uusi.",

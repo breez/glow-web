@@ -152,6 +152,7 @@
     "processing": "処理中",
     "pendingConfirmation": "承認待ち",
     "pendingApproval": "承認を待っています",
+    "unconfirmed": "未確認",
     "tapToClaim": "タップして受領",
     "confirming": "確認中",
     "fee": "手数料 {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "処理中...",
     "sent": "送金しました！",
     "failed": "支払いに失敗しました",
+    "unconfirmed": "支払いを処理中",
     "authenticated": "認証しました！",
     "feeRate": {
       "title": "手数料レートを選択",
@@ -549,6 +551,7 @@
     "noDestination": "支払いの送信先を入力してください",
     "paymentFailed": "支払いに失敗しました: {{error}}",
     "operationFailed": "処理に失敗しました: {{error}}",
+    "networkError": "ネットワークに接続できませんでした。接続を確認して、もう一度お試しください。",
     "processingPhase": {
       "waitingForPayment": "支払いを待っています...",
       "converting": "変換中...",

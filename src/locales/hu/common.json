@@ -152,6 +152,7 @@
     "processing": "Feldolgozás",
     "pendingConfirmation": "Megerősítésre vár",
     "pendingApproval": "Jóváhagyásra vár",
+    "unconfirmed": "Nem megerősített",
     "tapToClaim": "Koppints az igényléshez",
     "confirming": "Megerősítés",
     "fee": "díj {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Feldolgozás...",
     "sent": "Fizetés elküldve!",
     "failed": "A fizetés sikertelen",
+    "unconfirmed": "A fizetés feldolgozás alatt",
     "authenticated": "Hitelesítve!",
     "feeRate": {
       "title": "Válassz díjszabást",
@@ -549,6 +551,7 @@
     "noDestination": "Adj meg egy fizetési célpontot",
     "paymentFailed": "A fizetés sikertelen: {{error}}",
     "operationFailed": "A művelet sikertelen: {{error}}",
+    "networkError": "Nem sikerült elérni a hálózatot. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "processingPhase": {
       "waitingForPayment": "Várakozás a fizetésre...",
       "converting": "Átváltás...",

@@ -77,7 +77,8 @@
     "enterAmountIn": "Voer het bedrag in {{currency}} in",
     "amountRange": "Tussen {{min}} en {{max}} sats",
     "result": {
-      "notSentBody": "De betaling is niet gelukt. Je geld is niet verstuurd."
+      "notSentBody": "De betaling is niet gelukt. Je geld is niet verstuurd.",
+      "unconfirmedBody": "De status van de betaling is nog onbekend. Hij verschijnt als onbevestigd in je betaalgeschiedenis totdat we hem kunnen verifiëren. Verstuur hem alsjeblieft niet opnieuw."
     },
     "alreadyPaid": "Dit betaalverzoek is al betaald.",
     "invoiceExpired": "Dit betaalverzoek is verlopen. Vraag de ontvanger om een nieuw.",

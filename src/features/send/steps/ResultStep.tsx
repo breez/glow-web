@@ -1,12 +1,13 @@
 import React, { useEffect, useState, type ReactNode } from 'react';
 import { PrimaryButton } from '../../../components/ui';
-import { CloseIcon } from '../../../components/Icons';
+import { ClockIcon, CloseIcon } from '../../../components/Icons';
 import GlowLogo from '../../../components/GlowLogo';
 import { hapticLight } from '@/utils/haptics';
 import { useTranslation } from 'react-i18next';
 
 export interface ResultStepProps {
-  result: 'success' | 'failure';
+  /** `unconfirmed`: the send may still complete, so it is not shown as failed. */
+  result: 'success' | 'failure' | 'unconfirmed';
   error: string | null;
   onClose: () => void;
   /** Operation type to customize messaging (default: 'payment') */
@@ -20,6 +21,7 @@ export interface ResultStepProps {
 const ResultStep: React.FC<ResultStepProps> = ({ result, error, onClose, operationType = 'payment', description, children }) => {
   const { t } = useTranslation(['critical', 'common']);
   const isSuccess = result === 'success';
+  const isUnconfirmed = result === 'unconfirmed';
   const [starsAnimating, setStarsAnimating] = useState(false);
 
   useEffect(() => {
@@ -37,6 +39,7 @@ const ResultStep: React.FC<ResultStepProps> = ({ result, error, onClose, operati
     if (operationType === 'refund') {
       return isSuccess ? t('common:send.result.refundSent') : t('common:send.result.refundFailed');
     }
+    if (isUnconfirmed) return t('common:send.unconfirmed');
     return isSuccess ? t('common:send.sent') : t('common:send.failed');
   };
 
@@ -56,16 +59,18 @@ const ResultStep: React.FC<ResultStepProps> = ({ result, error, onClose, operati
   };
 
   if (!isSuccess) {
-    // Payment failure: circular error icon with glow
+    // Payment failure or unconfirmed: circular icon with glow
     return (
-      <div className="flex flex-col items-center justify-center py-4" data-testid="payment-failure">
+      <div className="flex flex-col items-center justify-center py-4" data-testid={isUnconfirmed ? 'payment-unconfirmed' : 'payment-failure'}>
         <div className="relative mb-6">
           {/* Error glow */}
           <div className="absolute inset-0 w-20 h-20 rounded-full blur-xl bg-spark-primary/30" />
 
           {/* Error icon */}
           <div className="relative w-20 h-20 rounded-full flex items-center justify-center bg-spark-primary/20 border-2 border-spark-primary">
-            <CloseIcon className="w-10 h-10 text-spark-primary" />
+            {isUnconfirmed
+              ? <ClockIcon className="w-10 h-10 text-spark-primary" />
+              : <CloseIcon className="w-10 h-10 text-spark-primary" />}
           </div>
         </div>
 
@@ -74,7 +79,7 @@ const ResultStep: React.FC<ResultStepProps> = ({ result, error, onClose, operati
         </h3>
 
         <p className="text-spark-text-secondary text-center max-w-xs mb-8">
-          {error || getDefaultErrorMessage()}
+          {isUnconfirmed ? t('send.result.unconfirmedBody') : error || getDefaultErrorMessage()}
         </p>
 
         <PrimaryButton onClick={onClose} className="min-w-[200px]">

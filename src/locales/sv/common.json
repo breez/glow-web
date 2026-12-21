@@ -152,6 +152,7 @@
     "processing": "Bearbetas",
     "pendingConfirmation": "Väntar på bekräftelse",
     "pendingApproval": "Väntar på godkännande",
+    "unconfirmed": "Obekräftade",
     "tapToClaim": "Tryck för att lösa in",
     "confirming": "Bekräftar",
     "fee": "avgift {{amount}}"
@@ -509,6 +510,7 @@
     "processingEllipsis": "Bearbetar...",
     "sent": "Betalning skickad!",
     "failed": "Betalningen misslyckades",
+    "unconfirmed": "Betalningen bearbetas",
     "authenticated": "Autentiserad!",
     "feeRate": {
       "title": "Välj avgiftssats",
@@ -549,6 +551,7 @@
     "noDestination": "Ange en betalningsmottagare",
     "paymentFailed": "Betalningen misslyckades: {{error}}",
     "operationFailed": "Åtgärden misslyckades: {{error}}",
+    "networkError": "Det gick inte att nå nätverket. Kontrollera din anslutning och försök igen.",
     "processingPhase": {
       "waitingForPayment": "Väntar på betalningen...",
       "converting": "Växlar...",

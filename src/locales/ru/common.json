@@ -156,6 +156,7 @@
     "processing": "Обработка",
     "pendingConfirmation": "Ожидает подтверждения",
     "pendingApproval": "Ожидает одобрения",
+    "unconfirmed": "Неподтверждённые",
     "tapToClaim": "Нажмите, чтобы забрать",
     "confirming": "Подтверждение",
     "fee": "комиссия {{amount}}"
@@ -519,6 +520,7 @@
     "processingEllipsis": "Обработка...",
     "sent": "Платёж отправлен!",
     "failed": "Платёж не прошёл",
+    "unconfirmed": "Платёж обрабатывается",
     "authenticated": "Аутентификация пройдена!",
     "feeRate": {
       "title": "Выберите ставку комиссии",
@@ -559,6 +561,7 @@
     "noDestination": "Укажите назначение платежа",
     "paymentFailed": "Платёж не прошёл: {{error}}",
     "operationFailed": "Операция не удалась: {{error}}",
+    "networkError": "Не удалось подключиться к сети. Проверьте подключение и повторите попытку.",
     "processingPhase": {
       "waitingForPayment": "Ожидание платежа...",
       "converting": "Конвертация...",
