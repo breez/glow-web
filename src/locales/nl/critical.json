@@ -78,7 +78,8 @@
     "amountRange": "Tussen {{min}} en {{max}} sats",
     "result": {
       "notSentBody": "De betaling is niet gelukt. Je geld is niet verstuurd.",
-      "unconfirmedBody": "De status van de betaling is nog onbekend. Hij verschijnt als onbevestigd in je betaalgeschiedenis totdat we hem kunnen verifiëren. Verstuur hem alsjeblieft niet opnieuw."
+      "unconfirmedBody": "De status van de betaling is nog onbekend. Hij verschijnt als onbevestigd in je betaalgeschiedenis totdat we hem kunnen verifiëren. Verstuur hem alsjeblieft niet opnieuw.",
+      "unknownBody": "De status van de betaling is nog onbekend. Controleer je betaalgeschiedenis voordat je hem opnieuw verstuurt."
     },
     "alreadyPaid": "Dit betaalverzoek is al betaald.",
     "invoiceExpired": "Dit betaalverzoek is verlopen. Vraag de ontvanger om een nieuw.",

@@ -78,7 +78,8 @@
     "amountRange": "Từ {{min}} đến {{max}} sats",
     "result": {
       "notSentBody": "Thanh toán không thành công. Tiền của bạn chưa bị gửi đi.",
-      "unconfirmedBody": "Trạng thái thanh toán vẫn chưa rõ. Khoản này sẽ hiển thị là chưa xác nhận trong lịch sử thanh toán của bạn cho đến khi chúng tôi xác minh được. Vui lòng không gửi lại."
+      "unconfirmedBody": "Trạng thái thanh toán vẫn chưa rõ. Khoản này sẽ hiển thị là chưa xác nhận trong lịch sử thanh toán của bạn cho đến khi chúng tôi xác minh được. Vui lòng không gửi lại.",
+      "unknownBody": "Trạng thái thanh toán vẫn chưa rõ. Hãy kiểm tra lịch sử thanh toán của bạn trước khi gửi lại."
     },
     "alreadyPaid": "Yêu cầu thanh toán này đã được thanh toán.",
     "invoiceExpired": "Yêu cầu thanh toán này đã hết hạn. Hãy xin người nhận một yêu cầu mới.",

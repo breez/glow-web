@@ -248,6 +248,7 @@ describe('prepare errors', () => {
 describe('a Lightning send that ends in a network error', () => {
   beforeEach(() => clearUnconfirmedSends());
   const LOST = 'SparkSdkError: Service error: service provider error: network error: error sending request (code: None)';
+  const UNKNOWN = 'The payment status is still unknown. Check your payment history before you send it again.';
 
   /** Prepared as a bolt11 send, so it goes out with an idempotency key. */
   async function sendFailing(error: Error, overrides: Record<string, unknown> = {}) {
@@ -276,7 +277,7 @@ describe('a Lightning send that ends in a network error', () => {
     expect(result.current.paymentResult).toBe('success');
   });
 
-  it('goes without a key, and fails as before, when paid through a conversion', async () => {
+  it('goes without a key when paid through a conversion, and says its status is unknown', async () => {
     const getPayment = vi.fn();
     const { client, result } = await sendFailing(new Error(LOST), {
       getPayment,
@@ -289,8 +290,9 @@ describe('a Lightning send that ends in a network error', () => {
 
     expect(vi.mocked(client.sendPayment).mock.calls[0][0].idempotencyKey).toBeUndefined();
     expect(getPayment).not.toHaveBeenCalled();
-    expect(result.current.paymentResult).not.toBe('success');
-    expect(result.current.paymentResult).not.toBe('unconfirmed');
+    expect(result.current.paymentResult).toBe('unconfirmed');
+    expect(result.current.error).toBe(UNKNOWN);
+    expect(getUnconfirmedSends()).toEqual([]);
   });
 
   it('is unconfirmed, not failed, while the payment cannot be found', async () => {
@@ -364,6 +366,8 @@ describe('an LNURL send settled by its workflow', () => {
   it.each([
     [new UnconfirmedPaymentError(), 'unconfirmed', null],
     [new PaymentNotSentError(), 'failure', 'The payment did not go through. Your funds were not sent.'],
+    [Object.assign(new Error('Load failed'), { kind: 'networkError' }), 'unconfirmed',
+      'The payment status is still unknown. Check your payment history before you send it again.'],
   ])('shows %s as its outcome', async (thrown, outcome, error) => {
     const { result } = renderSendPayment(async (input) => bolt11Details(input));
 
