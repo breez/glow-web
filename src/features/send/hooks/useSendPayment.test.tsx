@@ -276,6 +276,23 @@ describe('a Lightning send that ends in a network error', () => {
     expect(result.current.paymentResult).toBe('success');
   });
 
+  it('goes without a key, and fails as before, when paid through a conversion', async () => {
+    const getPayment = vi.fn();
+    const { client, result } = await sendFailing(new Error(LOST), {
+      getPayment,
+      prepareSendPayment: vi.fn().mockResolvedValue({
+        paymentMethod: { type: 'bolt11Invoice', invoiceDetails: { invoice: { bolt11: BOLT11 } } },
+        amount: 10n,
+        conversionEstimate: { amountIn: 10, amountOut: 10, fee: 0 },
+      }),
+    });
+
+    expect(vi.mocked(client.sendPayment).mock.calls[0][0].idempotencyKey).toBeUndefined();
+    expect(getPayment).not.toHaveBeenCalled();
+    expect(result.current.paymentResult).not.toBe('success');
+    expect(result.current.paymentResult).not.toBe('unconfirmed');
+  });
+
   it('is unconfirmed, not failed, while the payment cannot be found', async () => {
     const { result } = await sendFailing(Object.assign(new Error('Load failed'), { kind: 'networkError' }), {
       getPayment: vi.fn().mockRejectedValue(new Error('Invalid input: Not found')),

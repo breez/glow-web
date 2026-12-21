@@ -342,9 +342,10 @@ export function useSendPayment(): UseSendPaymentReturn {
     }
 
     // A Lightning send's payment id is its idempotency key, which is what lets
-    // a send whose response was lost be looked up afterwards.
+    // a send whose response was lost be looked up afterwards. The SDK takes no
+    // key for a send paid through a conversion, so those go without one.
     const method = prepareResponse.paymentMethod;
-    const paymentId = method.type === 'bolt11Invoice' ? crypto.randomUUID() : undefined;
+    const paymentId = method.type === 'bolt11Invoice' && !hasConversion ? crypto.randomUUID() : undefined;
     try {
       try {
         await wallet.sendPayment({ prepareResponse, options, idempotencyKey: paymentId });

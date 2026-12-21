@@ -264,10 +264,13 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                       return await wallet.prepareLnurlPay(prepareRequest);
                     }}
                     onPay={async (prepareResponse) => {
-                      const paymentId = crypto.randomUUID();
+                      // The SDK takes no idempotency key for a pay through a
+                      // conversion, so only a plain pay can be looked up later.
+                      const paymentId = prepareResponse.conversionEstimate ? undefined : crypto.randomUUID();
                       try {
                         await wallet.lnurlPay({ prepareResponse, idempotencyKey: paymentId });
                       } catch (err) {
+                        if (!paymentId) throw err;
                         await settleSendError(wallet, paymentId, err, {
                           invoice: prepareResponse.invoiceDetails.invoice.bolt11,
                           amountSats: prepareResponse.amountSats,
