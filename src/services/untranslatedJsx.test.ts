@@ -19,7 +19,7 @@ const ATTRS = new Set(['placeholder', 'title', 'aria-label', 'alt', 'label', 'de
 
 /** Product names, tickers and the developer-only corner of Settings. */
 const ALLOWED = new Set([
-  'Glow', 'MoonPay', 'LNURL', 'BTC', 'USD', 'satoshi', 'example.com',
+  'Glow', 'MoonPay', 'Mt Pelerin', 'LNURL', 'BTC', 'USD', 'satoshi', 'example.com',
   'Unknown screen', '(dev)', 'more taps to', 'dev mode', 'enable', 'disable',
   'Mainnet', 'Regtest', ' (unreviewed)',
 ]);

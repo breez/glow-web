@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay kon niet worden geopend. Probeer het opnieuw.",
     "arrivesUsdNote": "Komt binnen enkele minuten op je USD-saldo aan. MoonPay laat zijn kosten zien bij het afrekenen.",
     "arrivesBtcNote": "Komt binnen enkele minuten als bitcoin aan. MoonPay laat zijn kosten zien bij het afrekenen.",
+    "mtPelerinOpenFailed": "Mt Pelerin kon niet worden geopend. Probeer het opnieuw.",
+    "mtPelerinArrivesUsdNote": "Komt op je USD-saldo aan. Mt Pelerin laat zijn kosten zien bij het afrekenen.",
+    "mtPelerinArrivesBtcNote": "Komt als bitcoin aan. Mt Pelerin laat zijn kosten zien bij het afrekenen.",
     "cashAppOpenNotice": "<open>Open Cash App</open>, of scan vanaf een ander apparaat.",
     "amountBelowMinimum": "Het bedrag moet minstens {{min}} zijn"
   },

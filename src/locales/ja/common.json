@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay を開けませんでした。もう一度お試しください。",
     "arrivesUsdNote": "数分で USD の残高に届きます。MoonPay の手数料は決済時に表示されます。",
     "arrivesBtcNote": "数分で bitcoin として届きます。MoonPay の手数料は決済時に表示されます。",
+    "mtPelerinOpenFailed": "Mt Pelerin を開けませんでした。もう一度お試しください。",
+    "mtPelerinArrivesUsdNote": "USD の残高に届きます。Mt Pelerin の手数料は決済時に表示されます。",
+    "mtPelerinArrivesBtcNote": "bitcoin として届きます。Mt Pelerin の手数料は決済時に表示されます。",
     "cashAppOpenNotice": "<open>Cash App を開く</open>か、別のデバイスからスキャンしてください。",
     "amountBelowMinimum": "金額は {{min}} 以上にしてください"
   },

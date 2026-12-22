@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LightningAddressInfo } from '@breeztech/breez-sdk-spark';
 import { useWallet } from '../../../contexts/WalletContext';
-import { generateRandomName } from '../../../utils/randomName';
+import { ensureLightningAddress } from '@/services/lightningAddress';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
 import { useLatest } from '../../../hooks/useLatest';
@@ -88,21 +88,7 @@ export const useLightningAddress = (): UseLightningAddress => {
 
     setIsLoading(true);
     try {
-      let addr = await wallet.getLightningAddress();
-      if (!addr) {
-        // Generate a base username, then try with random 4-digit suffixes on collision
-        const baseName = generateRandomName();
-        for (let attempt = 0; attempt < 3; attempt++) {
-          const suffix = attempt === 0 ? '' : String(Math.floor(1000 + Math.random() * 9000));
-          const username = baseName + suffix;
-          const isAvailable = await wallet.checkLightningAddressAvailable({ username });
-          if (isAvailable) {
-            await wallet.registerLightningAddress({ username });
-            addr = await wallet.getLightningAddress();
-            break;
-          }
-        }
-      }
+      const addr = await ensureLightningAddress(wallet);
       setAddress(addr ?? null);
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to load Lightning address', {

@@ -6,13 +6,11 @@ import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { flushSync } from 'react-dom';
 import { sdkReady } from '@/services/sdkReady';
 import { App } from '@capacitor/app';
-import { Browser } from '@capacitor/browser';
 import { useLatest } from './useLatest';
 import { buildConnectConfig, connectSdk } from '../services/sdkConnect';
 import { logger, LogCategory, logSdkMessage } from '../services/logger';
 import { startLifecycleLogging } from '../services/lifecycleLogging';
 import { formatError } from '../utils/formatError';
-import { isStandalonePwa, openExternalUrl } from '../utils/externalLink';
 import { splitClaimedDeposits } from '../utils/depositClaimQuote';
 import { isDepositRejected, clearRejectedDeposits, clearClaimFees } from '../services/depositState';
 import { clearUnconfirmedSends } from '../services/unconfirmedSends';
@@ -56,7 +54,6 @@ import { clearPin, isAppLockSupported } from '../services/appLock';
 import { hasConversionInFlight } from '../contexts/WalletContext';
 import { isConversionPayment } from '../utils/paymentDescription';
 import { unsettledDeposits } from '../utils/depositHelpers';
-import { getMoonpayUrl } from '../features/buy/moonpay';
 import { useTranslation } from 'react-i18next';
 
 // ============================================
@@ -192,7 +189,6 @@ export interface BreezSdkActions {
    * state since it is the same wallet from the user's view.
    */
   adoptMigratedSdk: (newSdk: BreezSdk, label: string) => Promise<void>;
-  handleBuyMoonpay: (amount: bigint) => Promise<void>;
   clearError: () => void;
   dismissCelebration: () => void;
   /** Re-run the monthly passkey check from its failure screen. */
@@ -1128,43 +1124,6 @@ export function useBreezSdk(
     await connectFromVault();
   }, [connectFromVault]);
 
-  const handleBuyMoonpay = useCallback(async (amount: bigint) => {
-    if (!sdk) return;
-
-    // On web, pre-open a blank tab synchronously during the user gesture
-    // so the popup blocker doesn't swallow it after the await. On native
-    // hosts we defer the URL open until after the SDK responds and hand
-    // it straight to @capacitor/browser (Chrome Custom Tabs on Android,
-    // SFSafariViewController on iOS), which opens the provider page
-    // completely outside the app's WebView (avoiding the earlier bug
-    // where setting window.location.href navigated the glow-web WebView
-    // to the provider URL and got stuck in a redirect loop when the
-    // user returned to the app).
-    const isNative = Capacitor.isNativePlatform();
-    const newTab = isNative ? null : window.open('', '_blank');
-
-    try {
-      const url = await getMoonpayUrl(sdk, amount);
-      if (isNative) {
-        await Browser.open({ url: url });
-      } else if (newTab) {
-        newTab.location.href = url;
-      } else if (isStandalonePwa()) {
-        // window.open returns null in an installed PWA, so this is the normal
-        // path there, not a blocked-popup edge: navigating the standalone
-        // window itself would leave no way back.
-        await openExternalUrl(url);
-      } else {
-        window.location.href = url;
-      }
-    } catch (e) {
-      // Close the blank tab if the SDK call failed
-      newTab?.close();
-      logger.error(LogCategory.SDK, 'Failed to open MoonPay', { error: formatError(e) });
-      throw e;
-    }
-  }, [sdk]);
-
   // ----------------------------------------
   // Effects
   // ----------------------------------------
@@ -1563,7 +1522,6 @@ export function useBreezSdk(
     fetchUnclaimedDeposits,
     handleLogout,
     adoptMigratedSdk,
-    handleBuyMoonpay,
     clearError: () => setError(null),
     dismissCelebration: () => setCelebrationPayment(null),
     retryPasskeyCheck,

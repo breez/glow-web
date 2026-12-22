@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "เปิด MoonPay ไม่ได้ โปรดลองอีกครั้ง",
     "arrivesUsdNote": "เข้ายอด USD ของคุณภายในไม่กี่นาที MoonPay แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
     "arrivesBtcNote": "เข้ามาเป็น bitcoin ภายในไม่กี่นาที MoonPay แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
+    "mtPelerinOpenFailed": "เปิด Mt Pelerin ไม่ได้ โปรดลองอีกครั้ง",
+    "mtPelerinArrivesUsdNote": "เข้ายอด USD ของคุณ Mt Pelerin แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
+    "mtPelerinArrivesBtcNote": "เข้ามาเป็น bitcoin Mt Pelerin แสดงค่าธรรมเนียมของตนเมื่อชำระเงิน",
     "cashAppOpenNotice": "<open>เปิด Cash App</open> หรือสแกนจากอุปกรณ์อื่น",
     "amountBelowMinimum": "จำนวนต้องไม่น้อยกว่า {{min}}"
   },

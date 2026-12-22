@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "Não foi possível abrir o MoonPay. Tente novamente.",
     "arrivesUsdNote": "Chega no seu saldo em USD em alguns minutos. O MoonPay mostra as taxas dele no pagamento.",
     "arrivesBtcNote": "Chega como bitcoin em alguns minutos. O MoonPay mostra as taxas dele no pagamento.",
+    "mtPelerinOpenFailed": "Não foi possível abrir o Mt Pelerin. Tente novamente.",
+    "mtPelerinArrivesUsdNote": "Chega no seu saldo em USD. O Mt Pelerin mostra as taxas dele no pagamento.",
+    "mtPelerinArrivesBtcNote": "Chega como bitcoin. O Mt Pelerin mostra as taxas dele no pagamento.",
     "cashAppOpenNotice": "<open>Abra o Cash App</open>, ou escaneie de outro dispositivo.",
     "amountBelowMinimum": "O valor precisa ser de pelo menos {{min}}"
   },

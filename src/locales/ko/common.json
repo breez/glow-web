@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "MoonPay를 열 수 없습니다. 다시 시도해 주세요.",
     "arrivesUsdNote": "몇 분 안에 USD 잔액으로 들어옵니다. MoonPay는 결제 시 수수료를 보여줍니다.",
     "arrivesBtcNote": "몇 분 안에 bitcoin으로 들어옵니다. MoonPay는 결제 시 수수료를 보여줍니다.",
+    "mtPelerinOpenFailed": "Mt Pelerin을 열 수 없습니다. 다시 시도해 주세요.",
+    "mtPelerinArrivesUsdNote": "USD 잔액으로 들어옵니다. Mt Pelerin은 결제 시 수수료를 보여줍니다.",
+    "mtPelerinArrivesBtcNote": "bitcoin으로 들어옵니다. Mt Pelerin은 결제 시 수수료를 보여줍니다.",
     "cashAppOpenNotice": "<open>Cash App 열기</open> 또는 다른 기기에서 스캔하세요.",
     "amountBelowMinimum": "금액은 최소 {{min}} 이상이어야 합니다"
   },

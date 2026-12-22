@@ -443,6 +443,9 @@
     "moonpayOpenFailed": "Không thể mở MoonPay. Vui lòng thử lại.",
     "arrivesUsdNote": "Vào số dư USD của bạn trong vài phút. MoonPay hiển thị phí của họ khi thanh toán.",
     "arrivesBtcNote": "Vào dưới dạng bitcoin trong vài phút. MoonPay hiển thị phí của họ khi thanh toán.",
+    "mtPelerinOpenFailed": "Không thể mở Mt Pelerin. Vui lòng thử lại.",
+    "mtPelerinArrivesUsdNote": "Vào số dư USD của bạn. Mt Pelerin hiển thị phí của họ khi thanh toán.",
+    "mtPelerinArrivesBtcNote": "Vào dưới dạng bitcoin. Mt Pelerin hiển thị phí của họ khi thanh toán.",
     "cashAppOpenNotice": "<open>Mở Cash App</open>, hoặc quét từ một thiết bị khác.",
     "amountBelowMinimum": "Số tiền phải ít nhất là {{min}}"
   },
