@@ -1,15 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { POST, OPTIONS } from '../../api/translation-feedback';
 
 // A browser Request drops `origin` (a forbidden header), so the handler gets a stand-in.
-const req = (body: unknown, origin = 'capacitor://localhost') =>
-  ({ headers: new Headers({ origin }), json: async () => body }) as unknown as Request;
+const req = (body: unknown, origin = 'capacitor://localhost', ip = '203.0.113.1') =>
+  ({ headers: new Headers({ origin, 'x-real-ip': ip }), json: async () => body }) as unknown as Request;
 const good = { language: 'de', keys: ['common:send.title'], text: 'Hallo <!channel>', suggestion: 'Hi' };
 
 describe('translation feedback endpoint', () => {
+  // The limits live in the module, so each test starts more than an hour after the last.
+  let clock = Date.now();
   beforeEach(() => {
+    clock += 2 * 3_600_000;
+    vi.useFakeTimers({ now: clock, toFake: ['Date'] });
     process.env.TRANSLATION_FEEDBACK_SLACK_WEBHOOK_URL = 'https://hooks.example/test';
     vi.stubGlobal(
       'fetch',
@@ -17,6 +21,14 @@ describe('translation feedback endpoint', () => {
     );
   });
 
+  afterEach(() => {
+    clock = Date.now();
+    vi.useRealTimers();
+  });
+
+  const slackPosts = () => (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.length;
+  const post = async (n: number | string, ip?: string) =>
+    (await POST(req({ ...good, suggestion: `Hi ${n}` }, undefined, ip))).status;
   const slackText = () => JSON.parse((fetch as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1].body).text as string;
 
   it('forwards valid feedback with Slack markup escaped', async () => {
@@ -58,5 +70,52 @@ describe('translation feedback endpoint', () => {
   it('answers the preflight for an allowed origin', () => {
     const res = OPTIONS(req({}));
     expect(res.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
+  });
+
+  it('stops one sender after three in a minute, and lets others through', async () => {
+    for (let i = 0; i < 3; i++) expect(await post(i)).toBe(204);
+    expect(await post(3)).toBe(429);
+    expect(await post(3, '203.0.113.2')).toBe(204);
+    expect(slackPosts()).toBe(4);
+    vi.setSystemTime(clock + 60_000);
+    expect(await post(4)).toBe(204);
+  });
+
+  it('stops one sender after twenty in an hour', async () => {
+    for (let i = 0; i < 20; i++) {
+      vi.setSystemTime(clock + i * 30_000);
+      expect(await post(i)).toBe(204);
+    }
+    vi.setSystemTime(clock + 20 * 30_000);
+    expect(await post(20)).toBe(429);
+    vi.setSystemTime(clock + 3_600_000);
+    expect(await post(21)).toBe(204);
+  });
+
+  it('stops everyone after ten in a minute', async () => {
+    for (let i = 0; i < 10; i++) expect(await post(i, `203.0.113.${i}`)).toBe(204);
+    expect(await post(10, '203.0.113.99')).toBe(429);
+  });
+
+  it('posts a repeated message once, whoever repeats it', async () => {
+    expect(await post('same')).toBe(204);
+    expect(await post('same')).toBe(204);
+    expect(await post('same', '203.0.113.2')).toBe(204);
+    expect(slackPosts()).toBe(1);
+  });
+
+  it('counts only what reached Slack', async () => {
+    for (let i = 0; i < 20; i++) expect((await POST(req({ ...good, language: 'xx' }))).status).toBe(400);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('down', { status: 500 })),
+    );
+    for (let i = 0; i < 5; i++) expect(await post('retry')).toBe(502);
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('ok')),
+    );
+    expect(await post('retry')).toBe(204);
+    expect(slackPosts()).toBe(1);
   });
 });

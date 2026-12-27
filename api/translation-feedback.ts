@@ -21,11 +21,26 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost',
 ]);
 
-// ponytail: per-instance counter, a shared store if abuse shows up
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 10;
-let windowStart = 0;
-let count = 0;
+// Counted in memory, per server instance: a shared store or a firewall rule would make these exact.
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const MAX_PER_MINUTE = 10;
+const MAX_PER_SENDER_PER_MINUTE = 3;
+const MAX_PER_SENDER_PER_HOUR = 20;
+/** What went to Slack in the last hour, oldest first. */
+let forwarded: { at: number; sender: string; message: string }[] = [];
+
+// Vercel sets this header itself and drops one the caller sends.
+const senderOf = (request: Request) => request.headers.get('x-real-ip') ?? 'unknown';
+
+function overLimit(sender: string, now: number): boolean {
+  const lastMinute = forwarded.filter((f) => now - f.at < MINUTE_MS);
+  return (
+    lastMinute.length >= MAX_PER_MINUTE ||
+    lastMinute.filter((f) => f.sender === sender).length >= MAX_PER_SENDER_PER_MINUTE ||
+    forwarded.filter((f) => f.sender === sender).length >= MAX_PER_SENDER_PER_HOUR
+  );
+}
 
 const clip = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const escapeSlack = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -51,13 +66,6 @@ export async function POST(request: Request): Promise<Response> {
 
   const hook = process.env.TRANSLATION_FEEDBACK_SLACK_WEBHOOK_URL;
   if (!hook) return new Response('Not configured', { status: 503, headers });
-
-  const now = Date.now();
-  if (now - windowStart > WINDOW_MS) {
-    windowStart = now;
-    count = 0;
-  }
-  if (++count > MAX_PER_WINDOW) return new Response('Too many submissions', { status: 429, headers });
 
   let body: Record<string, unknown>;
   try {
@@ -88,14 +96,29 @@ export async function POST(request: Request): Promise<Response> {
     ...(context ? [`Explanation: ${escapeSlack(context)}`] : []),
   ].join('\n');
 
+  const now = Date.now();
+  const sender = senderOf(request);
+  forwarded = forwarded.filter((f) => now - f.at < HOUR_MS);
+  // Already in the channel, so the sender has nothing to retry.
+  if (forwarded.some((f) => f.message === message)) return new Response(null, { status: 204, headers });
+  if (overLimit(sender, now)) return new Response('Too many submissions', { status: 429, headers });
+  // Counted before the request goes out, so parallel posts cannot slip past the limit.
+  const entry = { at: now, sender, message };
+  forwarded.push(entry);
+  const undo = () => {
+    forwarded = forwarded.filter((f) => f !== entry);
+  };
+
   try {
     const res = await fetch(hook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: message, unfurl_links: false, unfurl_media: false }),
     });
+    if (!res.ok) undo();
     return new Response(null, { status: res.ok ? 204 : 502, headers });
   } catch {
+    undo();
     return new Response(null, { status: 502, headers });
   }
 }
