@@ -118,6 +118,9 @@ const SellDepositSheet: React.FC<SellDepositSheetProps> = ({ deposit, onClose })
 
   const method = prepared?.paymentMethod;
   const quote = method?.type === 'crossChainAddress' ? method : null;
+  // The quote's amountIn is in the token whenever the deposit spends one, but a
+  // conversion to sats clears the token from the response.
+  const spendsToken = !!(stableToken ?? prepared?.tokenIdentifier);
   const displayConfig = stableBalance.displayConfig;
 
   return (
@@ -157,7 +160,7 @@ const SellDepositSheet: React.FC<SellDepositSheetProps> = ({ deposit, onClose })
             <div className="text-center py-4">
               <p className="text-spark-text-muted text-sm mb-2">{t('send.youAreSending')}</p>
               <span className="text-4xl font-mono font-bold text-spark-text-primary">
-                {!prepared.tokenIdentifier ? (
+                {!spendsToken ? (
                   <SatAmount sats={Number(quote.amountIn)} />
                 ) : displayConfig ? (
                   <span className="inline-flex items-center">
