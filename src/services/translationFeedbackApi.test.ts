@@ -49,7 +49,7 @@ describe('translation feedback endpoint', () => {
   it('names the app version and commit, and takes feedback without a usable one', async () => {
     await POST(req({ ...good, version: '1.5.1', platform: 'ios', commit: '0a450f7ab63768855a4ce8fc6c2e889673f16623' }));
     expect(slackText()).toContain('\nApp version: 1.5.1 (ios), glow-web 0a450f7\n');
-    const slackLast = () => (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.at(-1)?.[1].body as string;
+    const slackLast = () => (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.slice(-1)[0][1].body as string;
     vi.setSystemTime(Date.now() + 2 * 3_600_000);
     await POST(req({ ...good, version: '1.5.1', platform: 'web', commit: 'main\n*fake*' }));
     expect(slackLast()).toContain('App version: 1.5.1 (web)\\n');
