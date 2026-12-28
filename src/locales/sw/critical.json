@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Ombi hili la malipo limelipwa tayari.",
     "invoiceExpired": "Ombi hili la malipo limepitwa na wakati. Omba mpokeaji akupe jipya.",
-    "priceMoved": "Bei ilibadilika sana kabla ya malipo kutoka. Fedha zako hazikutumwa. Tafadhali jaribu tena.",
+    "conversionFeeChanged": "Ada ya ubadilishaji ilibadilika kabla ya malipo kutumwa. Tafadhali jaribu tena.",
     "balanceSettling": "Haikuweza kutayarisha malipo wakati salio lako linakamilika. Tafadhali jaribu tena baada ya dakika kadhaa."
   },
   "generate": {

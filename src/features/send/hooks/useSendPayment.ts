@@ -383,7 +383,7 @@ export function useSendPayment(): UseSendPaymentReturn {
           : EXPIRED.test(message)
             ? invoiceExpired()
             : PRICE_MOVED.test(message)
-              ? t('send.priceMoved')
+              ? t('send.conversionFeeChanged')
               : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }
@@ -444,7 +444,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       } else {
         logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
         setError(PRICE_MOVED.test(formatError(err))
-          ? t('send.priceMoved')
+          ? t('send.conversionFeeChanged')
           : t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }

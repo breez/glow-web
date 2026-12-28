@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Diese Zahlungsanforderung wurde schon bezahlt.",
     "invoiceExpired": "Diese Zahlungsanforderung ist abgelaufen. Bitte den Empfänger um eine neue.",
-    "priceMoved": "Der Kurs hat sich zu stark geändert, bevor die Zahlung rausging. Dein Guthaben wurde nicht gesendet. Versuche es erneut.",
+    "conversionFeeChanged": "Die Umwandlungsgebühr hat sich geändert, bevor die Zahlung gesendet wurde. Versuche es erneut.",
     "balanceSettling": "Die Zahlung konnte nicht vorbereitet werden, während sich dein Guthaben setzt. Versuche es in ein paar Minuten erneut."
   },
   "generate": {

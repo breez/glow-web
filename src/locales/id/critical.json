@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Permintaan pembayaran ini sudah dibayar.",
     "invoiceExpired": "Permintaan pembayaran ini sudah kedaluwarsa. Minta yang baru dari penerima.",
-    "priceMoved": "Harga berubah terlalu banyak sebelum pembayaran keluar. Dana Anda tidak terkirim. Coba lagi.",
+    "conversionFeeChanged": "Biaya konversi berubah sebelum pembayaran dikirim. Coba lagi.",
     "balanceSettling": "Pembayaran tidak dapat disiapkan saat saldo Anda sedang diselesaikan. Coba lagi dalam beberapa menit."
   },
   "generate": {

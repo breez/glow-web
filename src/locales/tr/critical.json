@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",
-    "priceMoved": "Ödeme gönderilmeden önce fiyat çok değişti. Varlıkların gönderilmedi. Tekrar dene.",
+    "conversionFeeChanged": "Ödeme gönderilmeden önce dönüşüm ücreti değişti. Tekrar dene.",
     "balanceSettling": "Bakiyen kesinleşirken ödeme hazırlanamadı. Birkaç dakika sonra tekrar dene."
   },
   "generate": {

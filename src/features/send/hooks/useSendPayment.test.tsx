@@ -346,9 +346,9 @@ describe('a Lightning send that ends in a network error', () => {
 
 describe('a conversion whose price moved since prepare', () => {
   const MOVED = 'Invalid input: The conversion price moved: it needs an input of 5123456, above the 5005000 allowed for this payment. Please re-prepare the payment.';
-  const SHOWN = 'The price changed too much before the payment went out. Your funds were not sent. Please try again.';
+  const SHOWN = 'Conversion fee changed before the payment was sent. Please try again.';
 
-  it('says the funds were not sent instead of showing the SDK text', async () => {
+  it('says the conversion fee changed instead of showing the SDK text', async () => {
     const { client, result } = renderSendPayment(async (input) => bolt11Details(input));
     client.sendPayment = vi.fn().mockRejectedValue(new Error(MOVED));
 

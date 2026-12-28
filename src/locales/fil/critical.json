@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Nabayaran na ang invoice na ito.",
     "invoiceExpired": "Expired na ang invoice na ito. Humingi ng bago sa tatanggap.",
-    "priceMoved": "Masyadong nagbago ang presyo bago lumabas ang bayad. Hindi naipadala ang pera mo. Subukan muli.",
+    "conversionFeeChanged": "Nagbago ang bayarin sa conversion bago naipadala ang bayad. Subukan muli.",
     "balanceSettling": "Hindi maihanda ang bayad habang nag-settle ang balanse mo. Subukan muli sa loob ng ilang minuto."
   },
   "generate": {

@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "這張帳單已經付過了。",
     "invoiceExpired": "這張帳單已過期。請向收款人要一張新的。",
-    "priceMoved": "付款送出前價格變動過大。您的資金沒有送出。請重試。",
+    "conversionFeeChanged": "付款送出前兌換手續費有變動。請重試。",
     "balanceSettling": "您的餘額正在結算，無法準備付款。請幾分鐘後重試。"
   },
   "generate": {

@@ -83,7 +83,7 @@
     },
     "alreadyPaid": "Esta solicitud de pago ya se ha pagado.",
     "invoiceExpired": "Esta solicitud de pago ha caducado. Pide una nueva al destinatario.",
-    "priceMoved": "El precio cambió demasiado antes de que saliera el pago. Tus fondos no se enviaron. Inténtalo de nuevo.",
+    "conversionFeeChanged": "La comisión de conversión cambió antes de enviar el pago. Inténtalo de nuevo.",
     "balanceSettling": "No se pudo preparar el pago mientras tu saldo se liquida. Inténtalo de nuevo en unos minutos."
   },
   "generate": {
