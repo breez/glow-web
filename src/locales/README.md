@@ -153,7 +153,8 @@ What a correction teaches goes into the next run, so it is not lost:
 
 - A rule for one language goes in `scripts/translate/glossary/<tag>.md`. The
   harness adds that file to the prompt for that language.
-- A rule that holds in every language goes in `scripts/translate/prompt.md`.
+- A rule that holds in every language goes in `scripts/translate/prompt.md`. The
+  daily feedback review only proposes such a line, and a person adds it.
 - `scripts/translate/feedback-judge.md` is the prompt for judging a batch of
   in-app feedback, and it says how to carry these steps out.
 

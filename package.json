@@ -30,7 +30,7 @@
     "regtest:hold": "node local-regtest/btc.mjs hold",
     "regtest:release": "node local-regtest/btc.mjs release",
     "translate": "node scripts/translate/translate.mjs",
-    "translate:test": "node --test scripts/translate/translate.test.mjs"
+    "translate:test": "node --test scripts/translate/*.test.mjs"
   },
   "dependencies": {
     "@breeztech/breez-sdk-spark": "file:vendor/breeztech-breez-sdk-spark.tgz",
