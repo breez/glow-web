@@ -81,17 +81,6 @@ describe('translation feedback endpoint', () => {
     expect(await post(4)).toBe(204);
   });
 
-  it('stops one sender after twenty in an hour', async () => {
-    for (let i = 0; i < 20; i++) {
-      vi.setSystemTime(clock + i * 30_000);
-      expect(await post(i)).toBe(204);
-    }
-    vi.setSystemTime(clock + 20 * 30_000);
-    expect(await post(20)).toBe(429);
-    vi.setSystemTime(clock + 3_600_000);
-    expect(await post(21)).toBe(204);
-  });
-
   it('stops everyone after ten in a minute', async () => {
     for (let i = 0; i < 10; i++) expect(await post(i, `203.0.113.${i}`)).toBe(204);
     expect(await post(10, '203.0.113.99')).toBe(429);

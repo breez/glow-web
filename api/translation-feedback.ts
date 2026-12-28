@@ -26,7 +26,6 @@ const MINUTE_MS = 60_000;
 const HOUR_MS = 60 * MINUTE_MS;
 const MAX_PER_MINUTE = 10;
 const MAX_PER_SENDER_PER_MINUTE = 3;
-const MAX_PER_SENDER_PER_HOUR = 20;
 /** What went to Slack in the last hour, oldest first. */
 let forwarded: { at: number; sender: string; message: string }[] = [];
 
@@ -37,8 +36,7 @@ function overLimit(sender: string, now: number): boolean {
   const lastMinute = forwarded.filter((f) => now - f.at < MINUTE_MS);
   return (
     lastMinute.length >= MAX_PER_MINUTE ||
-    lastMinute.filter((f) => f.sender === sender).length >= MAX_PER_SENDER_PER_MINUTE ||
-    forwarded.filter((f) => f.sender === sender).length >= MAX_PER_SENDER_PER_HOUR
+    lastMinute.filter((f) => f.sender === sender).length >= MAX_PER_SENDER_PER_MINUTE
   );
 }
 
