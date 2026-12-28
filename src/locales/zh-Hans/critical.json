@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "这张账单已经付过了。",
     "invoiceExpired": "这张账单已过期。请向收款人要一张新的。",
+    "priceMoved": "付款发出前价格变动过大。你的资金没有发出。请重试。",
     "balanceSettling": "你的余额正在结算，无法准备付款。请几分钟后重试。"
   },
   "generate": {

@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Dit betaalverzoek is al betaald.",
     "invoiceExpired": "Dit betaalverzoek is verlopen. Vraag de ontvanger om een nieuw.",
+    "priceMoved": "De prijs veranderde te veel voordat de betaling wegging. Je geld is niet verstuurd. Probeer het opnieuw.",
     "balanceSettling": "De betaling kon niet worden voorbereid terwijl je saldo wordt afgewikkeld. Probeer het over een paar minuten opnieuw."
   },
   "generate": {

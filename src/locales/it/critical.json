@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Questa richiesta di pagamento è già stata pagata.",
     "invoiceExpired": "Questa richiesta di pagamento è scaduta. Chiedine una nuova al destinatario.",
+    "priceMoved": "Il prezzo è cambiato troppo prima che il pagamento partisse. I tuoi fondi non sono stati inviati. Riprova.",
     "balanceSettling": "Non è stato possibile preparare il pagamento perché il saldo si sta ancora aggiornando. Riprova tra qualche minuto."
   },
   "generate": {

@@ -49,6 +49,11 @@ const invoiceExpired = (): string => i18n.t('critical:send.invoiceExpired');
  *  again at send, and an invoice can expire after the parse-time check. */
 const EXPIRED = /Invoice has expired/;
 
+/** The SDK's refusal to convert at a price that moved past the slippage since
+ *  prepare. It comes before anything is spent. Its message counts in token base
+ *  units, so it is not one to show. */
+const PRICE_MOVED = /conversion price moved/;
+
 /** Leaf selection gives up while leaves are reserved but still counted in the
  *  balance: after a reload cuts a leaf swap short, the SDK holds them for up to
  *  five minutes before releasing them. */
@@ -377,7 +382,9 @@ export function useSendPayment(): UseSendPaymentReturn {
           ? alreadyPaid()
           : EXPIRED.test(message)
             ? invoiceExpired()
-            : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+            : PRICE_MOVED.test(message)
+              ? t('send.priceMoved')
+              : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }
     } finally {
@@ -436,7 +443,9 @@ export function useSendPayment(): UseSendPaymentReturn {
         setPaymentResult('unconfirmed');
       } else {
         logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
-        setError(t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setError(PRICE_MOVED.test(formatError(err))
+          ? t('send.priceMoved')
+          : t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
         setPaymentResult('failure');
       }
     } finally {

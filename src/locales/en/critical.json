@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "This invoice has already been paid.",
     "invoiceExpired": "This invoice has expired. Ask the recipient for a new one.",
+    "priceMoved": "The price changed too much before the payment went out. Your funds were not sent. Please try again.",
     "balanceSettling": "Could not prepare the payment while your balance settles. Please try again in a few minutes."
   },
   "generate": {
