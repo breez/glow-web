@@ -46,6 +46,20 @@ describe('translation feedback endpoint', () => {
     expect(slackText()).not.toContain('Suggested translation:');
   });
 
+  it('names the app version and commit, and takes feedback without a usable one', async () => {
+    await POST(req({ ...good, version: '1.5.1', platform: 'ios', commit: '0a450f7ab63768855a4ce8fc6c2e889673f16623' }));
+    expect(slackText()).toContain('\nApp version: 1.5.1 (ios), glow-web 0a450f7\n');
+    const slackLast = () => (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls.at(-1)?.[1].body as string;
+    vi.setSystemTime(Date.now() + 2 * 3_600_000);
+    await POST(req({ ...good, version: '1.5.1', platform: 'web', commit: 'main\n*fake*' }));
+    expect(slackLast()).toContain('App version: 1.5.1 (web)\\n');
+    for (const extra of [{}, { version: 'x\n*fake*', platform: 'ios' }, { version: '1.5.1', platform: 'fridge' }]) {
+      vi.setSystemTime(Date.now() + 2 * 3_600_000);
+      expect((await POST(req({ ...good, ...extra }))).status).toBe(204);
+      expect(slackLast()).not.toContain('App version');
+    }
+  });
+
   it('refuses unknown origins and feedback that changes nothing', async () => {
     expect((await POST(req(good, 'https://evil.example'))).status).toBe(403);
     expect((await POST(req({ ...good, suggestion: '' }))).status).toBe(400);

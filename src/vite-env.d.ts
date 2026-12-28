@@ -21,3 +21,6 @@ interface ImportMeta {
 
 /** Version of the web bundle, injected by vite.config.ts from package.json. */
 declare const __APP_VERSION__: string;
+
+/** The glow-web commit the bundle was built from, injected by vite.config.ts. Empty when built outside git. */
+declare const __APP_COMMIT__: string;

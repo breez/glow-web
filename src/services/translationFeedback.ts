@@ -1,4 +1,6 @@
 import i18next from 'i18next';
+import { Capacitor } from '@capacitor/core';
+import { getAppVersion } from './appVersion';
 
 const MAX_RECORDED = 3000;
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -62,7 +64,16 @@ export async function sendFeedback(r: { keys: string[]; text: string; suggestion
     const res = await fetch(FEEDBACK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ language: i18next.language, keys: r.keys, text: r.text, suggestion: r.suggestion.trim(), context: r.context.trim() }),
+      body: JSON.stringify({
+        language: i18next.language,
+        keys: r.keys,
+        text: r.text,
+        suggestion: r.suggestion.trim(),
+        context: r.context.trim(),
+        version: await getAppVersion(),
+        platform: Capacitor.getPlatform(),
+        commit: __APP_COMMIT__,
+      }),
     });
     return res.ok;
   } catch {

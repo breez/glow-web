@@ -4,6 +4,7 @@ import wasm from 'vite-plugin-wasm';
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import pkg from './package.json' with { type: 'json' }
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import i18next from 'i18next';
 import shipping from './src/locales/shipping.json' with { type: 'json' };
 import roster from './src/locales/languages.json' with { type: 'json' };
@@ -22,6 +23,16 @@ const allowLocalClusterCsp = () => ({
       '$1$2 http://localhost:* http://127.0.0.1:*',
     ),
 });
+
+// The commit this bundle is built from. In glow-app that is the submodule's commit.
+const commit = () => {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA;
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+};
 
 // One support page per shipping language: support.html in English (the URL
 // the store listings point at) and support.<lang>.html for the rest.
@@ -62,7 +73,7 @@ export default defineConfig(({ mode }) => {
     base: env.VITE_BASE_PATH || '/',
     // The web build has no native shell to ask, so the label falls back to
     // this. Kept in step with glow-app's package.json version.
-    define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+    define: { __APP_VERSION__: JSON.stringify(pkg.version), __APP_COMMIT__: JSON.stringify(commit()) },
     plugins: [
       react(),
       wasm(),

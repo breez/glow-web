@@ -41,6 +41,7 @@ function overLimit(sender: string, now: number): boolean {
 }
 
 const clip = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const PLATFORMS = new Set(['ios', 'android', 'web']);
 const escapeSlack = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function cors(origin: string | null): Record<string, string> {
@@ -77,6 +78,12 @@ export async function POST(request: Request): Promise<Response> {
   // The app prefills the suggestion with the text, so an unchanged one suggests nothing.
   const suggestion = typed === text ? '' : typed;
   const context = clip(body.context, 1000);
+  // Installed apps from before these fields send none, and their feedback still counts.
+  const version = clip(body.version, 20);
+  const platform = clip(body.platform, 10);
+  const commit = clip(body.commit, 40);
+  const build = /^[0-9a-f]{40}$/.test(commit) ? `, glow-web ${commit.slice(0, 7)}` : '';
+  const app = /^\d[\w.+-]*$/.test(version) && PLATFORMS.has(platform) ? `${version} (${platform})${build}` : '';
   const keys = Array.isArray(body.keys)
     ? body.keys
         .slice(0, 10)
@@ -89,6 +96,7 @@ export async function POST(request: Request): Promise<Response> {
   const message = [
     `*Translation feedback (${escapeSlack(language)})*`,
     `Keys: ${keys.map((k) => `\`${escapeSlack(k)}\``).join(', ')}`,
+    ...(app ? [`App version: ${app}`] : []),
     `Shown text: ${escapeSlack(text)}`,
     ...(suggestion ? [`Suggested translation: ${escapeSlack(suggestion)}`] : []),
     ...(context ? [`Explanation: ${escapeSlack(context)}`] : []),
