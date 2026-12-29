@@ -892,16 +892,6 @@
     "verifying": "Inathibitisha passkey yako",
     "continue": "Endelea kwenda Glow"
   },
-  "translationFeedback": {
-    "title": "Maoni kuhusu Tafsiri",
-    "current": "Tafsiri ya sasa",
-    "suggested": "Tafsiri inayopendekezwa",
-    "explanation": "Maelezo",
-    "explanationPlaceholder": "Kwa nini ibadilishwe?",
-    "send": "Tuma Maoni",
-    "sent": "Maoni yametumwa. Asante.",
-    "failed": "Imeshindikana kutuma maoni. Tafadhali jaribu tena."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

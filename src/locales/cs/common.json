@@ -906,16 +906,6 @@
     "verifying": "Ověřuje se tvůj passkey",
     "continue": "Pokračovat do Glow"
   },
-  "translationFeedback": {
-    "title": "Zpětná vazba k překladu",
-    "current": "Aktuální překlad",
-    "suggested": "Navrhovaný překlad",
-    "explanation": "Vysvětlení",
-    "explanationPlaceholder": "Proč by se měl změnit?",
-    "send": "Odeslat zpětnou vazbu",
-    "sent": "Zpětná vazba odeslána. Děkujeme.",
-    "failed": "Zpětnou vazbu se nepodařilo odeslat. Zkuste to prosím znovu."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

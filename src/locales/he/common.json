@@ -904,16 +904,6 @@
     "verifying": "מאמת את מפתח הגישה שלך",
     "continue": "המשך ל-Glow"
   },
-  "translationFeedback": {
-    "title": "משוב על התרגום",
-    "current": "תרגום נוכחי",
-    "suggested": "תרגום מוצע",
-    "explanation": "הסבר",
-    "explanationPlaceholder": "למה לשנות אותו?",
-    "send": "שליחת המשוב",
-    "sent": "המשוב נשלח. תודה.",
-    "failed": "לא ניתן היה לשלוח את המשוב. נא לנסות שוב."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

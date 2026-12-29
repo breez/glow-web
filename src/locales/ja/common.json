@@ -892,16 +892,6 @@
     "verifying": "パスキーを確認中",
     "continue": "Glow に進む"
   },
-  "translationFeedback": {
-    "title": "翻訳のフィードバック",
-    "current": "現在の翻訳",
-    "suggested": "翻訳の修正案",
-    "explanation": "説明",
-    "explanationPlaceholder": "なぜ変更が必要ですか？",
-    "send": "フィードバックを送信",
-    "sent": "フィードバックを送信しました。ありがとうございます。",
-    "failed": "フィードバックを送信できませんでした。もう一度お試しください。"
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

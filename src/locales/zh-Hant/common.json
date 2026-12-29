@@ -892,16 +892,6 @@
     "verifying": "正在驗證密碼金鑰",
     "continue": "進入 Glow"
   },
-  "translationFeedback": {
-    "title": "翻譯意見回饋",
-    "current": "目前譯文",
-    "suggested": "建議的譯文",
-    "explanation": "說明",
-    "explanationPlaceholder": "為什麼要修改？",
-    "send": "傳送意見回饋",
-    "sent": "意見回饋已傳送。謝謝。",
-    "failed": "無法傳送意見回饋。請再試一次。"
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

@@ -904,16 +904,6 @@
     "verifying": "Se verifică cheia ta de acces",
     "continue": "Continuă în Glow"
   },
-  "translationFeedback": {
-    "title": "Feedback despre traducere",
-    "current": "Traducere actuală",
-    "suggested": "Traducere sugerată",
-    "explanation": "Explicație",
-    "explanationPlaceholder": "De ce ar trebui schimbată?",
-    "send": "Trimite feedback",
-    "sent": "Feedback trimis. Mulțumim.",
-    "failed": "Feedbackul nu a putut fi trimis. Încearcă din nou."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

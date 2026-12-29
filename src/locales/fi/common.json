@@ -892,16 +892,6 @@
     "verifying": "Tarkistetaan avainkoodiasi",
     "continue": "Jatka Glowiin"
   },
-  "translationFeedback": {
-    "title": "Palaute käännöksestä",
-    "current": "Nykyinen käännös",
-    "suggested": "Ehdotettu käännös",
-    "explanation": "Selitys",
-    "explanationPlaceholder": "Miksi sitä pitäisi muuttaa?",
-    "send": "Lähetä palaute",
-    "sent": "Palaute lähetetty. Kiitos.",
-    "failed": "Palautteen lähettäminen epäonnistui. Yritä uudelleen."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

@@ -892,16 +892,6 @@
     "verifying": "Verificando tu passkey",
     "continue": "Continuar a Glow"
   },
-  "translationFeedback": {
-    "title": "Comentar la traducción",
-    "current": "Traducción actual",
-    "suggested": "Traducción sugerida",
-    "explanation": "Explicación",
-    "explanationPlaceholder": "¿Por qué debería cambiar?",
-    "send": "Enviar comentarios",
-    "sent": "Comentarios enviados. Gracias.",
-    "failed": "No se pudieron enviar los comentarios. Inténtalo de nuevo."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",
