@@ -892,16 +892,6 @@
     "verifying": "Vérification de ta passkey",
     "continue": "Continuer vers Glow"
   },
-  "translationFeedback": {
-    "title": "Retour sur la traduction",
-    "current": "Traduction actuelle",
-    "suggested": "Traduction suggérée",
-    "explanation": "Explication",
-    "explanationPlaceholder": "Pourquoi la changer ?",
-    "send": "Envoyer le retour",
-    "sent": "Retour envoyé. Merci.",
-    "failed": "Impossible d'envoyer le retour. Veuillez réessayer."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

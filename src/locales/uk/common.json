@@ -916,16 +916,6 @@
     "verifying": "Перевірка ключа доступу",
     "continue": "Перейти до Glow"
   },
-  "translationFeedback": {
-    "title": "Відгук про переклад",
-    "current": "Поточний переклад",
-    "suggested": "Запропонований переклад",
-    "explanation": "Пояснення",
-    "explanationPlaceholder": "Чому його варто змінити?",
-    "send": "Надіслати відгук",
-    "sent": "Відгук надіслано. Дякуємо.",
-    "failed": "Не вдалося надіслати відгук. Спробуйте ще раз."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

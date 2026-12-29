@@ -916,16 +916,6 @@
     "verifying": "Проверка ключа доступа",
     "continue": "Перейти в Glow"
   },
-  "translationFeedback": {
-    "title": "Отзыв о переводе",
-    "current": "Текущий перевод",
-    "suggested": "Предлагаемый перевод",
-    "explanation": "Пояснение",
-    "explanationPlaceholder": "Почему его стоит изменить?",
-    "send": "Отправить отзыв",
-    "sent": "Отзыв отправлен. Спасибо.",
-    "failed": "Не удалось отправить отзыв. Попробуйте ещё раз."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

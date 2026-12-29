@@ -892,16 +892,6 @@
     "verifying": "A verificar a sua passkey",
     "continue": "Continuar para Glow"
   },
-  "translationFeedback": {
-    "title": "Feedback sobre a tradução",
-    "current": "Tradução atual",
-    "suggested": "Tradução sugerida",
-    "explanation": "Explicação",
-    "explanationPlaceholder": "Porque deve ser alterada?",
-    "send": "Enviar feedback",
-    "sent": "Feedback enviado. Obrigado.",
-    "failed": "Não foi possível enviar o feedback. Tente novamente."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

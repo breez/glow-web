@@ -892,16 +892,6 @@
     "verifying": "आपकी पासकी जाँची जा रही है",
     "continue": "Glow पर जारी रखें"
   },
-  "translationFeedback": {
-    "title": "अनुवाद पर प्रतिक्रिया",
-    "current": "मौजूदा अनुवाद",
-    "suggested": "सुझाया गया अनुवाद",
-    "explanation": "स्पष्टीकरण",
-    "explanationPlaceholder": "इसे क्यों बदलना चाहिए?",
-    "send": "प्रतिक्रिया भेजें",
-    "sent": "प्रतिक्रिया भेज दी गई। धन्यवाद।",
-    "failed": "प्रतिक्रिया नहीं भेजी जा सकी। कृपया फिर से प्रयास करें।"
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

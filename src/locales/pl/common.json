@@ -916,16 +916,6 @@
     "verifying": "Sprawdzanie Twojego passkey",
     "continue": "Przejdź do Glow"
   },
-  "translationFeedback": {
-    "title": "Opinia o tłumaczeniu",
-    "current": "Obecne tłumaczenie",
-    "suggested": "Proponowane tłumaczenie",
-    "explanation": "Wyjaśnienie",
-    "explanationPlaceholder": "Dlaczego należy to zmienić?",
-    "send": "Wyślij opinię",
-    "sent": "Opinia wysłana. Dziękujemy.",
-    "failed": "Nie udało się wysłać opinii. Spróbuj ponownie."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

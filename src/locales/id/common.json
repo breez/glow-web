@@ -892,16 +892,6 @@
     "verifying": "Memverifikasi kunci sandi Anda",
     "continue": "Lanjutkan ke Glow"
   },
-  "translationFeedback": {
-    "title": "Masukan Terjemahan",
-    "current": "Terjemahan saat ini",
-    "suggested": "Usulan terjemahan",
-    "explanation": "Penjelasan",
-    "explanationPlaceholder": "Mengapa perlu diubah?",
-    "send": "Kirim Masukan",
-    "sent": "Masukan terkirim. Terima kasih.",
-    "failed": "Masukan tidak dapat dikirim. Silakan coba lagi."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

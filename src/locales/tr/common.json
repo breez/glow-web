@@ -892,16 +892,6 @@
     "verifying": "Geçiş anahtarın doğrulanıyor",
     "continue": "Glow'a devam et"
   },
-  "translationFeedback": {
-    "title": "Çeviri Geri Bildirimi",
-    "current": "Mevcut çeviri",
-    "suggested": "Önerilen çeviri",
-    "explanation": "Açıklama",
-    "explanationPlaceholder": "Neden değişmeli?",
-    "send": "Geri Bildirim Gönder",
-    "sent": "Geri bildirim gönderildi. Teşekkürler.",
-    "failed": "Geri bildirim gönderilemedi. Lütfen tekrar deneyin."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

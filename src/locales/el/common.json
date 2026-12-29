@@ -892,16 +892,6 @@
     "verifying": "Έλεγχος του passkey σου",
     "continue": "Συνέχεια στο Glow"
   },
-  "translationFeedback": {
-    "title": "Σχόλια για τη μετάφραση",
-    "current": "Τρέχουσα μετάφραση",
-    "suggested": "Προτεινόμενη μετάφραση",
-    "explanation": "Εξήγηση",
-    "explanationPlaceholder": "Γιατί πρέπει να αλλάξει;",
-    "send": "Αποστολή σχολίων",
-    "sent": "Τα σχόλια στάλθηκαν. Σας ευχαριστούμε.",
-    "failed": "Δεν ήταν δυνατή η αποστολή των σχολίων. Δοκιμάστε ξανά."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",

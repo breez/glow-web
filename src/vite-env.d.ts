@@ -3,7 +3,6 @@
 interface ImportMetaEnv {
   readonly VITE_BREEZ_API_KEY: string;
   readonly VITE_STAGING_PASSWORD?: string;
-  readonly VITE_TRANSLATION_FEEDBACK_URL?: string;
   readonly VITE_CONSOLE_LOGGING?: 'true' | 'false';
   /** Esplora API the unilateral exit reads chain state from, overriding the per-network default. */
   readonly VITE_ESPLORA_BASE_URL?: string;
@@ -21,6 +20,3 @@ interface ImportMeta {
 
 /** Version of the web bundle, injected by vite.config.ts from package.json. */
 declare const __APP_VERSION__: string;
-
-/** The glow-web commit the bundle was built from, injected by vite.config.ts. Empty when built outside git. */
-declare const __APP_COMMIT__: string;

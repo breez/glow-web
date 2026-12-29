@@ -928,16 +928,6 @@
     "verifying": "جارٍ التحقق من مفتاح المرور",
     "continue": "المتابعة إلى Glow"
   },
-  "translationFeedback": {
-    "title": "ملاحظات الترجمة",
-    "current": "الترجمة الحالية",
-    "suggested": "الترجمة المقترحة",
-    "explanation": "الشرح",
-    "explanationPlaceholder": "لماذا يجب تغييرها؟",
-    "send": "إرسال الملاحظات",
-    "sent": "تم إرسال الملاحظات. شكرًا لك.",
-    "failed": "تعذّر إرسال الملاحظات. يُرجى المحاولة مرة أخرى."
-  },
   "networks": {
     "mainnet": "mainnet",
     "testnet": "testnet",
