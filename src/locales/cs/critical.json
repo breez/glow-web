@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Tato žádost o platbu už byla zaplacena.",
     "invoiceExpired": "Tato žádost o platbu vypršela. Požádej příjemce o novou.",
+    "conversionFeeChanged": "Poplatek za převod se před odesláním platby změnil. Zkus to znovu.",
     "balanceSettling": "Platbu se nepodařilo připravit, dokud se tvůj zůstatek vypořádává. Zkus to znovu za několik minut."
   },
   "generate": {

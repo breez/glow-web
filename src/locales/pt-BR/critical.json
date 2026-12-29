@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Este pedido de pagamento já foi pago.",
     "invoiceExpired": "Este pedido de pagamento expirou. Peça um novo ao destinatário.",
+    "conversionFeeChanged": "A taxa de conversão mudou antes de o pagamento ser enviado. Tente novamente.",
     "balanceSettling": "Não foi possível preparar o pagamento enquanto o seu saldo se liquida. Tente novamente em alguns minutos."
   },
   "generate": {

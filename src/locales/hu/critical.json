@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Ezt a fizetési kérelmet már kifizették.",
     "invoiceExpired": "Ez a fizetési kérelem lejárt. Kérj a címzettől újat.",
+    "conversionFeeChanged": "Az átváltási díj megváltozott a fizetés elküldése előtt. Próbáld újra.",
     "balanceSettling": "A fizetés nem készíthető elő, amíg az egyenleged rendeződik. Próbáld újra néhány perc múlva."
   },
   "generate": {

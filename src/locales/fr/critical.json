@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Cette demande de paiement a déjà été payée.",
     "invoiceExpired": "Cette demande de paiement a expiré. Demandez-en une nouvelle au destinataire.",
+    "conversionFeeChanged": "Les frais de conversion ont changé avant l’envoi du paiement. Réessaie.",
     "balanceSettling": "Impossible de préparer le paiement pendant que votre solde se règle. Réessayez dans quelques minutes."
   },
   "generate": {

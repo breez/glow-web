@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Yêu cầu thanh toán này đã được thanh toán.",
     "invoiceExpired": "Yêu cầu thanh toán này đã hết hạn. Hãy xin người nhận một yêu cầu mới.",
+    "conversionFeeChanged": "Phí chuyển đổi đã thay đổi trước khi thanh toán được gửi. Hãy thử lại.",
     "balanceSettling": "Không chuẩn bị được thanh toán trong lúc số dư của bạn đang được quyết toán. Hãy thử lại sau vài phút."
   },
   "generate": {

@@ -344,6 +344,32 @@ describe('a Lightning send that ends in a network error', () => {
   });
 });
 
+describe('a conversion whose price moved since prepare', () => {
+  const MOVED = 'Invalid input: The conversion price moved: it needs an input of 5123456, above the 5005000 allowed for this payment. Please re-prepare the payment.';
+  const SHOWN = 'Conversion fee changed before the payment was sent. Please try again.';
+
+  it('says the conversion fee changed instead of showing the SDK text', async () => {
+    const { client, result } = renderSendPayment(async (input) => bolt11Details(input));
+    client.sendPayment = vi.fn().mockRejectedValue(new Error(MOVED));
+
+    await act(() => result.current.processInput(BOLT11));
+    await waitFor(() => expect(result.current.prepareResponse).not.toBeNull());
+    await act(() => result.current.handleSend());
+
+    expect(result.current.paymentResult).toBe('failure');
+    expect(result.current.error).toBe(SHOWN);
+  });
+
+  it('says the same for a send run by its workflow', async () => {
+    const { result } = renderSendPayment(async (input) => bolt11Details(input));
+
+    await act(() => result.current.handleRun(() => Promise.reject(new Error(MOVED)), true));
+
+    expect(result.current.paymentResult).toBe('failure');
+    expect(result.current.error).toBe(SHOWN);
+  });
+});
+
 describe('a network error while preparing', () => {
   it('asks to check the connection instead of showing the SDK text', async () => {
     const { result } = renderSendPayment(

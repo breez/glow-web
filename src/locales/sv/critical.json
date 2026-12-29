@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Den här betalningsförfrågan är redan betald.",
     "invoiceExpired": "Den här betalningsförfrågan har gått ut. Be mottagaren om en ny.",
+    "conversionFeeChanged": "Växlingsavgiften ändrades innan betalningen skickades. Försök igen.",
     "balanceSettling": "Betalningen kunde inte förberedas medan ditt saldo slutförs. Försök igen om några minuter."
   },
   "generate": {

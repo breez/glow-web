@@ -83,6 +83,7 @@
     },
     "alreadyPaid": "Ta prośba o płatność została już opłacona.",
     "invoiceExpired": "Ta prośba o płatność wygasła. Poproś odbiorcę o nową.",
+    "conversionFeeChanged": "Opłata za przewalutowanie zmieniła się przed wysłaniem płatności. Spróbuj ponownie.",
     "balanceSettling": "Nie udało się przygotować płatności, gdy twoje saldo się rozlicza. Spróbuj ponownie za kilka minut."
   },
   "generate": {
