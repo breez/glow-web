@@ -384,19 +384,21 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
                 isVisible={visibleFields.encryptedMessage}
                 onToggle={() => toggleField('encryptedMessage')}
               >
-                {/* The service's own title for the message, up to 144 characters. */}
-                <p className="selectable text-sm text-spark-text-primary break-words">
-                  {successAction.data?.description}
-                </p>
-                {decryption && (
-                  <div className="mt-2">
-                    {decryption.type === 'decrypted' ? (
-                      <CodeValue label={t('paymentDetails.message')} value={decryption.data.plaintext} copyable />
-                    ) : (
-                      <p className="text-xs text-spark-text-muted">{t('paymentDetails.messageUnreadable')}</p>
-                    )}
-                  </div>
-                )}
+                <div className="divide-y divide-spark-border">
+                  {/* The service's own title for the message, up to 144 characters. */}
+                  <p className="selectable py-3 first:pt-0 last:pb-0 text-sm text-spark-text-secondary break-words">
+                    {successAction.data?.description}
+                  </p>
+                  {decryption && (
+                    <div className="py-3 first:pt-0 last:pb-0">
+                      {decryption.type === 'decrypted' ? (
+                        <CodeValue label={t('paymentDetails.message')} value={decryption.data.plaintext} copyable />
+                      ) : (
+                        <p className="text-xs text-spark-text-muted">{t('paymentDetails.messageUnreadable')}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
               </CollapsibleSection>
             )}
 
