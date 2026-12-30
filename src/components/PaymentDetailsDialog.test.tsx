@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { LnurlPayInfo } from '@breeztech/breez-sdk-spark';
 import { WalletProvider } from '@/contexts/WalletContext';
 import { ContactsProvider } from '@/contexts/ContactsContext';
@@ -68,15 +68,14 @@ describe('PaymentDetailsDialog success action', () => {
     renderDetails(encrypted());
 
     expect(screen.getByText('Your voucher code')).toBeInTheDocument();
-    expect(screen.queryByText('Message')).toBeNull();
+    expect(screen.queryByText('Could not be read')).toBeNull();
+    expect(screen.queryByLabelText('Copy Message')).toBeNull();
   });
 
-  it('collapses a description too long for its row', () => {
-    const description = 'The voucher code for the coffee you ordered today';
+  it('shows a long description in full', () => {
+    const description = 'The voucher code for the coffee you ordered today, valid at every counter until the end of January';
     renderDetails(encrypted(description));
 
-    expect(screen.queryByText(description)).toBeNull();
-    fireEvent.click(screen.getByText('Success Action'));
     expect(screen.getByText(description)).toBeInTheDocument();
   });
 

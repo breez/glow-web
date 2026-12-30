@@ -2,7 +2,7 @@ import React, { ReactNode, useState } from 'react';
 import type { Payment, ConversionSide, TokenMetadata } from '@breeztech/breez-sdk-spark';
 import {
   DialogHeader, PaymentInfoCard, PaymentInfoRow,
-  CollapsibleCodeField, CollapsibleSection, BottomSheetContainer, BottomSheetCard
+  CodeValue, CollapsibleCodeField, CollapsibleSection, BottomSheetContainer, BottomSheetCard
 } from './ui';
 import { SatAmount } from './SatAmount';
 import { FiatAmount } from './FiatAmount';
@@ -32,8 +32,7 @@ const getDefaultVisibleFields = () => ({
   comment: false,
   message: false,
   // Open from the start: it is what the service sent the payer to read.
-  decryptedMessage: true,
-  successAction: false,
+  encryptedMessage: true,
   url: false,
   lnAddress: false,
   lnurlDomain: false,
@@ -145,9 +144,6 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
 
   const lnurlPayInfo = payment.details?.type === 'lightning' ? payment.details.lnurlPayInfo : undefined;
   const successAction = lnurlPayInfo?.rawSuccessAction;
-  // An encrypted message goes by the service's description of it, which is sent in the clear.
-  const successActionLabel = (successAction?.type === 'aes' && successAction.data?.description)
-    || successAction?.type || t('labels.unknown');
   // Absent until the payment completes: the preimage is the key.
   const decryption = lnurlPayInfo?.processedSuccessAction?.type === 'aes'
     ? lnurlPayInfo.processedSuccessAction.result
@@ -382,36 +378,34 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
               />
             )}
 
-            {successAction && (
+            {successAction?.type === 'aes' && (
+              <CollapsibleSection
+                label={t('paymentDetails.message')}
+                isVisible={visibleFields.encryptedMessage}
+                onToggle={() => toggleField('encryptedMessage')}
+              >
+                {/* The service's own title for the message, up to 144 characters. */}
+                <p className="selectable text-sm text-spark-text-primary break-words">
+                  {successAction.data?.description}
+                </p>
+                {decryption && (
+                  <div className="mt-2">
+                    {decryption.type === 'decrypted' ? (
+                      <CodeValue label={t('paymentDetails.message')} value={decryption.data.plaintext} copyable />
+                    ) : (
+                      <p className="text-xs text-spark-text-muted">{t('paymentDetails.messageUnreadable')}</p>
+                    )}
+                  </div>
+                )}
+              </CollapsibleSection>
+            )}
+
+            {successAction && successAction.type !== 'aes' && (
               <>
-                {successActionLabel.length > LONG_TEXT_THRESHOLD ? (
-                  <CollapsibleCodeField
-                    label={t('paymentDetails.successAction')}
-                    value={successActionLabel}
-                    isVisible={visibleFields.successAction}
-                    onToggle={() => toggleField('successAction')}
-                  />
-                ) : (
-                  <PaymentInfoRow
-                    label={t('paymentDetails.successAction')}
-                    value={successActionLabel}
-                  />
-                )}
-                {decryption?.type === 'decrypted' && (
-                  <CollapsibleCodeField
-                    label={t('paymentDetails.message')}
-                    value={decryption.data.plaintext}
-                    isVisible={visibleFields.decryptedMessage}
-                    onToggle={() => toggleField('decryptedMessage')}
-                    copyable
-                  />
-                )}
-                {decryption?.type === 'errorStatus' && (
-                  <PaymentInfoRow
-                    label={t('paymentDetails.message')}
-                    value={t('paymentDetails.messageUnreadable')}
-                  />
-                )}
+                <PaymentInfoRow
+                  label={t('paymentDetails.successAction')}
+                  value={successAction.type || t('labels.unknown')}
+                />
                 {successAction.type === 'message' && 
                   successAction.data && (
                   (successAction.data.message || '').length > LONG_TEXT_THRESHOLD ? (
