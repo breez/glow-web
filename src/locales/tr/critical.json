@@ -72,25 +72,26 @@
       "fromHost": "{{host}} kaynağından",
       "atMost": "Tutar en fazla ₿{{amount}} olmalı",
       "atLeast": "Tutar en az ₿{{amount}} olmalı",
-      "refused": "Bu bağlantının ait olduğu hizmet çekimi reddetti. Ondan yeni bir bağlantı iste.",
+      "refused": "{{domain}} sitesinden çekim yapılamadı: {{reason}}.",
       "notCompleted": "Çekim tamamlanmadı. Tekrar denemeden önce ödeme geçmişini kontrol et."
+    },
+    "lnurl": {
+      "refused": "{{domain}} sitesinden ödeme isteği alınamadı: {{reason}}.",
+      "badReply": "{{domain}} sitesinden gelen yanıt okunamadı. Bunun yerine alıcıdan bir ödeme isteği iste."
     },
     "enterAmountIn": "Tutarı {{currency}} olarak gir",
     "amountRange": "{{min}} ile {{max}} sats arasında",
     "result": {
       "notSentBody": "Ödeme gerçekleşmedi. Varlıklarınız gönderilmedi.",
       "unconfirmedBody": "Ödemenin durumu henüz bilinmiyor. Doğrulayana kadar ödeme geçmişinde onaylanmamış olarak görünecek. Lütfen tekrar gönderme.",
-      "unknownBody": "Ödemenin durumu henüz bilinmiyor. Tekrar göndermeden önce ödeme geçmişini kontrol et.",
-      "failedBody": "Ödeme gerçekleşmedi. Tekrar denemeden önce ödeme geçmişini kontrol et."
+      "unknownBody": "Ödemenin durumu henüz bilinmiyor. Tekrar göndermeden önce ödeme geçmişini kontrol et."
     },
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",
     "conversionFeeChanged": "Ödeme gönderilmeden önce dönüşüm ücreti değişti. Tekrar dene.",
     "balanceSettling": "Bakiyen kesinleşirken ödeme hazırlanamadı. Birkaç dakika sonra tekrar dene.",
-    "insufficientFundsBody": "Bakiyen bu ödemeye ve ücretlerine yetmiyor. Daha küçük bir tutar dene.",
     "amountTooSmall": "Bu tutar çok küçük. Daha büyük bir tutar dene.",
-    "amountTooLarge": "Bu tutar çok büyük. Daha küçük bir tutar dene.",
-    "recipientRefused": "Alıcının hizmeti bu ödemeyi reddetti. Daha sonra tekrar dene veya alıcıya sor."
+    "amountTooLarge": "Bu tutar çok büyük. Daha küçük bir tutar dene."
   },
   "generate": {
     "title": "Gizli tut",

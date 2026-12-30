@@ -72,25 +72,26 @@
       "fromHost": "mula sa {{host}}",
       "atMost": "Dapat ay hindi hihigit sa ₿{{amount}} ang halaga",
       "atLeast": "Dapat ay hindi bababa sa ₿{{amount}} ang halaga",
-      "refused": "Tinanggihan ng serbisyo sa likod ng link na ito ang pag-withdraw. Humingi rito ng bagong link.",
+      "refused": "Hindi maka-withdraw mula sa {{domain}}: {{reason}}.",
       "notCompleted": "Hindi natapos ang pag-withdraw. Tingnan ang kasaysayan ng mga bayad mo bago subukan muli."
+    },
+    "lnurl": {
+      "refused": "Hindi makakuha ng invoice mula sa {{domain}}: {{reason}}.",
+      "badReply": "Hindi mabasa ang sagot mula sa {{domain}}. Humingi na lang ng invoice sa tatanggap."
     },
     "enterAmountIn": "Ilagay ang halaga sa {{currency}}",
     "amountRange": "Sa pagitan ng {{min}} at {{max}} sats",
     "result": {
       "notSentBody": "Hindi natuloy ang bayad. Hindi naipadala ang pera mo.",
       "unconfirmedBody": "Hindi pa alam ang status ng bayad. Lalabas ito bilang hindi pa kumpirmado sa kasaysayan ng mga bayad mo hanggang ma-verify namin ito. Pakiusap, huwag mo itong ipadala ulit.",
-      "unknownBody": "Hindi pa alam ang status ng bayad. Tingnan muna ang kasaysayan ng mga bayad mo bago mo ito ipadala ulit.",
-      "failedBody": "Hindi natuloy ang bayad. Tingnan ang kasaysayan ng mga bayad mo bago subukan muli."
+      "unknownBody": "Hindi pa alam ang status ng bayad. Tingnan muna ang kasaysayan ng mga bayad mo bago mo ito ipadala ulit."
     },
     "alreadyPaid": "Nabayaran na ang invoice na ito.",
     "invoiceExpired": "Expired na ang invoice na ito. Humingi ng bago sa tatanggap.",
     "conversionFeeChanged": "Nagbago ang bayarin sa conversion bago naipadala ang bayad. Subukan muli.",
     "balanceSettling": "Hindi maihanda ang bayad habang nag-settle ang balanse mo. Subukan muli sa loob ng ilang minuto.",
-    "insufficientFundsBody": "Hindi sapat ang balanse mo para sa bayad na ito at sa mga bayarin nito. Sumubok ng mas maliit na halaga.",
     "amountTooSmall": "Masyadong maliit ang halagang ito. Sumubok ng mas malaking halaga.",
-    "amountTooLarge": "Masyadong malaki ang halagang ito. Sumubok ng mas maliit na halaga.",
-    "recipientRefused": "Tinanggihan ng serbisyo ng tatanggap ang bayad na ito. Subukan muli mamaya o tanungin ang tatanggap."
+    "amountTooLarge": "Masyadong malaki ang halagang ito. Sumubok ng mas maliit na halaga."
   },
   "generate": {
     "title": "Itago Mo Ito",

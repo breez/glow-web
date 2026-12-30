@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { SdkErrorKind } from '@breeztech/breez-sdk-spark';
-import { isInvoiceExpired, sdkErrorText } from './sdkErrorText';
+import { isInvoiceExpired, lnurlPayErrorText, lnurlRefusal, provesNotSent, sdkErrorText } from './sdkErrorText';
 
 const FALLBACK = 'It did not work. Please try again.';
 const sdkError = (kind: SdkErrorKind, message = 'words for a developer') => Object.assign(new Error(message), { kind });
 
 describe('sdkErrorText', () => {
   it.each<[SdkErrorKind, string, string]>([
-    ['insufficientFunds', 'Insufficient funds for token btkn1', "Your balance doesn't cover this payment and its fees. Try a smaller amount."],
+    ['insufficientFunds', 'Insufficient funds for token btkn1', 'Insufficient funds'],
     ['networkError', 'Network error: 503', 'Could not reach the network. Please check your connection and try again.'],
     ['conversionAmountOutOfRange', 'Conversion amount is below the minimum: 12 base units', 'This amount is too small. Try a larger amount.'],
     ['conversionAmountOutOfRange', 'Conversion amount is above the maximum: 12 base units', 'This amount is too large. Try a smaller amount.'],
@@ -16,7 +16,8 @@ describe('sdkErrorText', () => {
     ['crossChainRouteUnavailable', 'Cross-chain route temporarily unavailable: paused', 'This network is temporarily unavailable. Try again in a moment.'],
     ['crossChainRouteUnavailable', 'Cross-chain route not supported: closed', "This network isn't available. Try another network."],
     ['crossChainDisabled', 'Cross-chain payments are disabled: set the config', 'USD payments are disabled'],
-    ['lnurlError', 'Lnurl error: 500', "The recipient's service refused this payment. Try again later or ask the recipient."],
+    ['invalidInput', 'Invalid input: Amount after fees (3 sats) is below LNURL minimum (5 sats)', 'This amount is too small. Try a larger amount.'],
+    ['invalidInput', 'Invalid input: Amount (9 sats) exceeds LNURL maximum (5 sats)', 'This amount is too large. Try a smaller amount.'],
   ])('explains %s (%s)', (kind, message, text) => {
     expect(sdkErrorText(sdkError(kind, message), FALLBACK)).toBe(text);
   });
@@ -45,4 +46,40 @@ describe('sdkErrorText', () => {
 it('tells an expired invoice from other refusals', () => {
   expect(isInvoiceExpired(sdkError('invalidInput', 'Invalid input: Invoice has expired'))).toBe(true);
   expect(isInvoiceExpired(sdkError('invalidInput'))).toBe(false);
+});
+
+describe('an error from the recipient\'s service', () => {
+  it.each([
+    ['endpoint error: Amount is over the daily limit.', 'Could not get an invoice from pay.com: Amount is over the daily limit.'],
+    ['error calling lnurl endpoint: Request error: Failed to fetch', 'Could not reach pay.com. Check your connection and try again.'],
+    ['lnurl has invalid response: expected value at line 1', 'Could not read the reply from pay.com. Ask the recipient for an invoice instead.'],
+    ['lnurl has invalid invoice: Invoice amount mismatch', 'Could not read the reply from pay.com. Ask the recipient for an invoice instead.'],
+    ['endpoint error: ', FALLBACK],
+  ])('tells them apart (%s)', (message, text) => {
+    expect(lnurlPayErrorText(sdkError('lnurlError', `Lnurl error: ${message}`), 'pay.com', FALLBACK)).toBe(text);
+  });
+
+  it('leaves any other error to its kind', () => {
+    expect(lnurlPayErrorText(sdkError('insufficientFunds'), 'pay.com', FALLBACK)).toBe('Insufficient funds');
+  });
+
+  it('counts only an answer from the service as a refusal', () => {
+    expect(lnurlRefusal(sdkError('lnurlError', 'Lnurl error: endpoint error: already used'))).toBe('already used');
+    expect(lnurlRefusal(sdkError('lnurlError', 'Lnurl error: error calling lnurl endpoint: timeout'))).toBeUndefined();
+    expect(lnurlRefusal(sdkError('sparkError', 'endpoint error: x'))).toBeUndefined();
+  });
+});
+
+describe('whether an error proves the payment did not go out', () => {
+  it.each<[SdkErrorKind, string, boolean]>([
+    ['insufficientFunds', 'Insufficient funds', true],
+    ['invalidInput', 'Invalid input: Cross-chain quote has expired. Please re-prepare.', true],
+    ['sparkError', 'SparkSdkError: status: AlreadyExists, message: x', true],
+    ['sparkError', 'SparkSdkError: Service error', false],
+    ['networkError', 'Network error: 503', false],
+    ['storageError', 'Storage error: x', false],
+    ['generic', 'Error: Timeout waiting for conversion to complete', false],
+  ])('%s (%s): %s', (kind, message, notSent) => {
+    expect(provesNotSent(sdkError(kind, message))).toBe(notSent);
+  });
 });

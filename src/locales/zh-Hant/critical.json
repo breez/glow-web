@@ -72,25 +72,26 @@
       "fromHost": "來自 {{host}}",
       "atMost": "金額最多為 ₿{{amount}}",
       "atLeast": "金額至少為 ₿{{amount}}",
-      "refused": "這個連結的服務拒絕了提取。請向它索取新的連結。",
+      "refused": "無法從 {{domain}} 提取：{{reason}}。",
       "notCompleted": "提取沒有完成。重試前，請先查看付款紀錄。"
+    },
+    "lnurl": {
+      "refused": "無法從 {{domain}} 取得帳單：{{reason}}。",
+      "badReply": "無法讀取 {{domain}} 的回覆。請改為向收款人要一張帳單。"
     },
     "enterAmountIn": "以 {{currency}} 輸入金額",
     "amountRange": "{{min}} 到 {{max}} sats 之間",
     "result": {
       "notSentBody": "付款沒有成功。您的資金沒有送出。",
       "unconfirmedBody": "付款狀態暫時未知。在我們核實之前，它會在付款紀錄中顯示為未確認。請不要重新傳送。",
-      "unknownBody": "付款狀態暫時未知。重新傳送前，請先查看付款紀錄。",
-      "failedBody": "付款沒有成功。重試前，請先查看付款紀錄。"
+      "unknownBody": "付款狀態暫時未知。重新傳送前，請先查看付款紀錄。"
     },
     "alreadyPaid": "這張帳單已經付過了。",
     "invoiceExpired": "這張帳單已過期。請向收款人要一張新的。",
     "conversionFeeChanged": "付款送出前兌換手續費有變動。請重試。",
     "balanceSettling": "您的餘額正在結算，無法準備付款。請幾分鐘後重試。",
-    "insufficientFundsBody": "您的餘額不足以支付這筆付款及其費用。請換一個較小的金額。",
     "amountTooSmall": "這個金額太小。請換一個較大的金額。",
-    "amountTooLarge": "這個金額太大。請換一個較小的金額。",
-    "recipientRefused": "收款人的服務拒絕了這筆付款。請稍後重試或詢問收款人。"
+    "amountTooLarge": "這個金額太大。請換一個較小的金額。"
   },
   "generate": {
     "title": "請妥善保密",

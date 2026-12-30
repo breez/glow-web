@@ -72,25 +72,26 @@
       "fromHost": "od {{host}}",
       "atMost": "Částka může být nejvýše ₿{{amount}}",
       "atLeast": "Částka musí být alespoň ₿{{amount}}",
-      "refused": "Služba za tímto odkazem výběr odmítla. Požádej ji o nový odkaz.",
+      "refused": "Výběr z {{domain}} se nezdařil: {{reason}}.",
       "notCompleted": "Výběr nebyl dokončen. Než to zkusíš znovu, zkontroluj historii plateb."
+    },
+    "lnurl": {
+      "refused": "Od {{domain}} se nepodařilo získat žádost o platbu: {{reason}}.",
+      "badReply": "Nepodařilo se přečíst odpověď od {{domain}}. Požádej místo toho příjemce o žádost o platbu."
     },
     "enterAmountIn": "Zadej částku v {{currency}}",
     "amountRange": "Mezi {{min}} a {{max}} sats",
     "result": {
       "notSentBody": "Platba neproběhla. Tvé prostředky nebyly odeslány.",
       "unconfirmedBody": "Stav platby zatím není známý. V historii plateb se bude zobrazovat jako nepotvrzená, dokud ji nebudeme moct ověřit. Prosím, neposílej ji znovu.",
-      "unknownBody": "Stav platby zatím není známý. Než ji pošleš znovu, zkontroluj historii plateb.",
-      "failedBody": "Platba neprošla. Než to zkusíš znovu, zkontroluj historii plateb."
+      "unknownBody": "Stav platby zatím není známý. Než ji pošleš znovu, zkontroluj historii plateb."
     },
     "alreadyPaid": "Tato žádost o platbu už byla zaplacena.",
     "invoiceExpired": "Tato žádost o platbu vypršela. Požádej příjemce o novou.",
     "conversionFeeChanged": "Poplatek za převod se před odesláním platby změnil. Zkus to znovu.",
     "balanceSettling": "Platbu se nepodařilo připravit, dokud se tvůj zůstatek vypořádává. Zkus to znovu za několik minut.",
-    "insufficientFundsBody": "Tvůj zůstatek nestačí na tuto platbu a její poplatky. Zkus menší částku.",
     "amountTooSmall": "Tato částka je příliš malá. Zkus větší částku.",
-    "amountTooLarge": "Tato částka je příliš velká. Zkus menší částku.",
-    "recipientRefused": "Služba příjemce tuto platbu odmítla. Zkus to později nebo se zeptej příjemce."
+    "amountTooLarge": "Tato částka je příliš velká. Zkus menší částku."
   },
   "generate": {
     "title": "Nech si to pro sebe",

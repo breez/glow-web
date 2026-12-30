@@ -245,7 +245,7 @@ describe('prepare errors', () => {
   });
 });
 
-describe('a Lightning send that ends in a network error', () => {
+describe('a send that ends in an error', () => {
   beforeEach(() => clearUnconfirmedSends());
   const LOST = 'SparkSdkError: Service error: service provider error: network error: error sending request (code: None)';
   const UNKNOWN = 'The payment status is still unknown. Check your payment history before you send it again.';
@@ -335,12 +335,66 @@ describe('a Lightning send that ends in a network error', () => {
     expect(result.current.error).toBe('The payment did not go through. Your funds were not sent.');
   });
 
-  it('says what to do about an error that is not about the network, without quoting it', async () => {
+  const NOT_FOUND = { getPayment: vi.fn().mockRejectedValue(new Error('Invalid input: Not found')) };
+  const SPARK_ERROR = Object.assign(new Error('SparkSdkError: Service error: status: Internal'), { kind: 'sparkError' });
+
+  it.each([
+    ['completed', 'success'],
+    ['pending', 'unconfirmed'],
+    ['failed', 'failure'],
+  ])('looks up a send that Spark reported as an error, and %s makes it a %s', async (status, outcome) => {
+    const { result } = await sendFailing(SPARK_ERROR, { getPayment: vi.fn().mockResolvedValue({ payment: { status } }) });
+
+    expect(result.current.paymentResult).toBe(outcome);
+    expect(getUnconfirmedSends()).toHaveLength(status === 'pending' ? 1 : 0);
+  });
+
+  it.each([
+    [undefined, 'failure', 'The payment did not go through. Your funds were not sent.'],
+    ['pending', 'unconfirmed', null],
+  ])('asks the operators about a send the wallet does not list, and %s makes it a %s', async (status, outcome, error) => {
+    const fetchLightningSendStatus = vi.fn().mockResolvedValue({ status });
+    const { result } = await sendFailing(SPARK_ERROR, { ...NOT_FOUND, fetchLightningSendStatus });
+
+    expect(fetchLightningSendStatus).toHaveBeenCalledWith({ invoice: BOLT11 });
+    expect(result.current.paymentResult).toBe(outcome);
+    expect(result.current.error).toBe(error);
+  });
+
+  it.each([
+    ['not listed after a sync', NOT_FOUND, 'failure', 'The payment did not go through. Your funds were not sent.'],
+    ['not readable', { getPayment: vi.fn().mockRejectedValue(new Error('Storage error: x')) }, 'unconfirmed', UNKNOWN],
+    ['still pending', { getPayment: vi.fn().mockResolvedValue({ payment: { status: 'pending' } }) }, 'unconfirmed', UNKNOWN],
+  ])('looks up a send to a Spark address too: %s', async (_, lookup, outcome, error) => {
+    const { client, result } = await sendFailing(SPARK_ERROR, {
+      ...lookup,
+      prepareSendPayment: vi.fn().mockResolvedValue({ paymentMethod: { type: 'sparkAddress', address: 'spark1test' }, amount: 10n }),
+    });
+
+    expect(vi.mocked(client.sendPayment).mock.calls[0][0].idempotencyKey).toMatch(/^[0-9a-f-]{36}$/);
+    expect(result.current.paymentResult).toBe(outcome);
+    expect(result.current.error).toBe(error);
+    expect(getUnconfirmedSends()).toEqual([]);
+  });
+
+  it('sends tokens without a key, and says their status is unknown', async () => {
+    const { client, result } = await sendFailing(SPARK_ERROR, {
+      prepareSendPayment: vi.fn().mockResolvedValue({
+        paymentMethod: { type: 'sparkAddress', address: 'spark1test' }, amount: 10n, tokenIdentifier: 'btkn1',
+      }),
+    });
+
+    expect(vi.mocked(client.sendPayment).mock.calls[0][0].idempotencyKey).toBeUndefined();
+    expect(result.current.paymentResult).toBe('unconfirmed');
+    expect(result.current.error).toBe(UNKNOWN);
+  });
+
+  it('says what to do about an error raised before anything was sent, without looking it up', async () => {
     const { client, result } = await sendFailing(Object.assign(new Error('Insufficient funds for token btkn1'), { kind: 'insufficientFunds' }));
 
     expect(client.syncWallet).not.toHaveBeenCalled();
     expect(result.current.paymentResult).toBe('failure');
-    expect(result.current.error).toBe("Your balance doesn't cover this payment and its fees. Try a smaller amount.");
+    expect(result.current.error).toBe('Insufficient funds');
   });
 });
 

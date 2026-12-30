@@ -72,25 +72,26 @@
       "fromHost": "de {{host}}",
       "atMost": "O valor deve ser de no máximo ₿{{amount}}",
       "atLeast": "O valor deve ser de no mínimo ₿{{amount}}",
-      "refused": "O serviço deste link recusou o saque. Peça um novo link a ele.",
+      "refused": "Não foi possível sacar de {{domain}}: {{reason}}.",
       "notCompleted": "O saque não foi concluído. Confira seu histórico de pagamentos antes de tentar de novo."
+    },
+    "lnurl": {
+      "refused": "Não foi possível obter um pedido de pagamento de {{domain}}: {{reason}}.",
+      "badReply": "Não foi possível ler a resposta de {{domain}}. Em vez disso, peça um pedido de pagamento ao destinatário."
     },
     "enterAmountIn": "Digite o valor em {{currency}}",
     "amountRange": "Entre {{min}} e {{max}} sats",
     "result": {
       "notSentBody": "O pagamento não foi concluído. Os seus fundos não foram enviados.",
       "unconfirmedBody": "O status do pagamento ainda é desconhecido. Ele vai aparecer como não confirmado no seu histórico de pagamentos até que possamos verificá-lo. Por favor, não envie de novo.",
-      "unknownBody": "O status do pagamento ainda é desconhecido. Confira seu histórico de pagamentos antes de enviar de novo.",
-      "failedBody": "O pagamento não foi concluído. Confira seu histórico de pagamentos antes de tentar de novo."
+      "unknownBody": "O status do pagamento ainda é desconhecido. Confira seu histórico de pagamentos antes de enviar de novo."
     },
     "alreadyPaid": "Este pedido de pagamento já foi pago.",
     "invoiceExpired": "Este pedido de pagamento expirou. Peça um novo ao destinatário.",
     "conversionFeeChanged": "A taxa de conversão mudou antes de o pagamento ser enviado. Tente novamente.",
     "balanceSettling": "Não foi possível preparar o pagamento enquanto o seu saldo se liquida. Tente novamente em alguns minutos.",
-    "insufficientFundsBody": "Seu saldo não cobre este pagamento e as taxas. Tente um valor menor.",
     "amountTooSmall": "Este valor é muito pequeno. Tente um valor maior.",
-    "amountTooLarge": "Este valor é muito grande. Tente um valor menor.",
-    "recipientRefused": "O serviço do destinatário recusou este pagamento. Tente mais tarde ou pergunte ao destinatário."
+    "amountTooLarge": "Este valor é muito grande. Tente um valor menor."
   },
   "generate": {
     "title": "Guarde em segredo",

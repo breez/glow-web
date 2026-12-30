@@ -6,7 +6,7 @@ import { useStableBalance } from '../../../contexts/StableBalanceContext';
 import { getTokenBalance } from '../../../utils/tokenFormatting';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
-import { isInvoiceExpired, sdkErrorText } from '@/utils/sdkErrorText';
+import { isInvoiceExpired, provesNotSent, sdkErrorText } from '@/utils/sdkErrorText';
 import { destinationErrorMessage } from '@/utils/destinationAddress';
 import { useTranslation } from 'react-i18next';
 import { isNetworkError, PaymentNotSentError, settleSendError, UnconfirmedPaymentError } from '../confirmSend';
@@ -275,6 +275,25 @@ export function useSendPayment(): UseSendPaymentReturn {
     );
   }, [paymentInput?.paymentRequest, parsedInputType, prepareSend, t]);
 
+  const showSendError = useCallback((err: unknown) => {
+    if (err instanceof UnconfirmedPaymentError) {
+      setPaymentResult('unconfirmed');
+    } else if (err instanceof PaymentNotSentError) {
+      setError(t('send.result.notSentBody'));
+      setPaymentResult('failure');
+    } else if (provesNotSent(err)) {
+      logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
+      setError(sdkErrorText(err, t('send.result.notSentBody')));
+      setPaymentResult('failure');
+    } else {
+      // The payment may have gone out, and Glow could not look it up, so it
+      // says the status is unknown rather than inviting a retry.
+      logger.warn(LogCategory.PAYMENT, 'Send ended in an error with its outcome unknown', { error: formatError(err) });
+      setError(t('send.result.unknownBody'));
+      setPaymentResult('unconfirmed');
+    }
+  }, [t]);
+
   const handleSend = useCallback(async (options?: SendPaymentOptions) => {
     if (!prepareResponse) return;
     const hasConversion = !!prepareResponse.conversionEstimate;
@@ -312,40 +331,25 @@ export function useSendPayment(): UseSendPaymentReturn {
       }
     }
 
-    // A Lightning send's payment id is its idempotency key, which is what lets
-    // a send whose response was lost be looked up afterwards. The SDK takes no
-    // key for a send paid through a conversion, so those go without one.
+    // A send's payment id is its idempotency key, which is what lets a send
+    // that ended in an error be looked up afterwards. The SDK takes no key for
+    // a send of tokens or through a conversion, so those go without one.
     const method = prepareResponse.paymentMethod;
-    const paymentId = method.type === 'bolt11Invoice' && !hasConversion ? crypto.randomUUID() : undefined;
+    const paymentId = hasConversion || prepareResponse.tokenIdentifier ? undefined : crypto.randomUUID();
     try {
       try {
         await wallet.sendPayment({ prepareResponse, options, idempotencyKey: paymentId });
       } catch (err) {
-        if (!paymentId || method.type !== 'bolt11Invoice') throw err;
-        await settleSendError(wallet, paymentId, err, {
+        if (!paymentId) throw err;
+        await settleSendError(wallet, paymentId, err, method.type === 'bolt11Invoice' ? {
           invoice: method.invoiceDetails.invoice.bolt11,
           amountSats: Number(prepareResponse.amount),
           description: method.invoiceDetails.description,
-        });
+        } : undefined);
       }
       setPaymentResult('success');
     } catch (err) {
-      if (err instanceof UnconfirmedPaymentError) {
-        setPaymentResult('unconfirmed');
-      } else if (err instanceof PaymentNotSentError) {
-        setError(t('send.result.notSentBody'));
-        setPaymentResult('failure');
-      } else if (isNetworkError(err)) {
-        // The send may have gone out, and without a key Glow cannot look it
-        // up, so it says the status is unknown rather than inviting a retry.
-        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
-        setError(t('send.result.unknownBody'));
-        setPaymentResult('unconfirmed');
-      } else {
-        logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
-        setError(sdkErrorText(err, t('send.result.failedBody')));
-        setPaymentResult('failure');
-      }
+      showSendError(err);
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});
@@ -354,7 +358,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       setIsLoading(false);
       setCurrentStep('result');
     }
-  }, [wallet, prepareResponse, t]);
+  }, [wallet, prepareResponse, showSendError]);
 
   const handleRun = useCallback(async (runner: () => Promise<void>, hasConversion?: boolean) => {
     setProcessingPhase(hasConversion ? 'converting' : 'sending');
@@ -391,20 +395,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       await runner();
       setPaymentResult('success');
     } catch (err) {
-      if (err instanceof UnconfirmedPaymentError) {
-        setPaymentResult('unconfirmed');
-      } else if (err instanceof PaymentNotSentError) {
-        setError(t('send.result.notSentBody'));
-        setPaymentResult('failure');
-      } else if (isNetworkError(err)) {
-        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
-        setError(t('send.result.unknownBody'));
-        setPaymentResult('unconfirmed');
-      } else {
-        logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
-        setError(sdkErrorText(err, t('send.result.failedBody')));
-        setPaymentResult('failure');
-      }
+      showSendError(err);
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});
@@ -413,7 +404,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       setIsLoading(false);
       setCurrentStep('result');
     }
-  }, [wallet, t]);
+  }, [wallet, showSendError]);
 
   const reset = useCallback(() => {
     setCurrentStep('input');
