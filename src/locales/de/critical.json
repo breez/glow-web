@@ -72,11 +72,11 @@
       "fromHost": "von {{host}}",
       "atMost": "Der Betrag darf höchstens ₿{{amount}} betragen",
       "atLeast": "Der Betrag muss mindestens ₿{{amount}} betragen",
-      "refused": "Auszahlung von {{domain}} fehlgeschlagen: {{reason}}.",
+      "refused": "Auszahlung von {{domain}} fehlgeschlagen: {{reason}}. Versuche es später erneut oder bitte um einen neuen Link.",
       "notCompleted": "Die Auszahlung wurde nicht abgeschlossen. Prüfe deinen Zahlungsverlauf, bevor du es erneut versuchst."
     },
     "lnurl": {
-      "refused": "Keine Zahlungsanforderung von {{domain}} erhalten: {{reason}}.",
+      "refused": "Keine Zahlungsanforderung von {{domain}} erhalten: {{reason}}. Versuche es später erneut oder frag den Empfänger.",
       "badReply": "Die Antwort von {{domain}} konnte nicht gelesen werden. Bitte stattdessen den Empfänger um eine Zahlungsanforderung."
     },
     "enterAmountIn": "Betrag in {{currency}} eingeben",

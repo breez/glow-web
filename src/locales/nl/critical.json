@@ -72,11 +72,11 @@
       "fromHost": "van {{host}}",
       "atMost": "Het bedrag mag maximaal ₿{{amount}} zijn",
       "atLeast": "Het bedrag moet minimaal ₿{{amount}} zijn",
-      "refused": "Opnemen bij {{domain}} is mislukt: {{reason}}.",
+      "refused": "Opnemen bij {{domain}} is mislukt: {{reason}}. Probeer het later opnieuw of vraag om een nieuwe link.",
       "notCompleted": "De opname is niet voltooid. Controleer je betaalgeschiedenis voordat je het opnieuw probeert."
     },
     "lnurl": {
-      "refused": "Geen betaalverzoek ontvangen van {{domain}}: {{reason}}.",
+      "refused": "Geen betaalverzoek ontvangen van {{domain}}: {{reason}}. Probeer het later opnieuw of vraag het de ontvanger.",
       "badReply": "De reactie van {{domain}} kon niet worden gelezen. Vraag de ontvanger in plaats daarvan om een betaalverzoek."
     },
     "enterAmountIn": "Voer het bedrag in {{currency}} in",

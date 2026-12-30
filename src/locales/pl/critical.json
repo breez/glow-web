@@ -72,11 +72,11 @@
       "fromHost": "od {{host}}",
       "atMost": "Kwota może wynosić co najwyżej ₿{{amount}}",
       "atLeast": "Kwota musi wynosić co najmniej ₿{{amount}}",
-      "refused": "Nie udało się wypłacić z {{domain}}: {{reason}}.",
+      "refused": "Nie udało się wypłacić z {{domain}}: {{reason}}. Spróbuj później lub poproś o nowy link.",
       "notCompleted": "Wypłata nie została ukończona. Zanim spróbujesz ponownie, sprawdź historię płatności."
     },
     "lnurl": {
-      "refused": "Nie udało się uzyskać prośby o płatność z {{domain}}: {{reason}}.",
+      "refused": "Nie udało się uzyskać prośby o płatność z {{domain}}: {{reason}}. Spróbuj później lub zapytaj odbiorcę.",
       "badReply": "Nie udało się odczytać odpowiedzi z {{domain}}. Poproś zamiast tego odbiorcę o prośbę o płatność."
     },
     "enterAmountIn": "Podaj kwotę w {{currency}}",

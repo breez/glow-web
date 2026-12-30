@@ -72,11 +72,11 @@
       "fromHost": "kutoka {{host}}",
       "atMost": "Kiasi kinapaswa kuwa kisichozidi ₿{{amount}}",
       "atLeast": "Kiasi kinapaswa kuwa angalau ₿{{amount}}",
-      "refused": "Imeshindwa kutoa kutoka {{domain}}: {{reason}}.",
+      "refused": "Imeshindwa kutoa kutoka {{domain}}: {{reason}}. Jaribu tena baadaye au omba kiungo kipya.",
       "notCompleted": "Utoaji haukukamilika. Angalia historia ya malipo yako kabla ya kujaribu tena."
     },
     "lnurl": {
-      "refused": "Imeshindwa kupata ombi la malipo kutoka {{domain}}: {{reason}}.",
+      "refused": "Imeshindwa kupata ombi la malipo kutoka {{domain}}: {{reason}}. Jaribu tena baadaye au muulize mpokeaji.",
       "badReply": "Imeshindwa kusoma jibu kutoka {{domain}}. Badala yake, omba mpokeaji akupe ombi la malipo."
     },
     "enterAmountIn": "Weka kiasi kwa {{currency}}",

@@ -72,11 +72,11 @@
       "fromHost": "de {{host}}",
       "atMost": "Le montant doit être d'au plus ₿{{amount}}",
       "atLeast": "Le montant doit être d'au moins ₿{{amount}}",
-      "refused": "Impossible de retirer depuis {{domain}}: {{reason}}.",
+      "refused": "Impossible de retirer depuis {{domain}}: {{reason}}. Réessayez plus tard ou demandez un nouveau lien.",
       "notCompleted": "Le retrait n'a pas abouti. Vérifiez votre historique de paiements avant de réessayer."
     },
     "lnurl": {
-      "refused": "Impossible d’obtenir une demande de paiement de {{domain}}: {{reason}}.",
+      "refused": "Impossible d’obtenir une demande de paiement de {{domain}}: {{reason}}. Réessayez plus tard ou demandez au destinataire.",
       "badReply": "Impossible de lire la réponse de {{domain}}. Demandez plutôt une demande de paiement au destinataire."
     },
     "enterAmountIn": "Saisissez le montant en {{currency}}",

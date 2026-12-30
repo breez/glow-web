@@ -72,11 +72,11 @@
       "fromHost": "de {{host}}",
       "atMost": "O valor deve ser de no máximo ₿{{amount}}",
       "atLeast": "O valor deve ser de no mínimo ₿{{amount}}",
-      "refused": "Não foi possível sacar de {{domain}}: {{reason}}.",
+      "refused": "Não foi possível sacar de {{domain}}: {{reason}}. Tente mais tarde ou peça um novo link.",
       "notCompleted": "O saque não foi concluído. Confira seu histórico de pagamentos antes de tentar de novo."
     },
     "lnurl": {
-      "refused": "Não foi possível obter um pedido de pagamento de {{domain}}: {{reason}}.",
+      "refused": "Não foi possível obter um pedido de pagamento de {{domain}}: {{reason}}. Tente mais tarde ou pergunte ao destinatário.",
       "badReply": "Não foi possível ler a resposta de {{domain}}. Em vez disso, peça um pedido de pagamento ao destinatário."
     },
     "enterAmountIn": "Digite o valor em {{currency}}",

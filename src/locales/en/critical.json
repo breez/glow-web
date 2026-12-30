@@ -72,11 +72,11 @@
       "fromHost": "from {{host}}",
       "atMost": "Amount must be at most ₿{{amount}}",
       "atLeast": "Amount must be at least ₿{{amount}}",
-      "refused": "Could not withdraw from {{domain}}: {{reason}}.",
+      "refused": "Could not withdraw from {{domain}}: {{reason}}. Try again later or ask for a new link.",
       "notCompleted": "The withdrawal didn't complete. Check your payment history before you try again."
     },
     "lnurl": {
-      "refused": "Could not get an invoice from {{domain}}: {{reason}}.",
+      "refused": "Could not get an invoice from {{domain}}: {{reason}}. Try again later or ask the recipient.",
       "badReply": "Could not read the reply from {{domain}}. Ask the recipient for an invoice instead."
     },
     "enterAmountIn": "Enter amount in {{currency}}",

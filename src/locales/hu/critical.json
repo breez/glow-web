@@ -72,11 +72,11 @@
       "fromHost": "tőle: {{host}}",
       "atMost": "Az összeg legfeljebb ₿{{amount}} lehet",
       "atLeast": "Az összegnek legalább ₿{{amount}}-nek kell lennie",
-      "refused": "A kifizetés nem sikerült innen: {{domain}}: {{reason}}.",
+      "refused": "A kifizetés nem sikerült innen: {{domain}}: {{reason}}. Próbáld újra később, vagy kérj új linket.",
       "notCompleted": "A kifizetés nem fejeződött be. Mielőtt újra próbálod, nézd meg a fizetési előzményeidet."
     },
     "lnurl": {
-      "refused": "Nem sikerült fizetési kérelmet kapni innen: {{domain}}: {{reason}}.",
+      "refused": "Nem sikerült fizetési kérelmet kapni innen: {{domain}}: {{reason}}. Próbáld újra később, vagy kérdezd meg a címzettet.",
       "badReply": "Nem sikerült elolvasni a választ innen: {{domain}}. Kérj inkább fizetési kérelmet a címzettől."
     },
     "enterAmountIn": "Add meg az összeget ebben: {{currency}}",

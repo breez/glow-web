@@ -72,11 +72,11 @@
       "fromHost": "來自 {{host}}",
       "atMost": "金額最多為 ₿{{amount}}",
       "atLeast": "金額至少為 ₿{{amount}}",
-      "refused": "無法從 {{domain}} 提取：{{reason}}。",
+      "refused": "無法從 {{domain}} 提取：{{reason}}。請稍後重試或索取新的連結。",
       "notCompleted": "提取沒有完成。重試前，請先查看付款紀錄。"
     },
     "lnurl": {
-      "refused": "無法從 {{domain}} 取得帳單：{{reason}}。",
+      "refused": "無法從 {{domain}} 取得帳單：{{reason}}。請稍後重試或詢問收款人。",
       "badReply": "無法讀取 {{domain}} 的回覆。請改為向收款人要一張帳單。"
     },
     "enterAmountIn": "以 {{currency}} 輸入金額",

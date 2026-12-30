@@ -72,11 +72,11 @@
       "fromHost": "来自 {{host}}",
       "atMost": "金额最多为 ₿{{amount}}",
       "atLeast": "金额至少为 ₿{{amount}}",
-      "refused": "无法从 {{domain}} 提取：{{reason}}。",
+      "refused": "无法从 {{domain}} 提取：{{reason}}。请稍后重试或索取新的链接。",
       "notCompleted": "提取没有完成。重试前，请先查看付款记录。"
     },
     "lnurl": {
-      "refused": "无法从 {{domain}} 获取账单：{{reason}}。",
+      "refused": "无法从 {{domain}} 获取账单：{{reason}}。请稍后重试或询问收款人。",
       "badReply": "无法读取 {{domain}} 的回复。请改为向收款人要一张账单。"
     },
     "enterAmountIn": "以 {{currency}} 输入金额",

@@ -72,11 +72,11 @@
       "fromHost": "de {{host}}",
       "atMost": "El importe debe ser de como máximo ₿{{amount}}",
       "atLeast": "El importe debe ser de al menos ₿{{amount}}",
-      "refused": "No se pudo retirar de {{domain}}: {{reason}}.",
+      "refused": "No se pudo retirar de {{domain}}: {{reason}}. Inténtalo más tarde o pide un enlace nuevo.",
       "notCompleted": "El retiro no se completó. Revisa tu historial de pagos antes de intentarlo de nuevo."
     },
     "lnurl": {
-      "refused": "No se pudo obtener una solicitud de pago de {{domain}}: {{reason}}.",
+      "refused": "No se pudo obtener una solicitud de pago de {{domain}}: {{reason}}. Inténtalo más tarde o consulta al destinatario.",
       "badReply": "No se pudo leer la respuesta de {{domain}}. Pide en su lugar una solicitud de pago al destinatario."
     },
     "enterAmountIn": "Introduce el importe en {{currency}}",

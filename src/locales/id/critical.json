@@ -72,11 +72,11 @@
       "fromHost": "dari {{host}}",
       "atMost": "Jumlah maksimal ₿{{amount}}",
       "atLeast": "Jumlah minimal ₿{{amount}}",
-      "refused": "Tidak dapat menarik dari {{domain}}: {{reason}}.",
+      "refused": "Tidak dapat menarik dari {{domain}}: {{reason}}. Coba lagi nanti atau minta tautan baru.",
       "notCompleted": "Penarikan tidak selesai. Periksa riwayat pembayaran Anda sebelum mencoba lagi."
     },
     "lnurl": {
-      "refused": "Tidak dapat memperoleh permintaan pembayaran dari {{domain}}: {{reason}}.",
+      "refused": "Tidak dapat memperoleh permintaan pembayaran dari {{domain}}: {{reason}}. Coba lagi nanti atau tanyakan kepada penerima.",
       "badReply": "Balasan dari {{domain}} tidak terbaca. Sebagai gantinya, minta permintaan pembayaran dari penerima."
     },
     "enterAmountIn": "Masukkan jumlah dalam {{currency}}",

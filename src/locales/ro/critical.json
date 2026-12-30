@@ -72,11 +72,11 @@
       "fromHost": "de la {{host}}",
       "atMost": "Suma trebuie să fie de cel mult ₿{{amount}}",
       "atLeast": "Suma trebuie să fie de cel puțin ₿{{amount}}",
-      "refused": "Retragerea de la {{domain}} nu a reușit: {{reason}}.",
+      "refused": "Retragerea de la {{domain}} nu a reușit: {{reason}}. Încearcă mai târziu sau cere un link nou.",
       "notCompleted": "Retragerea nu a fost finalizată. Verifică istoricul plăților tale înainte să încerci din nou."
     },
     "lnurl": {
-      "refused": "Nu s-a putut obține o cerere de plată de la {{domain}}: {{reason}}.",
+      "refused": "Nu s-a putut obține o cerere de plată de la {{domain}}: {{reason}}. Încearcă mai târziu sau întreabă destinatarul.",
       "badReply": "Răspunsul de la {{domain}} nu a putut fi citit. Cere-i în schimb destinatarului o cerere de plată."
     },
     "enterAmountIn": "Introdu suma în {{currency}}",

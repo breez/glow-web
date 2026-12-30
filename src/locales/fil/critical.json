@@ -72,11 +72,11 @@
       "fromHost": "mula sa {{host}}",
       "atMost": "Dapat ay hindi hihigit sa ₿{{amount}} ang halaga",
       "atLeast": "Dapat ay hindi bababa sa ₿{{amount}} ang halaga",
-      "refused": "Hindi maka-withdraw mula sa {{domain}}: {{reason}}.",
+      "refused": "Hindi maka-withdraw mula sa {{domain}}: {{reason}}. Subukan muli mamaya o humingi ng bagong link.",
       "notCompleted": "Hindi natapos ang pag-withdraw. Tingnan ang kasaysayan ng mga bayad mo bago subukan muli."
     },
     "lnurl": {
-      "refused": "Hindi makakuha ng invoice mula sa {{domain}}: {{reason}}.",
+      "refused": "Hindi makakuha ng invoice mula sa {{domain}}: {{reason}}. Subukan muli mamaya o tanungin ang tatanggap.",
       "badReply": "Hindi mabasa ang sagot mula sa {{domain}}. Humingi na lang ng invoice sa tatanggap."
     },
     "enterAmountIn": "Ilagay ang halaga sa {{currency}}",

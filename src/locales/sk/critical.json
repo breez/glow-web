@@ -72,11 +72,11 @@
       "fromHost": "od {{host}}",
       "atMost": "Suma môže byť najviac ₿{{amount}}",
       "atLeast": "Suma musí byť aspoň ₿{{amount}}",
-      "refused": "Výber z {{domain}} zlyhal: {{reason}}.",
+      "refused": "Výber z {{domain}} zlyhal: {{reason}}. Skús to neskôr alebo požiadaj o nový odkaz.",
       "notCompleted": "Výber nebol dokončený. Skôr než to skúsiš znova, skontroluj históriu platieb."
     },
     "lnurl": {
-      "refused": "Od {{domain}} sa nepodarilo získať žiadosť o platbu: {{reason}}.",
+      "refused": "Od {{domain}} sa nepodarilo získať žiadosť o platbu: {{reason}}. Skús to neskôr alebo sa opýtaj príjemcu.",
       "badReply": "Nepodarilo sa prečítať odpoveď od {{domain}}. Požiadaj namiesto toho príjemcu o žiadosť o platbu."
     },
     "enterAmountIn": "Zadaj sumu v {{currency}}",

@@ -72,11 +72,11 @@
       "fromHost": "{{host}} から",
       "atMost": "金額は ₿{{amount}} 以下にしてください",
       "atLeast": "金額は ₿{{amount}} 以上にしてください",
-      "refused": "{{domain}} から引き出せませんでした: {{reason}}。",
+      "refused": "{{domain}} から引き出せませんでした: {{reason}}。後でもう一度試すか、新しいリンクを依頼してください。",
       "notCompleted": "引き出しは完了しませんでした。もう一度試す前に、支払いの履歴を確認してください。"
     },
     "lnurl": {
-      "refused": "{{domain}} からインボイスを取得できませんでした: {{reason}}。",
+      "refused": "{{domain}} からインボイスを取得できませんでした: {{reason}}。後でもう一度試すか、受取人に確認してください。",
       "badReply": "{{domain}} からの応答を読み取れませんでした。代わりに受取人にインボイスを依頼してください。"
     },
     "enterAmountIn": "金額を {{currency}} で入力",

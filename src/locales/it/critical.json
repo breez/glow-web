@@ -72,11 +72,11 @@
       "fromHost": "da {{host}}",
       "atMost": "L'importo non può superare ₿{{amount}}",
       "atLeast": "L'importo deve essere almeno ₿{{amount}}",
-      "refused": "Prelievo da {{domain}} non riuscito: {{reason}}.",
+      "refused": "Prelievo da {{domain}} non riuscito: {{reason}}. Riprova più tardi o chiedi un nuovo link.",
       "notCompleted": "Il prelievo non è stato completato. Controlla i tuoi pagamenti prima di riprovare."
     },
     "lnurl": {
-      "refused": "Non è stato possibile ottenere una richiesta di pagamento da {{domain}}: {{reason}}.",
+      "refused": "Non è stato possibile ottenere una richiesta di pagamento da {{domain}}: {{reason}}. Riprova più tardi o chiedi al destinatario.",
       "badReply": "Non è stato possibile leggere la risposta da {{domain}}. Chiedi invece una richiesta di pagamento al destinatario."
     },
     "enterAmountIn": "Inserisci l'importo in {{currency}}",

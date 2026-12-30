@@ -50,7 +50,7 @@ it('tells an expired invoice from other refusals', () => {
 
 describe('an error from the recipient\'s service', () => {
   it.each([
-    ['endpoint error: Amount is over the daily limit.', 'Could not get an invoice from pay.com: Amount is over the daily limit.'],
+    ['endpoint error: Amount is over the daily limit.', 'Could not get an invoice from pay.com: Amount is over the daily limit. Try again later or ask the recipient.'],
     ['error calling lnurl endpoint: Request error: Failed to fetch', 'Could not reach pay.com. Check your connection and try again.'],
     ['lnurl has invalid response: expected value at line 1', 'Could not read the reply from pay.com. Ask the recipient for an invoice instead.'],
     ['lnurl has invalid invoice: Invoice amount mismatch', 'Could not read the reply from pay.com. Ask the recipient for an invoice instead.'],

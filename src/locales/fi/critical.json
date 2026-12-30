@@ -72,11 +72,11 @@
       "fromHost": "lähde {{host}}",
       "atMost": "Summan on oltava enintään ₿{{amount}}",
       "atLeast": "Summan on oltava vähintään ₿{{amount}}",
-      "refused": "Nosto palvelusta {{domain}} epäonnistui: {{reason}}.",
+      "refused": "Nosto palvelusta {{domain}} epäonnistui: {{reason}}. Yritä myöhemmin uudelleen tai pyydä uusi linkki.",
       "notCompleted": "Nosto ei valmistunut. Tarkista maksuhistoriasi ennen kuin yrität uudelleen."
     },
     "lnurl": {
-      "refused": "Maksupyyntöä palvelusta {{domain}} ei saatu: {{reason}}.",
+      "refused": "Maksupyyntöä palvelusta {{domain}} ei saatu: {{reason}}. Yritä myöhemmin uudelleen tai kysy vastaanottajalta.",
       "badReply": "Vastausta palvelusta {{domain}} ei voitu lukea. Pyydä sen sijaan saajalta maksupyyntö."
     },
     "enterAmountIn": "Anna summa valuutassa {{currency}}",

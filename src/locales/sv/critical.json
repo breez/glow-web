@@ -72,11 +72,11 @@
       "fromHost": "från {{host}}",
       "atMost": "Beloppet får vara högst ₿{{amount}}",
       "atLeast": "Beloppet måste vara minst ₿{{amount}}",
-      "refused": "Det gick inte att ta ut från {{domain}}: {{reason}}.",
+      "refused": "Det gick inte att ta ut från {{domain}}: {{reason}}. Försök igen senare eller be om en ny länk.",
       "notCompleted": "Uttaget slutfördes inte. Kontrollera din betalningshistorik innan du försöker igen."
     },
     "lnurl": {
-      "refused": "Det gick inte att få en betalningsförfrågan från {{domain}}: {{reason}}.",
+      "refused": "Det gick inte att få en betalningsförfrågan från {{domain}}: {{reason}}. Försök igen senare eller fråga mottagaren.",
       "badReply": "Det gick inte att läsa svaret från {{domain}}. Be mottagaren om en betalningsförfrågan i stället."
     },
     "enterAmountIn": "Ange beloppet i {{currency}}",

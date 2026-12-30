@@ -72,11 +72,11 @@
       "fromHost": "từ {{host}}",
       "atMost": "Số tiền tối đa là ₿{{amount}}",
       "atLeast": "Số tiền tối thiểu là ₿{{amount}}",
-      "refused": "Không rút được từ {{domain}}: {{reason}}.",
+      "refused": "Không rút được từ {{domain}}: {{reason}}. Hãy thử lại sau hoặc xin một liên kết mới.",
       "notCompleted": "Việc rút tiền chưa hoàn tất. Hãy kiểm tra lịch sử thanh toán của bạn trước khi thử lại."
     },
     "lnurl": {
-      "refused": "Không lấy được yêu cầu thanh toán từ {{domain}}: {{reason}}.",
+      "refused": "Không lấy được yêu cầu thanh toán từ {{domain}}: {{reason}}. Hãy thử lại sau hoặc hỏi người nhận.",
       "badReply": "Không đọc được phản hồi từ {{domain}}. Thay vào đó, hãy xin người nhận một yêu cầu thanh toán."
     },
     "enterAmountIn": "Nhập số tiền bằng {{currency}}",

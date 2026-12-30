@@ -72,11 +72,11 @@
       "fromHost": "{{host}} kaynağından",
       "atMost": "Tutar en fazla ₿{{amount}} olmalı",
       "atLeast": "Tutar en az ₿{{amount}} olmalı",
-      "refused": "{{domain}} sitesinden çekim yapılamadı: {{reason}}.",
+      "refused": "{{domain}} sitesinden çekim yapılamadı: {{reason}}. Daha sonra tekrar dene veya yeni bir bağlantı iste.",
       "notCompleted": "Çekim tamamlanmadı. Tekrar denemeden önce ödeme geçmişini kontrol et."
     },
     "lnurl": {
-      "refused": "{{domain}} sitesinden ödeme isteği alınamadı: {{reason}}.",
+      "refused": "{{domain}} sitesinden ödeme isteği alınamadı: {{reason}}. Daha sonra tekrar dene veya alıcıya sor.",
       "badReply": "{{domain}} sitesinden gelen yanıt okunamadı. Bunun yerine alıcıdan bir ödeme isteği iste."
     },
     "enterAmountIn": "Tutarı {{currency}} olarak gir",
