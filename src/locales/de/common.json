@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Der Betrag darf höchstens {{max}} sein",
-    "depositSentBody": "MoonPay zahlt dich aus, sobald die USDC ankommen."
+    "depositSentBody": "MoonPay zahlt dich aus, sobald die USDC ankommen.",
+    "title": "Mit MoonPay verkaufen",
+    "completeTitle": "Verkauf abschließen",
+    "sendToMoonpay": "An MoonPay senden",
+    "startNew": "Neuer Verkauf",
+    "payoutNote": "MoonPay zahlt auf deine Karte oder an deine Bank aus. Die Gebühren siehst du, bevor du bestätigst.",
+    "prepareFailedTitle": "Verkauf konnte nicht vorbereitet werden"
   }
 }

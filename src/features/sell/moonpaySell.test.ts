@@ -1,14 +1,20 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CrossChainRoutePair } from '@breeztech/breez-sdk-spark';
 import {
+  checkSale,
   depositAmount,
-  isSaleStarted,
-  markDepositSent,
+  depositState,
+  forgetDeposit,
+  keepDeposit,
+  keepDepositIfNone,
+  markDeposit,
   markSaleStarted,
   parseSellRedirect,
   prepareSellDeposit,
+  sellableUsd,
+  sellAmountError,
   sellRedirectUrl,
-  wasDepositSent,
+  unfinishedDeposit,
 } from './moonpaySell';
 
 const ADDRESS = '9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin';
@@ -106,20 +112,106 @@ describe('prepareSellDeposit', () => {
   });
 });
 
-describe('sale guards', () => {
-  beforeEach(() => localStorage.clear());
+const HOUR = 3_600_000;
+const DEPOSIT = { transactionId: 'a1b2c3', amount: '50.00', address: ADDRESS };
+const link = (externalId: string) => `https://sell.moonpay.com/?externalTransactionId=${encodeURIComponent(externalId)}`;
 
-  it('accepts a redirect only within 48 hours of opening MoonPay', () => {
-    expect(isSaleStarted()).toBe(false);
-    markSaleStarted(1_000);
-    expect(isSaleStarted(1_000 + 47 * 3_600_000)).toBe(true);
-    expect(isSaleStarted(1_000 + 48 * 3_600_000)).toBe(false);
+describe('checkSale', () => {
+  const moonpaySays = (sale: object | null, status = 200) => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: status === 200, status, json: async () => sale });
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  };
+  const OPEN = { externalTransactionId: 'serial,pub,1', baseCurrencyAmount: 50, status: 'waitingForDeposit' };
+
+  beforeEach(() => {
+    localStorage.clear();
+    markSaleStarted(link('serial,pub,1'), 0);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('accepts a sale that carries the id of a link Glow opened', async () => {
+    markSaleStarted(link('serial,pub,2'), 0);
+    moonpaySays(OPEN);
+    expect(await checkSale(DEPOSIT, HOUR)).toBe('waiting');
   });
 
-  it('remembers each sent deposit', () => {
-    markDepositSent('a1b2c3');
-    expect(wasDepositSent('a1b2c3')).toBe(true);
-    expect(wasDepositSent('d4e5f6')).toBe(false);
+  it("refuses someone else's sale, another amount, a closed sale and one MoonPay doesn't know", async () => {
+    for (const sale of [
+      { ...OPEN, externalTransactionId: 'other,pub,1' },
+      { ...OPEN, externalTransactionId: null },
+      { ...OPEN, baseCurrencyAmount: 49 },
+      { ...OPEN, status: 'failed' },
+    ]) {
+      moonpaySays(sale);
+      expect(await checkSale(DEPOSIT, HOUR)).toBe('unknown');
+    }
+    moonpaySays(null, 404);
+    expect(await checkSale(DEPOSIT, HOUR)).toBe('unknown');
+  });
+
+  it('says a sale MoonPay already has the USDC for is paid', async () => {
+    moonpaySays({ ...OPEN, status: 'pending' });
+    expect(await checkSale(DEPOSIT, HOUR)).toBe('paid');
+  });
+
+  it('refuses without asking MoonPay once 48 hours have passed', async () => {
+    const fetchMock = moonpaySays(OPEN);
+    expect(await checkSale(DEPOSIT, 48 * HOUR)).toBe('unknown');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('throws when MoonPay cannot say, so nothing is sent on a guess', async () => {
+    moonpaySays(null, 500);
+    await expect(checkSale(DEPOSIT, HOUR)).rejects.toThrow('500');
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
+    await expect(checkSale(DEPOSIT, HOUR)).rejects.toMatchObject({ kind: 'networkError' });
+  });
+});
+
+describe('the unfinished deposit', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('is kept until it is paid, forgotten or 48 hours old', () => {
+    keepDeposit(DEPOSIT, 0);
+    expect(unfinishedDeposit(47 * HOUR)).toEqual(DEPOSIT);
+    expect(unfinishedDeposit(48 * HOUR)).toBeNull();
+    markDeposit('a1b2c3', 'tried');
+    expect(unfinishedDeposit(HOUR)).toBeNull();
+    expect(depositState('a1b2c3')).toBe('tried');
+    expect(depositState('d4e5f6')).toBeNull();
+  });
+
+  it('is not replaced by a return MoonPay has not confirmed', () => {
+    const other = { ...DEPOSIT, transactionId: 'd4e5f6' };
+    keepDeposit(DEPOSIT, 0);
+    keepDepositIfNone(other, HOUR);
+    forgetDeposit('d4e5f6');
+    expect(unfinishedDeposit(HOUR)).toEqual(DEPOSIT);
+    keepDeposit(other, HOUR);
+    expect(unfinishedDeposit(HOUR)).toEqual(other);
+    forgetDeposit('d4e5f6');
+    expect(unfinishedDeposit(HOUR)).toBeNull();
+  });
+});
+
+describe('the balance check', () => {
+  const info = { balanceSats: 50_000, tokenBalances: new Map([['usdb', { balance: 30_000_000n }]]) } as never;
+
+  it('counts what the deposit would spend: the stable token, or sats at the BTC price', () => {
+    expect(sellableUsd(info, 'usdb', 100_000)).toBe(30_000_000n);
+    expect(sellableUsd(info, null, 100_000)).toBe(50_000_000n);
+    expect(sellableUsd(info, null, undefined)).toBeNull();
+    expect(sellableUsd(null, 'usdb', 100_000)).toBeNull();
+  });
+
+  it("puts MoonPay's limits before the balance", () => {
+    const limits = { min: 20_000_000n, max: 100_000_000n };
+    expect(sellAmountError(30_000_000n, limits, 30_000_000n)).toBeNull();
+    expect(sellAmountError(40_000_000n, limits, 30_000_000n)).toBe('Amount exceeds available balance');
+    expect(sellAmountError(40_000_000n, null, 30_000_000n)).toBe('Amount exceeds available balance');
+    expect(sellAmountError(10_000_000n, limits, 5_000_000n)).toBe('Amount must be at least $20.00');
+    expect(sellAmountError(40_000_000n, limits, null)).toBeNull();
   });
 });
 

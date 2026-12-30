@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Jumlah maksimal harus {{max}}",
-    "depositSentBody": "MoonPay membayar Anda setelah menerima USDC."
+    "depositSentBody": "MoonPay membayar Anda setelah menerima USDC.",
+    "title": "Jual dengan MoonPay",
+    "completeTitle": "Selesaikan Penjualan",
+    "sendToMoonpay": "Kirim ke MoonPay",
+    "startNew": "Penjualan Baru",
+    "payoutNote": "MoonPay membayar ke kartu atau bank Anda. Biayanya ditampilkan sebelum Anda mengonfirmasi.",
+    "prepareFailedTitle": "Penjualan tidak dapat disiapkan"
   }
 }

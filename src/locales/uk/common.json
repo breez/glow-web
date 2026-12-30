@@ -931,6 +931,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Сума має бути не більше {{max}}",
-    "depositSentBody": "MoonPay виплатить вам кошти, щойно отримає USDC."
+    "depositSentBody": "MoonPay виплатить вам кошти, щойно отримає USDC.",
+    "title": "Продаж через MoonPay",
+    "completeTitle": "Завершити продаж",
+    "sendToMoonpay": "Надіслати до MoonPay",
+    "startNew": "Новий продаж",
+    "payoutNote": "MoonPay виплачує на картку або в банк. Збори показуються до підтвердження.",
+    "prepareFailedTitle": "Не вдалося підготувати продаж"
   }
 }

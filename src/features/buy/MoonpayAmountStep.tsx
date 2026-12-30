@@ -7,10 +7,13 @@ import { MOONPAY_QUICK_AMOUNTS_USD, parseMoonpayAmount } from './moonpay';
 import { useTranslation } from 'react-i18next';
 
 interface MoonpayAmountStepProps {
+  title?: string;
   /** Why MoonPay would refuse the amount, or null when it takes it. */
   amountError: (amount: bigint) => string | null;
   /** Opens MoonPay for the amount, in USD at 6 decimals. */
   onContinue: (amount: bigint) => Promise<void>;
+  /** What to show when `onContinue` throws. */
+  openErrorText?: (e: unknown, fallback: string) => string;
   note?: string;
   onBack?: () => void;
   onClose: () => void;
@@ -22,7 +25,7 @@ export const MoonpayHeaderIcon: React.FC = () => (
   </div>
 );
 
-const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ amountError, onContinue, note, onBack, onClose }) => {
+const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ title = 'MoonPay', amountError, onContinue, openErrorText, note, onBack, onClose }) => {
   const [usdInput, setUsdInput] = useState('');
   const { t } = useTranslation('common');
   const [isOpening, setIsOpening] = useState(false);
@@ -47,8 +50,9 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ amountError, onCo
     try {
       await onContinue(amount);
       onClose();
-    } catch {
-      setError(t('buy.moonpayOpenFailed'));
+    } catch (e) {
+      const fallback = t('buy.moonpayOpenFailed');
+      setError(openErrorText?.(e, fallback) ?? fallback);
     } finally {
       setIsOpening(false);
     }
@@ -56,7 +60,7 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ amountError, onCo
 
   return (
     <>
-      <DialogHeader title="MoonPay" onClose={onClose} onBack={onBack} icon={<MoonpayHeaderIcon />} />
+      <DialogHeader title={title} onClose={onClose} onBack={onBack} icon={<MoonpayHeaderIcon />} />
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-spark-text-primary mb-2">{t('send.amount')}</label>

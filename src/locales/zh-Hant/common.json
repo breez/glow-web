@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "金額最多為 {{max}}",
-    "depositSentBody": "MoonPay 收到 USDC 後就會向您付款。"
+    "depositSentBody": "MoonPay 收到 USDC 後就會向您付款。",
+    "title": "透過 MoonPay 出售",
+    "completeTitle": "完成出售",
+    "sendToMoonpay": "傳送到 MoonPay",
+    "startNew": "開始新的出售",
+    "payoutNote": "MoonPay 會付款到您的銀行卡或銀行。費用會在您確認前顯示。",
+    "prepareFailedTitle": "無法準備這筆出售"
   }
 }

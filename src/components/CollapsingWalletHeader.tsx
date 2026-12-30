@@ -320,7 +320,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
           {/* Menu button */}
           <button
             onClick={onOpenMenu}
-            className="p-2 -ms-2 text-spark-text-secondary hover:text-spark-text-primary transition-colors rounded-xl hover:bg-white/5"
+            className="shrink-0 p-2 -ms-2 text-spark-text-secondary hover:text-spark-text-primary transition-colors rounded-xl hover:bg-white/5"
             aria-label={t('a11y.openMenu')}
             data-testid="menu-button"
           >
@@ -328,16 +328,20 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
           </button>
 
           {/* Action buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0">
             {/* Rejected deposits warning */}
             {hasRejectedDeposits && onOpenGetRefund && (
               <button
                 type="button"
                 onClick={onOpenGetRefund}
-                className="flex items-center gap-1 h-9 px-3 rounded-xl text-spark-warning border border-spark-warning/20 hover:border-spark-warning/40 hover:bg-spark-warning/5 transition-colors text-xs font-medium"
+                aria-label={t('header.refund')}
+                className="flex flex-wrap justify-center content-start gap-x-1 min-w-9 h-9 px-3 overflow-hidden rounded-xl text-spark-warning border border-spark-warning/20 hover:border-spark-warning/40 hover:bg-spark-warning/5 transition-colors text-xs font-medium"
               >
-                <AlertTriangleIcon size="xs" />
-                {t('header.refund')}
+                {/* Each part is as tall as the pill, so a label that doesn't
+                    fit beside the icon wraps out of sight instead of pushing
+                    Buy and Sell off a narrow screen. */}
+                <span className="flex items-center h-full"><AlertTriangleIcon size="xs" /></span>
+                <span className="flex items-center h-full whitespace-nowrap">{t('header.refund')}</span>
               </button>
             )}
             {/* Buy Bitcoin */}
@@ -345,7 +349,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
               <button
                 type="button"
                 aria-label={buyCopy(t('header.buy'))}
-                className={`flex items-center justify-center gap-1.5 h-9 rounded-xl transition-colors text-sm font-medium ${
+                className={`shrink-0 flex items-center justify-center gap-1.5 h-9 rounded-xl transition-colors text-sm font-medium ${
                   isBuyIconOnly()
                     ? 'w-9 bg-[#00D632] hover:bg-[#00bf2d] border border-black/15 hover:border-black/25'
                     : 'px-3 text-spark-text-secondary hover:text-spark-text-primary border border-white/10 hover:border-white/20 hover:bg-white/5'
@@ -366,7 +370,7 @@ const CollapsingWalletHeader: React.FC<CollapsingWalletHeaderProps> = ({
             {onOpenSell && (
               <button
                 type="button"
-                className="flex items-center justify-center h-9 px-3 rounded-xl transition-colors text-sm font-medium text-spark-text-secondary hover:text-spark-text-primary border border-white/10 hover:border-white/20 hover:bg-white/5"
+                className="shrink-0 flex items-center justify-center h-9 px-3 rounded-xl transition-colors text-sm font-medium text-spark-text-secondary hover:text-spark-text-primary border border-white/10 hover:border-white/20 hover:bg-white/5"
                 onClick={onOpenSell}
                 data-testid="sell-button"
               >

@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Đừng bao giờ gửi cụm từ khôi phục cho bất kỳ ai.</strong> Breez sẽ không bao giờ yêu cầu nó, và bất kỳ ai có nó đều có thể tiêu tiền của bạn."
   },
   "sell": {
-    "depositAlreadySent": "Bạn đã gửi USDC cho giao dịch bán này rồi."
+    "depositAlreadySent": "Bạn đã gửi USDC cho giao dịch bán này rồi.",
+    "addFunds": "Giao dịch bán này cần {{amount}} cộng với phí. Hãy thêm tiền và thử lại trong vòng 48 giờ kể từ khi bắt đầu bán.",
+    "prepareFailed": "Glow không thể chuẩn bị giao dịch bán này. Chưa có gì được gửi đi. Vui lòng thử lại.",
+    "routeUnavailable": "Hiện Glow không thể gửi USDC đến MoonPay. Chưa có gì được gửi đi. Hãy thử lại sau vài phút.",
+    "amountUnavailable": "Hiện không thể bán số tiền này. Chưa có gì được gửi đi. Hãy thử số tiền khác.",
+    "depositUnconfirmed": "USDC có thể chưa đến MoonPay. Hãy kiểm tra lịch sử thanh toán của bạn trước khi bắt đầu giao dịch bán mới.",
+    "unknownSale": "Glow không tìm thấy giao dịch bán nào đang mở, bắt đầu tại đây, khớp với giao dịch này. Chưa có gì được gửi đi. Bạn có thể bắt đầu giao dịch bán mới."
   }
 }

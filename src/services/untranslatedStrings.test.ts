@@ -69,6 +69,8 @@ const ALLOWED = new Set([
   'MoonPay deposit address is not a cross-chain address',
   'No USDC route to Solana',
   'Quote delivers less than MoonPay asked for',
+  'MoonPay sell link has no transaction id',
+  'MoonPay sale lookup failed: X',
   // Unilateral exit. The two retry sentinels are compared by identity and
   // ErrorCard translates by which one it is; the rest are caught by type or
   // are invariants, and none reaches a reader as written.

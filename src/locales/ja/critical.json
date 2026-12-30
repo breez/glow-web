@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>リカバリーフレーズは誰にも送らないでください。</strong> Breez がそれを尋ねることはありません。リカバリーフレーズを知っている人は誰でもあなたの資金を使えます。"
   },
   "sell": {
-    "depositAlreadySent": "この売却の USDC はすでに送金済みです。"
+    "depositAlreadySent": "この売却の USDC はすでに送金済みです。",
+    "addFunds": "この売却には {{amount}} と手数料が必要です。資金を追加して、売却の開始から 48 時間以内にもう一度お試しください。",
+    "prepareFailed": "Glow はこの売却を準備できませんでした。何も送られていません。もう一度お試しください。",
+    "routeUnavailable": "現在、Glow から MoonPay に USDC を送れません。何も送られていません。数分後にもう一度お試しください。",
+    "amountUnavailable": "現在、この金額は売却できません。何も送られていません。別の金額をお試しください。",
+    "depositUnconfirmed": "USDC が MoonPay に届いていない可能性があります。新しい売却を始める前に、支払いの履歴を確認してください。",
+    "unknownSale": "Glow では、ここで始めた進行中の売却の中に、一致するものが見つかりませんでした。何も送られていません。新しい売却を始められます。"
   }
 }

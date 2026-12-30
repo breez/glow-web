@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BottomSheetCard, BottomSheetContainer } from '../../components/ui';
-import { useWallet } from '../../contexts/WalletContext';
+import { useWallet, useWalletInfo } from '../../contexts/WalletContext';
+import { useFiatData } from '../../contexts/FiatDataContext';
+import { useStableBalance } from '../../contexts/StableBalanceContext';
 import { formatError } from '../../utils/formatError';
 import { logger, LogCategory } from '../../services/logger';
 import MoonpayAmountStep from '../buy/MoonpayAmountStep';
 import { openBuyUrl } from '../buy/openBuyUrl';
-import { fetchSellLimits, markSaleStarted, sellAmountError, sellRedirectUrl, type SellLimits } from './moonpaySell';
+import { sellErrorText } from './sellErrors';
+import { fetchSellLimits, markSaleStarted, sellableUsd, sellAmountError, sellRedirectUrl, type SellLimits } from './moonpaySell';
 
 interface SellDialogProps {
   isOpen: boolean;
@@ -13,7 +17,12 @@ interface SellDialogProps {
 }
 
 const SellDialog: React.FC<SellDialogProps> = ({ isOpen, onClose }) => {
+  const { t } = useTranslation('common');
   const wallet = useWallet();
+  const walletInfo = useWalletInfo();
+  const { tokenIdentifier } = useStableBalance();
+  const { fiatRates } = useFiatData();
+  const balance = sellableUsd(walletInfo, tokenIdentifier, fiatRates.find((r) => r.coin === 'USD')?.value);
   const [limits, setLimits] = useState<SellLimits | null>(null);
 
   useEffect(() => {
@@ -24,7 +33,7 @@ const SellDialog: React.FC<SellDialogProps> = ({ isOpen, onClose }) => {
     try {
       await openBuyUrl(async () => {
         const { url } = await wallet.sellBitcoin({ type: 'moonpay', amount, redirectUrl: sellRedirectUrl() });
-        markSaleStarted();
+        markSaleStarted(url);
         return url;
       });
     } catch (e) {
@@ -36,7 +45,14 @@ const SellDialog: React.FC<SellDialogProps> = ({ isOpen, onClose }) => {
   return (
     <BottomSheetContainer isOpen={isOpen} onClose={onClose} showBackdrop>
       <BottomSheetCard>
-        <MoonpayAmountStep amountError={(amount) => sellAmountError(amount, limits)} onContinue={sell} onClose={onClose} />
+        <MoonpayAmountStep
+          title={t('sell.title')}
+          amountError={(amount) => sellAmountError(amount, limits, balance)}
+          onContinue={sell}
+          openErrorText={sellErrorText}
+          note={t('sell.payoutNote')}
+          onClose={onClose}
+        />
       </BottomSheetCard>
     </BottomSheetContainer>
   );

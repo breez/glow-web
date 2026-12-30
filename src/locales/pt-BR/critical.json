@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Nunca envie a sua frase de recuperação para ninguém.</strong> A Breez nunca vai pedi-la, e quem tiver a frase pode gastar os seus fundos."
   },
   "sell": {
-    "depositAlreadySent": "Você já enviou os USDC desta venda."
+    "depositAlreadySent": "Você já enviou os USDC desta venda.",
+    "addFunds": "Esta venda precisa de {{amount}} mais taxas. Adicione fundos e tente de novo em até 48 horas após o início da venda.",
+    "prepareFailed": "O Glow não conseguiu preparar esta venda. Nada foi enviado. Tente novamente.",
+    "routeUnavailable": "O Glow não consegue enviar USDC para o MoonPay agora. Nada foi enviado. Tente de novo em alguns minutos.",
+    "amountUnavailable": "Este valor não pode ser vendido agora. Nada foi enviado. Tente outro valor.",
+    "depositUnconfirmed": "Os USDC podem não ter chegado ao MoonPay. Confira seu histórico de pagamentos antes de começar uma nova venda.",
+    "unknownSale": "O Glow não encontrou nenhuma venda aberta, iniciada aqui, que corresponda a esta. Nada foi enviado. Você pode começar uma nova venda."
   }
 }

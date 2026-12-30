@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Số tiền không được vượt quá {{max}}",
-    "depositSentBody": "MoonPay sẽ thanh toán cho bạn ngay khi nhận được USDC."
+    "depositSentBody": "MoonPay sẽ thanh toán cho bạn ngay khi nhận được USDC.",
+    "title": "Bán qua MoonPay",
+    "completeTitle": "Hoàn tất giao dịch bán",
+    "sendToMoonpay": "Gửi đến MoonPay",
+    "startNew": "Giao dịch bán mới",
+    "payoutNote": "MoonPay trả tiền vào thẻ hoặc ngân hàng của bạn. Phí được hiển thị trước khi bạn xác nhận.",
+    "prepareFailedTitle": "Không thể chuẩn bị giao dịch bán"
   }
 }

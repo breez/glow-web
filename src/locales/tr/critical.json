@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Anımsatıcı ifadeni asla kimseye gönderme.</strong> Breez bunu asla istemez ve ona sahip olan herkes varlıklarını harcayabilir."
   },
   "sell": {
-    "depositAlreadySent": "Bu satışın USDC'sini zaten gönderdin."
+    "depositAlreadySent": "Bu satışın USDC'sini zaten gönderdin.",
+    "addFunds": "Bu satış için {{amount}} ve ücretler gerekiyor. Bakiye ekle ve satışı başlattıktan sonraki 48 saat içinde tekrar dene.",
+    "prepareFailed": "Glow bu satışı hazırlayamadı. Hiçbir şey gönderilmedi. Lütfen tekrar dene.",
+    "routeUnavailable": "Glow şu anda MoonPay'e USDC gönderemiyor. Hiçbir şey gönderilmedi. Birkaç dakika sonra tekrar dene.",
+    "amountUnavailable": "Bu tutar şu anda satılamıyor. Hiçbir şey gönderilmedi. Farklı bir tutar dene.",
+    "depositUnconfirmed": "USDC MoonPay'e ulaşmamış olabilir. Yeni bir satış başlatmadan önce ödeme geçmişini kontrol et.",
+    "unknownSale": "Glow, burada başlattığın ve bununla eşleşen açık bir satış bulamadı. Hiçbir şey gönderilmedi. Yeni bir satış başlatabilirsin."
   }
 }

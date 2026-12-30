@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Dapat hindi lalampas sa {{max}} ang halaga",
-    "depositSentBody": "Babayaran ka ng MoonPay kapag natanggap na nito ang USDC."
+    "depositSentBody": "Babayaran ka ng MoonPay kapag natanggap na nito ang USDC.",
+    "title": "Magbenta gamit ang MoonPay",
+    "completeTitle": "Kumpletuhin ang Benta",
+    "sendToMoonpay": "Ipadala sa MoonPay",
+    "startNew": "Bagong Benta",
+    "payoutNote": "Nagbabayad ang MoonPay sa card o bangko mo. Ipinapakita nito ang mga bayarin bago ka magkumpirma.",
+    "prepareFailedTitle": "Hindi naihanda ang benta"
   }
 }

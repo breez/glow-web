@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Stuur je herstelzin nooit naar iemand.</strong> Breez vraagt er nooit om, en iedereen die hem heeft, kan je geld uitgeven."
   },
   "sell": {
-    "depositAlreadySent": "Je hebt de USDC voor deze verkoop al verstuurd."
+    "depositAlreadySent": "Je hebt de USDC voor deze verkoop al verstuurd.",
+    "addFunds": "Voor deze verkoop is {{amount}} plus kosten nodig. Voeg geld toe en probeer het opnieuw binnen 48 uur na de start van de verkoop.",
+    "prepareFailed": "Glow kon deze verkoop niet voorbereiden. Er is niets verstuurd. Probeer het opnieuw.",
+    "routeUnavailable": "Glow kan nu geen USDC naar MoonPay versturen. Er is niets verstuurd. Probeer het over een paar minuten opnieuw.",
+    "amountUnavailable": "Dit bedrag kan nu niet worden verkocht. Er is niets verstuurd. Probeer een ander bedrag.",
+    "depositUnconfirmed": "De USDC zijn misschien niet bij MoonPay aangekomen. Controleer je betaalgeschiedenis voordat je een nieuwe verkoop start.",
+    "unknownSale": "Glow vond geen open verkoop die je hier bent gestart en die hierbij past. Er is niets verstuurd. Je kunt een nieuwe verkoop starten."
   }
 }

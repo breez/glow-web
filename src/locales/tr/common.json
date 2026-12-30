@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Tutar en fazla {{max}} olmalı",
-    "depositSentBody": "USDC MoonPay'e ulaşınca sana ödeme yapılır."
+    "depositSentBody": "USDC MoonPay'e ulaşınca sana ödeme yapılır.",
+    "title": "MoonPay ile sat",
+    "completeTitle": "Satışı tamamla",
+    "sendToMoonpay": "MoonPay'e gönder",
+    "startNew": "Yeni satış başlat",
+    "payoutNote": "MoonPay kartına veya bankana ödeme yapar. Ücretlerini sen onaylamadan önce gösterir.",
+    "prepareFailedTitle": "Satış hazırlanamadı"
   }
 }

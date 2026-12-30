@@ -943,6 +943,12 @@
   },
   "sell": {
     "amountAboveMaximum": "يجب أن يكون المبلغ {{max}} على الأكثر",
-    "depositSentBody": "يدفع لك MoonPay بمجرد أن يستلم USDC."
+    "depositSentBody": "يدفع لك MoonPay بمجرد أن يستلم USDC.",
+    "title": "البيع عبر MoonPay",
+    "completeTitle": "إكمال البيع",
+    "sendToMoonpay": "إرسال إلى MoonPay",
+    "startNew": "بدء بيع جديد",
+    "payoutNote": "يدفع لك MoonPay على بطاقتك أو في البنك. ويعرض رسومه قبل أن تؤكد.",
+    "prepareFailedTitle": "تعذّر تجهيز البيع"
   }
 }

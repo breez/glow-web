@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "金額は {{max}} 以下にしてください",
-    "depositSentBody": "MoonPay は USDC を受け取りしだい、あなたに支払います。"
+    "depositSentBody": "MoonPay は USDC を受け取りしだい、あなたに支払います。",
+    "title": "MoonPay で売る",
+    "completeTitle": "売却を完了",
+    "sendToMoonpay": "MoonPay に送る",
+    "startNew": "新しい売却を始める",
+    "payoutNote": "MoonPay がカードまたは銀行に支払います。手数料は確定前に表示されます。",
+    "prepareFailedTitle": "売却を準備できませんでした"
   }
 }

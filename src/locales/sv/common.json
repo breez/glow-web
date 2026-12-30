@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Beloppet får vara högst {{max}}",
-    "depositSentBody": "MoonPay betalar dig så snart USDC har kommit fram."
+    "depositSentBody": "MoonPay betalar dig så snart USDC har kommit fram.",
+    "title": "Sälj med MoonPay",
+    "completeTitle": "Slutför försäljningen",
+    "sendToMoonpay": "Skicka till MoonPay",
+    "startNew": "Ny försäljning",
+    "payoutNote": "MoonPay betalar ut till ditt kort eller din bank. Avgifterna visas innan du bekräftar.",
+    "prepareFailedTitle": "Försäljningen kunde inte förberedas"
   }
 }

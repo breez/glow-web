@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Jangan pernah mengirim frasa pemulihan Anda kepada siapa pun.</strong> Breez tidak akan pernah memintanya, dan siapa pun yang memilikinya dapat membelanjakan dana Anda."
   },
   "sell": {
-    "depositAlreadySent": "Anda sudah mengirim USDC untuk penjualan ini."
+    "depositAlreadySent": "Anda sudah mengirim USDC untuk penjualan ini.",
+    "addFunds": "Penjualan ini memerlukan {{amount}} ditambah biaya. Tambahkan dana dan coba lagi dalam 48 jam sejak penjualan dimulai.",
+    "prepareFailed": "Glow tidak dapat menyiapkan penjualan ini. Tidak ada yang dikirim. Silakan coba lagi.",
+    "routeUnavailable": "Glow tidak dapat mengirim USDC ke MoonPay saat ini. Tidak ada yang dikirim. Coba lagi dalam beberapa menit.",
+    "amountUnavailable": "Jumlah ini tidak dapat dijual saat ini. Tidak ada yang dikirim. Coba jumlah lain.",
+    "depositUnconfirmed": "USDC mungkin belum sampai ke MoonPay. Periksa riwayat pembayaran Anda sebelum memulai penjualan baru.",
+    "unknownSale": "Glow tidak menemukan penjualan terbuka yang dimulai di sini dan cocok dengan ini. Tidak ada yang dikirim. Anda dapat memulai penjualan baru."
   }
 }

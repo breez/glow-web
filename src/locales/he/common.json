@@ -919,6 +919,12 @@
   },
   "sell": {
     "amountAboveMaximum": "הסכום חייב להיות {{max}} לכל היותר",
-    "depositSentBody": "MoonPay ישלם לך ברגע שיקבל את ה-USDC."
+    "depositSentBody": "MoonPay ישלם לך ברגע שיקבל את ה-USDC.",
+    "title": "מכירה עם MoonPay",
+    "completeTitle": "השלמת המכירה",
+    "sendToMoonpay": "שליחה אל MoonPay",
+    "startNew": "מכירה חדשה",
+    "payoutNote": "MoonPay משלם לכרטיס או לבנק שלך. העמלות מוצגות לפני האישור.",
+    "prepareFailedTitle": "לא ניתן להכין את המכירה"
   }
 }

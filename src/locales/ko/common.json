@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "금액은 최대 {{max}} 이하여야 합니다",
-    "depositSentBody": "MoonPay는 USDC를 받는 즉시 대금을 지급합니다."
+    "depositSentBody": "MoonPay는 USDC를 받는 즉시 대금을 지급합니다.",
+    "title": "MoonPay로 판매",
+    "completeTitle": "판매 완료하기",
+    "sendToMoonpay": "MoonPay로 보내기",
+    "startNew": "새 판매 시작",
+    "payoutNote": "MoonPay가 카드나 은행으로 지급합니다. 수수료는 확인하기 전에 보여줍니다.",
+    "prepareFailedTitle": "판매를 준비할 수 없습니다"
   }
 }

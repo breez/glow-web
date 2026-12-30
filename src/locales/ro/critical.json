@@ -175,6 +175,12 @@
     "recoveryWarning": "<strong>Nu trimite nimănui niciodată fraza de recuperare.</strong> Breez nu ți-o va cere niciodată, iar oricine o are îți poate cheltui fondurile."
   },
   "sell": {
-    "depositAlreadySent": "Ai trimis deja USDC pentru această vânzare."
+    "depositAlreadySent": "Ai trimis deja USDC pentru această vânzare.",
+    "addFunds": "Pentru această vânzare sunt necesari {{amount}} plus comisioane. Adaugă fonduri și încearcă din nou în 48 de ore de la începerea vânzării.",
+    "prepareFailed": "Glow nu a putut pregăti această vânzare. Nu s-a trimis nimic. Încearcă din nou.",
+    "routeUnavailable": "Glow nu poate trimite USDC la MoonPay acum. Nu s-a trimis nimic. Încearcă din nou peste câteva minute.",
+    "amountUnavailable": "Această sumă nu poate fi vândută acum. Nu s-a trimis nimic. Încearcă altă sumă.",
+    "depositUnconfirmed": "Este posibil ca USDC să nu fi ajuns la MoonPay. Verifică istoricul plăților tale înainte să începi o vânzare nouă.",
+    "unknownSale": "Glow nu a găsit o vânzare deschisă, începută aici, care să corespundă. Nu s-a trimis nimic. Poți începe o vânzare nouă."
   }
 }

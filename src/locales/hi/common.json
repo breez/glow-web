@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "राशि अधिकतम {{max}} होनी चाहिए",
-    "depositSentBody": "USDC मिलते ही MoonPay आपको भुगतान करेगा।"
+    "depositSentBody": "USDC मिलते ही MoonPay आपको भुगतान करेगा।",
+    "title": "MoonPay से बेचें",
+    "completeTitle": "बिक्री पूरी करें",
+    "sendToMoonpay": "MoonPay को भेजें",
+    "startNew": "नई बिक्री शुरू करें",
+    "payoutNote": "MoonPay आपके कार्ड या बैंक में भुगतान करता है। पुष्टि करने से पहले वह अपने शुल्क दिखाता है।",
+    "prepareFailedTitle": "बिक्री तैयार नहीं हो सकी"
   }
 }

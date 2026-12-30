@@ -19,7 +19,14 @@ import SaveContactDialog from '../features/send/components/SaveContactDialog';
 import BuyBitcoinDialog from '../features/buy/BuyBitcoinDialog';
 import SellDialog from '../features/sell/SellDialog';
 import SellDepositSheet from '../features/sell/SellDepositSheet';
-import { isSaleStarted, isSellAvailable, isSellRedirect, parseSellRedirect, type SellDeposit } from '../features/sell/moonpaySell';
+import {
+  isSellAvailable,
+  isSellRedirect,
+  keepDepositIfNone,
+  parseSellRedirect,
+  unfinishedDeposit,
+  type SellDeposit,
+} from '../features/sell/moonpaySell';
 import { getBuyProviderSettings, filterProvidersByNetwork, filterProvidersByPlatform } from '../services/settings';
 import { useCashAppInstalled } from '../hooks/useCashAppInstalled';
 import {
@@ -127,7 +134,7 @@ const WalletPage: React.FC<WalletPageProps> = ({
   const [buyBitcoinSession, setBuyBitcoinSession] = useState(0);
   const [isSellOpen, setIsSellOpen] = useState(false);
   const [sellSession, setSellSession] = useState(0);
-  const [sellDeposit, setSellDeposit] = useState<SellDeposit | null>(null);
+  const [sellReturn, setSellReturn] = useState<{ deposit: SellDeposit | null; reopened?: boolean } | null>(null);
 
   const openSendDialog = useCallback(() => {
     setSendDialogSession(s => s + 1);
@@ -141,10 +148,20 @@ const WalletPage: React.FC<WalletPageProps> = ({
     setBuyBitcoinSession(s => s + 1);
     setIsBuyBitcoinOpen(true);
   }, []);
-  const openSellDialog = useCallback(() => {
+  const startNewSale = () => {
     setSellSession(s => s + 1);
     setIsSellOpen(true);
-  }, []);
+  };
+  // A sale that still waits for its USDC comes before a new one.
+  const openSell = () => {
+    const deposit = unfinishedDeposit();
+    if (deposit) setSellReturn({ deposit, reopened: true });
+    else startNewSale();
+  };
+  const closeSellDeposit = () => {
+    setSellReturn(null);
+    void refreshWalletData(false);
+  };
 
   const transactionsContainerRef = useRef<HTMLDivElement>(null);
 
@@ -275,13 +292,15 @@ const WalletPage: React.FC<WalletPageProps> = ({
   // switched the user into Glow, so an unreadable link has to say so on screen
   // rather than land on the home page having apparently done nothing. The
   // sheet parses `initialRawInput` itself and surfaces its own error.
-  // MoonPay's sell redirect opens the deposit instead, but only for a sale
-  // Glow started: anyone can link to that path with their own address.
+  // MoonPay's sell redirect opens the deposit instead. Anyone can link to that
+  // path with their own address, so the sheet checks the sale with MoonPay first.
   useEffect(() => onDeepLink((input) => {
     if (isSellRedirect(input)) {
-      const deposit = isSaleStarted() ? parseSellRedirect(input) : null;
-      if (deposit) setSellDeposit(deposit);
-      else logger.warn(LogCategory.PAYMENT, 'Ignored a MoonPay sell redirect', { saleStarted: isSaleStarted() });
+      const deposit = parseSellRedirect(input);
+      if (deposit) keepDepositIfNone(deposit);
+      // The deposit is kept, so a reload needn't open the sheet again.
+      if (isSellRedirect(window.location.href)) window.history.replaceState(null, '', '/');
+      setSellReturn({ deposit });
       return;
     }
     setPaymentInput(input);
@@ -324,7 +343,7 @@ const WalletPage: React.FC<WalletPageProps> = ({
           // Hidden when nothing is left to offer: no provider enabled in
           // Settings, or (on iOS) Cash App not installed.
           onOpenBuyBitcoin={enabledBuyProviders.length === 0 ? undefined : openBuyBitcoinDialog}
-          onOpenSell={isSellAvailable(network) ? openSellDialog : undefined}
+          onOpenSell={isSellAvailable(network) ? openSell : undefined}
           isSyncing={isSyncing}
           refreshWalletData={() => refreshWalletData(false)}
           hasRejectedDeposits={hasRejectedDeposits}
@@ -376,13 +395,15 @@ const WalletPage: React.FC<WalletPageProps> = ({
 
       <SellDialog key={`sell-${sellSession}`} isOpen={isSellOpen} onClose={() => setIsSellOpen(false)} />
 
-      {sellDeposit && (
+      {sellReturn && (
         <SellDepositSheet
-          key={sellDeposit.transactionId}
-          deposit={sellDeposit}
-          onClose={() => {
-            setSellDeposit(null);
-            void refreshWalletData(false);
+          key={sellReturn.deposit?.transactionId ?? 'none'}
+          deposit={sellReturn.deposit}
+          reopened={sellReturn.reopened}
+          onClose={closeSellDeposit}
+          onStartNew={() => {
+            closeSellDeposit();
+            startNewSale();
           }}
         />
       )}

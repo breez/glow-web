@@ -1,7 +1,9 @@
-import type { BreezSdk, CrossChainRoutePair, Network, PrepareSendPaymentResponse } from '@breeztech/breez-sdk-spark';
+import type { BreezSdk, CrossChainRoutePair, GetInfoResponse, Network, PrepareSendPaymentResponse } from '@breeztech/breez-sdk-spark';
 import { Capacitor } from '@capacitor/core';
 import i18n from 'i18next';
 import { parseCrossChainAmount } from '../../utils/crossChainFormat';
+import { formatError } from '../../utils/formatError';
+import { getTokenBalance } from '../../utils/tokenFormatting';
 
 /** USDC and the SDK's USD amounts both carry 6 decimals. */
 const USD_DECIMALS = 6;
@@ -60,30 +62,108 @@ export function parseSellRedirect(url: string): SellDeposit | null {
   return { transactionId, amount, address };
 }
 
-const SALE_STARTED_KEY = 'moonpaySellStartedAt';
+const SALES_KEY = 'moonpaySales';
+const DEPOSIT_KEY = 'moonpaySellDeposit';
 /** The sale lapses 48 hours after MoonPay creates it, so its redirect can't usefully come later. */
 const SALE_WINDOW_MS = 48 * 60 * 60 * 1000;
 
-export function markSaleStarted(now = Date.now()): void {
-  localStorage.setItem(SALE_STARTED_KEY, String(now));
+interface StartedSale {
+  /** The id the signer put in the MoonPay link, which MoonPay reports back on the sale. */
+  externalId: string;
+  startedAt: number;
 }
 
-/**
- * Whether Glow opened MoonPay recently enough for a redirect to be its own.
- * Anyone can send a link to this path, and its address is theirs.
- */
-export function isSaleStarted(now = Date.now()): boolean {
-  const startedAt = Number(localStorage.getItem(SALE_STARTED_KEY));
-  return startedAt > 0 && now - startedAt < SALE_WINDOW_MS;
+function readStored<T>(key: string): T | null {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null') as T | null;
+  } catch {
+    return null;
+  }
 }
+
+const isWithinSaleWindow = (since: number, now: number) => now - since < SALE_WINDOW_MS;
+
+const startedSales = (now: number): StartedSale[] =>
+  (readStored<StartedSale[]>(SALES_KEY) ?? []).filter((sale) => isWithinSaleWindow(sale.startedAt, now));
+
+/** Remembers the sale a MoonPay link opens, so its redirect can be told from anyone else's. */
+export function markSaleStarted(url: string, now = Date.now()): void {
+  const externalId = new URL(url).searchParams.get('externalTransactionId');
+  if (!externalId) throw new Error('MoonPay sell link has no transaction id');
+  localStorage.setItem(SALES_KEY, JSON.stringify([...startedSales(now), { externalId, startedAt: now }]));
+}
+
+/** `tried` is a deposit whose send failed or never reported back, so it may have left. */
+export type DepositState = 'sent' | 'tried' | null;
 
 const sentKey = (transactionId: string) => `moonpaySellSent:${transactionId}`;
 
 /** MoonPay refunds a second deposit to the provider that delivered it, not to Glow, so each sale pays once. */
-export const wasDepositSent = (transactionId: string): boolean => localStorage.getItem(sentKey(transactionId)) !== null;
+export const depositState = (transactionId: string): DepositState =>
+  localStorage.getItem(sentKey(transactionId)) as DepositState;
 
-export function markDepositSent(transactionId: string): void {
-  localStorage.setItem(sentKey(transactionId), String(Date.now()));
+export function markDeposit(transactionId: string, state: NonNullable<DepositState>): void {
+  localStorage.setItem(sentKey(transactionId), state);
+}
+
+/** Offers the deposit again, for a send that failed before anything left. */
+export const unmarkDeposit = (transactionId: string): void => localStorage.removeItem(sentKey(transactionId));
+
+interface StoredDeposit {
+  deposit: SellDeposit;
+  receivedAt: number;
+}
+
+/** The deposit of a sale that still waits for its USDC, for Sell to reopen. */
+export function unfinishedDeposit(now = Date.now()): SellDeposit | null {
+  const stored = readStored<StoredDeposit>(DEPOSIT_KEY);
+  if (!stored || !isWithinSaleWindow(stored.receivedAt, now) || depositState(stored.deposit.transactionId)) return null;
+  return stored.deposit;
+}
+
+/** Keeps a deposit MoonPay confirmed. */
+export function keepDeposit(deposit: SellDeposit, now = Date.now()): void {
+  const stored = readStored<StoredDeposit>(DEPOSIT_KEY);
+  if (stored?.deposit.transactionId === deposit.transactionId) return;
+  localStorage.setItem(DEPOSIT_KEY, JSON.stringify({ deposit, receivedAt: now }));
+}
+
+/** Keeps a deposit before MoonPay confirms it, unless another sale is still unfinished. */
+export function keepDepositIfNone(deposit: SellDeposit, now = Date.now()): void {
+  if (!unfinishedDeposit(now)) keepDeposit(deposit, now);
+}
+
+export function forgetDeposit(transactionId: string): void {
+  if (readStored<StoredDeposit>(DEPOSIT_KEY)?.deposit.transactionId === transactionId) {
+    localStorage.removeItem(DEPOSIT_KEY);
+  }
+}
+
+/** What MoonPay says about a redirect's sale. `unknown` is one this Glow didn't start, or that is closed. */
+export type SaleCheck = 'waiting' | 'paid' | 'unknown';
+
+/**
+ * Looks the redirect's sale up at MoonPay. Anyone can link to the redirect path
+ * with an address of their own, but only MoonPay's redirect knows the id of a
+ * sale that carries this Glow's external id. Throws when MoonPay can't say.
+ */
+export async function checkSale(deposit: SellDeposit, now = Date.now()): Promise<SaleCheck> {
+  const sales = startedSales(now);
+  if (sales.length === 0) return 'unknown';
+  const response = await fetch(
+    `https://api.moonpay.com/v3/sell_transactions/${encodeURIComponent(deposit.transactionId)}?apiKey=${MOONPAY_API_KEY}`,
+  ).catch((e: unknown) => {
+    // The SDK's kind for the same failure, so both read the same on screen.
+    throw Object.assign(new Error(`MoonPay sale lookup failed: ${formatError(e)}`), { kind: 'networkError' });
+  });
+  if (response.status === 400 || response.status === 404) return 'unknown';
+  if (!response.ok) throw new Error(`MoonPay sale lookup failed: ${response.status}`);
+  const sale: { externalTransactionId?: unknown; baseCurrencyAmount?: unknown; status?: unknown } = await response.json();
+  const isOurs = sales.some(({ externalId }) => externalId === sale.externalTransactionId);
+  const amount = Math.round(Number(sale.baseCurrencyAmount) * 10 ** USD_DECIMALS);
+  if (!isOurs || amount !== Number(parseCrossChainAmount(deposit.amount, USD_DECIMALS))) return 'unknown';
+  if (sale.status === 'waitingForDeposit') return 'waiting';
+  return sale.status === 'pending' || sale.status === 'completed' ? 'paid' : 'unknown';
 }
 
 /** USD at 6 decimals. */
@@ -109,14 +189,26 @@ export async function fetchSellLimits(): Promise<SellLimits | null> {
   }
 }
 
-/** Why `amount` can't be sold, or null when it can or the limits are unknown. */
-export function sellAmountError(amount: bigint, limits: SellLimits | null): string | null {
-  if (!limits) return null;
+/** Why `amount` can't be sold, or null when it can or when neither the limits nor the balance rule it out. */
+export function sellAmountError(amount: bigint, limits: SellLimits | null, balance: bigint | null): string | null {
+  const overBalance = balance !== null && amount > balance ? i18n.t('critical:send.exceedsBalance') : null;
+  if (!limits) return overBalance;
   const format = (usd: bigint) =>
     new Intl.NumberFormat(i18n.language, { style: 'currency', currency: 'USD' }).format(Number(usd) / 1e6);
   if (amount < limits.min) return i18n.t('common:buy.amountBelowMinimum', { min: format(limits.min) });
   if (amount > limits.max) return i18n.t('common:sell.amountAboveMaximum', { max: format(limits.max) });
-  return null;
+  return overBalance;
+}
+
+/** The balance a deposit would spend, in USD at 6 decimals, or null while it or the rate is unknown. */
+export function sellableUsd(
+  walletInfo: GetInfoResponse | null,
+  stableToken: string | null,
+  btcUsdRate: number | undefined,
+): bigint | null {
+  if (!walletInfo) return null;
+  if (stableToken) return getTokenBalance(walletInfo.tokenBalances, stableToken)?.balance ?? 0n;
+  return btcUsdRate ? BigInt(Math.floor((walletInfo.balanceSats * btcUsdRate) / 100)) : null;
 }
 
 /** What pays the deposit: the USD balance's token, or sats at the BTC/USD rate. */

@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Το ποσό πρέπει να είναι το ανώτερο {{max}}",
-    "depositSentBody": "Το MoonPay σάς πληρώνει μόλις λάβει τα USDC."
+    "depositSentBody": "Το MoonPay σάς πληρώνει μόλις λάβει τα USDC.",
+    "title": "Πώληση με MoonPay",
+    "completeTitle": "Ολοκλήρωση πώλησης",
+    "sendToMoonpay": "Αποστολή στο MoonPay",
+    "startNew": "Νέα πώληση",
+    "payoutNote": "Το MoonPay πληρώνει στην κάρτα ή στην τράπεζά σας. Δείχνει τις χρεώσεις του πριν επιβεβαιώσετε.",
+    "prepareFailedTitle": "Η πώληση δεν ετοιμάστηκε"
   }
 }

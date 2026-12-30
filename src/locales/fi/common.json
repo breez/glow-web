@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Summan on oltava enintään {{max}}",
-    "depositSentBody": "MoonPay maksaa sinulle, kun se on vastaanottanut USDC:t."
+    "depositSentBody": "MoonPay maksaa sinulle, kun se on vastaanottanut USDC:t.",
+    "title": "Myy MoonPaylla",
+    "completeTitle": "Viimeistele myynti",
+    "sendToMoonpay": "Lähetä MoonPaylle",
+    "startNew": "Aloita uusi myynti",
+    "payoutNote": "MoonPay maksaa kortillesi tai pankkiisi. Se näyttää maksunsa ennen kuin vahvistat.",
+    "prepareFailedTitle": "Myyntiä ei voitu valmistella"
   }
 }

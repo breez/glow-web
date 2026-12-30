@@ -919,6 +919,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Suma trebuie să fie de cel mult {{max}}",
-    "depositSentBody": "MoonPay te plătește imediat ce primește USDC."
+    "depositSentBody": "MoonPay te plătește imediat ce primește USDC.",
+    "title": "Vinde cu MoonPay",
+    "completeTitle": "Finalizează vânzarea",
+    "sendToMoonpay": "Trimite la MoonPay",
+    "startNew": "Vânzare nouă",
+    "payoutNote": "MoonPay plătește pe card sau la bancă. Își afișează comisioanele înainte să confirmi.",
+    "prepareFailedTitle": "Vânzarea nu a putut fi pregătită"
   }
 }

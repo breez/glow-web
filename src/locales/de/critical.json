@@ -172,6 +172,12 @@
     "recoveryWarning": "<strong>Schick niemandem deine Wiederherstellungsphrase.</strong> Breez wird nie danach fragen, und wer sie hat, kann dein Guthaben ausgeben."
   },
   "sell": {
-    "depositAlreadySent": "Du hast die USDC für diesen Verkauf schon gesendet."
+    "depositAlreadySent": "Du hast die USDC für diesen Verkauf schon gesendet.",
+    "addFunds": "Für diesen Verkauf brauchst du {{amount}} plus Gebühren. Füge Guthaben hinzu und versuche es innerhalb von 48 Stunden nach Beginn des Verkaufs erneut.",
+    "prepareFailed": "Glow konnte diesen Verkauf nicht vorbereiten. Es wurde nichts gesendet. Bitte versuche es erneut.",
+    "routeUnavailable": "Glow kann gerade keine USDC an MoonPay senden. Es wurde nichts gesendet. Versuche es in ein paar Minuten erneut.",
+    "amountUnavailable": "Dieser Betrag kann gerade nicht verkauft werden. Es wurde nichts gesendet. Versuche es mit einem anderen Betrag.",
+    "depositUnconfirmed": "Die USDC sind möglicherweise nicht bei MoonPay angekommen. Prüfe deinen Zahlungsverlauf, bevor du einen neuen Verkauf startest.",
+    "unknownSale": "Glow hat keinen offenen Verkauf gefunden, den du hier gestartet hast und der dazu passt. Es wurde nichts gesendet. Du kannst einen neuen Verkauf starten."
   }
 }

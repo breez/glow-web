@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Kiasi lazima kiwe {{max}} au pungufu",
-    "depositSentBody": "MoonPay itakulipa mara tu itakapopokea USDC."
+    "depositSentBody": "MoonPay itakulipa mara tu itakapopokea USDC.",
+    "title": "Uza kwa MoonPay",
+    "completeTitle": "Kamilisha Mauzo",
+    "sendToMoonpay": "Tuma kwa MoonPay",
+    "startNew": "Anza Mauzo Mapya",
+    "payoutNote": "MoonPay hulipa kwenye kadi au benki yako. Huonyesha ada zake kabla hujathibitisha.",
+    "prepareFailedTitle": "Mauzo hayakuweza kuandaliwa"
   }
 }

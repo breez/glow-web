@@ -921,6 +921,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Suma musí byť najviac {{max}}",
-    "depositSentBody": "MoonPay ti zaplatí, hneď ako dostane USDC."
+    "depositSentBody": "MoonPay ti zaplatí, hneď ako dostane USDC.",
+    "title": "Predaj cez MoonPay",
+    "completeTitle": "Dokončiť predaj",
+    "sendToMoonpay": "Odoslať do MoonPay",
+    "startNew": "Začať nový predaj",
+    "payoutNote": "MoonPay vypláca na kartu alebo do banky. Svoje poplatky ukáže skôr, než predaj potvrdíš.",
+    "prepareFailedTitle": "Predaj sa nepodarilo pripraviť"
   }
 }

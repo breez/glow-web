@@ -907,6 +907,12 @@
   },
   "sell": {
     "amountAboveMaximum": "Az összeg legfeljebb {{max}} lehet",
-    "depositSentBody": "A MoonPay fizet neked, amint megkapja az USDC-t."
+    "depositSentBody": "A MoonPay fizet neked, amint megkapja az USDC-t.",
+    "title": "Eladás a MoonPayjel",
+    "completeTitle": "Eladás befejezése",
+    "sendToMoonpay": "Küldés a MoonPaynek",
+    "startNew": "Új eladás",
+    "payoutNote": "A MoonPay a kártyádra vagy a bankodba fizet. A díjait még a megerősítés előtt megmutatja.",
+    "prepareFailedTitle": "Az eladás nem készíthető elő"
   }
 }

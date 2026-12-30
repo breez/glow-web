@@ -175,6 +175,12 @@
     "recoveryWarning": "<strong>Nikdy nikomu neposílej svou obnovovací frázi.</strong> Breez o ni nikdy nepožádá a kdokoli ji má, může utratit tvé prostředky."
   },
   "sell": {
-    "depositAlreadySent": "USDC pro tento prodej už byly odeslány."
+    "depositAlreadySent": "USDC pro tento prodej už byly odeslány.",
+    "addFunds": "Na tento prodej je potřeba {{amount}} plus poplatky. Přidej prostředky a zkus to znovu do 48 hodin od začátku prodeje.",
+    "prepareFailed": "Glow nedokázal tento prodej připravit. Nic nebylo odesláno. Zkus to znovu.",
+    "routeUnavailable": "Glow teď nemůže poslat USDC do MoonPay. Nic nebylo odesláno. Zkus to znovu za pár minut.",
+    "amountUnavailable": "Tuto částku teď nejde prodat. Nic nebylo odesláno. Zkus jinou částku.",
+    "depositUnconfirmed": "USDC možná nedorazily do MoonPay. Než začneš nový prodej, zkontroluj historii plateb.",
+    "unknownSale": "Glow k tomuto odkazu nenašel otevřený prodej zahájený tady. Nic nebylo odesláno. Můžeš začít nový prodej."
   }
 }
