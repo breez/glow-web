@@ -28,8 +28,6 @@ import {
   buildGroupLookup,
   chainGroupKey as chainGroupKeyWith,
   crossChainCardClass,
-  crossChainFriendlyError,
-  isCrossChainDisabled,
   landsInThisWallet,
 } from '../../../utils/crossChainRoutes';
 import { formatChainName, formatReceiveAmount, formatCrossChainAmount, parseCrossChainAmount } from '../../../utils/crossChainFormat';
@@ -39,6 +37,7 @@ import { formatTokenAmount } from '../../../utils/tokenFormatting';
 import { getProviderDisplayName } from '../../../utils/paymentDescription';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
+import { sdkErrorText } from '@/utils/sdkErrorText';
 import { Trans, useTranslation } from 'react-i18next';
 
 type WorkflowStep = 'amount' | 'loading' | 'asset' | 'chain' | 'provider' | 'generating' | 'result';
@@ -121,7 +120,7 @@ const CrossChainReceiveWorkflow: React.FC<CrossChainReceiveWorkflowProps> = ({ a
       setStep('result');
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to create cross-chain receive order', { error: formatError(err) });
-      setError(crossChainFriendlyError(err, t('receive.crossChain.createFailed')));
+      setError(sdkErrorText(err, t('receive.crossChain.createFailed')));
       setStep('amount');
     }
   }, [wallet, usdInput, t]);
@@ -178,9 +177,7 @@ const CrossChainReceiveWorkflow: React.FC<CrossChainReceiveWorkflowProps> = ({ a
         error: formatError(err),
         docsUrl: (err as SdkError).docsUrl,
       });
-      setError(isCrossChainDisabled(err)
-        ? t('receive.crossChain.usdDisabled')
-        : t('send.crossChain.routesFetchFailed', { error: err instanceof Error ? err.message : t('labels.unknownError') }));
+      setError(sdkErrorText(err, t('send.crossChain.routesFailed')));
       setStep('amount');
     }
   }, [wallet, selectAsset, stableTokenIdentifier, t]);

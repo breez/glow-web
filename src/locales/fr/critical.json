@@ -72,19 +72,25 @@
       "fromHost": "de {{host}}",
       "atMost": "Le montant doit être d'au plus ₿{{amount}}",
       "atLeast": "Le montant doit être d'au moins ₿{{amount}}",
-      "failed": "Le retrait a échoué : {{error}}"
+      "refused": "Le service derrière ce lien a refusé le retrait. Demandez-lui un nouveau lien.",
+      "notCompleted": "Le retrait n'a pas abouti. Vérifiez votre historique de paiements avant de réessayer."
     },
     "enterAmountIn": "Saisissez le montant en {{currency}}",
     "amountRange": "Entre {{min}} et {{max}} sats",
     "result": {
       "notSentBody": "Le paiement n’a pas abouti. Tes fonds n’ont pas été envoyés.",
       "unconfirmedBody": "Le statut du paiement est encore inconnu. Il apparaîtra comme non confirmé dans votre historique de paiements jusqu'à ce que nous puissions le vérifier. Merci de ne pas le renvoyer.",
-      "unknownBody": "Le statut du paiement est encore inconnu. Vérifiez votre historique de paiements avant de le renvoyer."
+      "unknownBody": "Le statut du paiement est encore inconnu. Vérifiez votre historique de paiements avant de le renvoyer.",
+      "failedBody": "Le paiement n'a pas abouti. Vérifiez votre historique de paiements avant de réessayer."
     },
     "alreadyPaid": "Cette demande de paiement a déjà été payée.",
     "invoiceExpired": "Cette demande de paiement a expiré. Demandez-en une nouvelle au destinataire.",
     "conversionFeeChanged": "Les frais de conversion ont changé avant l’envoi du paiement. Réessaie.",
-    "balanceSettling": "Impossible de préparer le paiement pendant que votre solde se règle. Réessayez dans quelques minutes."
+    "balanceSettling": "Impossible de préparer le paiement pendant que votre solde se règle. Réessayez dans quelques minutes.",
+    "insufficientFundsBody": "Votre solde ne couvre pas ce paiement et ses frais. Essayez un montant plus petit.",
+    "amountTooSmall": "Ce montant est trop petit. Essayez un montant plus élevé.",
+    "amountTooLarge": "Ce montant est trop élevé. Essayez un montant plus petit.",
+    "recipientRefused": "Le service du destinataire a refusé ce paiement. Réessayez plus tard ou demandez au destinataire."
   },
   "generate": {
     "title": "Gardez-la secrète",

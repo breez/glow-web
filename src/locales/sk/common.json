@@ -49,7 +49,6 @@
     "amountAtLeast": "Suma musí byť aspoň ₿{{amount}}",
     "amountAtMost": "Suma musí byť najviac ₿{{amount}}",
     "networkFee": "Sieťový poplatok",
-    "unknownError": "Neznáma chyba",
     "mainnetOnly": "Len mainnet",
     "fiatLoadFailed": "Meny sa nepodarilo načítať. Skús to znova.",
     "transactionId": "ID transakcie",
@@ -392,7 +391,6 @@
     "sparkAddress": "Spark adresa",
     "bitcoinAddress": "Bitcoin adresa",
     "generatingThing": "Vytvára sa {{thing}}...",
-    "invoiceFailed": "Žiadosť o platbu sa nepodarilo vytvoriť: {{error}}",
     "generatingSpark": "Vytvára sa Spark adresa...",
     "loadingLightningAddress": "Načítava sa Lightning adresa...",
     "confirmUsernameChange": "Potvrď zmenu používateľského mena",
@@ -436,8 +434,7 @@
       "routeSummary": "{{asset}} na {{chain}} · cez {{provider}}",
       "usdDisabled": "Platby v USD sú vypnuté"
     },
-    "sparkAddressFailed": "Spark adresu sa nepodarilo vytvoriť: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin adresu sa nepodarilo vytvoriť: {{error}}"
+    "addressFailed": "Adresu sa nepodarilo vytvoriť. Skús to znova."
   },
   "buy": {
     "title": "Kúpiť Bitcoin",
@@ -543,10 +540,10 @@
       "address": "Adresa",
       "quoteFailedShort": "Ponuku sa nepodarilo získať.",
       "noRoutesAny": "Pre túto adresu nie je dostupná medzireťazcová trasa",
-      "routesFetchFailed": "Trasy sa nepodarilo načítať: {{error}}",
       "quoteFailedHint": "Práve teraz žiadny poskytovateľ nedáva ponuku. Skús to znova, alebo sa vráť a použi inú sumu.",
       "fetchingRoutes": "Načítavajú sa trasy...",
-      "selectNetwork": "Vyber sieť pre {{asset}}"
+      "selectNetwork": "Vyber sieť pre {{asset}}",
+      "routesFailed": "Dostupné siete sa nepodarilo načítať. Skús to znova."
     },
     "withdraw": {
       "amountToReceive": "Suma na prijatie",
@@ -555,13 +552,10 @@
     "lnurl": {
       "commentPlaceholder": "Pridaj správu...",
       "commentTooLong": "Poznámka môže mať najviac {{max}} znakov",
-      "prepareFailed": "LNURL Pay sa nepodarilo pripraviť: {{error}}",
       "comment": "Komentár (nepovinné)",
       "to": "Komu"
     },
     "noDestination": "Zadaj príjemcu platby",
-    "paymentFailed": "Platba sa nepodarila: {{error}}",
-    "operationFailed": "Operácia sa nepodarila: {{error}}",
     "networkError": "Nepodarilo sa pripojiť k sieti. Skontroluj pripojenie a skús to znova.",
     "processingPhase": {
       "waitingForPayment": "Čaká sa na platbu...",
@@ -615,7 +609,7 @@
     "betweenSats": "Medzi {{min}} a {{max}} sat",
     "enterAmountIn": "Zadajte sumu v {{currency}}",
     "foreignNetworkAddress": "Toto je adresa siete {{network}}. Zadaj Bitcoin adresu siete {{expected}}.",
-    "prepareFailedWith": "Platbu sa nepodarilo pripraviť: {{error}}"
+    "prepareFailed": "Platbu sa nepodarilo pripraviť. Skús to znova."
   },
   "restore": {
     "restoring": "Obnovuje sa...",

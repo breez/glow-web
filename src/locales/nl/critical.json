@@ -72,19 +72,25 @@
       "fromHost": "van {{host}}",
       "atMost": "Het bedrag mag maximaal ₿{{amount}} zijn",
       "atLeast": "Het bedrag moet minimaal ₿{{amount}} zijn",
-      "failed": "Opname mislukt: {{error}}"
+      "refused": "De dienst achter deze link heeft de opname geweigerd. Vraag daar om een nieuwe link.",
+      "notCompleted": "De opname is niet voltooid. Controleer je betaalgeschiedenis voordat je het opnieuw probeert."
     },
     "enterAmountIn": "Voer het bedrag in {{currency}} in",
     "amountRange": "Tussen {{min}} en {{max}} sats",
     "result": {
       "notSentBody": "De betaling is niet gelukt. Je geld is niet verstuurd.",
       "unconfirmedBody": "De status van de betaling is nog onbekend. Hij verschijnt als onbevestigd in je betaalgeschiedenis totdat we hem kunnen verifiëren. Verstuur hem alsjeblieft niet opnieuw.",
-      "unknownBody": "De status van de betaling is nog onbekend. Controleer je betaalgeschiedenis voordat je hem opnieuw verstuurt."
+      "unknownBody": "De status van de betaling is nog onbekend. Controleer je betaalgeschiedenis voordat je hem opnieuw verstuurt.",
+      "failedBody": "De betaling is niet gelukt. Controleer je betaalgeschiedenis voordat je het opnieuw probeert."
     },
     "alreadyPaid": "Dit betaalverzoek is al betaald.",
     "invoiceExpired": "Dit betaalverzoek is verlopen. Vraag de ontvanger om een nieuw.",
     "conversionFeeChanged": "De omzettingskosten zijn gewijzigd voordat de betaling werd verstuurd. Probeer het opnieuw.",
-    "balanceSettling": "De betaling kon niet worden voorbereid terwijl je saldo wordt afgewikkeld. Probeer het over een paar minuten opnieuw."
+    "balanceSettling": "De betaling kon niet worden voorbereid terwijl je saldo wordt afgewikkeld. Probeer het over een paar minuten opnieuw.",
+    "insufficientFundsBody": "Je saldo is niet genoeg voor deze betaling en de kosten. Probeer een lager bedrag.",
+    "amountTooSmall": "Dit bedrag is te laag. Probeer een hoger bedrag.",
+    "amountTooLarge": "Dit bedrag is te hoog. Probeer een lager bedrag.",
+    "recipientRefused": "De dienst van de ontvanger heeft deze betaling geweigerd. Probeer het later opnieuw of vraag het de ontvanger."
   },
   "generate": {
     "title": "Houd hem geheim",

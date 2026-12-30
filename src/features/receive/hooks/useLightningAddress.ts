@@ -4,6 +4,7 @@ import { useWallet } from '../../../contexts/WalletContext';
 import { ensureLightningAddress } from '@/services/lightningAddress';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
+import { sdkErrorText } from '@/utils/sdkErrorText';
 import { useLatest } from '../../../hooks/useLatest';
 import { useTranslation } from 'react-i18next';
 
@@ -97,7 +98,7 @@ export const useLightningAddress = (): UseLightningAddress => {
       if (err instanceof Error && /lnurl server is not configured/i.test(err.message)) {
         markUnsupported();
       } else {
-        setError(t('receive.loadAddressFailed'));
+        setError(sdkErrorText(err, t('receive.loadAddressFailed')));
       }
     } finally {
       setIsLoading(false);
@@ -179,7 +180,7 @@ export const useLightningAddress = (): UseLightningAddress => {
       if (err instanceof Error && /lnurl server is not configured/i.test(err.message)) {
         markUnsupported();
       } else {
-        setError(t('receive.saveAddressFailed'));
+        setError(sdkErrorText(err, t('receive.saveAddressFailed')));
       }
     } finally {
       setIsLoading(false);

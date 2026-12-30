@@ -72,19 +72,25 @@
       "fromHost": "od {{host}}",
       "atMost": "Kwota może wynosić co najwyżej ₿{{amount}}",
       "atLeast": "Kwota musi wynosić co najmniej ₿{{amount}}",
-      "failed": "Wypłata się nie udała: {{error}}"
+      "refused": "Usługa, do której prowadzi ten link, odrzuciła wypłatę. Poproś ją o nowy link.",
+      "notCompleted": "Wypłata nie została ukończona. Zanim spróbujesz ponownie, sprawdź historię płatności."
     },
     "enterAmountIn": "Podaj kwotę w {{currency}}",
     "amountRange": "Od {{min}} do {{max}} sats",
     "result": {
       "notSentBody": "Płatność nie przeszła. Twoje środki nie zostały wysłane.",
       "unconfirmedBody": "Status płatności jest jeszcze nieznany. Do czasu weryfikacji będzie widoczna w historii płatności jako niepotwierdzona. Nie wysyłaj jej ponownie.",
-      "unknownBody": "Status płatności jest jeszcze nieznany. Zanim wyślesz ją ponownie, sprawdź historię płatności."
+      "unknownBody": "Status płatności jest jeszcze nieznany. Zanim wyślesz ją ponownie, sprawdź historię płatności.",
+      "failedBody": "Płatność nie przeszła. Zanim spróbujesz ponownie, sprawdź historię płatności."
     },
     "alreadyPaid": "Ta prośba o płatność została już opłacona.",
     "invoiceExpired": "Ta prośba o płatność wygasła. Poproś odbiorcę o nową.",
     "conversionFeeChanged": "Opłata za przewalutowanie zmieniła się przed wysłaniem płatności. Spróbuj ponownie.",
-    "balanceSettling": "Nie udało się przygotować płatności, gdy twoje saldo się rozlicza. Spróbuj ponownie za kilka minut."
+    "balanceSettling": "Nie udało się przygotować płatności, gdy twoje saldo się rozlicza. Spróbuj ponownie za kilka minut.",
+    "insufficientFundsBody": "Twoje saldo nie wystarcza na tę płatność i opłaty. Spróbuj mniejszej kwoty.",
+    "amountTooSmall": "Ta kwota jest za mała. Spróbuj większej kwoty.",
+    "amountTooLarge": "Ta kwota jest za duża. Spróbuj mniejszej kwoty.",
+    "recipientRefused": "Usługa odbiorcy odrzuciła tę płatność. Spróbuj później lub zapytaj odbiorcę."
   },
   "generate": {
     "title": "Zachowaj ją w tajemnicy",

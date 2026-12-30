@@ -4,6 +4,7 @@ import { FormError, PrimaryButton, AMOUNT_FIELD_CLASS } from '../../../component
 import { useSheetBack } from '../../../components/ui/sheets/BottomSheetCardContext';
 import { logger, LogCategory } from '../../../services/logger';
 import { formatError } from '../../../utils/formatError';
+import { sdkErrorKind } from '../../../utils/sdkErrorKind';
 import { formatWithSpaces } from '../../../utils/formatNumber';
 import ProcessingStep from '../steps/ProcessingStep';
 import { SatAmount } from '../../../components/SatAmount';
@@ -87,7 +88,7 @@ const LnurlWithdrawWorkflow: React.FC<LnurlWithdrawWorkflowProps> = ({ parsed, o
       setIsWaiting(false);
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'LNURL withdraw failed', { error: formatError(err) });
-      setError(t('send.withdraw.failed', { error: formatError(err) }));
+      setError(t(sdkErrorKind(err) === 'lnurlError' ? 'send.withdraw.refused' : 'send.withdraw.notCompleted'));
       setIsWaiting(false);
     }
   };

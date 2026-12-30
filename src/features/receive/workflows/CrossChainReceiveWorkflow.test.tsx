@@ -120,7 +120,7 @@ describe('USD receive routes', () => {
   it('says USD payments are disabled, without the SDK config hint', async () => {
     const client = createMockClient() as unknown as BreezSdk;
     client.getCrossChainRoutes = vi.fn().mockRejectedValue(
-      new Error('Cross-chain payments are disabled: set the cross-chain config to enable them'),
+      Object.assign(new Error('Cross-chain payments are disabled: set the cross-chain config to enable them'), { kind: 'crossChainDisabled' }),
     );
 
     render(

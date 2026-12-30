@@ -1,5 +1,4 @@
 import type { CrossChainRoutePair } from '@breeztech/breez-sdk-spark';
-import i18n from 'i18next';
 
 // Group asset variants under a canonical display name (e.g. USDT0 → USDT).
 export const ASSET_DISPLAY_GROUP: Record<string, string> = { USDT0: 'USDT' };
@@ -54,26 +53,6 @@ export function crossChainCardClass(active = false): string {
       ? 'bg-spark-primary/10 border-spark-primary'
       : 'bg-spark-dark border-spark-border hover:border-spark-border-light'
   }`;
-}
-
-/** Map a route quote/order error to a short user-facing message; `fallback` is
- *  used when the error isn't recognized. A rate drift is a quote the network's
- *  fees took too large a share of. */
-export function crossChainFriendlyError(err: unknown, fallback: string): string {
-  const raw = err instanceof Error ? err.message : 'Unknown error';
-  if (raw.includes('Cross-chain route temporarily unavailable')) return i18n.t('critical:send.crossChain.networkUnavailable');
-  if (raw.includes('Cross-chain route not supported')) return i18n.t('critical:send.crossChain.networkNotSupported');
-  if (raw.includes('Amount too small')) return i18n.t('critical:send.crossChain.amountTooSmall');
-  if (raw.includes('Amount too large')) return i18n.t('critical:send.crossChain.amountTooLarge');
-  if (raw.includes('rate drift')) return i18n.t('critical:send.crossChain.rateDrift');
-  return fallback;
-}
-
-/** Whether the SDK refused because cross-chain is not configured, which is the
- *  case off mainnet. The SDK message tells a developer to set the config, so the
- *  flows show their own wording instead. */
-export function isCrossChainDisabled(err: unknown): boolean {
-  return err instanceof Error && err.message.includes('Cross-chain payments are disabled');
 }
 
 /** Whether a receive on this route lands where this wallet can show and spend

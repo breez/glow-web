@@ -49,7 +49,6 @@
     "amountAtLeast": "Az összegnek legalább ₿{{amount}} kell lennie",
     "amountAtMost": "Az összeg legfeljebb ₿{{amount}} lehet",
     "networkFee": "Hálózati díj",
-    "unknownError": "Ismeretlen hiba",
     "mainnetOnly": "Csak mainnet",
     "fiatLoadFailed": "Nem sikerült betölteni a pénznemeket. Próbáld újra.",
     "transactionId": "Tranzakcióazonosító",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark-cím",
     "bitcoinAddress": "Bitcoin-cím",
     "generatingThing": "{{thing}} létrehozása...",
-    "invoiceFailed": "A fizetési kérelem létrehozása nem sikerült: {{error}}",
     "generatingSpark": "Spark-cím létrehozása...",
     "loadingLightningAddress": "Lightning-cím betöltése...",
     "confirmUsernameChange": "Erősítsd meg a felhasználónév módosítását",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} ezen: {{chain}} · {{provider}} szolgáltatón át",
       "usdDisabled": "Az USD-fizetések le vannak tiltva"
     },
-    "sparkAddressFailed": "A Spark-cím létrehozása nem sikerült: {{error}}",
-    "bitcoinAddressFailed": "A Bitcoin-cím létrehozása nem sikerült: {{error}}"
+    "addressFailed": "A cím nem hozható létre. Próbáld újra."
   },
   "buy": {
     "title": "Bitcoin vásárlása",
@@ -536,10 +533,10 @@
       "address": "Cím",
       "quoteFailedShort": "Nem sikerült ajánlatot kérni.",
       "noRoutesAny": "Ehhez a címhez nincs elérhető láncok közötti útvonal",
-      "routesFetchFailed": "Nem sikerült lekérni az útvonalakat: {{error}}",
       "quoteFailedHint": "Jelenleg egyik szolgáltató sem ad ajánlatot. Próbáld újra, vagy lépj vissza, és adj meg másik összeget.",
       "fetchingRoutes": "Útvonalak lekérése...",
-      "selectNetwork": "Válassz hálózatot ehhez: {{asset}}"
+      "selectNetwork": "Válassz hálózatot ehhez: {{asset}}",
+      "routesFailed": "Az elérhető hálózatok nem tölthetők be. Próbáld újra."
     },
     "withdraw": {
       "amountToReceive": "Fogadandó összeg",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Írj egy üzenetet...",
       "commentTooLong": "A megjegyzés legfeljebb {{max}} karakter lehet",
-      "prepareFailed": "Nem sikerült előkészíteni az LNURL Pay műveletet: {{error}}",
       "comment": "Megjegyzés (nem kötelező)",
       "to": "Címzett"
     },
     "noDestination": "Adj meg egy fizetési célpontot",
-    "paymentFailed": "A fizetés sikertelen: {{error}}",
-    "operationFailed": "A művelet sikertelen: {{error}}",
     "networkError": "Nem sikerült elérni a hálózatot. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "processingPhase": {
       "waitingForPayment": "Várakozás a fizetésre...",
@@ -608,7 +602,7 @@
     "betweenSats": "{{min}} és {{max}} sat között",
     "enterAmountIn": "Add meg az összeget ebben: {{currency}}",
     "foreignNetworkAddress": "Ez egy {{network}} hálózati cím. Adj meg egy {{expected}} hálózati Bitcoin-címet.",
-    "prepareFailedWith": "Nem sikerült előkészíteni a fizetést: {{error}}"
+    "prepareFailed": "A fizetés nem készíthető elő. Próbáld újra."
   },
   "restore": {
     "restoring": "Visszaállítás...",

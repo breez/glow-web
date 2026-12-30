@@ -72,19 +72,25 @@
       "fromHost": "von {{host}}",
       "atMost": "Der Betrag darf höchstens ₿{{amount}} betragen",
       "atLeast": "Der Betrag muss mindestens ₿{{amount}} betragen",
-      "failed": "Auszahlung fehlgeschlagen: {{error}}"
+      "refused": "Der Dienst hinter diesem Link hat die Auszahlung abgelehnt. Bitte dort um einen neuen Link.",
+      "notCompleted": "Die Auszahlung wurde nicht abgeschlossen. Prüfe deinen Zahlungsverlauf, bevor du es erneut versuchst."
     },
     "enterAmountIn": "Betrag in {{currency}} eingeben",
     "amountRange": "Zwischen {{min}} und {{max}} Sats",
     "result": {
       "notSentBody": "Die Zahlung ist nicht durchgegangen. Dein Guthaben wurde nicht gesendet.",
       "unconfirmedBody": "Der Status der Zahlung ist noch unbekannt. Sie wird in deinem Zahlungsverlauf als unbestätigt angezeigt, bis wir sie überprüfen können. Bitte sende sie nicht erneut.",
-      "unknownBody": "Der Status der Zahlung ist noch unbekannt. Prüfe deinen Zahlungsverlauf, bevor du sie erneut sendest."
+      "unknownBody": "Der Status der Zahlung ist noch unbekannt. Prüfe deinen Zahlungsverlauf, bevor du sie erneut sendest.",
+      "failedBody": "Die Zahlung ist nicht durchgegangen. Prüfe deinen Zahlungsverlauf, bevor du es erneut versuchst."
     },
     "alreadyPaid": "Diese Zahlungsanforderung wurde schon bezahlt.",
     "invoiceExpired": "Diese Zahlungsanforderung ist abgelaufen. Bitte den Empfänger um eine neue.",
     "conversionFeeChanged": "Die Umwandlungsgebühr hat sich geändert, bevor die Zahlung gesendet wurde. Versuche es erneut.",
-    "balanceSettling": "Die Zahlung konnte nicht vorbereitet werden, während sich dein Guthaben setzt. Versuche es in ein paar Minuten erneut."
+    "balanceSettling": "Die Zahlung konnte nicht vorbereitet werden, während sich dein Guthaben setzt. Versuche es in ein paar Minuten erneut.",
+    "insufficientFundsBody": "Dein Guthaben reicht nicht für diese Zahlung und die Gebühren. Versuche es mit einem kleineren Betrag.",
+    "amountTooSmall": "Dieser Betrag ist zu klein. Versuche es mit einem größeren Betrag.",
+    "amountTooLarge": "Dieser Betrag ist zu groß. Versuche es mit einem kleineren Betrag.",
+    "recipientRefused": "Der Dienst des Empfängers hat diese Zahlung abgelehnt. Versuche es später erneut oder frag den Empfänger."
   },
   "generate": {
     "title": "Halte sie geheim",

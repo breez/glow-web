@@ -72,19 +72,25 @@
       "fromHost": "来自 {{host}}",
       "atMost": "金额最多为 ₿{{amount}}",
       "atLeast": "金额至少为 ₿{{amount}}",
-      "failed": "提取失败：{{error}}"
+      "refused": "这个链接的服务拒绝了提取。请向它索取新的链接。",
+      "notCompleted": "提取没有完成。重试前，请先查看付款记录。"
     },
     "enterAmountIn": "以 {{currency}} 输入金额",
     "amountRange": "{{min}} 到 {{max}} sats 之间",
     "result": {
       "notSentBody": "付款没有成功。你的资金没有发出。",
       "unconfirmedBody": "付款状态暂时未知。在我们核实之前，它会在付款记录中显示为未确认。请不要重新发送。",
-      "unknownBody": "付款状态暂时未知。重新发送前，请先查看付款记录。"
+      "unknownBody": "付款状态暂时未知。重新发送前，请先查看付款记录。",
+      "failedBody": "付款没有成功。重试前，请先查看付款记录。"
     },
     "alreadyPaid": "这张账单已经付过了。",
     "invoiceExpired": "这张账单已过期。请向收款人要一张新的。",
     "conversionFeeChanged": "付款发出前兑换费用有变化。请重试。",
-    "balanceSettling": "你的余额正在结算，无法准备付款。请几分钟后重试。"
+    "balanceSettling": "你的余额正在结算，无法准备付款。请几分钟后重试。",
+    "insufficientFundsBody": "你的余额不足以支付这笔付款及其费用。请换一个较小的金额。",
+    "amountTooSmall": "这个金额太小。请换一个较大的金额。",
+    "amountTooLarge": "这个金额太大。请换一个较小的金额。",
+    "recipientRefused": "收款人的服务拒绝了这笔付款。请稍后重试或询问收款人。"
   },
   "generate": {
     "title": "请妥善保密",

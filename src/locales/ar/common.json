@@ -49,7 +49,6 @@
     "amountAtLeast": "يجب أن يكون المبلغ ₿{{amount}} على الأقل",
     "amountAtMost": "يجب أن يكون المبلغ ₿{{amount}} على الأكثر",
     "networkFee": "رسوم الشبكة",
-    "unknownError": "خطأ غير معروف",
     "mainnetOnly": "mainnet فقط",
     "fiatLoadFailed": "تعذّر تحميل العملات. يُرجى إعادة المحاولة.",
     "transactionId": "معرّف العملية",
@@ -400,7 +399,6 @@
     "sparkAddress": "عنوان Spark",
     "bitcoinAddress": "عنوان Bitcoin",
     "generatingThing": "جارٍ إنشاء {{thing}}...",
-    "invoiceFailed": "تعذّر إنشاء طلب الدفع: {{error}}",
     "generatingSpark": "جارٍ إنشاء عنوان Spark...",
     "loadingLightningAddress": "جارٍ تحميل عنوان Lightning...",
     "confirmUsernameChange": "تأكيد تغيير اسم المستخدم",
@@ -444,8 +442,7 @@
       "routeSummary": "{{asset}} على {{chain}} · عبر {{provider}}",
       "usdDisabled": "مدفوعات USD معطّلة"
     },
-    "sparkAddressFailed": "تعذّر إنشاء عنوان Spark: {{error}}",
-    "bitcoinAddressFailed": "تعذّر إنشاء عنوان Bitcoin: {{error}}"
+    "addressFailed": "تعذّر إنشاء العنوان. يُرجى إعادة المحاولة."
   },
   "buy": {
     "title": "شراء Bitcoin",
@@ -551,10 +548,10 @@
       "address": "العنوان",
       "quoteFailedShort": "تعذّر الحصول على عرض السعر.",
       "noRoutesAny": "لا توجد مسارات عبر السلاسل متاحة لهذا العنوان",
-      "routesFetchFailed": "تعذّر جلب المسارات: {{error}}",
       "quoteFailedHint": "لا يستطيع أي مزوّد تقديم عرض سعر الآن. أعد المحاولة، أو ارجع واستخدم مبلغاً مختلفاً.",
       "fetchingRoutes": "جارٍ جلب المسارات...",
-      "selectNetwork": "اختر شبكة لـ {{asset}}"
+      "selectNetwork": "اختر شبكة لـ {{asset}}",
+      "routesFailed": "تعذّر تحميل الشبكات المتاحة. يُرجى إعادة المحاولة."
     },
     "withdraw": {
       "amountToReceive": "المبلغ المستلم",
@@ -563,13 +560,10 @@
     "lnurl": {
       "commentPlaceholder": "أضف رسالة...",
       "commentTooLong": "يجب أن يكون التعليق {{max}} حرفاً كحدٍ أقصى",
-      "prepareFailed": "تعذّر تحضير LNURL Pay: {{error}}",
       "comment": "تعليق (اختياري)",
       "to": "إلى"
     },
     "noDestination": "يُرجى إدخال جهة الدفع",
-    "paymentFailed": "فشلت الدفعة: {{error}}",
-    "operationFailed": "فشلت العملية: {{error}}",
     "networkError": "تعذّر الوصول إلى الشبكة. تحقّق من اتصالك ثم أعد المحاولة.",
     "processingPhase": {
       "waitingForPayment": "بانتظار الدفعة...",
@@ -623,7 +617,7 @@
     "betweenSats": "بين {{min}} و{{max}} ساتوشي",
     "enterAmountIn": "أدخل المبلغ بعملة {{currency}}",
     "foreignNetworkAddress": "هذا عنوان على شبكة {{network}}. أدخل عنوان Bitcoin على شبكة {{expected}}.",
-    "prepareFailedWith": "تعذّر تجهيز الدفعة: {{error}}"
+    "prepareFailed": "تعذّر تجهيز الدفعة. يُرجى إعادة المحاولة."
   },
   "restore": {
     "restoring": "جارٍ الاستعادة...",

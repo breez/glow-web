@@ -49,7 +49,6 @@
     "amountAtLeast": "Tutar en az ₿{{amount}} olmalı",
     "amountAtMost": "Tutar en fazla ₿{{amount}} olmalı",
     "networkFee": "Ağ ücreti",
-    "unknownError": "Bilinmeyen hata",
     "mainnetOnly": "Yalnızca mainnet",
     "fiatLoadFailed": "Para birimleri yüklenemedi. Tekrar dene.",
     "transactionId": "İşlem numarası",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark adresi",
     "bitcoinAddress": "Bitcoin adresi",
     "generatingThing": "{{thing}} oluşturuluyor...",
-    "invoiceFailed": "Ödeme isteği oluşturulamadı: {{error}}",
     "generatingSpark": "Spark adresi oluşturuluyor...",
     "loadingLightningAddress": "Lightning adresi yükleniyor...",
     "confirmUsernameChange": "Kullanıcı adı değişikliğini onayla",
@@ -429,8 +427,7 @@
       "routeSummary": "{{chain}} üzerinde {{asset}} · {{provider}} ile",
       "usdDisabled": "USD ödemeleri kapalı"
     },
-    "sparkAddressFailed": "Spark adresi oluşturulamadı: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin adresi oluşturulamadı: {{error}}"
+    "addressFailed": "Adres oluşturulamadı. Lütfen tekrar dene."
   },
   "buy": {
     "title": "Bitcoin al",
@@ -536,10 +533,10 @@
       "address": "Adres",
       "quoteFailedShort": "Teklif alınamadı.",
       "noRoutesAny": "Bu adres için zincirler arası rota yok",
-      "routesFetchFailed": "Rotalar alınamadı: {{error}}",
       "quoteFailedHint": "Şu anda hiçbir sağlayıcı teklif vermiyor. Tekrar dene ya da geri dönüp farklı bir tutar kullan.",
       "fetchingRoutes": "Rotalar getiriliyor...",
-      "selectNetwork": "{{asset}} için ağ seç"
+      "selectNetwork": "{{asset}} için ağ seç",
+      "routesFailed": "Kullanılabilir ağlar yüklenemedi. Lütfen tekrar dene."
     },
     "withdraw": {
       "amountToReceive": "Alınacak tutar",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Bir mesaj ekle...",
       "commentTooLong": "Yorum en fazla {{max}} karakter olabilir",
-      "prepareFailed": "LNURL Pay hazırlanamadı: {{error}}",
       "comment": "Yorum (isteğe bağlı)",
       "to": "Alıcı"
     },
     "noDestination": "Bir ödeme hedefi gir",
-    "paymentFailed": "Ödeme başarısız: {{error}}",
-    "operationFailed": "İşlem başarısız: {{error}}",
     "networkError": "Ağa ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
     "processingPhase": {
       "waitingForPayment": "Ödeme bekleniyor...",
@@ -608,7 +602,7 @@
     "betweenSats": "{{min}} ile {{max}} sat arasında",
     "enterAmountIn": "Tutarı {{currency}} cinsinden gir",
     "foreignNetworkAddress": "Bu bir {{network}} adresi. {{expected}} ağında bir Bitcoin adresi gir.",
-    "prepareFailedWith": "Ödeme hazırlanamadı: {{error}}"
+    "prepareFailed": "Ödeme hazırlanamadı. Lütfen tekrar dene."
   },
   "restore": {
     "restoring": "Geri yükleniyor...",

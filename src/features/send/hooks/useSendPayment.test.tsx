@@ -335,12 +335,12 @@ describe('a Lightning send that ends in a network error', () => {
     expect(result.current.error).toBe('The payment did not go through. Your funds were not sent.');
   });
 
-  it('fails as before on an error that is not about the network', async () => {
-    const { client, result } = await sendFailing(new Error('SparkSdkError: Insufficient funds'));
+  it('says what to do about an error that is not about the network, without quoting it', async () => {
+    const { client, result } = await sendFailing(Object.assign(new Error('Insufficient funds for token btkn1'), { kind: 'insufficientFunds' }));
 
     expect(client.syncWallet).not.toHaveBeenCalled();
     expect(result.current.paymentResult).toBe('failure');
-    expect(result.current.error).toBe('Payment failed: SparkSdkError: Insufficient funds');
+    expect(result.current.error).toBe("Your balance doesn't cover this payment and its fees. Try a smaller amount.");
   });
 });
 

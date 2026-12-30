@@ -49,7 +49,6 @@
     "amountAtLeast": "Beloppet måste vara minst ₿{{amount}}",
     "amountAtMost": "Beloppet får vara högst ₿{{amount}}",
     "networkFee": "Nätverksavgift",
-    "unknownError": "Okänt fel",
     "mainnetOnly": "Endast mainnet",
     "fiatLoadFailed": "Valutorna kunde inte laddas. Försök igen.",
     "transactionId": "Transaktions-ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark-adress",
     "bitcoinAddress": "Bitcoin-adress",
     "generatingThing": "Skapar {{thing}}...",
-    "invoiceFailed": "Kunde inte skapa betalningsförfrågan: {{error}}",
     "generatingSpark": "Skapar Spark-adress...",
     "loadingLightningAddress": "Laddar Lightning-adressen...",
     "confirmUsernameChange": "Bekräfta ändringen av användarnamn",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} på {{chain}} · via {{provider}}",
       "usdDisabled": "USD-betalningar är avstängda"
     },
-    "sparkAddressFailed": "Kunde inte skapa Spark-adress: {{error}}",
-    "bitcoinAddressFailed": "Kunde inte skapa Bitcoin-adress: {{error}}"
+    "addressFailed": "Adressen kunde inte skapas. Försök igen."
   },
   "buy": {
     "title": "Köp bitcoin",
@@ -536,10 +533,10 @@
       "address": "Adress",
       "quoteFailedShort": "Offerten kunde inte hämtas.",
       "noRoutesAny": "Ingen rutt mellan kedjor är tillgänglig för den här adressen",
-      "routesFetchFailed": "Rutterna kunde inte hämtas: {{error}}",
       "quoteFailedHint": "Just nu ger ingen leverantör någon offert. Försök igen, eller gå tillbaka och använd ett annat belopp.",
       "fetchingRoutes": "Hämtar rutter...",
-      "selectNetwork": "Välj nätverk för {{asset}}"
+      "selectNetwork": "Välj nätverk för {{asset}}",
+      "routesFailed": "De tillgängliga nätverken kunde inte laddas. Försök igen."
     },
     "withdraw": {
       "amountToReceive": "Belopp att ta emot",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Lägg till ett meddelande...",
       "commentTooLong": "Kommentaren får vara högst {{max}} tecken",
-      "prepareFailed": "LNURL Pay kunde inte förberedas: {{error}}",
       "comment": "Kommentar (valfritt)",
       "to": "Till"
     },
     "noDestination": "Ange en betalningsmottagare",
-    "paymentFailed": "Betalningen misslyckades: {{error}}",
-    "operationFailed": "Åtgärden misslyckades: {{error}}",
     "networkError": "Det gick inte att nå nätverket. Kontrollera din anslutning och försök igen.",
     "processingPhase": {
       "waitingForPayment": "Väntar på betalningen...",
@@ -608,7 +602,7 @@
     "betweenSats": "Mellan {{min}} och {{max}} sats",
     "enterAmountIn": "Ange belopp i {{currency}}",
     "foreignNetworkAddress": "Det här är en adress för {{network}}. Ange en Bitcoin-adress för {{expected}}.",
-    "prepareFailedWith": "Det gick inte att förbereda betalningen: {{error}}"
+    "prepareFailed": "Betalningen kunde inte förberedas. Försök igen."
   },
   "restore": {
     "restoring": "Återställer...",

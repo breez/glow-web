@@ -72,19 +72,25 @@
       "fromHost": "da {{host}}",
       "atMost": "L'importo non può superare ₿{{amount}}",
       "atLeast": "L'importo deve essere almeno ₿{{amount}}",
-      "failed": "Prelievo non riuscito: {{error}}"
+      "refused": "Il servizio dietro questo link ha rifiutato il prelievo. Chiedi un nuovo link.",
+      "notCompleted": "Il prelievo non è stato completato. Controlla i tuoi pagamenti prima di riprovare."
     },
     "enterAmountIn": "Inserisci l'importo in {{currency}}",
     "amountRange": "Tra {{min}} e {{max}} sats",
     "result": {
       "notSentBody": "Il pagamento non è andato a buon fine. I tuoi fondi non sono stati inviati.",
       "unconfirmedBody": "Lo stato del pagamento è ancora sconosciuto. Comparirà come non confermato nei tuoi pagamenti finché non potremo verificarlo. Per favore, non inviarlo di nuovo.",
-      "unknownBody": "Lo stato del pagamento è ancora sconosciuto. Controlla i tuoi pagamenti prima di inviarlo di nuovo."
+      "unknownBody": "Lo stato del pagamento è ancora sconosciuto. Controlla i tuoi pagamenti prima di inviarlo di nuovo.",
+      "failedBody": "Il pagamento non è andato a buon fine. Controlla i tuoi pagamenti prima di riprovare."
     },
     "alreadyPaid": "Questa richiesta di pagamento è già stata pagata.",
     "invoiceExpired": "Questa richiesta di pagamento è scaduta. Chiedine una nuova al destinatario.",
     "conversionFeeChanged": "La commissione di conversione è cambiata prima dell'invio del pagamento. Riprova.",
-    "balanceSettling": "Non è stato possibile preparare il pagamento perché il saldo si sta ancora aggiornando. Riprova tra qualche minuto."
+    "balanceSettling": "Non è stato possibile preparare il pagamento perché il saldo si sta ancora aggiornando. Riprova tra qualche minuto.",
+    "insufficientFundsBody": "Il tuo saldo non copre questo pagamento e le sue commissioni. Prova con un importo più basso.",
+    "amountTooSmall": "Questo importo è troppo basso. Prova con un importo più alto.",
+    "amountTooLarge": "Questo importo è troppo alto. Prova con un importo più basso.",
+    "recipientRefused": "Il servizio del destinatario ha rifiutato questo pagamento. Riprova più tardi o chiedi al destinatario."
   },
   "generate": {
     "title": "Tienila segreta",

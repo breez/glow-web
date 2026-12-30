@@ -72,19 +72,25 @@
       "fromHost": "dari {{host}}",
       "atMost": "Jumlah maksimal ₿{{amount}}",
       "atLeast": "Jumlah minimal ₿{{amount}}",
-      "failed": "Penarikan gagal: {{error}}"
+      "refused": "Layanan di balik tautan ini menolak penarikan. Mintalah tautan baru.",
+      "notCompleted": "Penarikan tidak selesai. Periksa riwayat pembayaran Anda sebelum mencoba lagi."
     },
     "enterAmountIn": "Masukkan jumlah dalam {{currency}}",
     "amountRange": "Antara {{min}} dan {{max}} sats",
     "result": {
       "notSentBody": "Pembayaran tidak berhasil. Dana Anda tidak terkirim.",
       "unconfirmedBody": "Status pembayaran masih belum diketahui. Pembayaran ini akan muncul sebagai belum dikonfirmasi di riwayat pembayaran Anda sampai kami dapat memverifikasinya. Mohon jangan mengirimnya lagi.",
-      "unknownBody": "Status pembayaran masih belum diketahui. Periksa riwayat pembayaran Anda sebelum mengirimnya lagi."
+      "unknownBody": "Status pembayaran masih belum diketahui. Periksa riwayat pembayaran Anda sebelum mengirimnya lagi.",
+      "failedBody": "Pembayaran tidak berhasil. Periksa riwayat pembayaran Anda sebelum mencoba lagi."
     },
     "alreadyPaid": "Permintaan pembayaran ini sudah dibayar.",
     "invoiceExpired": "Permintaan pembayaran ini sudah kedaluwarsa. Minta yang baru dari penerima.",
     "conversionFeeChanged": "Biaya konversi berubah sebelum pembayaran dikirim. Coba lagi.",
-    "balanceSettling": "Pembayaran tidak dapat disiapkan saat saldo Anda sedang diselesaikan. Coba lagi dalam beberapa menit."
+    "balanceSettling": "Pembayaran tidak dapat disiapkan saat saldo Anda sedang diselesaikan. Coba lagi dalam beberapa menit.",
+    "insufficientFundsBody": "Saldo Anda tidak mencukupi untuk pembayaran ini dan biayanya. Coba jumlah yang lebih kecil.",
+    "amountTooSmall": "Jumlah ini terlalu kecil. Coba jumlah yang lebih besar.",
+    "amountTooLarge": "Jumlah ini terlalu besar. Coba jumlah yang lebih kecil.",
+    "recipientRefused": "Layanan penerima menolak pembayaran ini. Coba lagi nanti atau tanyakan kepada penerima."
   },
   "generate": {
     "title": "Simpan Rahasia Ini",

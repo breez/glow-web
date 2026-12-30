@@ -72,19 +72,25 @@
       "fromHost": "od {{host}}",
       "atMost": "Suma môže byť najviac ₿{{amount}}",
       "atLeast": "Suma musí byť aspoň ₿{{amount}}",
-      "failed": "Výber sa nepodaril: {{error}}"
+      "refused": "Služba za týmto odkazom výber odmietla. Požiadaj ju o nový odkaz.",
+      "notCompleted": "Výber nebol dokončený. Skôr než to skúsiš znova, skontroluj históriu platieb."
     },
     "enterAmountIn": "Zadaj sumu v {{currency}}",
     "amountRange": "Medzi {{min}} a {{max}} sats",
     "result": {
       "notSentBody": "Platba neprebehla. Tvoje prostriedky neboli odoslané.",
       "unconfirmedBody": "Stav platby zatiaľ nie je známy. V histórii platieb sa bude zobrazovať ako nepotvrdená, kým ju nebudeme môcť overiť. Prosím, neposielaj ju znova.",
-      "unknownBody": "Stav platby zatiaľ nie je známy. Skôr než ju pošleš znova, skontroluj históriu platieb."
+      "unknownBody": "Stav platby zatiaľ nie je známy. Skôr než ju pošleš znova, skontroluj históriu platieb.",
+      "failedBody": "Platba neprešla. Skôr než to skúsiš znova, skontroluj históriu platieb."
     },
     "alreadyPaid": "Táto žiadosť o platbu už bola zaplatená.",
     "invoiceExpired": "Táto žiadosť o platbu vypršala. Požiadaj príjemcu o novú.",
     "conversionFeeChanged": "Poplatok za prevod sa pred odoslaním platby zmenil. Skús to znova.",
-    "balanceSettling": "Platbu sa nepodarilo pripraviť, kým sa tvoj zostatok vyrovnáva. Skús to znova za niekoľko minút."
+    "balanceSettling": "Platbu sa nepodarilo pripraviť, kým sa tvoj zostatok vyrovnáva. Skús to znova za niekoľko minút.",
+    "insufficientFundsBody": "Tvoj zostatok nestačí na túto platbu a jej poplatky. Skús menšiu sumu.",
+    "amountTooSmall": "Táto suma je príliš malá. Skús väčšiu sumu.",
+    "amountTooLarge": "Táto suma je príliš veľká. Skús menšiu sumu.",
+    "recipientRefused": "Služba príjemcu túto platbu odmietla. Skús to neskôr alebo sa opýtaj príjemcu."
   },
   "generate": {
     "title": "Nechaj si to pre seba",

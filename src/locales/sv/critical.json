@@ -72,19 +72,25 @@
       "fromHost": "från {{host}}",
       "atMost": "Beloppet får vara högst ₿{{amount}}",
       "atLeast": "Beloppet måste vara minst ₿{{amount}}",
-      "failed": "Uttaget misslyckades: {{error}}"
+      "refused": "Tjänsten bakom länken nekade uttaget. Be om en ny länk.",
+      "notCompleted": "Uttaget slutfördes inte. Kontrollera din betalningshistorik innan du försöker igen."
     },
     "enterAmountIn": "Ange beloppet i {{currency}}",
     "amountRange": "Mellan {{min}} och {{max}} sats",
     "result": {
       "notSentBody": "Betalningen gick inte igenom. Dina pengar skickades inte.",
       "unconfirmedBody": "Betalningens status är fortfarande okänd. Den visas som obekräftad i din betalningshistorik tills vi kan verifiera den. Skicka den inte igen.",
-      "unknownBody": "Betalningens status är fortfarande okänd. Kontrollera din betalningshistorik innan du skickar den igen."
+      "unknownBody": "Betalningens status är fortfarande okänd. Kontrollera din betalningshistorik innan du skickar den igen.",
+      "failedBody": "Betalningen gick inte igenom. Kontrollera din betalningshistorik innan du försöker igen."
     },
     "alreadyPaid": "Den här betalningsförfrågan är redan betald.",
     "invoiceExpired": "Den här betalningsförfrågan har gått ut. Be mottagaren om en ny.",
     "conversionFeeChanged": "Växlingsavgiften ändrades innan betalningen skickades. Försök igen.",
-    "balanceSettling": "Betalningen kunde inte förberedas medan ditt saldo slutförs. Försök igen om några minuter."
+    "balanceSettling": "Betalningen kunde inte förberedas medan ditt saldo slutförs. Försök igen om några minuter.",
+    "insufficientFundsBody": "Ditt saldo täcker inte den här betalningen och dess avgifter. Prova ett mindre belopp.",
+    "amountTooSmall": "Beloppet är för litet. Prova ett större belopp.",
+    "amountTooLarge": "Beloppet är för stort. Prova ett mindre belopp.",
+    "recipientRefused": "Mottagarens tjänst nekade betalningen. Försök igen senare eller fråga mottagaren."
   },
   "generate": {
     "title": "Håll den hemlig",

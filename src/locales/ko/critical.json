@@ -72,19 +72,25 @@
       "fromHost": "{{host}}에서",
       "atMost": "금액은 최대 ₿{{amount}} 이하여야 합니다",
       "atLeast": "금액은 최소 ₿{{amount}} 이상이어야 합니다",
-      "failed": "출금에 실패했습니다: {{error}}"
+      "refused": "이 링크의 서비스가 출금을 거부했습니다. 새 링크를 요청하세요.",
+      "notCompleted": "출금이 완료되지 않았습니다. 다시 시도하기 전에 결제 내역을 확인하세요."
     },
     "enterAmountIn": "금액을 {{currency}}로 입력",
     "amountRange": "{{min}}에서 {{max}} sats 사이",
     "result": {
       "notSentBody": "결제가 완료되지 않았습니다. 자금은 보내지지 않았습니다.",
       "unconfirmedBody": "결제 상태를 아직 알 수 없습니다. 확인될 때까지 결제 내역에 미확인으로 표시됩니다. 다시 보내지 마세요.",
-      "unknownBody": "결제 상태를 아직 알 수 없습니다. 다시 보내기 전에 결제 내역을 확인하세요."
+      "unknownBody": "결제 상태를 아직 알 수 없습니다. 다시 보내기 전에 결제 내역을 확인하세요.",
+      "failedBody": "결제가 완료되지 않았습니다. 다시 시도하기 전에 결제 내역을 확인하세요."
     },
     "alreadyPaid": "이 인보이스는 이미 결제되었습니다.",
     "invoiceExpired": "이 인보이스는 만료되었습니다. 받는 사람에게 새 인보이스를 요청하세요.",
     "conversionFeeChanged": "결제가 보내지기 전에 전환 수수료가 바뀌었습니다. 다시 시도해 주세요.",
-    "balanceSettling": "잔액이 정산되는 동안에는 결제를 준비할 수 없었습니다. 몇 분 뒤에 다시 시도해 주세요."
+    "balanceSettling": "잔액이 정산되는 동안에는 결제를 준비할 수 없었습니다. 몇 분 뒤에 다시 시도해 주세요.",
+    "insufficientFundsBody": "잔액이 이 결제와 수수료에 부족합니다. 더 적은 금액으로 시도하세요.",
+    "amountTooSmall": "금액이 너무 적습니다. 더 큰 금액으로 시도하세요.",
+    "amountTooLarge": "금액이 너무 큽니다. 더 적은 금액으로 시도하세요.",
+    "recipientRefused": "받는 사람의 서비스가 이 결제를 거부했습니다. 나중에 다시 시도하거나 받는 사람에게 문의하세요."
   },
   "generate": {
     "title": "아무에게도 알리지 마세요",

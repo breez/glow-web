@@ -49,7 +49,6 @@
     "amountAtLeast": "จำนวนต้องไม่น้อยกว่า ₿{{amount}}",
     "amountAtMost": "จำนวนต้องไม่เกิน ₿{{amount}}",
     "networkFee": "ค่าธรรมเนียมเครือข่าย",
-    "unknownError": "ข้อผิดพลาดที่ไม่รู้จัก",
     "mainnetOnly": "mainnet เท่านั้น",
     "fiatLoadFailed": "โหลดรายการสกุลเงินไม่สำเร็จ โปรดลองอีกครั้ง",
     "transactionId": "รหัสธุรกรรม",
@@ -385,7 +384,6 @@
     "sparkAddress": "ที่อยู่ Spark",
     "bitcoinAddress": "ที่อยู่ Bitcoin",
     "generatingThing": "กำลังสร้าง {{thing}}...",
-    "invoiceFailed": "สร้างใบแจ้งหนี้ไม่ได้: {{error}}",
     "generatingSpark": "กำลังสร้างที่อยู่ Spark...",
     "loadingLightningAddress": "กำลังโหลดที่อยู่ Lightning...",
     "confirmUsernameChange": "ยืนยันการเปลี่ยนชื่อผู้ใช้",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} บน {{chain}} · ผ่าน {{provider}}",
       "usdDisabled": "การชำระเงินด้วย USD ถูกปิดอยู่"
     },
-    "sparkAddressFailed": "สร้างที่อยู่ Spark ไม่ได้: {{error}}",
-    "bitcoinAddressFailed": "สร้างที่อยู่ Bitcoin ไม่ได้: {{error}}"
+    "addressFailed": "สร้างที่อยู่ไม่ได้ โปรดลองอีกครั้ง"
   },
   "buy": {
     "title": "ซื้อ Bitcoin",
@@ -536,10 +533,10 @@
       "address": "ที่อยู่",
       "quoteFailedShort": "ขอราคาไม่สำเร็จ",
       "noRoutesAny": "ไม่มีเส้นทางข้ามเชนสำหรับที่อยู่นี้",
-      "routesFetchFailed": "ดึงเส้นทางไม่สำเร็จ: {{error}}",
       "quoteFailedHint": "ขณะนี้ไม่มีผู้ให้บริการรายใดเสนอราคาได้ ลองอีกครั้ง หรือย้อนกลับไปใช้จำนวนอื่น",
       "fetchingRoutes": "กำลังดึงเส้นทาง...",
-      "selectNetwork": "เลือกเครือข่ายสำหรับ {{asset}}"
+      "selectNetwork": "เลือกเครือข่ายสำหรับ {{asset}}",
+      "routesFailed": "โหลดเครือข่ายที่ใช้ได้ไม่สำเร็จ โปรดลองอีกครั้ง"
     },
     "withdraw": {
       "amountToReceive": "จำนวนที่จะได้รับ",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "เพิ่มข้อความ...",
       "commentTooLong": "ความเห็นต้องไม่เกิน {{max}} ตัวอักษร",
-      "prepareFailed": "เตรียม LNURL Pay ไม่สำเร็จ: {{error}}",
       "comment": "ความเห็น (ไม่บังคับ)",
       "to": "ถึง"
     },
     "noDestination": "โปรดใส่ปลายทางการชำระเงิน",
-    "paymentFailed": "การชำระเงินไม่สำเร็จ: {{error}}",
-    "operationFailed": "การดำเนินการไม่สำเร็จ: {{error}}",
     "networkError": "เชื่อมต่อเครือข่ายไม่ได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง",
     "processingPhase": {
       "waitingForPayment": "กำลังรอการชำระเงิน...",
@@ -608,7 +602,7 @@
     "betweenSats": "ระหว่าง {{min}} ถึง {{max}} sats",
     "enterAmountIn": "ป้อนจำนวนเป็น {{currency}}",
     "foreignNetworkAddress": "นี่คือที่อยู่ของเครือข่าย {{network}} โปรดป้อนที่อยู่ Bitcoin ของเครือข่าย {{expected}}",
-    "prepareFailedWith": "เตรียมการชำระเงินไม่สำเร็จ: {{error}}"
+    "prepareFailed": "เตรียมการชำระเงินไม่ได้ โปรดลองอีกครั้ง"
   },
   "restore": {
     "restoring": "กำลังกู้คืน...",

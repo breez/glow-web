@@ -49,7 +49,6 @@
     "amountAtLeast": "Сума має бути не менше ₿{{amount}}",
     "amountAtMost": "Сума має бути не більше ₿{{amount}}",
     "networkFee": "Комісія мережі",
-    "unknownError": "Невідома помилка",
     "mainnetOnly": "Лише mainnet",
     "fiatLoadFailed": "Не вдалося завантажити валюти. Спробуйте ще раз.",
     "transactionId": "ID транзакції",
@@ -395,7 +394,6 @@
     "sparkAddress": "Адреса Spark",
     "bitcoinAddress": "Адреса Bitcoin",
     "generatingThing": "Створення {{thing}}...",
-    "invoiceFailed": "Не вдалося створити інвойс: {{error}}",
     "generatingSpark": "Створення адреси Spark...",
     "loadingLightningAddress": "Завантаження адреси Lightning...",
     "confirmUsernameChange": "Підтвердьте зміну імені користувача",
@@ -439,8 +437,7 @@
       "routeSummary": "{{asset}} у мережі {{chain}} · через {{provider}}",
       "usdDisabled": "Платежі в USD вимкнено"
     },
-    "sparkAddressFailed": "Не вдалося створити адресу Spark: {{error}}",
-    "bitcoinAddressFailed": "Не вдалося створити адресу Bitcoin: {{error}}"
+    "addressFailed": "Не вдалося створити адресу. Спробуйте ще раз."
   },
   "buy": {
     "title": "Купити Bitcoin",
@@ -546,10 +543,10 @@
       "address": "Адреса",
       "quoteFailedShort": "Не вдалося отримати розрахунок.",
       "noRoutesAny": "Для цієї адреси немає доступних міжмережевих маршрутів",
-      "routesFetchFailed": "Не вдалося отримати маршрути: {{error}}",
       "quoteFailedHint": "Зараз жоден постачальник не може дати розрахунок. Спробуйте ще раз або повернітеся і вкажіть іншу суму.",
       "fetchingRoutes": "Отримання маршрутів...",
-      "selectNetwork": "Виберіть мережу для {{asset}}"
+      "selectNetwork": "Виберіть мережу для {{asset}}",
+      "routesFailed": "Не вдалося завантажити доступні мережі. Спробуйте ще раз."
     },
     "withdraw": {
       "amountToReceive": "Сума до отримання",
@@ -558,13 +555,10 @@
     "lnurl": {
       "commentPlaceholder": "Додайте повідомлення...",
       "commentTooLong": "Коментар не довший за {{max}} символів",
-      "prepareFailed": "Не вдалося підготувати LNURL Pay: {{error}}",
       "comment": "Коментар (необов’язково)",
       "to": "Кому"
     },
     "noDestination": "Вкажіть призначення платежу",
-    "paymentFailed": "Платіж не пройшов: {{error}}",
-    "operationFailed": "Операція не вдалася: {{error}}",
     "networkError": "Не вдалося підключитися до мережі. Перевірте підключення та спробуйте ще раз.",
     "processingPhase": {
       "waitingForPayment": "Очікування платежу...",
@@ -618,7 +612,7 @@
     "betweenSats": "Від {{min}} до {{max}} сат",
     "enterAmountIn": "Введи суму в {{currency}}",
     "foreignNetworkAddress": "Це адреса мережі {{network}}. Введіть адресу Bitcoin у мережі {{expected}}.",
-    "prepareFailedWith": "Не вдалося підготувати платіж: {{error}}"
+    "prepareFailed": "Не вдалося підготувати платіж. Спробуйте ще раз."
   },
   "restore": {
     "restoring": "Відновлення...",

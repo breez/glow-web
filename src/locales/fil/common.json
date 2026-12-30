@@ -49,7 +49,6 @@
     "amountAtLeast": "Dapat hindi bababa sa ₿{{amount}} ang halaga",
     "amountAtMost": "Dapat hindi lalampas sa ₿{{amount}} ang halaga",
     "networkFee": "Bayarin sa network",
-    "unknownError": "Hindi kilalang error",
     "mainnetOnly": "Mainnet lamang",
     "fiatLoadFailed": "Hindi ma-load ang mga pera. Subukan muli.",
     "transactionId": "Transaction ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark Address",
     "bitcoinAddress": "Bitcoin Address",
     "generatingThing": "Gumagawa ng {{thing}}...",
-    "invoiceFailed": "Hindi makagawa ng invoice: {{error}}",
     "generatingSpark": "Gumagawa ng Spark address...",
     "loadingLightningAddress": "Nilo-load ang Lightning Address...",
     "confirmUsernameChange": "Kumpirmahin ang Pagpalit ng Username",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} sa {{chain}} · sa pamamagitan ng {{provider}}",
       "usdDisabled": "Naka-off ang mga bayad sa USD"
     },
-    "sparkAddressFailed": "Hindi makagawa ng Spark address: {{error}}",
-    "bitcoinAddressFailed": "Hindi makagawa ng Bitcoin address: {{error}}"
+    "addressFailed": "Hindi magawa ang address. Subukan muli."
   },
   "buy": {
     "title": "Bumili ng Bitcoin",
@@ -536,10 +533,10 @@
       "address": "Address",
       "quoteFailedShort": "Hindi makakuha ng quote.",
       "noRoutesAny": "Walang available na cross-chain na ruta para sa address na ito",
-      "routesFetchFailed": "Hindi makuha ang mga ruta: {{error}}",
       "quoteFailedHint": "Walang provider na makapagbigay ng quote sa ngayon. Subukan muli, o bumalik at gumamit ng ibang halaga.",
       "fetchingRoutes": "Kinukuha ang mga ruta...",
-      "selectNetwork": "Pumili ng Network para sa {{asset}}"
+      "selectNetwork": "Pumili ng Network para sa {{asset}}",
+      "routesFailed": "Hindi ma-load ang mga available na network. Subukan muli."
     },
     "withdraw": {
       "amountToReceive": "Halagang matatanggap",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Magdagdag ng mensahe...",
       "commentTooLong": "Hanggang {{max}} karakter lang ang komento",
-      "prepareFailed": "Hindi maihanda ang LNURL Pay: {{error}}",
       "comment": "Komento (opsyonal)",
       "to": "Para kay"
     },
     "noDestination": "Maglagay ng patutunguhan ng bayad",
-    "paymentFailed": "Hindi natuloy ang bayad: {{error}}",
-    "operationFailed": "Hindi natuloy ang operasyon: {{error}}",
     "networkError": "Hindi maabot ang network. Tingnan ang koneksyon mo at subukan muli.",
     "processingPhase": {
       "waitingForPayment": "Hinihintay ang bayad...",
@@ -608,7 +602,7 @@
     "betweenSats": "Sa pagitan ng {{min}} at {{max}} sats",
     "enterAmountIn": "Ilagay ang halaga sa {{currency}}",
     "foreignNetworkAddress": "Address iyan ng {{network}}. Maglagay ng Bitcoin address ng {{expected}}.",
-    "prepareFailedWith": "Hindi maihanda ang bayad: {{error}}"
+    "prepareFailed": "Hindi maihanda ang bayad. Subukan muli."
   },
   "restore": {
     "restoring": "Ibinabalik...",
