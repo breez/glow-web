@@ -173,6 +173,7 @@
     "destinationPubkey": "送信先の公開鍵",
     "successAction": "成功時のアクション",
     "message": "メッセージ",
+    "messageUnreadable": "読み取れませんでした",
     "transactionId": "トランザクション ID",
     "refundTransactionId": "返金トランザクション ID",
     "conversionDetails": "変換の詳細",

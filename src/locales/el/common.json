@@ -173,6 +173,7 @@
     "destinationPubkey": "Δημόσιο κλειδί προορισμού",
     "successAction": "Ενέργεια επιτυχίας",
     "message": "Μήνυμα",
+    "messageUnreadable": "Δεν ήταν δυνατή η ανάγνωση",
     "transactionId": "Αναγνωριστικό συναλλαγής",
     "refundTransactionId": "Αναγνωριστικό συναλλαγής επιστροφής",
     "conversionDetails": "Λεπτομέρειες μετατροπής",

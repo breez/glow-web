@@ -173,6 +173,7 @@
     "destinationPubkey": "目標公開金鑰",
     "successAction": "成功後的動作",
     "message": "訊息",
+    "messageUnreadable": "無法讀取",
     "transactionId": "交易 ID",
     "refundTransactionId": "退款交易 ID",
     "conversionDetails": "兌換詳細資料",

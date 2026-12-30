@@ -173,6 +173,7 @@
     "destinationPubkey": "Publieke sleutel van bestemming",
     "successAction": "Succesactie",
     "message": "Bericht",
+    "messageUnreadable": "Kan niet worden gelezen",
     "transactionId": "Transactie-ID",
     "refundTransactionId": "Transactie-ID van terugbetaling",
     "conversionDetails": "Details van de omzetting",

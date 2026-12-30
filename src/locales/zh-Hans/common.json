@@ -173,6 +173,7 @@
     "destinationPubkey": "目标公钥",
     "successAction": "成功后的操作",
     "message": "消息",
+    "messageUnreadable": "无法读取",
     "transactionId": "交易 ID",
     "refundTransactionId": "退款交易 ID",
     "conversionDetails": "兑换详情",

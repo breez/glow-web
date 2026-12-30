@@ -177,6 +177,7 @@
     "destinationPubkey": "Публічний ключ отримувача",
     "successAction": "Дія в разі успіху",
     "message": "Повідомлення",
+    "messageUnreadable": "Не вдалося прочитати",
     "transactionId": "ID транзакції",
     "refundTransactionId": "ID транзакції повернення",
     "conversionDetails": "Подробиці конвертації",

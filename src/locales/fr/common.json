@@ -173,6 +173,7 @@
     "destinationPubkey": "Clé publique de destination",
     "successAction": "Action de succès",
     "message": "Message",
+    "messageUnreadable": "Lecture impossible",
     "transactionId": "ID de transaction",
     "refundTransactionId": "ID de la transaction de remboursement",
     "conversionDetails": "Détails de la conversion",

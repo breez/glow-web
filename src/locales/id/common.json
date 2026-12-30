@@ -173,6 +173,7 @@
     "destinationPubkey": "Kunci Publik Tujuan",
     "successAction": "Tindakan Sukses",
     "message": "Pesan",
+    "messageUnreadable": "Tidak dapat dibaca",
     "transactionId": "ID Transaksi",
     "refundTransactionId": "ID Transaksi Pengembalian",
     "conversionDetails": "Detail Konversi",

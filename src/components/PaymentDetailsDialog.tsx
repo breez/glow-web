@@ -31,6 +31,9 @@ const getDefaultVisibleFields = () => ({
   description: false,
   comment: false,
   message: false,
+  // Open from the start: it is what the service sent the payer to read.
+  decryptedMessage: true,
+  successAction: false,
   url: false,
   lnAddress: false,
   lnurlDomain: false,
@@ -139,6 +142,16 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
     && payment.details.conversionInfo?.type === 'orchestra' ? payment.details.conversionInfo : undefined;
   const showConversionId = (!isReceive || !!crossChainOutcome) && !!orchestraInfo?.quoteId;
   const conversions = payment.conversionDetails?.conversions;
+
+  const lnurlPayInfo = payment.details?.type === 'lightning' ? payment.details.lnurlPayInfo : undefined;
+  const successAction = lnurlPayInfo?.rawSuccessAction;
+  // An encrypted message goes by the service's description of it, which is sent in the clear.
+  const successActionLabel = (successAction?.type === 'aes' && successAction.data?.description)
+    || successAction?.type || t('labels.unknown');
+  // Absent until the payment completes: the preimage is the key.
+  const decryption = lnurlPayInfo?.processedSuccessAction?.type === 'aes'
+    ? lnurlPayInfo.processedSuccessAction.result
+    : undefined;
 
   // Receive: the amount the sender deposited on the external chain (the `from`
   // side of the cross-chain conversion), e.g. "1.00 USDC".
@@ -369,41 +382,65 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
               />
             )}
 
-            {payment.details?.type === 'lightning' && payment.details.lnurlPayInfo?.rawSuccessAction && (
+            {successAction && (
               <>
-                <PaymentInfoRow
-                  label={t('paymentDetails.successAction')}
-                  value={payment.details.lnurlPayInfo.rawSuccessAction.type || t('labels.unknown')}
-                />
-                {payment.details.lnurlPayInfo.rawSuccessAction.type === 'message' && 
-                  payment.details.lnurlPayInfo.rawSuccessAction.data && (
-                  (payment.details.lnurlPayInfo.rawSuccessAction.data.message || '').length > LONG_TEXT_THRESHOLD ? (
+                {successActionLabel.length > LONG_TEXT_THRESHOLD ? (
+                  <CollapsibleCodeField
+                    label={t('paymentDetails.successAction')}
+                    value={successActionLabel}
+                    isVisible={visibleFields.successAction}
+                    onToggle={() => toggleField('successAction')}
+                  />
+                ) : (
+                  <PaymentInfoRow
+                    label={t('paymentDetails.successAction')}
+                    value={successActionLabel}
+                  />
+                )}
+                {decryption?.type === 'decrypted' && (
+                  <CollapsibleCodeField
+                    label={t('paymentDetails.message')}
+                    value={decryption.data.plaintext}
+                    isVisible={visibleFields.decryptedMessage}
+                    onToggle={() => toggleField('decryptedMessage')}
+                    copyable
+                  />
+                )}
+                {decryption?.type === 'errorStatus' && (
+                  <PaymentInfoRow
+                    label={t('paymentDetails.message')}
+                    value={t('paymentDetails.messageUnreadable')}
+                  />
+                )}
+                {successAction.type === 'message' && 
+                  successAction.data && (
+                  (successAction.data.message || '').length > LONG_TEXT_THRESHOLD ? (
                     <CollapsibleCodeField
                       label={t('paymentDetails.message')}
-                      value={payment.details.lnurlPayInfo.rawSuccessAction.data.message || ''}
+                      value={successAction.data.message || ''}
                       isVisible={visibleFields.message}
                       onToggle={() => toggleField('message')}
                     />
                   ) : (
                     <PaymentInfoRow
                       label={t('paymentDetails.message')}
-                      value={payment.details.lnurlPayInfo.rawSuccessAction.data.message || ''}
+                      value={successAction.data.message || ''}
                     />
                   )
                 )}
-                {payment.details.lnurlPayInfo.rawSuccessAction.type === 'url' && 
-                  payment.details.lnurlPayInfo.rawSuccessAction.data && (
-                  (payment.details.lnurlPayInfo.rawSuccessAction.data.url || '').length > LONG_TEXT_THRESHOLD ? (
+                {successAction.type === 'url' && 
+                  successAction.data && (
+                  (successAction.data.url || '').length > LONG_TEXT_THRESHOLD ? (
                     <CollapsibleCodeField
                       label={t('paymentDetails.url')}
-                      value={payment.details.lnurlPayInfo.rawSuccessAction.data.url || ''}
+                      value={successAction.data.url || ''}
                       isVisible={visibleFields.url}
                       onToggle={() => toggleField('url')}
                     />
                   ) : (
                     <PaymentInfoRow
                       label={t('paymentDetails.url')}
-                      value={payment.details.lnurlPayInfo.rawSuccessAction.data.url || ''}
+                      value={successAction.data.url || ''}
                     />
                   )
                 )}

@@ -173,6 +173,7 @@
     "destinationPubkey": "गंतव्य की सार्वजनिक कुंजी",
     "successAction": "सफलता पर कार्रवाई",
     "message": "संदेश",
+    "messageUnreadable": "पढ़ा नहीं जा सका",
     "transactionId": "ट्रांज़ैक्शन ID",
     "refundTransactionId": "रिफ़ंड ट्रांज़ैक्शन ID",
     "conversionDetails": "रूपांतरण का विवरण",

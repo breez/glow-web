@@ -173,6 +173,7 @@
     "destinationPubkey": "대상 공개 키",
     "successAction": "성공 시 동작",
     "message": "메시지",
+    "messageUnreadable": "읽을 수 없음",
     "transactionId": "트랜잭션 ID",
     "refundTransactionId": "환불 트랜잭션 ID",
     "conversionDetails": "전환 세부 정보",
