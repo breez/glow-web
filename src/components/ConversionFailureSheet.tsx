@@ -37,7 +37,7 @@ const ConversionFailureSheet: React.FC<ConversionFailureSheetProps> = ({ isOpen,
           <PaymentInfoRow label={t('common:send.amount')} value={amount} />
           {failure.retryAt !== undefined && <NextAttemptRow retryAt={failure.retryAt} />}
         </PaymentInfoCard>
-        <SimpleAlert variant="warning" hideIcon>
+        <SimpleAlert variant="warning">
           {t('conversion.notConvertedYet', { currency: failure.kind === 'deactivation' ? 'BTC' : 'USD' })}
         </SimpleAlert>
       </div>

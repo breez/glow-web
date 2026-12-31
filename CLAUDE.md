@@ -304,10 +304,11 @@ argue them as preferences: a citation adds nothing here.
 
 **Chrome**
 
-- No decorative icons: not above a feature page's title, which already
-  says what the page is, and not in an `AlertCard`, where a generic glyph
-  repeats the title and narrows the body. Icons that carry meaning stay:
-  a row chevron, a copy button, a payment method.
+- No decorative icons: not above the title of a page or a dialog, which
+  already says what it is, and not beside an error, a warning or a note
+  (`FormError`, `SimpleAlert`, `AlertCard`), where a generic glyph repeats
+  the words and narrows them. Icons that carry meaning stay: a row
+  chevron, a copy button, a payment method.
 - A secondary action can take its own row under the primary CTA instead
   of sitting beside it. Give the primary the width when the choice is not
   symmetric. In a sheet, Back is not a button at all: pass the handler to

@@ -4,7 +4,7 @@ import { BottomSheetContainer, FloatingIconButton } from './ui';
 import { useQrScanner } from '../hooks/useQrScanner';
 import { logger, LogCategory } from '@/services/logger';
 import { holdIdleLock } from '@/services/appLock';
-import { CameraFlipIcon, ImageIcon, AlertTriangleIcon } from './Icons';
+import { CameraFlipIcon, ImageIcon } from './Icons';
 import { useLatest } from '../hooks/useLatest';
 import { useTranslation } from 'react-i18next';
 
@@ -190,9 +190,6 @@ const QrScannerDialog: React.FC<QrScannerDialogProps> = ({ isOpen, onClose, onSc
             {!isScanning && !isInitializing && error && (
               <div className="absolute inset-0 flex items-center justify-center bg-spark-surface/80">
                 <div className="text-center text-white p-6 max-w-xs">
-                  <div className="w-16 h-16 rounded-full bg-spark-primary/20 flex items-center justify-center mx-auto mb-4">
-                    <AlertTriangleIcon size="xl" className="text-spark-primary" />
-                  </div>
                   <p className="text-sm mb-2 font-medium">{t('qrScanner.unavailable')}</p>
                   <p className="text-xs text-spark-text-muted">{error}</p>
                 </div>

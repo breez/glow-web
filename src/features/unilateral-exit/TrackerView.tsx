@@ -256,7 +256,7 @@ export const TrackerView: React.FC<{
           {continueError ? (
             <UpdateError mode={mode} error={continueError} />
           ) : (
-            <SimpleAlert variant="warning" hideIcon>
+            <SimpleAlert variant="warning">
 {unverified ? (
                 <p>{t(`exit.unverifiedStep_${mode}`)}</p>
               ) : (

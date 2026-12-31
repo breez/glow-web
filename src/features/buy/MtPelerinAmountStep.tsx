@@ -129,7 +129,7 @@ const MtPelerinAmountStep: React.FC<MtPelerinAmountStepProps> = ({ isStableBalan
           ))}
         </div>
 
-        <SimpleAlert variant="info" hideIcon>
+        <SimpleAlert variant="info">
           {isStableBalanceActive ? t('buy.mtPelerinArrivesUsdNote') : t('buy.mtPelerinArrivesBtcNote')}
         </SimpleAlert>
 

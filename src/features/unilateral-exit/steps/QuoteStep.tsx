@@ -91,7 +91,7 @@ export const QuoteStep: React.FC<
 
       {/* Under way, the build spends what the fee address holds first, so this may cost nothing. */}
       {figures.needsFunding && !underWay && !feeHeld && (
-        <SimpleAlert variant="warning" hideIcon>
+        <SimpleAlert variant="warning">
           {t('exit.payExitFeeNotice')}
         </SimpleAlert>
       )}

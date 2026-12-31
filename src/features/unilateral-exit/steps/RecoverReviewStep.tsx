@@ -95,7 +95,7 @@ export const RecoverReviewStep: React.FC<{
 
       {/* Under way, the build spends what the fee address holds first, so this may cost nothing. */}
       {figures.needsFunding && !underWay && !feeHeld && (
-        <SimpleAlert variant="warning" hideIcon>
+        <SimpleAlert variant="warning">
           {figures.isCooperative ? (
             <Trans
               i18nKey="common:exit.cooperativeSplitNotice"

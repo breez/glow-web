@@ -15,7 +15,7 @@ export const IntroStep: React.FC = () => {
   return (
     <div className="space-y-4">
       {/* Repeats the warning under the settings button on purpose. */}
-      <SimpleAlert variant="warning" hideIcon>
+      <SimpleAlert variant="warning">
         {t('exit.summary')} {t('exit.lastResort')}
       </SimpleAlert>
 
