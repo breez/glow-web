@@ -29,7 +29,7 @@ describe('useLightningAddress error copy', () => {
     const { result } = renderLightningAddress(client);
 
     await waitFor(() => expect(result.current.error).not.toBeNull());
-    expect(result.current.error).toBe("Couldn't load your Lightning address. Please try again.");
+    expect(result.current.error).toBe("Could not load your Lightning address. Please try again.");
     expect(result.current.error).not.toContain('Load failed');
   });
 
@@ -45,7 +45,7 @@ describe('useLightningAddress error copy', () => {
       await result.current.save();
     });
 
-    expect(result.current.error).toBe("Couldn't save your Lightning address. Please try again.");
+    expect(result.current.error).toBe("Could not save your Lightning address. Please try again.");
     expect(result.current.error).not.toContain('Load failed');
   });
 

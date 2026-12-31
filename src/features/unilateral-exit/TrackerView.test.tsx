@@ -213,7 +213,7 @@ describe('TrackerView', () => {
 
   it('says Glow could not check the exit when that is why it needs the tap, while it keeps running', () => {
     render(<TrackerView plan={plan([tx({ txid: 'a' })], { status: unverified })} tipHeight={1000} isAdvancing={false} />);
-    expect(screen.getByText("Glow couldn't check part of your exit on-chain. Please update your unilateral exit to continue.")).toBeInTheDocument();
+    expect(screen.getByText("Glow could not check part of your exit on-chain. Please update your unilateral exit to continue.")).toBeInTheDocument();
     expect(screen.queryByText(/Some of your funds were moved/)).not.toBeInTheDocument();
     expect(screen.getByText('Processing')).toBeInTheDocument();
   });
@@ -229,7 +229,7 @@ describe('TrackerView', () => {
 
 it.each([
     ['a diverged one', signIn, 'Some of your funds were moved on-chain to keep them safe. Please update your recovery to recover all your funds.'],
-    ['one over a step it could not read', unverified, "Glow couldn't check part of your recovery on-chain. Please update your recovery to continue."],
+    ['one over a step it could not read', unverified, "Glow could not check part of your recovery on-chain. Please update your recovery to continue."],
   ] as const)('names a recovery in the update it asks for on %s', (_, status, text) => {
     render(<TrackerView plan={plan([tx({ txid: 'a' })], { status })} tipHeight={1000} isAdvancing={false} mode="recover" />);
     expect(screen.getByText(text)).toBeInTheDocument();

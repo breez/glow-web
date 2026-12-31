@@ -61,7 +61,7 @@ const quote = (amountIn: bigint, fee: bigint): { conversionEstimate: ConversionE
 });
 
 const TOO_LOW = 'Balance too low to convert: it will remain as change';
-const FEE_UNKNOWN = "Couldn't estimate fee";
+const FEE_UNKNOWN = "Could not estimate fee";
 const NO_RATES = { fiatRates: [], fiatCurrencies: [] };
 
 beforeEach(() => {

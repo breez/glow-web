@@ -31,7 +31,7 @@
     "convertToUsd": "Convert to USD",
     "convertToBtc": "Convert to BTC",
     "conversionFee": "Conversion fee:",
-    "feeUnavailable": "Couldn't estimate fee",
+    "feeUnavailable": "Could not estimate fee",
     "disclaimerBody": "Your balance is held in USD. Incoming BTC is automatically converted to USD, and outgoing payments are converted back to BTC. Amounts under the conversion threshold remain as change until they accumulate.",
     "balanceTooLow": "Balance too low to convert: it will remain as change",
     "switchToUsdFailed": "Could not switch to USD. Please try again.",
@@ -146,8 +146,8 @@
     "explainBody": "We'll create a new passkey and automatically transfer your funds. You'll be asked to verify your identity a few times during the process.",
     "singleTransaction": "Your funds will be transferred in a single transaction. Your payment history won't carry over.",
     "doneBody": "Your funds have been moved to your new passkey.",
-    "addressPending_one": "This Lightning address couldn't be transferred:",
-    "addressPending_other": "These Lightning addresses couldn't be transferred:",
+    "addressPending_one": "This Lightning address could not be transferred:",
+    "addressPending_other": "These Lightning addresses could not be transferred:",
     "addressPendingBody_one": "Payments sent to it will continue to arrive under your old passkey until the transfer is complete.",
     "addressPendingBody_other": "Payments sent to them will continue to arrive under your old passkey until the transfers are complete.",
     "explainFirstTime": "If you created your passkey with an earlier version of Glow, we'll create a new one and transfer your funds automatically. If this is your first time using Glow, choose <skip/> to continue.",
@@ -165,7 +165,7 @@
     "notConvertedYet": "This amount hasn't converted to {{currency}} yet. Glow will retry automatically."
   },
   "passkeyCheck": {
-    "title": "Couldn't verify your passkey",
+    "title": "Could not verify your passkey",
     "body": "Make sure your recovery phrase is written down and stored safely. Check that your passkey is working so you can access Glow if you lose this device."
   },
   "supportPage": {

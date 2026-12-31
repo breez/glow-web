@@ -136,7 +136,7 @@ const LabelsPage: React.FC<LabelsPageProps> = ({ onBack, onSwitchLabel }) => {
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       logger.error(LogCategory.AUTH, 'Failed to save label', { error: msg });
-      showToast('error', "Couldn't add label", friendlyPasskeyError(e) ?? msg);
+      showToast('error', 'Could not add label', friendlyPasskeyError(e) ?? msg);
     } finally {
       setIsSaving(false);
     }
@@ -153,7 +153,7 @@ const LabelsPage: React.FC<LabelsPageProps> = ({ onBack, onSwitchLabel }) => {
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       logger.warn(LogCategory.AUTH, 'Label switch failed', { error: msg });
-      showToast('error', "Couldn't switch label", friendlyPasskeyError(e) ?? msg);
+      showToast('error', 'Could not switch label', friendlyPasskeyError(e) ?? msg);
       setIsSwitching(false);
     }
   };
@@ -174,7 +174,7 @@ const LabelsPage: React.FC<LabelsPageProps> = ({ onBack, onSwitchLabel }) => {
           )}
 
           {!isLoading && loadError && (
-            <AlertCard variant="error" title="Couldn't load labels">
+            <AlertCard variant="error" title="Could not load labels">
               <p className="text-spark-text-secondary text-sm wrap-break-word">
                 {loadError}
               </p>

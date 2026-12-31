@@ -21,7 +21,7 @@ const WEB_PRF_CREATE =
 describe('friendlyPasskeyError', () => {
   it('maps the wrapped GPM auth-failed timeout (QA repro, code collapsed to GENERIC_ERROR)', () => {
     expect(friendlyPasskeyError(withCode(GPM_LOOP, 'GENERIC_ERROR'))).toBe(
-      "Your device couldn't finish verifying your identity. Lock and unlock your device, then try again.",
+      "Your device could not finish verifying your identity. Lock and unlock your device, then try again.",
     );
   });
 
