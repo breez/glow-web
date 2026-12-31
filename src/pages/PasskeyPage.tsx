@@ -5,7 +5,7 @@ import { PrimaryButton, SecondaryButton, Checkbox } from '../components/ui';
 import LoadingSpinner from '../components/LoadingSpinner';
 import PageLayout from '../components/layout/PageLayout';
 import { AlertCard } from '../components/AlertCard';
-import { CheckIcon } from '../components/Icons';
+import { CheckIcon, PasskeyIcon } from '../components/Icons';
 import {
   getPasskey,
   getKnownCredentialIdsBase64,
@@ -972,6 +972,12 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
 
   const renderReview = () => (
     <>
+      <div className="flex justify-center mb-4">
+        <div className="w-16 h-16 rounded-2xl bg-spark-primary/20 flex items-center justify-center">
+          <PasskeyIcon size="xl" className="text-spark-primary" />
+        </div>
+      </div>
+
       <div className="text-center mb-4">
         <h2 className="text-xl font-display font-bold text-spark-text-primary mb-2">
           {t('passkey.createYourPasskey')}

@@ -308,7 +308,8 @@ argue them as preferences: a citation adds nothing here.
   already says what it is, and not beside an error, a warning or a note
   (`FormError`, `SimpleAlert`, `AlertCard`), where a generic glyph repeats
   the words and narrows them. Icons that carry meaning stay: a row
-  chevron, a copy button, a payment method.
+  chevron, a copy button, a payment method, the passkey on the screen
+  that creates one.
 - A secondary action can take its own row under the primary CTA instead
   of sitting beside it. Give the primary the width when the choice is not
   symmetric. In a sheet, Back is not a button at all: pass the handler to
