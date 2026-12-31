@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { DialogHeader, BottomSheetContainer, BottomSheetCard } from '../../components/ui';
+import { DialogHeader, BottomSheetContainer, BottomSheetCard, PaymentInfoCard } from '../../components/ui';
+import { SuccessActionContent } from '../../components/SuccessActionContent';
 import { useWallet } from '../../contexts/WalletContext';
 import { useContactsContext } from '../../contexts/ContactsContext';
 import { paymentIdentifierLabel } from '../../hooks/useContacts';
@@ -19,12 +20,12 @@ import ResultStep from './steps/ResultStep';
 import ContactsSubView from './components/ContactsSubView';
 import { setSendSheetOpen } from './sendSheetVisibility';
 import { holdIdleLock } from '@/services/appLock';
-import { PrepareLnurlPayRequest } from '@breeztech/breez-sdk-spark';
+import type { PrepareLnurlPayRequest, SuccessAction, SuccessActionProcessed } from '@breeztech/breez-sdk-spark';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
 import { ArrowUpIcon, ArrowDownIcon } from '@/components/Icons';
 import { useSendPayment } from './hooks/useSendPayment';
-import { settleSendError } from './confirmSend';
+import { getStoredSuccessAction, settleSendError } from './confirmSend';
 import { getPaymentMethodName, getLnurlPayRequestDetails, getSendLightningAddress, getLnurlAuthRequestDetails, getLnurlWithdrawRequestDetails } from './utils';
 import { useTranslation } from 'react-i18next';
 
@@ -43,6 +44,7 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
   const { findContactByAddress } = useContactsContext();
   const [showContactsView, setShowContactsView] = useState(false);
   const [selectedContactAddress, setSelectedContactAddress] = useState<string | null>(null);
+  const [successAction, setSuccessAction] = useState<{ action: SuccessAction; processed?: SuccessActionProcessed } | null>(null);
 
   // Publish sheet visibility so the SDK event handler knows whether this
   // sheet is still around to report the payment outcome (it is dismissible
@@ -267,8 +269,9 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                       // The SDK takes no idempotency key for a pay through a
                       // conversion, so only a plain pay can be looked up later.
                       const paymentId = prepareResponse.conversionEstimate ? undefined : crypto.randomUUID();
+                      let processed: SuccessActionProcessed | undefined;
                       try {
-                        await wallet.lnurlPay({ prepareResponse, idempotencyKey: paymentId });
+                        processed = (await wallet.lnurlPay({ prepareResponse, idempotencyKey: paymentId })).successAction;
                       } catch (err) {
                         if (!paymentId) throw err;
                         await settleSendError(wallet, paymentId, err, {
@@ -277,6 +280,10 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                           lnAddress: prepareResponse.payRequest.address,
                           description: prepareResponse.comment,
                         });
+                        processed = await getStoredSuccessAction(wallet, paymentId);
+                      }
+                      if (prepareResponse.successAction) {
+                        setSuccessAction({ action: prepareResponse.successAction, processed });
                       }
                     }}
                   />
@@ -338,7 +345,13 @@ const SendPaymentDialog: React.FC<SendPaymentDialogProps> = ({ isOpen, onClose, 
                 result={send.paymentResult ?? 'failure'}
                 error={send.error}
                 onClose={handleClose}
-              />
+              >
+                {successAction && (
+                  <PaymentInfoCard compact>
+                    <SuccessActionContent {...successAction} />
+                  </PaymentInfoCard>
+                )}
+              </ResultStep>
             )}
           </div>
         </div>

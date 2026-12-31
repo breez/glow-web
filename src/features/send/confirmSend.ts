@@ -1,4 +1,4 @@
-import type { BreezSdk } from '@breeztech/breez-sdk-spark';
+import type { BreezSdk, SuccessActionProcessed } from '@breeztech/breez-sdk-spark';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
 import {
@@ -96,6 +96,18 @@ export async function settleSendError(
   // user can see it went out and that sending again is not yet safe.
   rememberUnconfirmedSend({ ...send, paymentId, sentAt: Math.floor(Date.now() / 1000) });
   throw new UnconfirmedPaymentError();
+}
+
+/** The LNURL service's message on a send whose response was lost: the sync that
+ *  found the payment also decrypted it. */
+export async function getStoredSuccessAction(wallet: BreezSdk, paymentId: string): Promise<SuccessActionProcessed | undefined> {
+  try {
+    const { payment } = await wallet.getPayment({ paymentId });
+    return payment.details?.type === 'lightning' ? payment.details.lnurlPayInfo?.processedSuccessAction : undefined;
+  } catch (err) {
+    logger.info(LogCategory.PAYMENT, 'Could not read a send\'s success action', { paymentId, error: formatError(err) });
+    return undefined;
+  }
 }
 
 /**

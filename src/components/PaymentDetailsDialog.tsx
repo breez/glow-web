@@ -2,8 +2,9 @@ import React, { ReactNode, useState } from 'react';
 import type { Payment, ConversionSide, TokenMetadata } from '@breeztech/breez-sdk-spark';
 import {
   DialogHeader, PaymentInfoCard, PaymentInfoRow,
-  CodeValue, CollapsibleCodeField, CollapsibleSection, BottomSheetContainer, BottomSheetCard
+  CollapsibleCodeField, CollapsibleSection, BottomSheetContainer, BottomSheetCard
 } from './ui';
+import { SuccessActionContent } from './SuccessActionContent';
 import { SatAmount } from './SatAmount';
 import { FiatAmount } from './FiatAmount';
 import { useStableBalance } from '../contexts/StableBalanceContext';
@@ -144,10 +145,6 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
 
   const lnurlPayInfo = payment.details?.type === 'lightning' ? payment.details.lnurlPayInfo : undefined;
   const successAction = lnurlPayInfo?.rawSuccessAction;
-  // Absent until the payment completes: the preimage is the key.
-  const decryption = lnurlPayInfo?.processedSuccessAction?.type === 'aes'
-    ? lnurlPayInfo.processedSuccessAction.result
-    : undefined;
 
   // Receive: the amount the sender deposited on the external chain (the `from`
   // side of the cross-chain conversion), e.g. "1.00 USDC".
@@ -384,21 +381,7 @@ const PaymentDetailsDialog: React.FC<PaymentDetailsDialogProps> = ({ optionalPay
                 isVisible={visibleFields.encryptedMessage}
                 onToggle={() => toggleField('encryptedMessage')}
               >
-                <div className="divide-y divide-spark-border">
-                  {/* The service's own title for the message, up to 144 characters. */}
-                  <p className="selectable py-3 first:pt-0 last:pb-0 text-sm text-spark-text-secondary break-words">
-                    {successAction.data?.description}
-                  </p>
-                  {decryption && (
-                    <div className="py-3 first:pt-0 last:pb-0">
-                      {decryption.type === 'decrypted' ? (
-                        <CodeValue label={t('paymentDetails.message')} value={decryption.data.plaintext} copyable />
-                      ) : (
-                        <p className="text-xs text-spark-text-muted">{t('paymentDetails.messageUnreadable')}</p>
-                      )}
-                    </div>
-                  )}
-                </div>
+                <SuccessActionContent action={successAction} processed={lnurlPayInfo?.processedSuccessAction} />
               </CollapsibleSection>
             )}
 
