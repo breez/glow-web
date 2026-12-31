@@ -427,7 +427,7 @@
       "routeSummary": "{{asset}} on {{chain}} · via {{provider}}",
       "usdDisabled": "USD payments are disabled"
     },
-    "addressFailed": "Couldn't create the address. Please try again."
+    "addressFailed": "Could not create the address. Please try again."
   },
   "buy": {
     "title": "Buy Bitcoin",
@@ -536,7 +536,7 @@
       "quoteFailedHint": "Couldn’t get a quote from any provider right now. Try again, or go back and use a different amount.",
       "fetchingRoutes": "Fetching routes...",
       "selectNetwork": "Select Network for {{asset}}",
-      "routesFailed": "Couldn't load the available networks. Please try again."
+      "routesFailed": "Could not load the available networks. Please try again."
     },
     "withdraw": {
       "amountToReceive": "Amount to receive",
@@ -602,7 +602,7 @@
     "betweenSats": "Between {{min}} and {{max}} sats",
     "enterAmountIn": "Enter amount in {{currency}}",
     "foreignNetworkAddress": "That is a {{network}} address. Enter a {{expected}} Bitcoin address.",
-    "prepareFailed": "Couldn't prepare the payment. Please try again."
+    "prepareFailed": "Could not prepare the payment. Please try again."
   },
   "restore": {
     "restoring": "Restoring...",
