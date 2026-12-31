@@ -49,7 +49,6 @@
     "amountAtLeast": "Het bedrag moet minstens ₿{{amount}} zijn",
     "amountAtMost": "Het bedrag mag maximaal ₿{{amount}} zijn",
     "networkFee": "Netwerkkosten",
-    "unknownError": "Onbekende fout",
     "mainnetOnly": "Alleen mainnet",
     "fiatLoadFailed": "Valuta's konden niet worden geladen. Probeer het opnieuw.",
     "transactionId": "Transactie-ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark-adres",
     "bitcoinAddress": "Bitcoin-adres",
     "generatingThing": "{{thing}} wordt aangemaakt...",
-    "invoiceFailed": "Betaalverzoek kon niet worden aangemaakt: {{error}}",
     "generatingSpark": "Spark-adres wordt aangemaakt...",
     "loadingLightningAddress": "Lightning-adres wordt geladen...",
     "confirmUsernameChange": "Wijziging van gebruikersnaam bevestigen",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} op {{chain}} · via {{provider}}",
       "usdDisabled": "USD-betalingen staan uit"
     },
-    "sparkAddressFailed": "Spark-adres kon niet worden aangemaakt: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin-adres kon niet worden aangemaakt: {{error}}"
+    "addressFailed": "Het adres kon niet worden gemaakt. Probeer het opnieuw."
   },
   "buy": {
     "title": "Bitcoin kopen",
@@ -536,10 +533,10 @@
       "address": "Adres",
       "quoteFailedShort": "Offerte kon niet worden opgehaald.",
       "noRoutesAny": "Geen cross-chain route beschikbaar voor dit adres",
-      "routesFetchFailed": "Routes konden niet worden opgehaald: {{error}}",
       "quoteFailedHint": "Op dit moment geeft geen enkele aanbieder een offerte. Probeer het opnieuw, of ga terug en gebruik een ander bedrag.",
       "fetchingRoutes": "Routes worden opgehaald...",
-      "selectNetwork": "Selecteer netwerk voor {{asset}}"
+      "selectNetwork": "Selecteer netwerk voor {{asset}}",
+      "routesFailed": "De beschikbare netwerken konden niet worden geladen. Probeer het opnieuw."
     },
     "withdraw": {
       "amountToReceive": "Te ontvangen bedrag",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Voeg een bericht toe...",
       "commentTooLong": "De opmerking mag maximaal {{max}} tekens bevatten",
-      "prepareFailed": "LNURL Pay kon niet worden voorbereid: {{error}}",
       "comment": "Opmerking (optioneel)",
       "to": "Aan"
     },
     "noDestination": "Voer een betaalbestemming in",
-    "paymentFailed": "Betaling mislukt: {{error}}",
-    "operationFailed": "Bewerking mislukt: {{error}}",
     "networkError": "Het netwerk is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
     "processingPhase": {
       "waitingForPayment": "Wachten op de betaling...",
@@ -608,7 +602,7 @@
     "betweenSats": "Tussen {{min}} en {{max}} sats",
     "enterAmountIn": "Voer het bedrag in {{currency}} in",
     "foreignNetworkAddress": "Dat is een adres voor {{network}}. Voer een Bitcoin-adres voor {{expected}} in.",
-    "prepareFailedWith": "De betaling kon niet worden voorbereid: {{error}}"
+    "prepareFailed": "De betaling kon niet worden voorbereid. Probeer het opnieuw."
   },
   "restore": {
     "restoring": "Bezig met herstellen...",

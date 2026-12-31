@@ -1,6 +1,7 @@
 import type { BreezSdk, SuccessActionProcessed } from '@breeztech/breez-sdk-spark';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
+import { provesNotSent } from '@/utils/sdkErrorText';
 import {
   forgetUnconfirmedSend,
   getUnconfirmedSends,
@@ -11,7 +12,7 @@ import {
 /** What the payments list needs to show a send it cannot confirm yet. */
 export type SendRecord = Omit<UnconfirmedSend, 'paymentId' | 'sentAt'>;
 
-/** What a Lightning send that ended in a network error actually did. */
+/** What a send that ended in an error actually did. */
 export type SendOutcome = 'completed' | 'failed' | 'unconfirmed';
 
 /** A send whose request may have reached the network before its response was
@@ -42,13 +43,25 @@ export function isNetworkError(err: unknown): boolean {
   return /network error/i.test(err.message);
 }
 
+/** Whether the operators hold no live Lightning payment for an invoice. */
+async function hasNoLiveSend(wallet: BreezSdk, invoice: string): Promise<boolean> {
+  const { status } = await wallet.fetchLightningSendStatus({ invoice });
+  return status === undefined || status === 'failed';
+}
+
 /**
- * Looks the send up after a network error, by the idempotency key it was sent
- * with (a Lightning send's payment id). The sync is what finishes a send whose
- * response was lost, so the lookup comes after it. Anything short of a payment
- * that settled either way stays unconfirmed: the send may still be resumed.
+ * Looks the send up after an error, by the idempotency key it was sent with
+ * (its payment id). The sync is what finishes a send whose response was lost,
+ * and it lists a send that left, so the lookup comes after it. A send it does
+ * not list was never made, unless the error was a lost response: that request
+ * may still arrive, so it stays unconfirmed.
  */
-export async function checkSendAfterNetworkError(wallet: BreezSdk, paymentId: string): Promise<SendOutcome> {
+async function checkSend(
+  wallet: BreezSdk,
+  paymentId: string,
+  sendError: unknown,
+  invoice: string | undefined,
+): Promise<SendOutcome> {
   try {
     const { lastSyncError } = await wallet.syncWallet({});
     if (lastSyncError) {
@@ -62,39 +75,49 @@ export async function checkSendAfterNetworkError(wallet: BreezSdk, paymentId: st
 
   try {
     const { payment } = await wallet.getPayment({ paymentId });
-    logger.info(LogCategory.PAYMENT, 'Found send after network error', { paymentId, status: payment.status });
+    logger.info(LogCategory.PAYMENT, 'Found send after an error', { paymentId, status: payment.status });
     if (payment.status === 'completed') return 'completed';
     if (payment.status === 'failed') return 'failed';
     return 'unconfirmed';
   } catch (err) {
-    logger.info(LogCategory.PAYMENT, 'Send not found after network error', { paymentId, error: formatError(err) });
+    logger.info(LogCategory.PAYMENT, 'Send not found after an error', { paymentId, error: formatError(err) });
+    if (!/not found/i.test(formatError(err))) return 'unconfirmed';
+  }
+
+  if (isNetworkError(sendError)) return 'unconfirmed';
+  try {
+    return !invoice || await hasNoLiveSend(wallet, invoice) ? 'failed' : 'unconfirmed';
+  } catch (err) {
+    logger.info(LogCategory.PAYMENT, 'Could not check a send with the operators', { paymentId, error: formatError(err) });
     return 'unconfirmed';
   }
 }
 
 /**
  * Turns a failed send into its real outcome. Resolves when the payment
- * completed after all, and otherwise throws: the original error when it was not
- * a network error, `PaymentNotSentError` when the payment failed, and
- * `UnconfirmedPaymentError` when its outcome is still unknown.
+ * completed after all, and otherwise throws: the original error when it proves
+ * nothing was sent, `PaymentNotSentError` when the payment failed, and
+ * `UnconfirmedPaymentError` when its outcome is still unknown. Only a
+ * Lightning send has a `record` to list it by in the meantime.
  */
 export async function settleSendError(
   wallet: BreezSdk,
   paymentId: string,
   err: unknown,
-  send: SendRecord,
+  record?: SendRecord,
 ): Promise<void> {
-  if (!isNetworkError(err)) throw err;
-  logger.warn(LogCategory.PAYMENT, 'Send ended in a network error, checking its outcome', {
+  if (provesNotSent(err)) throw err;
+  logger.warn(LogCategory.PAYMENT, 'Send ended in an error, checking its outcome', {
     paymentId,
     error: formatError(err),
   });
-  const outcome = await checkSendAfterNetworkError(wallet, paymentId);
+  const outcome = await checkSend(wallet, paymentId, err, record?.invoice);
   if (outcome === 'completed') return;
   if (outcome === 'failed') throw new PaymentNotSentError();
+  if (!record) throw err;
   // Listed as unconfirmed until the network says what became of it, so the
   // user can see it went out and that sending again is not yet safe.
-  rememberUnconfirmedSend({ ...send, paymentId, sentAt: Math.floor(Date.now() / 1000) });
+  rememberUnconfirmedSend({ ...record, paymentId, sentAt: Math.floor(Date.now() / 1000) });
   throw new UnconfirmedPaymentError();
 }
 
@@ -134,8 +157,7 @@ async function settleUnconfirmedSend(
   }
   if (lastSyncedAt === undefined || lastSyncedAt <= send.sentAt) return false;
   try {
-    const { status } = await wallet.fetchLightningSendStatus({ invoice: send.invoice });
-    return status === undefined || status === 'failed';
+    return await hasNoLiveSend(wallet, send.invoice);
   } catch (err) {
     logger.info(LogCategory.PAYMENT, 'Could not check an unconfirmed send', {
       paymentId: send.paymentId,

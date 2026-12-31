@@ -72,7 +72,12 @@
       "fromHost": "de {{host}}",
       "atMost": "O valor deve ser de no máximo ₿{{amount}}",
       "atLeast": "O valor deve ser de no mínimo ₿{{amount}}",
-      "failed": "O saque falhou: {{error}}"
+      "refused": "Não foi possível sacar de {{domain}}: {{reason}}. Tente mais tarde ou peça um novo link.",
+      "notCompleted": "O saque não foi concluído. Confira seu histórico de pagamentos antes de tentar de novo."
+    },
+    "lnurl": {
+      "refused": "Não foi possível obter um pedido de pagamento de {{domain}}: {{reason}}. Tente mais tarde ou pergunte ao destinatário.",
+      "badReply": "Não foi possível ler a resposta de {{domain}}. Em vez disso, peça um pedido de pagamento ao destinatário."
     },
     "enterAmountIn": "Digite o valor em {{currency}}",
     "amountRange": "Entre {{min}} e {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Este pedido de pagamento já foi pago.",
     "invoiceExpired": "Este pedido de pagamento expirou. Peça um novo ao destinatário.",
     "conversionFeeChanged": "A taxa de conversão mudou antes de o pagamento ser enviado. Tente novamente.",
-    "balanceSettling": "Não foi possível preparar o pagamento enquanto o seu saldo se liquida. Tente novamente em alguns minutos."
+    "balanceSettling": "Não foi possível preparar o pagamento enquanto o seu saldo se liquida. Tente novamente em alguns minutos.",
+    "amountTooSmall": "Este valor é muito pequeno. Tente um valor maior.",
+    "amountTooLarge": "Este valor é muito grande. Tente um valor menor."
   },
   "generate": {
     "title": "Guarde em segredo",

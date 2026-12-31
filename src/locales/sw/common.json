@@ -49,7 +49,6 @@
     "amountAtLeast": "Kiasi lazima kiwe angalau ₿{{amount}}",
     "amountAtMost": "Kiasi lazima kiwe ₿{{amount}} au pungufu",
     "networkFee": "Ada ya mtandao",
-    "unknownError": "Hitilafu isiyojulikana",
     "mainnetOnly": "Mainnet pekee",
     "fiatLoadFailed": "Imeshindwa kupakia sarafu. Tafadhali jaribu tena.",
     "transactionId": "Kitambulisho cha Muamala",
@@ -385,7 +384,6 @@
     "sparkAddress": "Anwani ya Spark",
     "bitcoinAddress": "Anwani ya Bitcoin",
     "generatingThing": "Inatengeneza {{thing}}...",
-    "invoiceFailed": "Haikuweza kutengeneza ombi la malipo: {{error}}",
     "generatingSpark": "Inatengeneza anwani ya Spark...",
     "loadingLightningAddress": "Inapakia Anwani ya Lightning...",
     "confirmUsernameChange": "Thibitisha Kubadilisha Jina la Mtumiaji",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} kwenye {{chain}} · kupitia {{provider}}",
       "usdDisabled": "Malipo ya USD yamezimwa"
     },
-    "sparkAddressFailed": "Haikuweza kutengeneza anwani ya Spark: {{error}}",
-    "bitcoinAddressFailed": "Haikuweza kutengeneza anwani ya Bitcoin: {{error}}"
+    "addressFailed": "Anwani haikuweza kuundwa. Tafadhali jaribu tena."
   },
   "buy": {
     "title": "Nunua Bitcoin",
@@ -536,10 +533,10 @@
       "address": "Anwani",
       "quoteFailedShort": "Imeshindwa kupata bei.",
       "noRoutesAny": "Hakuna njia za kuvuka minyororo zinazopatikana kwa anwani hii",
-      "routesFetchFailed": "Imeshindwa kupata njia: {{error}}",
       "quoteFailedHint": "Hakuna mtoa huduma anayeweza kutoa bei sasa. Jaribu tena, au rudi na utumie kiasi kingine.",
       "fetchingRoutes": "Inapata njia...",
-      "selectNetwork": "Chagua Mtandao kwa {{asset}}"
+      "selectNetwork": "Chagua Mtandao kwa {{asset}}",
+      "routesFailed": "Mitandao inayopatikana haikuweza kupakiwa. Tafadhali jaribu tena."
     },
     "withdraw": {
       "amountToReceive": "Kiasi cha kupokea",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Ongeza ujumbe...",
       "commentTooLong": "Maoni yanaweza kuwa na herufi {{max}} tu",
-      "prepareFailed": "Imeshindwa kutayarisha LNURL Pay: {{error}}",
       "comment": "Maoni (si lazima)",
       "to": "Kwa"
     },
     "noDestination": "Tafadhali weka lengo la malipo",
-    "paymentFailed": "Malipo yameshindikana: {{error}}",
-    "operationFailed": "Utendaji umeshindikana: {{error}}",
     "networkError": "Haikuweza kufikia mtandao. Angalia muunganisho wako kisha jaribu tena.",
     "processingPhase": {
       "waitingForPayment": "Inasubiri malipo...",
@@ -608,7 +602,7 @@
     "betweenSats": "Kati ya sats {{min}} na {{max}}",
     "enterAmountIn": "Weka kiasi katika {{currency}}",
     "foreignNetworkAddress": "Hiyo ni anwani ya mtandao wa {{network}}. Weka anwani ya Bitcoin ya mtandao wa {{expected}}.",
-    "prepareFailedWith": "Imeshindwa kutayarisha malipo: {{error}}"
+    "prepareFailed": "Malipo hayakuweza kuandaliwa. Tafadhali jaribu tena."
   },
   "restore": {
     "restoring": "Inarejesha...",

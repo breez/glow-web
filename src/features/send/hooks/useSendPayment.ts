@@ -6,9 +6,9 @@ import { useStableBalance } from '../../../contexts/StableBalanceContext';
 import { getTokenBalance } from '../../../utils/tokenFormatting';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
+import { isInvoiceExpired, provesNotSent, sdkErrorText } from '@/utils/sdkErrorText';
 import { destinationErrorMessage } from '@/utils/destinationAddress';
 import { useTranslation } from 'react-i18next';
-import i18n from 'i18next';
 import { isNetworkError, PaymentNotSentError, settleSendError, UnconfirmedPaymentError } from '../confirmSend';
 
 /** The destination string inside a parsed input, or null for the types that
@@ -33,31 +33,6 @@ function isExpired(invoice: Bolt11InvoiceDetails): boolean {
 /** The parser's refusals of an LNURL-auth code (LUD-04), as opposed to input
  *  that is not a destination at all. */
 const BAD_LOGIN_CODE = /lnurl (missing|contains invalid) k1|lnurl contains unsupported action/;
-
-/** Resolved per call: the module loads before i18next has a language. */
-const alreadyPaid = (): string => i18n.t('critical:send.alreadyPaid');
-
-/** The Spark operators' refusal of a second send to a payment hash: the
- *  invoice was already paid. The SDK accepts it at prepare, so only the send
- *  reports it. Matches the gRPC status, which is stable, not its message. */
-const ALREADY_EXISTS = /status: AlreadyExists/;
-
-/** Resolved per call, for the same reason as alreadyPaid. */
-const invoiceExpired = (): string => i18n.t('critical:send.invoiceExpired');
-
-/** The SDK's refusal of an invoice past its expiry. It checks at prepare and
- *  again at send, and an invoice can expire after the parse-time check. */
-const EXPIRED = /Invoice has expired/;
-
-/** The SDK's refusal to convert at a price that moved past the slippage since
- *  prepare. It comes before anything is spent. Its message counts in token base
- *  units, so it is not one to show. */
-const PRICE_MOVED = /conversion price moved/;
-
-/** Leaf selection gives up while leaves are reserved but still counted in the
- *  balance: after a reload cuts a leaf swap short, the SDK holds them for up to
- *  five minutes before releasing them. */
-const BALANCE_SETTLING = /Failed to select leaves/;
 
 export type SendStep ='input' | 'amount' | 'workflow' | 'processing' | 'result';
 export type ProcessingPhase = 'sending' | 'converting';
@@ -151,17 +126,8 @@ export function useSendPayment(): UseSendPaymentReturn {
       setCurrentStep('workflow');
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to prepare payment', { error: formatError(err) });
-      const message = err instanceof Error ? err.message : 'Unknown error';
-      const expired = EXPIRED.test(message);
-      setError(
-        expired
-          ? invoiceExpired()
-          : BALANCE_SETTLING.test(message)
-            ? t('critical:send.balanceSettling')
-            : isNetworkError(err)
-              ? t('common:send.networkError')
-              : t('common:send.prepareFailedWith', { error: message }),
-      );
+      const expired = isInvoiceExpired(err);
+      setError(isNetworkError(err) ? t('common:send.networkError') : sdkErrorText(err, t('common:send.prepareFailed')));
       // Clear any stale response so the confirm step renders its prepare-failed
       // fallback (error + disabled send) instead of an old success render.
       setPrepareResponse(null);
@@ -215,7 +181,7 @@ export function useSendPayment(): UseSendPaymentReturn {
 
       // A BIP21 with an expired invoice stops here too, rather than paying its address.
       if (effective.type === 'bolt11Invoice' && isExpired(effective)) {
-        setError(invoiceExpired());
+        setError(t('send.invoiceExpired'));
         setCurrentStep('input');
         return;
       }
@@ -309,6 +275,25 @@ export function useSendPayment(): UseSendPaymentReturn {
     );
   }, [paymentInput?.paymentRequest, parsedInputType, prepareSend, t]);
 
+  const showSendError = useCallback((err: unknown) => {
+    if (err instanceof UnconfirmedPaymentError) {
+      setPaymentResult('unconfirmed');
+    } else if (err instanceof PaymentNotSentError) {
+      setError(t('send.result.notSentBody'));
+      setPaymentResult('failure');
+    } else if (provesNotSent(err)) {
+      logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
+      setError(sdkErrorText(err, t('send.result.notSentBody')));
+      setPaymentResult('failure');
+    } else {
+      // The payment may have gone out, and Glow could not look it up, so it
+      // says the status is unknown rather than inviting a retry.
+      logger.warn(LogCategory.PAYMENT, 'Send ended in an error with its outcome unknown', { error: formatError(err) });
+      setError(t('send.result.unknownBody'));
+      setPaymentResult('unconfirmed');
+    }
+  }, [t]);
+
   const handleSend = useCallback(async (options?: SendPaymentOptions) => {
     if (!prepareResponse) return;
     const hasConversion = !!prepareResponse.conversionEstimate;
@@ -346,47 +331,25 @@ export function useSendPayment(): UseSendPaymentReturn {
       }
     }
 
-    // A Lightning send's payment id is its idempotency key, which is what lets
-    // a send whose response was lost be looked up afterwards. The SDK takes no
-    // key for a send paid through a conversion, so those go without one.
+    // A send's payment id is its idempotency key, which is what lets a send
+    // that ended in an error be looked up afterwards. The SDK takes no key for
+    // a send of tokens or through a conversion, so those go without one.
     const method = prepareResponse.paymentMethod;
-    const paymentId = method.type === 'bolt11Invoice' && !hasConversion ? crypto.randomUUID() : undefined;
+    const paymentId = hasConversion || prepareResponse.tokenIdentifier ? undefined : crypto.randomUUID();
     try {
       try {
         await wallet.sendPayment({ prepareResponse, options, idempotencyKey: paymentId });
       } catch (err) {
-        if (!paymentId || method.type !== 'bolt11Invoice') throw err;
-        await settleSendError(wallet, paymentId, err, {
+        if (!paymentId) throw err;
+        await settleSendError(wallet, paymentId, err, method.type === 'bolt11Invoice' ? {
           invoice: method.invoiceDetails.invoice.bolt11,
           amountSats: Number(prepareResponse.amount),
           description: method.invoiceDetails.description,
-        });
+        } : undefined);
       }
       setPaymentResult('success');
     } catch (err) {
-      if (err instanceof UnconfirmedPaymentError) {
-        setPaymentResult('unconfirmed');
-      } else if (err instanceof PaymentNotSentError) {
-        setError(t('send.result.notSentBody'));
-        setPaymentResult('failure');
-      } else if (isNetworkError(err)) {
-        // The send may have gone out, and without a key Glow cannot look it
-        // up, so it says the status is unknown rather than inviting a retry.
-        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
-        setError(t('send.result.unknownBody'));
-        setPaymentResult('unconfirmed');
-      } else {
-        logger.error(LogCategory.PAYMENT, 'Payment failed', { error: formatError(err) });
-        const message = formatError(err);
-        setError(ALREADY_EXISTS.test(message)
-          ? alreadyPaid()
-          : EXPIRED.test(message)
-            ? invoiceExpired()
-            : PRICE_MOVED.test(message)
-              ? t('send.conversionFeeChanged')
-              : t('common:send.paymentFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
-        setPaymentResult('failure');
-      }
+      showSendError(err);
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});
@@ -395,7 +358,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       setIsLoading(false);
       setCurrentStep('result');
     }
-  }, [wallet, prepareResponse, t]);
+  }, [wallet, prepareResponse, showSendError]);
 
   const handleRun = useCallback(async (runner: () => Promise<void>, hasConversion?: boolean) => {
     setProcessingPhase(hasConversion ? 'converting' : 'sending');
@@ -432,22 +395,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       await runner();
       setPaymentResult('success');
     } catch (err) {
-      if (err instanceof UnconfirmedPaymentError) {
-        setPaymentResult('unconfirmed');
-      } else if (err instanceof PaymentNotSentError) {
-        setError(t('send.result.notSentBody'));
-        setPaymentResult('failure');
-      } else if (isNetworkError(err)) {
-        logger.warn(LogCategory.PAYMENT, 'Send ended in a network error with no way to look it up', { error: formatError(err) });
-        setError(t('send.result.unknownBody'));
-        setPaymentResult('unconfirmed');
-      } else {
-        logger.error(LogCategory.PAYMENT, 'Operation failed during payment flow', { error: formatError(err) });
-        setError(PRICE_MOVED.test(formatError(err))
-          ? t('send.conversionFeeChanged')
-          : t('common:send.operationFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
-        setPaymentResult('failure');
-      }
+      showSendError(err);
     } finally {
       if (listenerId) {
         wallet.removeEventListener(listenerId).catch(() => {});
@@ -456,7 +404,7 @@ export function useSendPayment(): UseSendPaymentReturn {
       setIsLoading(false);
       setCurrentStep('result');
     }
-  }, [wallet, t]);
+  }, [wallet, showSendError]);
 
   const reset = useCallback(() => {
     setCurrentStep('input');

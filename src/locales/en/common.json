@@ -49,7 +49,6 @@
     "amountAtLeast": "Amount must be at least ₿{{amount}}",
     "amountAtMost": "Amount must be at most ₿{{amount}}",
     "networkFee": "Network fee",
-    "unknownError": "Unknown error",
     "mainnetOnly": "Mainnet only",
     "fiatLoadFailed": "Failed to load currencies. Please try again.",
     "transactionId": "Transaction ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark Address",
     "bitcoinAddress": "Bitcoin Address",
     "generatingThing": "Generating {{thing}}...",
-    "invoiceFailed": "Failed to generate invoice: {{error}}",
     "generatingSpark": "Generating Spark address...",
     "loadingLightningAddress": "Loading Lightning Address...",
     "confirmUsernameChange": "Confirm Username Change",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} on {{chain}} · via {{provider}}",
       "usdDisabled": "USD payments are disabled"
     },
-    "sparkAddressFailed": "Failed to generate Spark address: {{error}}",
-    "bitcoinAddressFailed": "Failed to generate Bitcoin address: {{error}}"
+    "addressFailed": "Could not create the address. Please try again."
   },
   "buy": {
     "title": "Buy Bitcoin",
@@ -536,10 +533,10 @@
       "address": "Address",
       "quoteFailedShort": "Failed to get quote.",
       "noRoutesAny": "No cross-chain routes available for this address",
-      "routesFetchFailed": "Failed to fetch routes: {{error}}",
       "quoteFailedHint": "Couldn’t get a quote from any provider right now. Try again, or go back and use a different amount.",
       "fetchingRoutes": "Fetching routes...",
-      "selectNetwork": "Select Network for {{asset}}"
+      "selectNetwork": "Select Network for {{asset}}",
+      "routesFailed": "Could not load the available networks. Please try again."
     },
     "withdraw": {
       "amountToReceive": "Amount to receive",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Add a message...",
       "commentTooLong": "Comment must be at most {{max}} characters",
-      "prepareFailed": "Failed to prepare LNURL Pay: {{error}}",
       "comment": "Comment (optional)",
       "to": "To"
     },
     "noDestination": "Please enter a payment destination",
-    "paymentFailed": "Payment failed: {{error}}",
-    "operationFailed": "Operation failed: {{error}}",
     "networkError": "Could not reach the network. Please check your connection and try again.",
     "processingPhase": {
       "waitingForPayment": "Waiting for payment...",
@@ -608,7 +602,7 @@
     "betweenSats": "Between {{min}} and {{max}} sats",
     "enterAmountIn": "Enter amount in {{currency}}",
     "foreignNetworkAddress": "That is a {{network}} address. Enter a {{expected}} Bitcoin address.",
-    "prepareFailedWith": "Failed to prepare payment: {{error}}"
+    "prepareFailed": "Could not prepare the payment. Please try again."
   },
   "restore": {
     "restoring": "Restoring...",

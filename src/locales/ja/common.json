@@ -49,7 +49,6 @@
     "amountAtLeast": "金額は ₿{{amount}} 以上にしてください",
     "amountAtMost": "金額は ₿{{amount}} 以下にしてください",
     "networkFee": "ネットワーク手数料",
-    "unknownError": "不明なエラー",
     "mainnetOnly": "mainnet のみ",
     "fiatLoadFailed": "通貨を読み込めませんでした。もう一度お試しください。",
     "transactionId": "トランザクション ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark アドレス",
     "bitcoinAddress": "Bitcoin アドレス",
     "generatingThing": "{{thing}}を生成中...",
-    "invoiceFailed": "インボイスを生成できませんでした: {{error}}",
     "generatingSpark": "Spark アドレスを生成中...",
     "loadingLightningAddress": "Lightning アドレスを読み込み中...",
     "confirmUsernameChange": "ユーザー名の変更を確認",
@@ -429,8 +427,7 @@
       "routeSummary": "{{chain}} 上の {{asset}} · {{provider}} 経由",
       "usdDisabled": "USD の支払いは無効です"
     },
-    "sparkAddressFailed": "Spark アドレスを生成できませんでした: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin アドレスを生成できませんでした: {{error}}"
+    "addressFailed": "アドレスを作成できませんでした。もう一度お試しください。"
   },
   "buy": {
     "title": "Bitcoin を買う",
@@ -536,10 +533,10 @@
       "address": "アドレス",
       "quoteFailedShort": "見積もりを取得できませんでした。",
       "noRoutesAny": "このアドレスに利用できるクロスチェーンの経路がありません",
-      "routesFetchFailed": "経路を取得できませんでした: {{error}}",
       "quoteFailedHint": "現在、どのプロバイダからも見積もりを取得できません。もう一度試すか、戻って別の金額をお使いください。",
       "fetchingRoutes": "経路を取得中...",
-      "selectNetwork": "{{asset}}のネットワークを選択"
+      "selectNetwork": "{{asset}}のネットワークを選択",
+      "routesFailed": "利用できるネットワークを読み込めませんでした。もう一度お試しください。"
     },
     "withdraw": {
       "amountToReceive": "受け取る金額",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "メッセージを追加...",
       "commentTooLong": "コメントは {{max}} 文字以内にしてください",
-      "prepareFailed": "LNURL Pay を準備できませんでした: {{error}}",
       "comment": "コメント（任意）",
       "to": "宛先"
     },
     "noDestination": "支払いの送信先を入力してください",
-    "paymentFailed": "支払いに失敗しました: {{error}}",
-    "operationFailed": "処理に失敗しました: {{error}}",
     "networkError": "ネットワークに接続できませんでした。接続を確認して、もう一度お試しください。",
     "processingPhase": {
       "waitingForPayment": "支払いを待っています...",
@@ -608,7 +602,7 @@
     "betweenSats": "{{min}} から {{max}} sats の間",
     "enterAmountIn": "{{currency}} で金額を入力",
     "foreignNetworkAddress": "これは {{network}} のアドレスです。{{expected}} の Bitcoin アドレスを入力してください。",
-    "prepareFailedWith": "支払いを準備できませんでした: {{error}}"
+    "prepareFailed": "支払いを準備できませんでした。もう一度お試しください。"
   },
   "restore": {
     "restoring": "復元中...",

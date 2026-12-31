@@ -10,6 +10,7 @@ const parsed: LnurlAuthRequestDetails = {
   url: 'https://stacker.news/api/lnauth?tag=login&k1=e2af',
 };
 const NETWORK_ERROR = 'Network error: Request error: error sending request : JsValue(TypeError: Failed to fetch';
+const networkError = () => Object.assign(new Error(NETWORK_ERROR), { kind: 'networkError' });
 
 const logIn = async (onAuth: () => Promise<LnurlCallbackStatus>, onClose = vi.fn()) => {
   render(<LnurlAuthWorkflow parsed={parsed} onBack={vi.fn()} onAuth={onAuth} onClose={onClose} />);
@@ -52,7 +53,7 @@ describe('LnurlAuthWorkflow', () => {
     const probe = vi.fn().mockResolvedValue(new Response());
     vi.stubGlobal('fetch', probe);
     const onClose = vi.fn();
-    const onAuth = vi.fn().mockRejectedValue(new Error(NETWORK_ERROR));
+    const onAuth = vi.fn().mockRejectedValue(networkError());
     await logIn(onAuth, onClose);
     expect(await screen.findByText(
       "Could not read the reply from stacker.news. Check the site to see if you've logged in.",
@@ -72,7 +73,7 @@ describe('LnurlAuthWorkflow', () => {
 
   it('says the site is unreachable when nothing answers', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
-    await logIn(() => Promise.reject(new Error(NETWORK_ERROR)));
+    await logIn(() => Promise.reject(networkError()));
     expect(await screen.findByText(
       'Could not reach stacker.news. Check your connection and try again.',
     )).toBeInTheDocument();
@@ -83,7 +84,7 @@ describe('LnurlAuthWorkflow', () => {
     const probe = vi.fn();
     vi.stubGlobal('fetch', probe);
     vi.stubGlobal('crossOriginIsolated', true);
-    await logIn(() => Promise.reject(new Error(NETWORK_ERROR)));
+    await logIn(() => Promise.reject(networkError()));
     expect(await screen.findByText(
       "Could not read the reply from stacker.news. Check the site to see if you've logged in.",
     )).toBeInTheDocument();

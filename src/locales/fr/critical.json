@@ -72,7 +72,12 @@
       "fromHost": "de {{host}}",
       "atMost": "Le montant doit être d'au plus ₿{{amount}}",
       "atLeast": "Le montant doit être d'au moins ₿{{amount}}",
-      "failed": "Le retrait a échoué : {{error}}"
+      "refused": "Impossible de retirer depuis {{domain}}: {{reason}}. Réessayez plus tard ou demandez un nouveau lien.",
+      "notCompleted": "Le retrait n'a pas abouti. Vérifiez votre historique de paiements avant de réessayer."
+    },
+    "lnurl": {
+      "refused": "Impossible d’obtenir une demande de paiement de {{domain}}: {{reason}}. Réessayez plus tard ou demandez au destinataire.",
+      "badReply": "Impossible de lire la réponse de {{domain}}. Demandez plutôt une demande de paiement au destinataire."
     },
     "enterAmountIn": "Saisissez le montant en {{currency}}",
     "amountRange": "Entre {{min}} et {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Cette demande de paiement a déjà été payée.",
     "invoiceExpired": "Cette demande de paiement a expiré. Demandez-en une nouvelle au destinataire.",
     "conversionFeeChanged": "Les frais de conversion ont changé avant l’envoi du paiement. Réessaie.",
-    "balanceSettling": "Impossible de préparer le paiement pendant que votre solde se règle. Réessayez dans quelques minutes."
+    "balanceSettling": "Impossible de préparer le paiement pendant que votre solde se règle. Réessayez dans quelques minutes.",
+    "amountTooSmall": "Ce montant est trop petit. Essayez un montant plus élevé.",
+    "amountTooLarge": "Ce montant est trop élevé. Essayez un montant plus petit."
   },
   "generate": {
     "title": "Gardez-la secrète",

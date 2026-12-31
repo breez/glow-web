@@ -72,7 +72,12 @@
       "fromHost": "từ {{host}}",
       "atMost": "Số tiền tối đa là ₿{{amount}}",
       "atLeast": "Số tiền tối thiểu là ₿{{amount}}",
-      "failed": "Rút tiền thất bại: {{error}}"
+      "refused": "Không rút được từ {{domain}}: {{reason}}. Hãy thử lại sau hoặc xin một liên kết mới.",
+      "notCompleted": "Việc rút tiền chưa hoàn tất. Hãy kiểm tra lịch sử thanh toán của bạn trước khi thử lại."
+    },
+    "lnurl": {
+      "refused": "Không lấy được yêu cầu thanh toán từ {{domain}}: {{reason}}. Hãy thử lại sau hoặc hỏi người nhận.",
+      "badReply": "Không đọc được phản hồi từ {{domain}}. Thay vào đó, hãy xin người nhận một yêu cầu thanh toán."
     },
     "enterAmountIn": "Nhập số tiền bằng {{currency}}",
     "amountRange": "Từ {{min}} đến {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Yêu cầu thanh toán này đã được thanh toán.",
     "invoiceExpired": "Yêu cầu thanh toán này đã hết hạn. Hãy xin người nhận một yêu cầu mới.",
     "conversionFeeChanged": "Phí chuyển đổi đã thay đổi trước khi thanh toán được gửi. Hãy thử lại.",
-    "balanceSettling": "Không chuẩn bị được thanh toán trong lúc số dư của bạn đang được quyết toán. Hãy thử lại sau vài phút."
+    "balanceSettling": "Không chuẩn bị được thanh toán trong lúc số dư của bạn đang được quyết toán. Hãy thử lại sau vài phút.",
+    "amountTooSmall": "Số tiền này quá nhỏ. Hãy thử số tiền lớn hơn.",
+    "amountTooLarge": "Số tiền này quá lớn. Hãy thử số tiền nhỏ hơn."
   },
   "generate": {
     "title": "Hãy giữ kín",

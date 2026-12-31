@@ -72,7 +72,12 @@
       "fromHost": "dari {{host}}",
       "atMost": "Jumlah maksimal ₿{{amount}}",
       "atLeast": "Jumlah minimal ₿{{amount}}",
-      "failed": "Penarikan gagal: {{error}}"
+      "refused": "Tidak dapat menarik dari {{domain}}: {{reason}}. Coba lagi nanti atau minta tautan baru.",
+      "notCompleted": "Penarikan tidak selesai. Periksa riwayat pembayaran Anda sebelum mencoba lagi."
+    },
+    "lnurl": {
+      "refused": "Tidak dapat memperoleh permintaan pembayaran dari {{domain}}: {{reason}}. Coba lagi nanti atau tanyakan kepada penerima.",
+      "badReply": "Balasan dari {{domain}} tidak terbaca. Sebagai gantinya, minta permintaan pembayaran dari penerima."
     },
     "enterAmountIn": "Masukkan jumlah dalam {{currency}}",
     "amountRange": "Antara {{min}} dan {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Permintaan pembayaran ini sudah dibayar.",
     "invoiceExpired": "Permintaan pembayaran ini sudah kedaluwarsa. Minta yang baru dari penerima.",
     "conversionFeeChanged": "Biaya konversi berubah sebelum pembayaran dikirim. Coba lagi.",
-    "balanceSettling": "Pembayaran tidak dapat disiapkan saat saldo Anda sedang diselesaikan. Coba lagi dalam beberapa menit."
+    "balanceSettling": "Pembayaran tidak dapat disiapkan saat saldo Anda sedang diselesaikan. Coba lagi dalam beberapa menit.",
+    "amountTooSmall": "Jumlah ini terlalu kecil. Coba jumlah yang lebih besar.",
+    "amountTooLarge": "Jumlah ini terlalu besar. Coba jumlah yang lebih kecil."
   },
   "generate": {
     "title": "Simpan Rahasia Ini",

@@ -49,7 +49,6 @@
     "amountAtLeast": "Le montant doit être d'au moins ₿{{amount}}",
     "amountAtMost": "Le montant ne doit pas dépasser ₿{{amount}}",
     "networkFee": "Frais de réseau",
-    "unknownError": "Erreur inconnue",
     "mainnetOnly": "Mainnet uniquement",
     "fiatLoadFailed": "Impossible de charger les devises. Réessayez.",
     "transactionId": "ID de transaction",
@@ -385,7 +384,6 @@
     "sparkAddress": "Adresse Spark",
     "bitcoinAddress": "Adresse Bitcoin",
     "generatingThing": "{{thing}} en cours de génération...",
-    "invoiceFailed": "Impossible de générer la demande de paiement : {{error}}",
     "generatingSpark": "Génération de l'adresse Spark...",
     "loadingLightningAddress": "Chargement de l'adresse Lightning...",
     "confirmUsernameChange": "Confirmer le changement de nom d'utilisateur",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} sur {{chain}} · via {{provider}}",
       "usdDisabled": "Les paiements en USD sont désactivés"
     },
-    "sparkAddressFailed": "Impossible de générer l'adresse Spark : {{error}}",
-    "bitcoinAddressFailed": "Impossible de générer l'adresse Bitcoin : {{error}}"
+    "addressFailed": "Impossible de créer l'adresse. Réessayez."
   },
   "buy": {
     "title": "Acheter des bitcoins",
@@ -536,10 +533,10 @@
       "address": "Adresse",
       "quoteFailedShort": "Impossible d'obtenir la cotation.",
       "noRoutesAny": "Aucune route inter-chaînes disponible pour cette adresse",
-      "routesFetchFailed": "Impossible de récupérer les routes : {{error}}",
       "quoteFailedHint": "Aucun fournisseur ne donne de cotation pour le moment. Réessayez, ou revenez en arrière et utilisez un autre montant.",
       "fetchingRoutes": "Récupération des routes...",
-      "selectNetwork": "Choisir le réseau pour {{asset}}"
+      "selectNetwork": "Choisir le réseau pour {{asset}}",
+      "routesFailed": "Impossible de charger les réseaux disponibles. Réessayez."
     },
     "withdraw": {
       "amountToReceive": "Montant à recevoir",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Ajoutez un message...",
       "commentTooLong": "Le commentaire ne peut pas dépasser {{max}} caractères",
-      "prepareFailed": "Impossible de préparer LNURL Pay : {{error}}",
       "comment": "Commentaire (facultatif)",
       "to": "À"
     },
     "noDestination": "Saisissez une destination de paiement",
-    "paymentFailed": "Échec du paiement : {{error}}",
-    "operationFailed": "Échec de l'opération : {{error}}",
     "networkError": "Impossible de joindre le réseau. Vérifiez votre connexion et réessayez.",
     "processingPhase": {
       "waitingForPayment": "En attente du paiement...",
@@ -608,7 +602,7 @@
     "betweenSats": "Entre {{min}} et {{max}} sats",
     "enterAmountIn": "Saisissez le montant en {{currency}}",
     "foreignNetworkAddress": "C'est une adresse {{network}}. Saisis une adresse Bitcoin {{expected}}.",
-    "prepareFailedWith": "Impossible de préparer le paiement : {{error}}"
+    "prepareFailed": "Impossible de préparer le paiement. Réessayez."
   },
   "restore": {
     "restoring": "Restauration...",

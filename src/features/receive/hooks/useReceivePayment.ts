@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { useWallet } from '../../../contexts/WalletContext';
 import { logger, LogCategory } from '@/services/logger';
 import { formatError } from '@/utils/formatError';
+import { sdkErrorText } from '@/utils/sdkErrorText';
 import { toSdkAmountNumber, type Sats } from '../../../types/sats';
 import type { PaymentMethod, ReceiveStep } from '../../../types/domain';
 
@@ -146,7 +147,7 @@ export function useReceivePayment(): UseReceivePaymentReturn {
       setSparkAddress(receiveResponse.paymentRequest);
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to generate Spark address', { error: formatError(err) });
-      setError(t('receive.sparkAddressFailed', { error: err instanceof Error ? err.message : t('labels.unknownError') }));
+      setError(sdkErrorText(err, t('receive.addressFailed')));
     } finally {
       setSparkLoading(false);
     }
@@ -162,7 +163,7 @@ export function useReceivePayment(): UseReceivePaymentReturn {
       setBitcoinAddress(receiveResponse.paymentRequest);
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to generate Bitcoin address', { error: formatError(err) });
-      setError(t('receive.bitcoinAddressFailed', { error: err instanceof Error ? err.message : t('labels.unknownError') }));
+      setError(sdkErrorText(err, t('receive.addressFailed')));
     } finally {
       setBitcoinLoading(false);
     }
@@ -227,7 +228,7 @@ export function useReceivePayment(): UseReceivePaymentReturn {
       setCurrentStep('qr');
     } catch (err) {
       logger.error(LogCategory.PAYMENT, 'Failed to generate invoice', { error: formatError(err) });
-      setError(t('receive.invoiceFailed', { error: err instanceof Error ? err.message : t('labels.unknownError') }));
+      setError(sdkErrorText(err, t('buy.invoiceFailed')));
       setCurrentStep('input');
       setShowAmountPanel(true);
     } finally {

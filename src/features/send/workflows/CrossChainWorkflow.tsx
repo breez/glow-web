@@ -28,10 +28,9 @@ import {
   buildGroupLookup,
   chainGroupKey as chainGroupKeyWith,
   crossChainCardClass,
-  crossChainFriendlyError,
-  isCrossChainDisabled,
 } from '../../../utils/crossChainRoutes';
 import { formatError } from '@/utils/formatError';
+import { sdkErrorText } from '@/utils/sdkErrorText';
 
 type WorkflowStep = 'loading' | 'asset' | 'chain' | 'provider' | 'confirm';
 
@@ -130,7 +129,7 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
         logger.error(LogCategory.PAYMENT, 'Failed to prepare cross-chain payment', { error: formatError(err), provider: r.provider });
         setProviderQuotes(prev => {
           const next = new Map(prev);
-          next.set(r.provider, { route: r, response: null, error: crossChainFriendlyError(err, t('common:send.crossChain.quoteFailedShort')), loading: false });
+          next.set(r.provider, { route: r, response: null, error: sdkErrorText(err, t('common:send.crossChain.quoteFailedShort')), loading: false });
           return next;
         });
       }
@@ -166,10 +165,10 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
         })
         .catch(err => {
           logger.error(LogCategory.PAYMENT, 'Failed to prepare cross-chain payment', { error: formatError(err) });
-          setError(crossChainFriendlyError(err, t('common:send.crossChain.quoteFailedShort')));
+          setError(sdkErrorText(err, t('common:send.crossChain.quoteFailedShort')));
           // Show provider step so user can see the error and go back
           const quotes = new Map<string, ProviderQuote>();
-          quotes.set(matching[0].provider, { route: matching[0], response: null, error: crossChainFriendlyError(err, t('common:send.crossChain.quoteFailedShort')), loading: false });
+          quotes.set(matching[0].provider, { route: matching[0], response: null, error: sdkErrorText(err, t('common:send.crossChain.quoteFailedShort')), loading: false });
           setProviderQuotes(quotes);
           setStep('provider');
         });
@@ -216,9 +215,7 @@ const CrossChainWorkflow: React.FC<CrossChainWorkflowProps> = ({
           error: formatError(err),
           docsUrl: (err as SdkError).docsUrl,
         });
-        setError(isCrossChainDisabled(err)
-          ? t('common:receive.crossChain.usdDisabled')
-          : t('common:send.crossChain.routesFetchFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setError(sdkErrorText(err, t('common:send.crossChain.routesFailed')));
         setStep('asset');
       }
     })();

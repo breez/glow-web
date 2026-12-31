@@ -49,7 +49,6 @@
     "amountAtLeast": "Suma trebuie să fie de cel puțin ₿{{amount}}",
     "amountAtMost": "Suma trebuie să fie de cel mult ₿{{amount}}",
     "networkFee": "Comision de rețea",
-    "unknownError": "Eroare necunoscută",
     "mainnetOnly": "Doar mainnet",
     "fiatLoadFailed": "Monedele nu au putut fi încărcate. Încearcă din nou.",
     "transactionId": "ID tranzacție",
@@ -390,7 +389,6 @@
     "sparkAddress": "Adresă Spark",
     "bitcoinAddress": "Adresă Bitcoin",
     "generatingThing": "Se generează {{thing}}...",
-    "invoiceFailed": "Cererea de plată nu a putut fi generată: {{error}}",
     "generatingSpark": "Se generează adresa Spark...",
     "loadingLightningAddress": "Se încarcă adresa Lightning...",
     "confirmUsernameChange": "Confirmă schimbarea numelui de utilizator",
@@ -434,8 +432,7 @@
       "routeSummary": "{{asset}} pe {{chain}} · prin {{provider}}",
       "usdDisabled": "Plățile în USD sunt dezactivate"
     },
-    "sparkAddressFailed": "Adresa Spark nu a putut fi generată: {{error}}",
-    "bitcoinAddressFailed": "Adresa Bitcoin nu a putut fi generată: {{error}}"
+    "addressFailed": "Adresa nu a putut fi creată. Încearcă din nou."
   },
   "buy": {
     "title": "Cumpără Bitcoin",
@@ -541,10 +538,10 @@
       "address": "Adresă",
       "quoteFailedShort": "Cotația nu a putut fi obținută.",
       "noRoutesAny": "Nu există rute cross-chain disponibile pentru această adresă",
-      "routesFetchFailed": "Rutele nu au putut fi obținute: {{error}}",
       "quoteFailedHint": "Momentan niciun furnizor nu poate oferi o cotație. Încearcă din nou sau revino și folosește altă sumă.",
       "fetchingRoutes": "Se obțin rutele...",
-      "selectNetwork": "Alege rețeaua pentru {{asset}}"
+      "selectNetwork": "Alege rețeaua pentru {{asset}}",
+      "routesFailed": "Rețelele disponibile nu au putut fi încărcate. Încearcă din nou."
     },
     "withdraw": {
       "amountToReceive": "Suma de primit",
@@ -553,13 +550,10 @@
     "lnurl": {
       "commentPlaceholder": "Adaugă un mesaj...",
       "commentTooLong": "Comentariul poate avea cel mult {{max}} caractere",
-      "prepareFailed": "LNURL Pay nu a putut fi pregătit: {{error}}",
       "comment": "Comentariu (opțional)",
       "to": "Către"
     },
     "noDestination": "Introdu o destinație de plată",
-    "paymentFailed": "Plata a eșuat: {{error}}",
-    "operationFailed": "Operațiunea a eșuat: {{error}}",
     "networkError": "Rețeaua nu a putut fi accesată. Verifică conexiunea și încearcă din nou.",
     "processingPhase": {
       "waitingForPayment": "Se așteaptă plata...",
@@ -613,7 +607,7 @@
     "betweenSats": "Între {{min}} și {{max}} sats",
     "enterAmountIn": "Introdu suma în {{currency}}",
     "foreignNetworkAddress": "Aceasta este o adresă din rețeaua {{network}}. Introdu o adresă Bitcoin din rețeaua {{expected}}.",
-    "prepareFailedWith": "Plata nu a putut fi pregătită: {{error}}"
+    "prepareFailed": "Plata nu a putut fi pregătită. Încearcă din nou."
   },
   "restore": {
     "restoring": "Se restaurează...",

@@ -49,7 +49,6 @@
     "amountAtLeast": "Částka musí být alespoň ₿{{amount}}",
     "amountAtMost": "Částka musí být nejvýše ₿{{amount}}",
     "networkFee": "Síťový poplatek",
-    "unknownError": "Neznámá chyba",
     "mainnetOnly": "Pouze mainnet",
     "fiatLoadFailed": "Měny se nepodařilo načíst. Zkus to znovu.",
     "transactionId": "ID transakce",
@@ -392,7 +391,6 @@
     "sparkAddress": "Spark adresa",
     "bitcoinAddress": "Bitcoin adresa",
     "generatingThing": "Vytváří se {{thing}}...",
-    "invoiceFailed": "Žádost o platbu se nepodařilo vytvořit: {{error}}",
     "generatingSpark": "Vytváří se Spark adresa...",
     "loadingLightningAddress": "Načítá se Lightning adresa...",
     "confirmUsernameChange": "Potvrď změnu uživatelského jména",
@@ -436,8 +434,7 @@
       "routeSummary": "{{asset}} na {{chain}} · přes {{provider}}",
       "usdDisabled": "Platby v USD jsou vypnuté"
     },
-    "sparkAddressFailed": "Spark adresu se nepodařilo vytvořit: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin adresu se nepodařilo vytvořit: {{error}}"
+    "addressFailed": "Adresu se nepodařilo vytvořit. Zkus to znovu."
   },
   "buy": {
     "title": "Koupit Bitcoin",
@@ -543,10 +540,10 @@
       "address": "Adresa",
       "quoteFailedShort": "Nabídku se nepodařilo získat.",
       "noRoutesAny": "Pro tuto adresu není dostupná mezisíťová trasa",
-      "routesFetchFailed": "Trasy se nepodařilo načíst: {{error}}",
       "quoteFailedHint": "Právě teď žádný poskytovatel nedává nabídku. Zkus to znovu, nebo se vrať a použij jinou částku.",
       "fetchingRoutes": "Načítají se trasy...",
-      "selectNetwork": "Vyber síť pro {{asset}}"
+      "selectNetwork": "Vyber síť pro {{asset}}",
+      "routesFailed": "Dostupné sítě se nepodařilo načíst. Zkus to znovu."
     },
     "withdraw": {
       "amountToReceive": "Částka k přijetí",
@@ -555,13 +552,10 @@
     "lnurl": {
       "commentPlaceholder": "Přidej zprávu...",
       "commentTooLong": "Poznámka může mít nejvýše {{max}} znaků",
-      "prepareFailed": "LNURL Pay se nepodařilo připravit: {{error}}",
       "comment": "Komentář (nepovinné)",
       "to": "Komu"
     },
     "noDestination": "Zadej příjemce platby",
-    "paymentFailed": "Platba se nezdařila: {{error}}",
-    "operationFailed": "Operace se nezdařila: {{error}}",
     "networkError": "Nepodařilo se připojit k síti. Zkontroluj připojení a zkus to znovu.",
     "processingPhase": {
       "waitingForPayment": "Čeká se na platbu...",
@@ -615,7 +609,7 @@
     "betweenSats": "Mezi {{min}} a {{max}} sat",
     "enterAmountIn": "Zadejte částku v {{currency}}",
     "foreignNetworkAddress": "To je adresa sítě {{network}}. Zadej Bitcoin adresu sítě {{expected}}.",
-    "prepareFailedWith": "Platbu se nepodařilo připravit: {{error}}"
+    "prepareFailed": "Platbu se nepodařilo připravit. Zkus to znovu."
   },
   "restore": {
     "restoring": "Obnovuje se...",

@@ -72,7 +72,12 @@
       "fromHost": "{{host}} kaynağından",
       "atMost": "Tutar en fazla ₿{{amount}} olmalı",
       "atLeast": "Tutar en az ₿{{amount}} olmalı",
-      "failed": "Çekim başarısız: {{error}}"
+      "refused": "{{domain}} sitesinden çekim yapılamadı: {{reason}}. Daha sonra tekrar dene veya yeni bir bağlantı iste.",
+      "notCompleted": "Çekim tamamlanmadı. Tekrar denemeden önce ödeme geçmişini kontrol et."
+    },
+    "lnurl": {
+      "refused": "{{domain}} sitesinden ödeme isteği alınamadı: {{reason}}. Daha sonra tekrar dene veya alıcıya sor.",
+      "badReply": "{{domain}} sitesinden gelen yanıt okunamadı. Bunun yerine alıcıdan bir ödeme isteği iste."
     },
     "enterAmountIn": "Tutarı {{currency}} olarak gir",
     "amountRange": "{{min}} ile {{max}} sats arasında",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Bu ödeme isteği zaten ödendi.",
     "invoiceExpired": "Bu ödeme isteğinin süresi doldu. Alıcıdan yenisini iste.",
     "conversionFeeChanged": "Ödeme gönderilmeden önce dönüşüm ücreti değişti. Tekrar dene.",
-    "balanceSettling": "Bakiyen kesinleşirken ödeme hazırlanamadı. Birkaç dakika sonra tekrar dene."
+    "balanceSettling": "Bakiyen kesinleşirken ödeme hazırlanamadı. Birkaç dakika sonra tekrar dene.",
+    "amountTooSmall": "Bu tutar çok küçük. Daha büyük bir tutar dene.",
+    "amountTooLarge": "Bu tutar çok büyük. Daha küçük bir tutar dene."
   },
   "generate": {
     "title": "Gizli tut",

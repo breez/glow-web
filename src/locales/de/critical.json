@@ -72,7 +72,12 @@
       "fromHost": "von {{host}}",
       "atMost": "Der Betrag darf höchstens ₿{{amount}} betragen",
       "atLeast": "Der Betrag muss mindestens ₿{{amount}} betragen",
-      "failed": "Auszahlung fehlgeschlagen: {{error}}"
+      "refused": "Auszahlung von {{domain}} fehlgeschlagen: {{reason}}. Versuche es später erneut oder bitte um einen neuen Link.",
+      "notCompleted": "Die Auszahlung wurde nicht abgeschlossen. Prüfe deinen Zahlungsverlauf, bevor du es erneut versuchst."
+    },
+    "lnurl": {
+      "refused": "Keine Zahlungsanforderung von {{domain}} erhalten: {{reason}}. Versuche es später erneut oder frag den Empfänger.",
+      "badReply": "Die Antwort von {{domain}} konnte nicht gelesen werden. Bitte stattdessen den Empfänger um eine Zahlungsanforderung."
     },
     "enterAmountIn": "Betrag in {{currency}} eingeben",
     "amountRange": "Zwischen {{min}} und {{max}} Sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Diese Zahlungsanforderung wurde schon bezahlt.",
     "invoiceExpired": "Diese Zahlungsanforderung ist abgelaufen. Bitte den Empfänger um eine neue.",
     "conversionFeeChanged": "Die Umwandlungsgebühr hat sich geändert, bevor die Zahlung gesendet wurde. Versuche es erneut.",
-    "balanceSettling": "Die Zahlung konnte nicht vorbereitet werden, während sich dein Guthaben setzt. Versuche es in ein paar Minuten erneut."
+    "balanceSettling": "Die Zahlung konnte nicht vorbereitet werden, während sich dein Guthaben setzt. Versuche es in ein paar Minuten erneut.",
+    "amountTooSmall": "Dieser Betrag ist zu klein. Versuche es mit einem größeren Betrag.",
+    "amountTooLarge": "Dieser Betrag ist zu groß. Versuche es mit einem kleineren Betrag."
   },
   "generate": {
     "title": "Halte sie geheim",

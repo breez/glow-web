@@ -49,7 +49,6 @@
     "amountAtLeast": "金额至少为 ₿{{amount}}",
     "amountAtMost": "金额最多为 ₿{{amount}}",
     "networkFee": "网络费用",
-    "unknownError": "未知错误",
     "mainnetOnly": "仅 mainnet",
     "fiatLoadFailed": "无法加载货币。请重试。",
     "transactionId": "交易 ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark 地址",
     "bitcoinAddress": "Bitcoin 地址",
     "generatingThing": "正在生成 {{thing}}...",
-    "invoiceFailed": "无法生成账单：{{error}}",
     "generatingSpark": "正在生成 Spark 地址...",
     "loadingLightningAddress": "正在加载 Lightning 地址...",
     "confirmUsernameChange": "确认更改用户名",
@@ -429,8 +427,7 @@
       "routeSummary": "{{chain}} 上的 {{asset}} · 经由 {{provider}}",
       "usdDisabled": "USD 付款已关闭"
     },
-    "sparkAddressFailed": "无法生成 Spark 地址：{{error}}",
-    "bitcoinAddressFailed": "无法生成 Bitcoin 地址：{{error}}"
+    "addressFailed": "无法创建地址。请重试。"
   },
   "buy": {
     "title": "购买 Bitcoin",
@@ -536,10 +533,10 @@
       "address": "地址",
       "quoteFailedShort": "无法获取报价。",
       "noRoutesAny": "这个地址没有可用的跨链路径",
-      "routesFetchFailed": "无法获取路径：{{error}}",
       "quoteFailedHint": "目前没有服务商能给出报价。请重试，或者返回换一个金额。",
       "fetchingRoutes": "正在获取路径...",
-      "selectNetwork": "为 {{asset}} 选择网络"
+      "selectNetwork": "为 {{asset}} 选择网络",
+      "routesFailed": "无法加载可用网络。请重试。"
     },
     "withdraw": {
       "amountToReceive": "将收到的金额",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "添加留言...",
       "commentTooLong": "备注最多 {{max}} 个字符",
-      "prepareFailed": "无法准备 LNURL Pay：{{error}}",
       "comment": "备注（可选）",
       "to": "收款方"
     },
     "noDestination": "请输入付款目标",
-    "paymentFailed": "付款失败：{{error}}",
-    "operationFailed": "操作失败：{{error}}",
     "networkError": "无法连接网络。请检查连接后重试。",
     "processingPhase": {
       "waitingForPayment": "正在等待付款...",
@@ -608,7 +602,7 @@
     "betweenSats": "介于 {{min}} 到 {{max}} sats 之间",
     "enterAmountIn": "输入 {{currency}} 金额",
     "foreignNetworkAddress": "这是 {{network}} 网络的地址。请输入 {{expected}} 网络的 Bitcoin 地址。",
-    "prepareFailedWith": "无法准备付款：{{error}}"
+    "prepareFailed": "无法准备付款。请重试。"
   },
   "restore": {
     "restoring": "正在恢复...",

@@ -72,7 +72,12 @@
       "fromHost": "tőle: {{host}}",
       "atMost": "Az összeg legfeljebb ₿{{amount}} lehet",
       "atLeast": "Az összegnek legalább ₿{{amount}}-nek kell lennie",
-      "failed": "A kifizetés nem sikerült: {{error}}"
+      "refused": "A kifizetés nem sikerült innen: {{domain}}: {{reason}}. Próbáld újra később, vagy kérj új linket.",
+      "notCompleted": "A kifizetés nem fejeződött be. Mielőtt újra próbálod, nézd meg a fizetési előzményeidet."
+    },
+    "lnurl": {
+      "refused": "Nem sikerült fizetési kérelmet kapni innen: {{domain}}: {{reason}}. Próbáld újra később, vagy kérdezd meg a címzettet.",
+      "badReply": "Nem sikerült elolvasni a választ innen: {{domain}}. Kérj inkább fizetési kérelmet a címzettől."
     },
     "enterAmountIn": "Add meg az összeget ebben: {{currency}}",
     "amountRange": "{{min}} és {{max}} sats között",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Ezt a fizetési kérelmet már kifizették.",
     "invoiceExpired": "Ez a fizetési kérelem lejárt. Kérj a címzettől újat.",
     "conversionFeeChanged": "Az átváltási díj megváltozott a fizetés elküldése előtt. Próbáld újra.",
-    "balanceSettling": "A fizetés nem készíthető elő, amíg az egyenleged rendeződik. Próbáld újra néhány perc múlva."
+    "balanceSettling": "A fizetés nem készíthető elő, amíg az egyenleged rendeződik. Próbáld újra néhány perc múlva.",
+    "amountTooSmall": "Ez az összeg túl kicsi. Próbálj meg egy nagyobb összeget.",
+    "amountTooLarge": "Ez az összeg túl nagy. Próbálj meg egy kisebb összeget."
   },
   "generate": {
     "title": "Tartsd titokban",

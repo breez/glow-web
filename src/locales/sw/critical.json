@@ -72,7 +72,12 @@
       "fromHost": "kutoka {{host}}",
       "atMost": "Kiasi kinapaswa kuwa kisichozidi ₿{{amount}}",
       "atLeast": "Kiasi kinapaswa kuwa angalau ₿{{amount}}",
-      "failed": "Kutoa hakufanikiwa: {{error}}"
+      "refused": "Imeshindwa kutoa kutoka {{domain}}: {{reason}}. Jaribu tena baadaye au omba kiungo kipya.",
+      "notCompleted": "Utoaji haukukamilika. Angalia historia ya malipo yako kabla ya kujaribu tena."
+    },
+    "lnurl": {
+      "refused": "Imeshindwa kupata ombi la malipo kutoka {{domain}}: {{reason}}. Jaribu tena baadaye au muulize mpokeaji.",
+      "badReply": "Imeshindwa kusoma jibu kutoka {{domain}}. Badala yake, omba mpokeaji akupe ombi la malipo."
     },
     "enterAmountIn": "Weka kiasi kwa {{currency}}",
     "amountRange": "Kati ya {{min}} na {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Ombi hili la malipo limelipwa tayari.",
     "invoiceExpired": "Ombi hili la malipo limepitwa na wakati. Omba mpokeaji akupe jipya.",
     "conversionFeeChanged": "Ada ya ubadilishaji ilibadilika kabla ya malipo kutumwa. Tafadhali jaribu tena.",
-    "balanceSettling": "Haikuweza kutayarisha malipo wakati salio lako linakamilika. Tafadhali jaribu tena baada ya dakika kadhaa."
+    "balanceSettling": "Haikuweza kutayarisha malipo wakati salio lako linakamilika. Tafadhali jaribu tena baada ya dakika kadhaa.",
+    "amountTooSmall": "Kiasi hiki ni kidogo mno. Jaribu kiasi kikubwa zaidi.",
+    "amountTooLarge": "Kiasi hiki ni kikubwa mno. Jaribu kiasi kidogo zaidi."
   },
   "generate": {
     "title": "Hifadhi Siri Hii",

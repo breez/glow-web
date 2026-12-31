@@ -72,7 +72,12 @@
       "fromHost": "od {{host}}",
       "atMost": "Suma môže byť najviac ₿{{amount}}",
       "atLeast": "Suma musí byť aspoň ₿{{amount}}",
-      "failed": "Výber sa nepodaril: {{error}}"
+      "refused": "Výber z {{domain}} zlyhal: {{reason}}. Skús to neskôr alebo požiadaj o nový odkaz.",
+      "notCompleted": "Výber nebol dokončený. Skôr než to skúsiš znova, skontroluj históriu platieb."
+    },
+    "lnurl": {
+      "refused": "Od {{domain}} sa nepodarilo získať žiadosť o platbu: {{reason}}. Skús to neskôr alebo sa opýtaj príjemcu.",
+      "badReply": "Nepodarilo sa prečítať odpoveď od {{domain}}. Požiadaj namiesto toho príjemcu o žiadosť o platbu."
     },
     "enterAmountIn": "Zadaj sumu v {{currency}}",
     "amountRange": "Medzi {{min}} a {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Táto žiadosť o platbu už bola zaplatená.",
     "invoiceExpired": "Táto žiadosť o platbu vypršala. Požiadaj príjemcu o novú.",
     "conversionFeeChanged": "Poplatok za prevod sa pred odoslaním platby zmenil. Skús to znova.",
-    "balanceSettling": "Platbu sa nepodarilo pripraviť, kým sa tvoj zostatok vyrovnáva. Skús to znova za niekoľko minút."
+    "balanceSettling": "Platbu sa nepodarilo pripraviť, kým sa tvoj zostatok vyrovnáva. Skús to znova za niekoľko minút.",
+    "amountTooSmall": "Táto suma je príliš malá. Skús väčšiu sumu.",
+    "amountTooLarge": "Táto suma je príliš veľká. Skús menšiu sumu."
   },
   "generate": {
     "title": "Nechaj si to pre seba",

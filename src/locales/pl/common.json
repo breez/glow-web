@@ -49,7 +49,6 @@
     "amountAtLeast": "Kwota musi wynosić co najmniej ₿{{amount}}",
     "amountAtMost": "Kwota może wynosić najwyżej ₿{{amount}}",
     "networkFee": "Opłata sieciowa",
-    "unknownError": "Nieznany błąd",
     "mainnetOnly": "Tylko mainnet",
     "fiatLoadFailed": "Nie udało się wczytać walut. Spróbuj ponownie.",
     "transactionId": "Identyfikator transakcji",
@@ -395,7 +394,6 @@
     "sparkAddress": "Adres Spark",
     "bitcoinAddress": "Adres Bitcoin",
     "generatingThing": "Tworzenie {{thing}}...",
-    "invoiceFailed": "Nie udało się utworzyć prośby o płatność: {{error}}",
     "generatingSpark": "Tworzenie adresu Spark...",
     "loadingLightningAddress": "Wczytywanie adresu Lightning...",
     "confirmUsernameChange": "Potwierdź zmianę nazwy użytkownika",
@@ -439,8 +437,7 @@
       "routeSummary": "{{asset}} w sieci {{chain}} · przez {{provider}}",
       "usdDisabled": "Płatności w USD są wyłączone"
     },
-    "sparkAddressFailed": "Nie udało się utworzyć adresu Spark: {{error}}",
-    "bitcoinAddressFailed": "Nie udało się utworzyć adresu Bitcoin: {{error}}"
+    "addressFailed": "Nie udało się utworzyć adresu. Spróbuj ponownie."
   },
   "buy": {
     "title": "Kup Bitcoin",
@@ -546,10 +543,10 @@
       "address": "Adres",
       "quoteFailedShort": "Nie udało się uzyskać wyceny.",
       "noRoutesAny": "Brak dostępnej trasy międzyłańcuchowej dla tego adresu",
-      "routesFetchFailed": "Nie udało się pobrać tras: {{error}}",
       "quoteFailedHint": "W tej chwili żaden dostawca nie podaje wyceny. Spróbuj ponownie albo wróć i użyj innej kwoty.",
       "fetchingRoutes": "Pobieranie tras...",
-      "selectNetwork": "Wybierz sieć dla {{asset}}"
+      "selectNetwork": "Wybierz sieć dla {{asset}}",
+      "routesFailed": "Nie udało się wczytać dostępnych sieci. Spróbuj ponownie."
     },
     "withdraw": {
       "amountToReceive": "Kwota do otrzymania",
@@ -558,13 +555,10 @@
     "lnurl": {
       "commentPlaceholder": "Dodaj wiadomość...",
       "commentTooLong": "Komentarz może mieć najwyżej {{max}} znaków",
-      "prepareFailed": "Nie udało się przygotować LNURL Pay: {{error}}",
       "comment": "Komentarz (opcjonalnie)",
       "to": "Do"
     },
     "noDestination": "Podaj odbiorcę płatności",
-    "paymentFailed": "Płatność nie powiodła się: {{error}}",
-    "operationFailed": "Operacja nie powiodła się: {{error}}",
     "networkError": "Nie udało się połączyć z siecią. Sprawdź połączenie i spróbuj ponownie.",
     "processingPhase": {
       "waitingForPayment": "Oczekiwanie na płatność...",
@@ -618,7 +612,7 @@
     "betweenSats": "Od {{min}} do {{max}} sat",
     "enterAmountIn": "Wpisz kwotę w {{currency}}",
     "foreignNetworkAddress": "To adres sieci {{network}}. Wpisz adres Bitcoin sieci {{expected}}.",
-    "prepareFailedWith": "Nie udało się przygotować płatności: {{error}}"
+    "prepareFailed": "Nie udało się przygotować płatności. Spróbuj ponownie."
   },
   "restore": {
     "restoring": "Przywracanie...",

@@ -72,7 +72,12 @@
       "fromHost": "od {{host}}",
       "atMost": "Částka může být nejvýše ₿{{amount}}",
       "atLeast": "Částka musí být alespoň ₿{{amount}}",
-      "failed": "Výběr se nezdařil: {{error}}"
+      "refused": "Výběr z {{domain}} se nezdařil: {{reason}}. Zkus to později nebo požádej o nový odkaz.",
+      "notCompleted": "Výběr nebyl dokončen. Než to zkusíš znovu, zkontroluj historii plateb."
+    },
+    "lnurl": {
+      "refused": "Od {{domain}} se nepodařilo získat žádost o platbu: {{reason}}. Zkus to později nebo se zeptej příjemce.",
+      "badReply": "Nepodařilo se přečíst odpověď od {{domain}}. Požádej místo toho příjemce o žádost o platbu."
     },
     "enterAmountIn": "Zadej částku v {{currency}}",
     "amountRange": "Mezi {{min}} a {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Tato žádost o platbu už byla zaplacena.",
     "invoiceExpired": "Tato žádost o platbu vypršela. Požádej příjemce o novou.",
     "conversionFeeChanged": "Poplatek za převod se před odesláním platby změnil. Zkus to znovu.",
-    "balanceSettling": "Platbu se nepodařilo připravit, dokud se tvůj zůstatek vypořádává. Zkus to znovu za několik minut."
+    "balanceSettling": "Platbu se nepodařilo připravit, dokud se tvůj zůstatek vypořádává. Zkus to znovu za několik minut.",
+    "amountTooSmall": "Tato částka je příliš malá. Zkus větší částku.",
+    "amountTooLarge": "Tato částka je příliš velká. Zkus menší částku."
   },
   "generate": {
     "title": "Nech si to pro sebe",

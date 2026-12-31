@@ -49,7 +49,6 @@
     "amountAtLeast": "금액은 최소 ₿{{amount}} 이상이어야 합니다",
     "amountAtMost": "금액은 최대 ₿{{amount}} 이하여야 합니다",
     "networkFee": "네트워크 수수료",
-    "unknownError": "알 수 없는 오류",
     "mainnetOnly": "mainnet 전용",
     "fiatLoadFailed": "통화를 불러오지 못했습니다. 다시 시도해 주세요.",
     "transactionId": "트랜잭션 ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark 주소",
     "bitcoinAddress": "Bitcoin 주소",
     "generatingThing": "{{thing}}를 만드는 중...",
-    "invoiceFailed": "인보이스를 만들지 못했습니다: {{error}}",
     "generatingSpark": "Spark 주소를 만드는 중...",
     "loadingLightningAddress": "Lightning 주소를 불러오는 중...",
     "confirmUsernameChange": "사용자 이름 변경 확인",
@@ -429,8 +427,7 @@
       "routeSummary": "{{chain}}의 {{asset}} · {{provider}} 경유",
       "usdDisabled": "USD 결제가 꺼져 있습니다"
     },
-    "sparkAddressFailed": "Spark 주소를 만들지 못했습니다: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin 주소를 만들지 못했습니다: {{error}}"
+    "addressFailed": "주소를 만들 수 없습니다. 다시 시도해 주세요."
   },
   "buy": {
     "title": "Bitcoin 구매",
@@ -536,10 +533,10 @@
       "address": "주소",
       "quoteFailedShort": "견적을 받지 못했습니다.",
       "noRoutesAny": "이 주소에 사용할 수 있는 크로스체인 경로가 없습니다",
-      "routesFetchFailed": "경로를 가져오지 못했습니다: {{error}}",
       "quoteFailedHint": "지금은 어떤 제공업체에서도 견적을 받을 수 없습니다. 다시 시도하거나, 뒤로 가서 다른 금액을 사용해 주세요.",
       "fetchingRoutes": "경로를 가져오는 중...",
-      "selectNetwork": "{{asset}} 네트워크 선택"
+      "selectNetwork": "{{asset}} 네트워크 선택",
+      "routesFailed": "사용 가능한 네트워크를 불러올 수 없습니다. 다시 시도해 주세요."
     },
     "withdraw": {
       "amountToReceive": "받을 금액",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "메시지 추가...",
       "commentTooLong": "메모는 최대 {{max}}자까지 가능합니다",
-      "prepareFailed": "LNURL Pay를 준비하지 못했습니다: {{error}}",
       "comment": "메모 (선택)",
       "to": "받는 곳"
     },
     "noDestination": "결제 받는 곳을 입력해 주세요",
-    "paymentFailed": "결제에 실패했습니다: {{error}}",
-    "operationFailed": "작업에 실패했습니다: {{error}}",
     "networkError": "네트워크에 연결할 수 없습니다. 연결을 확인한 뒤 다시 시도해 주세요.",
     "processingPhase": {
       "waitingForPayment": "결제를 기다리는 중...",
@@ -608,7 +602,7 @@
     "betweenSats": "{{min}}~{{max}} sats 사이",
     "enterAmountIn": "{{currency}} 금액 입력",
     "foreignNetworkAddress": "{{network}} 주소입니다. {{expected}} Bitcoin 주소를 입력해 주세요.",
-    "prepareFailedWith": "결제를 준비하지 못했습니다: {{error}}"
+    "prepareFailed": "결제를 준비할 수 없습니다. 다시 시도해 주세요."
   },
   "restore": {
     "restoring": "복원 중...",

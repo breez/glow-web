@@ -72,7 +72,12 @@
       "fromHost": "from {{host}}",
       "atMost": "Amount must be at most ₿{{amount}}",
       "atLeast": "Amount must be at least ₿{{amount}}",
-      "failed": "Withdraw failed: {{error}}"
+      "refused": "Could not withdraw from {{domain}}: {{reason}}. Try again later or ask for a new link.",
+      "notCompleted": "The withdrawal didn't complete. Check your payment history before you try again."
+    },
+    "lnurl": {
+      "refused": "Could not get an invoice from {{domain}}: {{reason}}. Try again later or ask the recipient.",
+      "badReply": "Could not read the reply from {{domain}}. Ask the recipient for an invoice instead."
     },
     "enterAmountIn": "Enter amount in {{currency}}",
     "amountRange": "Between {{min}} and {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "This invoice has already been paid.",
     "invoiceExpired": "This invoice has expired. Ask the recipient for a new one.",
     "conversionFeeChanged": "Conversion fee changed before the payment was sent. Please try again.",
-    "balanceSettling": "Could not prepare the payment while your balance settles. Please try again in a few minutes."
+    "balanceSettling": "Could not prepare the payment while your balance settles. Please try again in a few minutes.",
+    "amountTooSmall": "This amount is too small. Try a larger amount.",
+    "amountTooLarge": "This amount is too large. Try a smaller amount."
   },
   "generate": {
     "title": "Keep it Secret",

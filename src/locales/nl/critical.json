@@ -72,7 +72,12 @@
       "fromHost": "van {{host}}",
       "atMost": "Het bedrag mag maximaal ₿{{amount}} zijn",
       "atLeast": "Het bedrag moet minimaal ₿{{amount}} zijn",
-      "failed": "Opname mislukt: {{error}}"
+      "refused": "Opnemen bij {{domain}} is mislukt: {{reason}}. Probeer het later opnieuw of vraag om een nieuwe link.",
+      "notCompleted": "De opname is niet voltooid. Controleer je betaalgeschiedenis voordat je het opnieuw probeert."
+    },
+    "lnurl": {
+      "refused": "Geen betaalverzoek ontvangen van {{domain}}: {{reason}}. Probeer het later opnieuw of vraag het de ontvanger.",
+      "badReply": "De reactie van {{domain}} kon niet worden gelezen. Vraag de ontvanger in plaats daarvan om een betaalverzoek."
     },
     "enterAmountIn": "Voer het bedrag in {{currency}} in",
     "amountRange": "Tussen {{min}} en {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Dit betaalverzoek is al betaald.",
     "invoiceExpired": "Dit betaalverzoek is verlopen. Vraag de ontvanger om een nieuw.",
     "conversionFeeChanged": "De omzettingskosten zijn gewijzigd voordat de betaling werd verstuurd. Probeer het opnieuw.",
-    "balanceSettling": "De betaling kon niet worden voorbereid terwijl je saldo wordt afgewikkeld. Probeer het over een paar minuten opnieuw."
+    "balanceSettling": "De betaling kon niet worden voorbereid terwijl je saldo wordt afgewikkeld. Probeer het over een paar minuten opnieuw.",
+    "amountTooSmall": "Dit bedrag is te laag. Probeer een hoger bedrag.",
+    "amountTooLarge": "Dit bedrag is te hoog. Probeer een lager bedrag."
   },
   "generate": {
     "title": "Houd hem geheim",

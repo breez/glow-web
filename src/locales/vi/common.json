@@ -49,7 +49,6 @@
     "amountAtLeast": "Số tiền phải ít nhất là ₿{{amount}}",
     "amountAtMost": "Số tiền không được vượt quá ₿{{amount}}",
     "networkFee": "Phí mạng",
-    "unknownError": "Lỗi không xác định",
     "mainnetOnly": "Chỉ mainnet",
     "fiatLoadFailed": "Không tải được danh sách tiền tệ. Vui lòng thử lại.",
     "transactionId": "ID giao dịch",
@@ -385,7 +384,6 @@
     "sparkAddress": "Địa chỉ Spark",
     "bitcoinAddress": "Địa chỉ Bitcoin",
     "generatingThing": "Đang tạo {{thing}}...",
-    "invoiceFailed": "Không tạo được yêu cầu thanh toán: {{error}}",
     "generatingSpark": "Đang tạo địa chỉ Spark...",
     "loadingLightningAddress": "Đang tải địa chỉ Lightning...",
     "confirmUsernameChange": "Xác nhận đổi tên người dùng",
@@ -429,8 +427,7 @@
       "routeSummary": "{{asset}} trên {{chain}} · qua {{provider}}",
       "usdDisabled": "Thanh toán USD đang bị tắt"
     },
-    "sparkAddressFailed": "Không tạo được địa chỉ Spark: {{error}}",
-    "bitcoinAddressFailed": "Không tạo được địa chỉ Bitcoin: {{error}}"
+    "addressFailed": "Không thể tạo địa chỉ. Vui lòng thử lại."
   },
   "buy": {
     "title": "Mua Bitcoin",
@@ -536,10 +533,10 @@
       "address": "Địa chỉ",
       "quoteFailedShort": "Không lấy được báo giá.",
       "noRoutesAny": "Không có tuyến liên chuỗi nào cho địa chỉ này",
-      "routesFetchFailed": "Không lấy được danh sách tuyến: {{error}}",
       "quoteFailedHint": "Hiện không có nhà cung cấp nào báo giá được. Hãy thử lại, hoặc quay lại và dùng số tiền khác.",
       "fetchingRoutes": "Đang lấy danh sách tuyến...",
-      "selectNetwork": "Chọn mạng cho {{asset}}"
+      "selectNetwork": "Chọn mạng cho {{asset}}",
+      "routesFailed": "Không thể tải các mạng hiện có. Vui lòng thử lại."
     },
     "withdraw": {
       "amountToReceive": "Số tiền sẽ nhận",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "Thêm một lời nhắn...",
       "commentTooLong": "Bình luận tối đa {{max}} ký tự",
-      "prepareFailed": "Không chuẩn bị được LNURL Pay: {{error}}",
       "comment": "Bình luận (không bắt buộc)",
       "to": "Tới"
     },
     "noDestination": "Vui lòng nhập đích thanh toán",
-    "paymentFailed": "Thanh toán thất bại: {{error}}",
-    "operationFailed": "Thao tác thất bại: {{error}}",
     "networkError": "Không kết nối được với mạng. Hãy kiểm tra kết nối rồi thử lại.",
     "processingPhase": {
       "waitingForPayment": "Đang chờ thanh toán...",
@@ -608,7 +602,7 @@
     "betweenSats": "Từ {{min}} đến {{max}} sat",
     "enterAmountIn": "Nhập số tiền bằng {{currency}}",
     "foreignNetworkAddress": "Đây là địa chỉ mạng {{network}}. Hãy nhập địa chỉ Bitcoin mạng {{expected}}.",
-    "prepareFailedWith": "Không chuẩn bị được khoản thanh toán: {{error}}"
+    "prepareFailed": "Không thể chuẩn bị khoản thanh toán. Vui lòng thử lại."
   },
   "restore": {
     "restoring": "Đang khôi phục...",

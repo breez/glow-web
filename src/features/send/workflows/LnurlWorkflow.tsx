@@ -5,6 +5,7 @@ import { FormError, PrimaryButton, AMOUNT_FIELD_CLASS } from '../../../component
 import { useSheetBack } from '../../../components/ui/sheets/BottomSheetCardContext';
 import ConfirmStep from '../steps/ConfirmStep';
 import { logger, LogCategory } from '@/services/logger';
+import { lnurlPayErrorText } from '@/utils/sdkErrorText';
 import { SpinnerIcon } from '@/components/Icons';
 import { formatQuickAmount, pickQuickAmounts, satsToFiat } from '../../../utils/tokenFormatting';
 import CurrencySwitcher from '../../../components/ui/CurrencySwitcher';
@@ -149,7 +150,7 @@ const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, b
         logger.error(LogCategory.PAYMENT, 'Failed to prepare LNURL Pay', {
           error: err instanceof Error ? err.message : String(err),
         });
-        setError(t('common:send.lnurl.prepareFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setError(lnurlPayErrorText(err, parsed.domain, t('common:send.prepareFailed')));
       } finally {
         setIsLoading(false);
       }
@@ -175,7 +176,7 @@ const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, b
         logger.error(LogCategory.PAYMENT, 'Failed to prepare LNURL Pay', {
           error: err instanceof Error ? err.message : String(err),
         });
-        setError(t('common:send.lnurl.prepareFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+        setError(lnurlPayErrorText(err, parsed.domain, t('common:send.prepareFailed')));
       } finally {
         setIsLoading(false);
       }
@@ -221,7 +222,7 @@ const LnurlWorkflow: React.FC<LnurlWorkflowProps> = ({ parsed, recipientLabel, b
       logger.error(LogCategory.PAYMENT, 'Failed to prepare LNURL Pay', {
         error: err instanceof Error ? err.message : String(err),
       });
-      setError(t('common:send.lnurl.prepareFailed', { error: err instanceof Error ? err.message : t('common:labels.unknownError') }));
+      setError(lnurlPayErrorText(err, parsed.domain, t('common:send.prepareFailed')));
     } finally {
       setIsLoading(false);
     }

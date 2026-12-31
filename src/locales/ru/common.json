@@ -49,7 +49,6 @@
     "amountAtLeast": "Сумма должна быть не меньше ₿{{amount}}",
     "amountAtMost": "Сумма должна быть не больше ₿{{amount}}",
     "networkFee": "Комиссия сети",
-    "unknownError": "Неизвестная ошибка",
     "mainnetOnly": "Только mainnet",
     "fiatLoadFailed": "Не удалось загрузить валюты. Повторите попытку.",
     "transactionId": "ID транзакции",
@@ -395,7 +394,6 @@
     "sparkAddress": "Адрес Spark",
     "bitcoinAddress": "Адрес Bitcoin",
     "generatingThing": "Создание {{thing}}...",
-    "invoiceFailed": "Не удалось создать инвойс: {{error}}",
     "generatingSpark": "Создание адреса Spark...",
     "loadingLightningAddress": "Загрузка адреса Lightning...",
     "confirmUsernameChange": "Подтвердите смену имени пользователя",
@@ -439,8 +437,7 @@
       "routeSummary": "{{asset}} в сети {{chain}} · через {{provider}}",
       "usdDisabled": "Платежи в USD отключены"
     },
-    "sparkAddressFailed": "Не удалось создать адрес Spark: {{error}}",
-    "bitcoinAddressFailed": "Не удалось создать адрес Bitcoin: {{error}}"
+    "addressFailed": "Не удалось создать адрес. Повторите попытку."
   },
   "buy": {
     "title": "Купить Bitcoin",
@@ -546,10 +543,10 @@
       "address": "Адрес",
       "quoteFailedShort": "Не удалось получить расчёт.",
       "noRoutesAny": "Для этого адреса нет доступных межсетевых маршрутов",
-      "routesFetchFailed": "Не удалось получить маршруты: {{error}}",
       "quoteFailedHint": "Сейчас ни один поставщик не может дать расчёт. Повторите попытку или вернитесь и укажите другую сумму.",
       "fetchingRoutes": "Получение маршрутов...",
-      "selectNetwork": "Выберите сеть для {{asset}}"
+      "selectNetwork": "Выберите сеть для {{asset}}",
+      "routesFailed": "Не удалось загрузить доступные сети. Повторите попытку."
     },
     "withdraw": {
       "amountToReceive": "Сумма к получению",
@@ -558,13 +555,10 @@
     "lnurl": {
       "commentPlaceholder": "Добавьте сообщение...",
       "commentTooLong": "Комментарий не длиннее {{max}} символов",
-      "prepareFailed": "Не удалось подготовить LNURL Pay: {{error}}",
       "comment": "Комментарий (необязательно)",
       "to": "Кому"
     },
     "noDestination": "Укажите назначение платежа",
-    "paymentFailed": "Платёж не прошёл: {{error}}",
-    "operationFailed": "Операция не удалась: {{error}}",
     "networkError": "Не удалось подключиться к сети. Проверьте подключение и повторите попытку.",
     "processingPhase": {
       "waitingForPayment": "Ожидание платежа...",
@@ -618,7 +612,7 @@
     "betweenSats": "От {{min}} до {{max}} сат",
     "enterAmountIn": "Введи сумму в {{currency}}",
     "foreignNetworkAddress": "Это адрес сети {{network}}. Введите адрес Bitcoin в сети {{expected}}.",
-    "prepareFailedWith": "Не удалось подготовить платёж: {{error}}"
+    "prepareFailed": "Не удалось подготовить платёж. Повторите попытку."
   },
   "restore": {
     "restoring": "Восстановление...",

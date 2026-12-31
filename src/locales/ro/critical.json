@@ -72,7 +72,12 @@
       "fromHost": "de la {{host}}",
       "atMost": "Suma trebuie să fie de cel mult ₿{{amount}}",
       "atLeast": "Suma trebuie să fie de cel puțin ₿{{amount}}",
-      "failed": "Retragerea a eșuat: {{error}}"
+      "refused": "Retragerea de la {{domain}} nu a reușit: {{reason}}. Încearcă mai târziu sau cere un link nou.",
+      "notCompleted": "Retragerea nu a fost finalizată. Verifică istoricul plăților tale înainte să încerci din nou."
+    },
+    "lnurl": {
+      "refused": "Nu s-a putut obține o cerere de plată de la {{domain}}: {{reason}}. Încearcă mai târziu sau întreabă destinatarul.",
+      "badReply": "Răspunsul de la {{domain}} nu a putut fi citit. Cere-i în schimb destinatarului o cerere de plată."
     },
     "enterAmountIn": "Introdu suma în {{currency}}",
     "amountRange": "Între {{min}} și {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Această cerere de plată a fost deja plătită.",
     "invoiceExpired": "Această cerere de plată a expirat. Cere destinatarului una nouă.",
     "conversionFeeChanged": "Comisionul de conversie s-a schimbat înainte ca plata să fie trimisă. Încearcă din nou.",
-    "balanceSettling": "Plata nu a putut fi pregătită în timp ce soldul tău se decontează. Încearcă din nou în câteva minute."
+    "balanceSettling": "Plata nu a putut fi pregătită în timp ce soldul tău se decontează. Încearcă din nou în câteva minute.",
+    "amountTooSmall": "Această sumă este prea mică. Încearcă o sumă mai mare.",
+    "amountTooLarge": "Această sumă este prea mare. Încearcă o sumă mai mică."
   },
   "generate": {
     "title": "Păstrează secretul",

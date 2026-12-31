@@ -5,6 +5,7 @@ import { SpinnerIcon } from '../../../components/Icons';
 import { useSheetBack } from '../../../components/ui/sheets/BottomSheetCardContext';
 import { logger, LogCategory } from '../../../services/logger';
 import { formatError } from '../../../utils/formatError';
+import { sdkErrorKind } from '../../../utils/sdkErrorKind';
 import { openExternalUrl } from '../../../utils/externalLink';
 import ResultStep from '../steps/ResultStep';
 import i18n from 'i18next';
@@ -142,10 +143,10 @@ const LnurlAuthWorkflow: React.FC<LnurlAuthWorkflowProps> = ({ parsed, onBack, o
     } catch (err) {
       const error = formatError(err);
       logger.error(LogCategory.SDK, 'LNURL auth failed', { domain, error });
-      // The SDK's "Network error" means Glow never read a reply. When the host
+      // The SDK's networkError means Glow never read a reply. When the host
       // still answers, the reply was hidden by missing CORS headers and the
       // site may well have accepted the login (#415).
-      if (!error.includes('Network error:')) {
+      if (sdkErrorKind(err) !== 'networkError') {
         setFailure({ message: `${copy(kind, 'failed', { domain })} ${freshCode()}` });
       } else if (await hostAnswers(parsed.url)) {
         setFailure({

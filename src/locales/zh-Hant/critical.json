@@ -72,7 +72,12 @@
       "fromHost": "來自 {{host}}",
       "atMost": "金額最多為 ₿{{amount}}",
       "atLeast": "金額至少為 ₿{{amount}}",
-      "failed": "提領失敗：{{error}}"
+      "refused": "無法從 {{domain}} 提取：{{reason}}。請稍後重試或索取新的連結。",
+      "notCompleted": "提取沒有完成。重試前，請先查看付款紀錄。"
+    },
+    "lnurl": {
+      "refused": "無法從 {{domain}} 取得帳單：{{reason}}。請稍後重試或詢問收款人。",
+      "badReply": "無法讀取 {{domain}} 的回覆。請改為向收款人要一張帳單。"
     },
     "enterAmountIn": "以 {{currency}} 輸入金額",
     "amountRange": "{{min}} 到 {{max}} sats 之間",
@@ -84,7 +89,9 @@
     "alreadyPaid": "這張帳單已經付過了。",
     "invoiceExpired": "這張帳單已過期。請向收款人要一張新的。",
     "conversionFeeChanged": "付款送出前兌換手續費有變動。請重試。",
-    "balanceSettling": "您的餘額正在結算，無法準備付款。請幾分鐘後重試。"
+    "balanceSettling": "您的餘額正在結算，無法準備付款。請幾分鐘後重試。",
+    "amountTooSmall": "這個金額太小。請換一個較大的金額。",
+    "amountTooLarge": "這個金額太大。請換一個較小的金額。"
   },
   "generate": {
     "title": "請妥善保密",

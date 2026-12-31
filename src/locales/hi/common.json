@@ -49,7 +49,6 @@
     "amountAtLeast": "राशि कम से कम ₿{{amount}} होनी चाहिए",
     "amountAtMost": "राशि अधिकतम ₿{{amount}} होनी चाहिए",
     "networkFee": "नेटवर्क शुल्क",
-    "unknownError": "अज्ञात त्रुटि",
     "mainnetOnly": "केवल mainnet",
     "fiatLoadFailed": "मुद्राएँ लोड नहीं हो सकीं। कृपया फिर कोशिश करें।",
     "transactionId": "ट्रांज़ैक्शन ID",
@@ -385,7 +384,6 @@
     "sparkAddress": "Spark पता",
     "bitcoinAddress": "Bitcoin पता",
     "generatingThing": "{{thing}} बन रहा है...",
-    "invoiceFailed": "इनवॉइस नहीं बन सकी: {{error}}",
     "generatingSpark": "Spark पता बन रहा है...",
     "loadingLightningAddress": "Lightning पता लोड हो रहा है...",
     "confirmUsernameChange": "उपयोगकर्ता नाम बदलने की पुष्टि करें",
@@ -429,8 +427,7 @@
       "routeSummary": "{{chain}} पर {{asset}} · {{provider}} के ज़रिए",
       "usdDisabled": "USD भुगतान बंद हैं"
     },
-    "sparkAddressFailed": "Spark पता नहीं बन सका: {{error}}",
-    "bitcoinAddressFailed": "Bitcoin पता नहीं बन सका: {{error}}"
+    "addressFailed": "पता नहीं बनाया जा सका। कृपया फिर कोशिश करें।"
   },
   "buy": {
     "title": "Bitcoin खरीदें",
@@ -536,10 +533,10 @@
       "address": "पता",
       "quoteFailedShort": "भाव नहीं मिल सका।",
       "noRoutesAny": "इस पते के लिए कोई cross-chain रास्ता उपलब्ध नहीं है",
-      "routesFetchFailed": "रास्ते नहीं मिल सके: {{error}}",
       "quoteFailedHint": "अभी कोई प्रदाता भाव नहीं दे सका। फिर कोशिश करें, या पीछे जाकर दूसरी राशि इस्तेमाल करें।",
       "fetchingRoutes": "रास्ते लिए जा रहे हैं...",
-      "selectNetwork": "{{asset}} के लिए नेटवर्क चुनें"
+      "selectNetwork": "{{asset}} के लिए नेटवर्क चुनें",
+      "routesFailed": "उपलब्ध नेटवर्क लोड नहीं हो सके। कृपया फिर कोशिश करें।"
     },
     "withdraw": {
       "amountToReceive": "मिलने वाली राशि",
@@ -548,13 +545,10 @@
     "lnurl": {
       "commentPlaceholder": "कोई संदेश जोड़ें...",
       "commentTooLong": "टिप्पणी में अधिकतम {{max}} अक्षर हो सकते हैं",
-      "prepareFailed": "LNURL Pay तैयार नहीं हो सका: {{error}}",
       "comment": "टिप्पणी (वैकल्पिक)",
       "to": "किसे"
     },
     "noDestination": "कृपया भुगतान का गंतव्य डालें",
-    "paymentFailed": "भुगतान विफल: {{error}}",
-    "operationFailed": "कार्रवाई विफल: {{error}}",
     "networkError": "नेटवर्क से जुड़ा नहीं जा सका। अपना कनेक्शन देखें और फिर कोशिश करें।",
     "processingPhase": {
       "waitingForPayment": "भुगतान का इंतज़ार...",
@@ -608,7 +602,7 @@
     "betweenSats": "{{min}} और {{max}} सैट के बीच",
     "enterAmountIn": "{{currency}} में राशि दर्ज करें",
     "foreignNetworkAddress": "यह {{network}} पता है। {{expected}} Bitcoin पता डालें।",
-    "prepareFailedWith": "भुगतान तैयार नहीं हो सका: {{error}}"
+    "prepareFailed": "भुगतान तैयार नहीं हो सका। कृपया फिर कोशिश करें।"
   },
   "restore": {
     "restoring": "पुनर्स्थापित हो रहा है...",

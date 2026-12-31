@@ -72,7 +72,12 @@
       "fromHost": "lähde {{host}}",
       "atMost": "Summan on oltava enintään ₿{{amount}}",
       "atLeast": "Summan on oltava vähintään ₿{{amount}}",
-      "failed": "Nosto epäonnistui: {{error}}"
+      "refused": "Nosto palvelusta {{domain}} epäonnistui: {{reason}}. Yritä myöhemmin uudelleen tai pyydä uusi linkki.",
+      "notCompleted": "Nosto ei valmistunut. Tarkista maksuhistoriasi ennen kuin yrität uudelleen."
+    },
+    "lnurl": {
+      "refused": "Maksupyyntöä palvelusta {{domain}} ei saatu: {{reason}}. Yritä myöhemmin uudelleen tai kysy vastaanottajalta.",
+      "badReply": "Vastausta palvelusta {{domain}} ei voitu lukea. Pyydä sen sijaan saajalta maksupyyntö."
     },
     "enterAmountIn": "Anna summa valuutassa {{currency}}",
     "amountRange": "{{min}} ja {{max}} satin väliltä",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Tämä maksupyyntö on jo maksettu.",
     "invoiceExpired": "Tämä maksupyyntö on vanhentunut. Pyydä saajalta uusi.",
     "conversionFeeChanged": "Muunnosmaksu muuttui ennen maksun lähettämistä. Yritä uudelleen.",
-    "balanceSettling": "Maksua ei voitu valmistella saldon selvityksen aikana. Yritä uudelleen muutaman minuutin kuluttua."
+    "balanceSettling": "Maksua ei voitu valmistella saldon selvityksen aikana. Yritä uudelleen muutaman minuutin kuluttua.",
+    "amountTooSmall": "Tämä summa on liian pieni. Kokeile suurempaa summaa.",
+    "amountTooLarge": "Tämä summa on liian suuri. Kokeile pienempää summaa."
   },
   "generate": {
     "title": "Pidä se salassa",

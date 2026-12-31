@@ -49,7 +49,6 @@
     "amountAtLeast": "הסכום חייב להיות ₿{{amount}} לפחות",
     "amountAtMost": "הסכום חייב להיות ₿{{amount}} לכל היותר",
     "networkFee": "עמלת רשת",
-    "unknownError": "שגיאה לא מזוהה",
     "mainnetOnly": "mainnet בלבד",
     "fiatLoadFailed": "לא ניתן לטעון את המטבעות. נסה שוב.",
     "transactionId": "מזהה עסקה",
@@ -390,7 +389,6 @@
     "sparkAddress": "כתובת Spark",
     "bitcoinAddress": "כתובת Bitcoin",
     "generatingThing": "יוצר {{thing}}...",
-    "invoiceFailed": "לא ניתן ליצור בקשת תשלום: {{error}}",
     "generatingSpark": "יוצר כתובת Spark...",
     "loadingLightningAddress": "טוען את כתובת ה-Lightning...",
     "confirmUsernameChange": "אישור שינוי שם המשתמש",
@@ -434,8 +432,7 @@
       "routeSummary": "{{asset}} ב-{{chain}} · דרך {{provider}}",
       "usdDisabled": "תשלומים ב-USD כבויים"
     },
-    "sparkAddressFailed": "לא ניתן ליצור כתובת Spark: {{error}}",
-    "bitcoinAddressFailed": "לא ניתן ליצור כתובת Bitcoin: {{error}}"
+    "addressFailed": "לא ניתן ליצור את הכתובת. כדאי לנסות שוב."
   },
   "buy": {
     "title": "קניית Bitcoin",
@@ -541,10 +538,10 @@
       "address": "כתובת",
       "quoteFailedShort": "לא ניתן לקבל הצעת מחיר.",
       "noRoutesAny": "אין מסלולים חוצי-שרשראות זמינים לכתובת הזו",
-      "routesFetchFailed": "לא ניתן למשוך את המסלולים: {{error}}",
       "quoteFailedHint": "אף ספק לא יכול לתת הצעת מחיר כרגע. נסה שוב, או חזור והשתמש בסכום אחר.",
       "fetchingRoutes": "מושך מסלולים...",
-      "selectNetwork": "בחירת רשת עבור {{asset}}"
+      "selectNetwork": "בחירת רשת עבור {{asset}}",
+      "routesFailed": "לא ניתן לטעון את הרשתות הזמינות. כדאי לנסות שוב."
     },
     "withdraw": {
       "amountToReceive": "הסכום שתקבל",
@@ -553,13 +550,10 @@
     "lnurl": {
       "commentPlaceholder": "הוסף הודעה...",
       "commentTooLong": "ההערה יכולה להיות עד {{max}} תווים",
-      "prepareFailed": "לא ניתן להכין את LNURL Pay: {{error}}",
       "comment": "הערה (לא חובה)",
       "to": "אל"
     },
     "noDestination": "הזן יעד לתשלום",
-    "paymentFailed": "התשלום נכשל: {{error}}",
-    "operationFailed": "הפעולה נכשלה: {{error}}",
     "networkError": "לא ניתן להתחבר לרשת. בדוק את החיבור שלך ונסה שוב.",
     "processingPhase": {
       "waitingForPayment": "ממתין לתשלום...",
@@ -613,7 +607,7 @@
     "betweenSats": "בין {{min}} ל-{{max}} סאטושי",
     "enterAmountIn": "הזן סכום ב-{{currency}}",
     "foreignNetworkAddress": "זו כתובת של רשת {{network}}. יש להזין כתובת Bitcoin של רשת {{expected}}.",
-    "prepareFailedWith": "לא ניתן להכין את התשלום: {{error}}"
+    "prepareFailed": "לא ניתן להכין את התשלום. כדאי לנסות שוב."
   },
   "restore": {
     "restoring": "משחזר...",

@@ -72,7 +72,12 @@
       "fromHost": "da {{host}}",
       "atMost": "L'importo non può superare ₿{{amount}}",
       "atLeast": "L'importo deve essere almeno ₿{{amount}}",
-      "failed": "Prelievo non riuscito: {{error}}"
+      "refused": "Prelievo da {{domain}} non riuscito: {{reason}}. Riprova più tardi o chiedi un nuovo link.",
+      "notCompleted": "Il prelievo non è stato completato. Controlla i tuoi pagamenti prima di riprovare."
+    },
+    "lnurl": {
+      "refused": "Non è stato possibile ottenere una richiesta di pagamento da {{domain}}: {{reason}}. Riprova più tardi o chiedi al destinatario.",
+      "badReply": "Non è stato possibile leggere la risposta da {{domain}}. Chiedi invece una richiesta di pagamento al destinatario."
     },
     "enterAmountIn": "Inserisci l'importo in {{currency}}",
     "amountRange": "Tra {{min}} e {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Questa richiesta di pagamento è già stata pagata.",
     "invoiceExpired": "Questa richiesta di pagamento è scaduta. Chiedine una nuova al destinatario.",
     "conversionFeeChanged": "La commissione di conversione è cambiata prima dell'invio del pagamento. Riprova.",
-    "balanceSettling": "Non è stato possibile preparare il pagamento perché il saldo si sta ancora aggiornando. Riprova tra qualche minuto."
+    "balanceSettling": "Non è stato possibile preparare il pagamento perché il saldo si sta ancora aggiornando. Riprova tra qualche minuto.",
+    "amountTooSmall": "Questo importo è troppo basso. Prova con un importo più alto.",
+    "amountTooLarge": "Questo importo è troppo alto. Prova con un importo più basso."
   },
   "generate": {
     "title": "Tienila segreta",

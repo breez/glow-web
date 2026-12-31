@@ -72,7 +72,12 @@
       "fromHost": "{{host}}에서",
       "atMost": "금액은 최대 ₿{{amount}} 이하여야 합니다",
       "atLeast": "금액은 최소 ₿{{amount}} 이상이어야 합니다",
-      "failed": "출금에 실패했습니다: {{error}}"
+      "refused": "{{domain}}에서 출금하지 못했습니다: {{reason}}. 나중에 다시 시도하거나 새 링크를 요청하세요.",
+      "notCompleted": "출금이 완료되지 않았습니다. 다시 시도하기 전에 결제 내역을 확인하세요."
+    },
+    "lnurl": {
+      "refused": "{{domain}}에서 인보이스를 받지 못했습니다: {{reason}}. 나중에 다시 시도하거나 받는 사람에게 문의하세요.",
+      "badReply": "{{domain}}의 응답을 읽지 못했습니다. 대신 받는 사람에게 인보이스를 요청하세요."
     },
     "enterAmountIn": "금액을 {{currency}}로 입력",
     "amountRange": "{{min}}에서 {{max}} sats 사이",
@@ -84,7 +89,9 @@
     "alreadyPaid": "이 인보이스는 이미 결제되었습니다.",
     "invoiceExpired": "이 인보이스는 만료되었습니다. 받는 사람에게 새 인보이스를 요청하세요.",
     "conversionFeeChanged": "결제가 보내지기 전에 전환 수수료가 바뀌었습니다. 다시 시도해 주세요.",
-    "balanceSettling": "잔액이 정산되는 동안에는 결제를 준비할 수 없었습니다. 몇 분 뒤에 다시 시도해 주세요."
+    "balanceSettling": "잔액이 정산되는 동안에는 결제를 준비할 수 없었습니다. 몇 분 뒤에 다시 시도해 주세요.",
+    "amountTooSmall": "금액이 너무 적습니다. 더 큰 금액으로 시도하세요.",
+    "amountTooLarge": "금액이 너무 큽니다. 더 적은 금액으로 시도하세요."
   },
   "generate": {
     "title": "아무에게도 알리지 마세요",

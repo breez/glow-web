@@ -72,7 +72,12 @@
       "fromHost": "de {{host}}",
       "atMost": "El importe debe ser de como máximo ₿{{amount}}",
       "atLeast": "El importe debe ser de al menos ₿{{amount}}",
-      "failed": "El retiro falló: {{error}}"
+      "refused": "No se pudo retirar de {{domain}}: {{reason}}. Inténtalo más tarde o pide un enlace nuevo.",
+      "notCompleted": "El retiro no se completó. Revisa tu historial de pagos antes de intentarlo de nuevo."
+    },
+    "lnurl": {
+      "refused": "No se pudo obtener una solicitud de pago de {{domain}}: {{reason}}. Inténtalo más tarde o consulta al destinatario.",
+      "badReply": "No se pudo leer la respuesta de {{domain}}. Pide en su lugar una solicitud de pago al destinatario."
     },
     "enterAmountIn": "Introduce el importe en {{currency}}",
     "amountRange": "Entre {{min}} y {{max}} sats",
@@ -84,7 +89,9 @@
     "alreadyPaid": "Esta solicitud de pago ya se ha pagado.",
     "invoiceExpired": "Esta solicitud de pago ha caducado. Pide una nueva al destinatario.",
     "conversionFeeChanged": "La comisión de conversión cambió antes de enviar el pago. Inténtalo de nuevo.",
-    "balanceSettling": "No se pudo preparar el pago mientras tu saldo se liquida. Inténtalo de nuevo en unos minutos."
+    "balanceSettling": "No se pudo preparar el pago mientras tu saldo se liquida. Inténtalo de nuevo en unos minutos.",
+    "amountTooSmall": "Este importe es demasiado pequeño. Prueba con un importe mayor.",
+    "amountTooLarge": "Este importe es demasiado grande. Prueba con un importe menor."
   },
   "generate": {
     "title": "Mantenla en secreto",
