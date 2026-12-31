@@ -173,6 +173,7 @@
     "destinationPubkey": "Ufunguo wa Umma wa Lengo",
     "successAction": "Kitendo cha Mafanikio",
     "message": "Ujumbe",
+    "messageUnreadable": "Haukuweza kusomwa",
     "transactionId": "Kitambulisho cha Muamala",
     "refundTransactionId": "Kitambulisho cha Muamala wa Kurejesha",
     "conversionDetails": "Maelezo ya Ubadilishaji",

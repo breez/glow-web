@@ -173,6 +173,7 @@
     "destinationPubkey": "Mottagarens publika nyckel",
     "successAction": "Åtgärd vid lyckad betalning",
     "message": "Meddelande",
+    "messageUnreadable": "Kunde inte läsas",
     "transactionId": "Transaktions-ID",
     "refundTransactionId": "Transaktions-ID för återbetalning",
     "conversionDetails": "Detaljer om växlingen",

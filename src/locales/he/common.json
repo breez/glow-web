@@ -175,6 +175,7 @@
     "destinationPubkey": "המפתח הציבורי של היעד",
     "successAction": "פעולה בהצלחה",
     "message": "הודעה",
+    "messageUnreadable": "לא ניתן לקרוא",
     "transactionId": "מזהה עסקה",
     "refundTransactionId": "מזהה עסקת ההחזר",
     "conversionDetails": "פרטי ההמרה",

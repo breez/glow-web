@@ -177,6 +177,7 @@
     "destinationPubkey": "Veřejný klíč příjemce",
     "successAction": "Akce při úspěchu",
     "message": "Zpráva",
+    "messageUnreadable": "Nelze přečíst",
     "transactionId": "ID transakce",
     "refundTransactionId": "ID transakce vrácení",
     "conversionDetails": "Podrobnosti o převodu",

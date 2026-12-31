@@ -179,6 +179,7 @@
     "destinationPubkey": "المفتاح العام للجهة",
     "successAction": "الإجراء عند النجاح",
     "message": "الرسالة",
+    "messageUnreadable": "تعذّرت قراءتها",
     "transactionId": "معرّف العملية",
     "refundTransactionId": "معرّف عملية الاسترداد",
     "conversionDetails": "تفاصيل التحويل",

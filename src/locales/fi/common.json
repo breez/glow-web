@@ -173,6 +173,7 @@
     "destinationPubkey": "Kohteen julkinen avain",
     "successAction": "Onnistumistoiminto",
     "message": "Viesti",
+    "messageUnreadable": "Ei voitu lukea",
     "transactionId": "Tapahtumatunnus",
     "refundTransactionId": "Hyvityksen tapahtumatunnus",
     "conversionDetails": "Muunnoksen tiedot",

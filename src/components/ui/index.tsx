@@ -260,7 +260,8 @@ export const CodeValue: React.FC<{ label: string; value: string; href?: string; 
       {copyable && (
         <button
           onClick={handleCopy}
-          className="shrink-0 p-1 rounded-md hover:bg-white/5 transition-colors"
+          // -my-1 centers the icon on the value's first line.
+          className="shrink-0 p-1 -my-1 rounded-md hover:bg-white/5 transition-colors"
           aria-label={t('a11y.copyThing', { label })}
         >
           {copied

@@ -173,6 +173,7 @@
     "destinationPubkey": "Khóa công khai đích",
     "successAction": "Hành động thành công",
     "message": "Tin nhắn",
+    "messageUnreadable": "Không đọc được",
     "transactionId": "ID giao dịch",
     "refundTransactionId": "ID giao dịch hoàn tiền",
     "conversionDetails": "Chi tiết chuyển đổi",

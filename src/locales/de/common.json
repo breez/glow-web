@@ -173,6 +173,7 @@
     "destinationPubkey": "Öffentlicher Schlüssel des Ziels",
     "successAction": "Erfolgsaktion",
     "message": "Nachricht",
+    "messageUnreadable": "Nicht lesbar",
     "transactionId": "Transaktions-ID",
     "refundTransactionId": "Rückerstattungs-Transaktions-ID",
     "conversionDetails": "Details zur Umwandlung",

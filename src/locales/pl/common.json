@@ -177,6 +177,7 @@
     "destinationPubkey": "Klucz publiczny odbiorcy",
     "successAction": "Akcja po sukcesie",
     "message": "Wiadomość",
+    "messageUnreadable": "Nie udało się odczytać",
     "transactionId": "Identyfikator transakcji",
     "refundTransactionId": "Identyfikator transakcji zwrotu",
     "conversionDetails": "Szczegóły przewalutowania",

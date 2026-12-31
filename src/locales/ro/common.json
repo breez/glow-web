@@ -175,6 +175,7 @@
     "destinationPubkey": "Cheia publică a destinației",
     "successAction": "Acțiune la succes",
     "message": "Mesaj",
+    "messageUnreadable": "Nu a putut fi citit",
     "transactionId": "ID tranzacție",
     "refundTransactionId": "ID tranzacție rambursare",
     "conversionDetails": "Detalii conversie",

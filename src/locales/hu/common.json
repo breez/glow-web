@@ -173,6 +173,7 @@
     "destinationPubkey": "Célpont nyilvános kulcsa",
     "successAction": "Sikerművelet",
     "message": "Üzenet",
+    "messageUnreadable": "Nem olvasható",
     "transactionId": "Tranzakcióazonosító",
     "refundTransactionId": "Visszatérítés tranzakcióazonosítója",
     "conversionDetails": "Átváltás részletei",

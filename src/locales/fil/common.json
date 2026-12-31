@@ -173,6 +173,7 @@
     "destinationPubkey": "Public Key ng Patutunguhan",
     "successAction": "Aksyon sa Pagtagumpay",
     "message": "Mensahe",
+    "messageUnreadable": "Hindi mabasa",
     "transactionId": "Transaction ID",
     "refundTransactionId": "Refund Transaction ID",
     "conversionDetails": "Detalye ng Conversion",

@@ -173,6 +173,7 @@
     "destinationPubkey": "İstikamet açık anahtarı",
     "successAction": "Başarı eylemi",
     "message": "Mesaj",
+    "messageUnreadable": "Okunamadı",
     "transactionId": "İşlem numarası",
     "refundTransactionId": "İade işlemi numarası",
     "conversionDetails": "Dönüşüm ayrıntıları",

@@ -173,6 +173,7 @@
     "destinationPubkey": "กุญแจสาธารณะปลายทาง",
     "successAction": "การดำเนินการเมื่อสำเร็จ",
     "message": "ข้อความ",
+    "messageUnreadable": "อ่านไม่ได้",
     "transactionId": "รหัสธุรกรรม",
     "refundTransactionId": "รหัสธุรกรรมการคืนเงิน",
     "conversionDetails": "รายละเอียดการแปลง",

@@ -173,6 +173,7 @@
     "destinationPubkey": "Публичен ключ на получателя",
     "successAction": "Действие след плащане",
     "message": "Съобщение",
+    "messageUnreadable": "Не може да се прочете",
     "transactionId": "Номер на транзакцията",
     "refundTransactionId": "Номер на транзакцията за връщане",
     "conversionDetails": "Детайли за преобразуването",
