@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Naipadala mo na ang USDC para sa bentang ito.",
     "addFunds": "Kailangan ng bentang ito ng {{amount}} at mga bayarin. Magdagdag ng pera at subukan muli sa loob ng 48 oras mula nang simulan ang benta.",
-    "prepareFailed": "Hindi naihanda ng Glow ang bentang ito. Walang naipadala. Subukan muli.",
-    "routeUnavailable": "Hindi makapagpadala ang Glow ng USDC sa MoonPay ngayon. Walang naipadala. Subukan muli pagkalipas ng ilang minuto.",
-    "amountUnavailable": "Hindi maibebenta ang halagang ito ngayon. Walang naipadala. Sumubok ng ibang halaga.",
+    "prepareFailed": "Walang naipadala. Subukan muli.",
+    "routeUnavailable": "Hindi maipadala ang USDC sa MoonPay. Walang naipadala. Subukan muli pagkalipas ng ilang minuto.",
+    "amountUnavailable": "Hindi maibenta ang halagang ito. Walang naipadala. Sumubok ng ibang halaga.",
     "depositUnconfirmed": "Maaaring hindi nakarating ang USDC sa MoonPay. Tingnan ang kasaysayan ng mga bayad mo bago magsimula ng bagong benta.",
-    "unknownSale": "Walang nahanap ang Glow na bukas na bentang sinimulan mo rito na tugma dito. Walang naipadala. Puwede kang magsimula ng bagong benta."
+    "unknownSale": "Hindi mahanap ang bukas na bentang sinimulan mo rito na tugma dito. Walang naipadala. Puwede kang magsimula ng bagong benta."
   }
 }

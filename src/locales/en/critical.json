@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "You already sent the USDC for this sale.",
     "addFunds": "This sale needs {{amount}} plus fees. Add funds and try again within 48 hours of starting the sale.",
-    "prepareFailed": "Glow could not get this sale ready. Nothing was sent. Please try again.",
-    "routeUnavailable": "Glow can't send USDC to MoonPay right now. Nothing was sent. Try again in a few minutes.",
-    "amountUnavailable": "This amount can't be sold right now. Nothing was sent. Try a different amount.",
+    "prepareFailed": "Nothing was sent. Please try again.",
+    "routeUnavailable": "Could not send USDC to MoonPay. Nothing was sent. Please try again in a few minutes.",
+    "amountUnavailable": "Could not sell this amount. Nothing was sent. Try a different amount.",
     "depositUnconfirmed": "The USDC may not have reached MoonPay. Check your payment history before you start a new sale.",
-    "unknownSale": "Glow could not match this to an open sale you started here. Nothing was sent. You can start a new sale."
+    "unknownSale": "Could not match this to an open sale you started here. Nothing was sent. You can start a new sale."
   }
 }

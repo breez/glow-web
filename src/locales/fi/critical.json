@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Olet jo lähettänyt tämän myynnin USDC:t.",
     "addFunds": "Tähän myyntiin tarvitaan {{amount}} ja maksut. Lisää varoja ja yritä uudelleen 48 tunnin kuluessa myynnin aloittamisesta.",
-    "prepareFailed": "Glow ei saanut myyntiä valmiiksi. Mitään ei lähetetty. Yritä uudelleen.",
-    "routeUnavailable": "Glow ei voi juuri nyt lähettää USDC:tä MoonPaylle. Mitään ei lähetetty. Yritä uudelleen muutaman minuutin kuluttua.",
-    "amountUnavailable": "Tätä summaa ei voi juuri nyt myydä. Mitään ei lähetetty. Kokeile toista summaa.",
+    "prepareFailed": "Mitään ei lähetetty. Yritä uudelleen.",
+    "routeUnavailable": "USDC:tä ei voitu lähettää MoonPaylle. Mitään ei lähetetty. Yritä uudelleen muutaman minuutin kuluttua.",
+    "amountUnavailable": "Tätä summaa ei voitu myydä. Mitään ei lähetetty. Kokeile toista summaa.",
     "depositUnconfirmed": "USDC:t eivät ehkä päässeet perille MoonPaylle. Tarkista maksuhistoriasi ennen kuin aloitat uuden myynnin.",
-    "unknownSale": "Glow ei löytänyt täällä aloittamaasi avointa myyntiä, joka vastaisi tätä. Mitään ei lähetetty. Voit aloittaa uuden myynnin."
+    "unknownSale": "Täällä aloittamaasi avointa myyntiä, joka vastaisi tätä, ei voitu löytää. Mitään ei lähetetty. Voit aloittaa uuden myynnin."
   }
 }

@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Du har redan skickat USDC för den här försäljningen.",
     "addFunds": "Den här försäljningen kräver {{amount}} plus avgifter. Lägg till pengar och försök igen inom 48 timmar från att försäljningen startade.",
-    "prepareFailed": "Glow kunde inte förbereda den här försäljningen. Inget skickades. Försök igen.",
-    "routeUnavailable": "Glow kan inte skicka USDC till MoonPay just nu. Inget skickades. Försök igen om några minuter.",
-    "amountUnavailable": "Det här beloppet kan inte säljas just nu. Inget skickades. Prova ett annat belopp.",
+    "prepareFailed": "Inget skickades. Försök igen.",
+    "routeUnavailable": "USDC kunde inte skickas till MoonPay. Inget skickades. Försök igen om några minuter.",
+    "amountUnavailable": "Det här beloppet kunde inte säljas. Inget skickades. Prova ett annat belopp.",
     "depositUnconfirmed": "USDC kanske inte har kommit fram till MoonPay. Kontrollera din betalningshistorik innan du startar en ny försäljning.",
-    "unknownSale": "Glow hittade ingen öppen försäljning som startats här och som matchar. Inget skickades. Du kan starta en ny försäljning."
+    "unknownSale": "Det gick inte att hitta någon öppen försäljning som startats här och som matchar. Inget skickades. Du kan starta en ny försäljning."
   }
 }

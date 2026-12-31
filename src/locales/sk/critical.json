@@ -177,10 +177,10 @@
   "sell": {
     "depositAlreadySent": "USDC pre tento predaj už boli odoslané.",
     "addFunds": "Na tento predaj treba {{amount}} plus poplatky. Pridaj prostriedky a skús to znova do 48 hodín od začiatku predaja.",
-    "prepareFailed": "Glow nedokázal tento predaj pripraviť. Nič nebolo odoslané. Skús to znova.",
-    "routeUnavailable": "Glow teraz nemôže poslať USDC do MoonPay. Nič nebolo odoslané. Skús to znova o pár minút.",
-    "amountUnavailable": "Túto sumu teraz nemožno predať. Nič nebolo odoslané. Skús inú sumu.",
+    "prepareFailed": "Nič nebolo odoslané. Skús to znova.",
+    "routeUnavailable": "USDC sa nepodarilo poslať do MoonPay. Nič nebolo odoslané. Skús to znova o pár minút.",
+    "amountUnavailable": "Túto sumu sa nepodarilo predať. Nič nebolo odoslané. Skús inú sumu.",
     "depositUnconfirmed": "USDC možno nedorazili do MoonPay. Skôr než začneš nový predaj, skontroluj históriu platieb.",
-    "unknownSale": "Glow nenašiel zodpovedajúci otvorený predaj začatý tu. Nič nebolo odoslané. Môžeš začať nový predaj."
+    "unknownSale": "Nepodarilo sa nájsť zodpovedajúci otvorený predaj začatý tu. Nič nebolo odoslané. Môžeš začať nový predaj."
   }
 }

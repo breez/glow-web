@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "这笔出售的 USDC 你已经发送过了。",
     "addFunds": "这笔出售需要 {{amount}} 另加费用。请添加资金，并在开始出售后的 48 小时内重试。",
-    "prepareFailed": "Glow 无法准备这笔出售。没有发送任何资金。请重试。",
-    "routeUnavailable": "Glow 目前无法向 MoonPay 发送 USDC。没有发送任何资金。请几分钟后重试。",
-    "amountUnavailable": "目前无法出售这个金额。没有发送任何资金。请换一个金额。",
+    "prepareFailed": "没有发送任何资金。请重试。",
+    "routeUnavailable": "无法向 MoonPay 发送 USDC。没有发送任何资金。请几分钟后重试。",
+    "amountUnavailable": "无法出售这个金额。没有发送任何资金。请换一个金额。",
     "depositUnconfirmed": "USDC 可能没有到达 MoonPay。开始新的出售前，请先查看付款记录。",
-    "unknownSale": "Glow 没有找到与此匹配、在这里开始且仍未完成的出售。没有发送任何资金。你可以开始新的出售。"
+    "unknownSale": "无法找到与此匹配、在这里开始且仍未完成的出售。没有发送任何资金。你可以开始新的出售。"
   }
 }

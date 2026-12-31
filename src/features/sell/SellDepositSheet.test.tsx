@@ -84,14 +84,14 @@ describe('a return that is not an open sale of ours', () => {
   it('never gets a quote or a send button', async () => {
     moonpaySays({ ...OPEN_SALE, externalTransactionId: 'theirs' });
     const client = renderSheet();
-    expect(await screen.findByText(/could not match this to an open sale/)).toBeInTheDocument();
+    expect(await screen.findByText(/Could not match this to an open sale/)).toBeInTheDocument();
     expect(client.prepareSendPayment).not.toHaveBeenCalled();
     expect(screen.queryByTestId('sell-deposit-send')).toBeNull();
   });
 
   it('says so when it names no deposit', () => {
     renderSheet({}, null);
-    expect(screen.getByText(/could not match this to an open sale/)).toBeInTheDocument();
+    expect(screen.getByText(/Could not match this to an open sale/)).toBeInTheDocument();
   });
 });
 
@@ -99,9 +99,9 @@ describe('a deposit that goes wrong', () => {
   it.each([
     ['insufficientFunds', /needs 50\.00 USDC plus fees/],
     ['networkError', /check your connection/],
-    ['crossChainRouteUnavailable', /can't send USDC to MoonPay right now/],
+    ['crossChainRouteUnavailable', /Could not send USDC to MoonPay/],
     ['crossChainAmountOutOfRange', /Try a different amount/],
-    ['sparkError', /could not get this sale ready/],
+    ['sparkError', /^Nothing was sent. Please try again.$/],
   ])('explains %s while preparing, never in the words of the SDK', async (kind, text) => {
     renderSheet({ prepareSendPayment: vi.fn().mockRejectedValue(sdkError(kind)) });
     expect(await screen.findByText(text)).toBeInTheDocument();

@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Já enviou os USDC desta venda.",
     "addFunds": "Esta venda precisa de {{amount}} mais taxas. Adicione fundos e tente novamente nas 48 horas após o início da venda.",
-    "prepareFailed": "O Glow não conseguiu preparar esta venda. Nada foi enviado. Tente novamente.",
-    "routeUnavailable": "O Glow não consegue enviar USDC para o MoonPay neste momento. Nada foi enviado. Tente novamente dentro de alguns minutos.",
-    "amountUnavailable": "Este montante não pode ser vendido neste momento. Nada foi enviado. Experimente outro montante.",
+    "prepareFailed": "Nada foi enviado. Tente novamente.",
+    "routeUnavailable": "Não foi possível enviar USDC para o MoonPay. Nada foi enviado. Tente novamente dentro de alguns minutos.",
+    "amountUnavailable": "Não foi possível vender este montante. Nada foi enviado. Experimente outro montante.",
     "depositUnconfirmed": "Os USDC podem não ter chegado ao MoonPay. Verifique o seu histórico de pagamentos antes de iniciar uma nova venda.",
-    "unknownSale": "O Glow não encontrou nenhuma venda aberta, iniciada aqui, que corresponda a esta. Nada foi enviado. Pode iniciar uma nova venda."
+    "unknownSale": "Não foi possível encontrar uma venda aberta, iniciada aqui, que corresponda a esta. Nada foi enviado. Pode iniciar uma nova venda."
   }
 }

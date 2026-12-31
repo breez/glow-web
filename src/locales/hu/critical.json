@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Ennek az eladásnak az USDC-jét már elküldted.",
     "addFunds": "Ehhez az eladáshoz {{amount}} és a díjak szükségesek. Adj hozzá fedezetet, és próbáld újra az eladás kezdetétől számított 48 órán belül.",
-    "prepareFailed": "A Glow nem tudta előkészíteni ezt az eladást. Semmi nem lett elküldve. Próbáld újra.",
-    "routeUnavailable": "A Glow most nem tud USDC-t küldeni a MoonPaynek. Semmi nem lett elküldve. Próbáld újra néhány perc múlva.",
-    "amountUnavailable": "Ez az összeg most nem adható el. Semmi nem lett elküldve. Próbálj meg egy másik összeget.",
+    "prepareFailed": "Semmi nem lett elküldve. Próbáld újra.",
+    "routeUnavailable": "Az USDC nem küldhető el a MoonPaynek. Semmi nem lett elküldve. Próbáld újra néhány perc múlva.",
+    "amountUnavailable": "Ez az összeg nem adható el. Semmi nem lett elküldve. Próbálj meg egy másik összeget.",
     "depositUnconfirmed": "Lehet, hogy az USDC nem érkezett meg a MoonPayhez. Mielőtt új eladást kezdesz, nézd meg a fizetési előzményeidet.",
-    "unknownSale": "A Glow nem talált ehhez illő, itt indított nyitott eladást. Semmi nem lett elküldve. Indíthatsz új eladást."
+    "unknownSale": "Nem található ehhez illő, itt indított nyitott eladás. Semmi nem lett elküldve. Indíthatsz új eladást."
   }
 }

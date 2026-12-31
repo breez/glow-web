@@ -913,6 +913,6 @@
     "sendToMoonpay": "Invia a MoonPay",
     "startNew": "Nuova vendita",
     "payoutNote": "MoonPay paga sulla tua carta o in banca. Mostra le sue commissioni prima della conferma.",
-    "prepareFailedTitle": "Vendita non preparata"
+    "prepareFailedTitle": "Non è stato possibile preparare la vendita"
   }
 }

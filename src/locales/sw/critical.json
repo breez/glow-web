@@ -174,10 +174,10 @@
   "sell": {
     "depositAlreadySent": "Tayari umetuma USDC ya mauzo haya.",
     "addFunds": "Mauzo haya yanahitaji {{amount}} pamoja na ada. Ongeza fedha na ujaribu tena ndani ya saa 48 tangu kuanza mauzo.",
-    "prepareFailed": "Glow haikuweza kuandaa mauzo haya. Hakuna kilichotumwa. Tafadhali jaribu tena.",
-    "routeUnavailable": "Glow haiwezi kutuma USDC kwa MoonPay sasa hivi. Hakuna kilichotumwa. Jaribu tena baada ya dakika chache.",
-    "amountUnavailable": "Kiasi hiki hakiwezi kuuzwa sasa hivi. Hakuna kilichotumwa. Jaribu kiasi kingine.",
+    "prepareFailed": "Hakuna kilichotumwa. Tafadhali jaribu tena.",
+    "routeUnavailable": "USDC haikuweza kutumwa kwa MoonPay. Hakuna kilichotumwa. Jaribu tena baada ya dakika chache.",
+    "amountUnavailable": "Kiasi hiki hakikuweza kuuzwa. Hakuna kilichotumwa. Jaribu kiasi kingine.",
     "depositUnconfirmed": "Huenda USDC haikufika kwa MoonPay. Angalia historia ya malipo yako kabla ya kuanza mauzo mapya.",
-    "unknownSale": "Glow haikupata mauzo yaliyo wazi, yaliyoanzishwa hapa, yanayolingana na haya. Hakuna kilichotumwa. Unaweza kuanza mauzo mapya."
+    "unknownSale": "Mauzo yaliyo wazi, yaliyoanzishwa hapa, yanayolingana na haya hayakuweza kupatikana. Hakuna kilichotumwa. Unaweza kuanza mauzo mapya."
   }
 }
