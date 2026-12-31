@@ -84,18 +84,6 @@ export const RefreshIcon: React.FC<IconProps> = ({ className = '', size = 'md' }
 // STATUS ICONS
 // ============================================
 
-export const WarningIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
-  <svg className={`${sizeClasses[size]} ${className}`} viewBox="0 0 20 20" fill="currentColor">
-    <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.72-1.36 3.485 0l6.518 11.6c.75 1.336-.213 3.001-1.742 3.001H3.48c-1.53 0-2.492-1.665-1.742-3.001l6.52-11.6zM11 13a1 1 0 10-2 0 1 1 0 002 0zm-1-2a1 1 0 01-1-1V7a1 1 0 112 0v3a1 1 0 01-1 1z" clipRule="evenodd" />
-  </svg>
-);
-
-export const ErrorIcon: React.FC<IconProps> = ({ className = '', size = 'sm' }) => (
-  <svg className={`${sizeClasses[size]} ${className}`} fill="currentColor" viewBox="0 0 20 20">
-    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-  </svg>
-);
-
 export const CheckIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
   <svg className={`${sizeClasses[size]} ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -106,12 +94,6 @@ export const GlobeIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) 
   <svg className={`${sizeClasses[size]} ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <circle cx="12" cy="12" r="9" />
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
-  </svg>
-);
-
-export const CheckCircleIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
-  <svg className={`${sizeClasses[size]} ${className}`} fill="currentColor" viewBox="0 0 20 20">
-    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
   </svg>
 );
 
@@ -166,13 +148,6 @@ export const FingerprintIcon: React.FC<IconProps> = ({ className = '', size = 'm
 export const BackspaceIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
   <svg className={`${sizeClasses[size]} ${MIRRORED} ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM18 9l-6 6M12 9l6 6" />
-  </svg>
-);
-
-export const NostrKeyIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
-  <svg className={`${sizeClasses[size]} ${className}`} viewBox="0 0 64 64" fill="currentColor">
-    <path d="M27.651 7.768c-2.558-2.549-6.713-2.521-9.262.036L1.895 24.355c-2.55 2.558-2.517 6.64.04 9.19l27.043 27.042c2.558 2.548 6.705 2.527 9.255-.03l8.038-8.038c-2.345 2.344-4.274.658-6.56-1.618l-4.483-4.483c-3.404 1.347-7.382.677-10.14-2.075l-3.416-3.416a1.151 1.151 0 0 1-.36-.854c0-.162.031-.322.093-.472.063-.15.16-.276.275-.39l1.933-1.933-4.209-4.209c-.659-.658-.766-1.72-.177-2.437a1.776 1.776 0 0 1 2.633-.13l4.266 4.263 2.89-2.89-4.22-4.208c-.659-.658-.766-1.719-.172-2.441a1.78 1.78 0 0 1 2.634-.13l4.283 4.254 1.815-1.815c.114-.115.226-.218.375-.28a1.227 1.227 0 0 1 1.343.266l3.422 3.415c2.723 2.718 3.435 6.674 2.162 10.052l4.484 4.484c2.286 2.276 4.199 3.976 6.543 1.632l10.143-10.143c-2.438 2.438-4.44.56-6.85-1.847L27.65 7.768Z" fillOpacity="0.85" />
-    <path d="m46.825 3.257-8.622 8.615L57.36 31.029c1.834 1.826 3.427 3.28 5.196 2.575 1.022-.407 1.724-1.516 1.332-2.545-9.166-24.053-9.17-24.053-10.386-26.682-1.216-2.63-4.636-3.187-6.677-1.12Z" />
   </svg>
 );
 
@@ -252,12 +227,6 @@ export const ExternalLinkIcon: React.FC<IconProps> = ({ className = '', size = '
 export const LogoutIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
   <svg className={`${sizeClasses[size]} ${className}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-  </svg>
-);
-
-export const InfoIcon: React.FC<IconProps> = ({ className = '', size = 'md' }) => (
-  <svg className={`${sizeClasses[size]} ${className}`} fill="currentColor" viewBox="0 0 20 20">
-    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
   </svg>
 );
 

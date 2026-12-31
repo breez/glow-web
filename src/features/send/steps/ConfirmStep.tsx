@@ -122,7 +122,7 @@ const ConfirmStep: React.FC<ConfirmStepProps> = ({ amountSats, feesSat, feesIncl
         />
       )}
 
-      {balanceError ? <FormError error={balanceError} /> : error && <SimpleAlert variant="error" hideIcon>{error}</SimpleAlert>}
+      {balanceError ? <FormError error={balanceError} /> : error && <SimpleAlert variant="error">{error}</SimpleAlert>}
 
       <PrimaryButton
         onClick={onConfirm}

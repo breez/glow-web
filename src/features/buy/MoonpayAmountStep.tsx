@@ -102,7 +102,7 @@ const MoonpayAmountStep: React.FC<MoonpayAmountStepProps> = ({ isStableBalanceAc
           ))}
         </div>
 
-        <SimpleAlert variant="info" hideIcon>
+        <SimpleAlert variant="info">
           {isStableBalanceActive ? t('buy.arrivesUsdNote') : t('buy.arrivesBtcNote')}
         </SimpleAlert>
 

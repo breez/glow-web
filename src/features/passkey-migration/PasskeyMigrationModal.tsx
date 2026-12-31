@@ -1,7 +1,6 @@
 import React from 'react';
 import type { BreezSdk } from '@breeztech/breez-sdk-spark';
 import { DialogContainer, DialogCard } from '@/components/ui';
-import { PasskeyIcon } from '@/components/Icons';
 import { useMigrationFlow } from './hooks/useMigrationFlow';
 import ExplainStep from './steps/ExplainStep';
 import ConfirmLabelsStep from './steps/ConfirmLabelsStep';
@@ -44,11 +43,6 @@ const PasskeyMigrationModal: React.FC<PasskeyMigrationModalProps> = (props) => {
     <DialogContainer>
       <DialogCard maxWidth="sm">
         <div className="text-center mb-4">
-          <div className="flex justify-center mb-3">
-            <div className="w-14 h-14 rounded-2xl bg-spark-primary/20 flex items-center justify-center">
-              <PasskeyIcon size="xl" className="text-spark-primary" />
-            </div>
-          </div>
           <h2 className="font-display text-lg font-bold text-spark-text-primary">
             {flow.phase === 'done'
               ? t('common:migration.upgradeComplete')

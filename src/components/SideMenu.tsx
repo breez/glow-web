@@ -2,7 +2,7 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { Transition, TransitionChild } from '@headlessui/react';
 import { isPasskeyMode } from '@/services/passkeyService';
-import { RefundIcon, SettingsIcon, LogoutIcon, CloseIcon, AlertTriangleIcon, ExternalLinkIcon } from './Icons';
+import { RefundIcon, SettingsIcon, LogoutIcon, CloseIcon, ExternalLinkIcon } from './Icons';
 import { ACCOUNT_DELETION_GUIDE_URL } from '@/services/accountDeletion';
 import { openExternalUrl } from '@/utils/externalLink';
 import { safeAreaTop, safeAreaBottom } from '../utils/safeAreaInsets';
@@ -292,13 +292,6 @@ const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose, onLogout, onOpenSe
                   leaveTo="opacity-0 scale-95"
                   className="inset-safe-x w-full max-w-sm bg-spark-surface border border-spark-border rounded-2xl p-6 shadow-glass-lg"
                 >
-                  {/* Warning Icon */}
-                  <div className="flex justify-center mb-4">
-                    <div className="w-14 h-14 rounded-full bg-spark-warning/15 flex items-center justify-center">
-                      <AlertTriangleIcon className="w-7 h-7 text-spark-warning" />
-                    </div>
-                  </div>
-
                   <h3 className="font-display text-lg font-semibold text-spark-text-primary text-center mb-2">
                     {t('menu.logout')}
                   </h3>
@@ -321,7 +314,7 @@ const SideMenu: React.FC<SideMenuProps> = ({ isOpen, onClose, onLogout, onOpenSe
                   {/* Logout wipes the plan and the backup an exit needs, and the
                       phrase alone cannot finish it: only saved exit data can. */}
                   {isExitInProgress && (
-                    <SimpleAlert variant="warning" hideIcon className="mb-6 text-start">
+                    <SimpleAlert variant="warning" className="mb-6 text-start">
                       {t('common:menu.exitInProgress')}
                     </SimpleAlert>
                   )}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { WarningIcon, PasskeyIcon } from '../components/Icons';
+import { PasskeyIcon } from '../components/Icons';
 import { WebSecurityNotice } from '../components/WebSecurityNotice';
 import SlideInPage from '../components/layout/SlideInPage';
 import { PinGate } from '../components/PinEntry';
@@ -361,9 +361,6 @@ const BackupPage: React.FC<BackupPageProps> = ({ onBack, closeStyle = 'close' })
           {isPasskey && passkeyAttemptFailed && !isRevealed && !mnemonic
             && (!secureStorage.isSupported() || fallbackTier === 'none') && (
             <div className="bg-spark-dark border border-spark-border rounded-2xl p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-spark-primary/20 flex items-center justify-center mx-auto mb-4">
-                <WarningIcon size="xl" className="text-spark-primary" />
-              </div>
               <h3 className="font-display font-semibold text-spark-text-primary mb-2">{t('common:backup.passkeyUnavailable.title')}</h3>
               <p className="text-spark-text-muted text-sm">
                 {t('backup.passkeyUnavailable.body')}
@@ -419,9 +416,6 @@ const BackupPage: React.FC<BackupPageProps> = ({ onBack, closeStyle = 'close' })
           {/* No backup found (mnemonic mode only) */}
           {!isPasskey && !mnemonic && !biometricSeedPresent && (
             <div className="bg-spark-dark border border-spark-border rounded-2xl p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-spark-primary/20 flex items-center justify-center mx-auto mb-4">
-                <WarningIcon size="xl" className="text-spark-primary" />
-              </div>
               <h3 className="font-display font-semibold text-spark-text-primary mb-2">{t('common:backup.notFound.title')}</h3>
               <p className="text-spark-text-muted text-sm">
                 {t('backup.notFound.body')}

@@ -9,10 +9,6 @@ import {
   ChevronDownIcon,
   CopyIcon,
   ShareIcon,
-  InfoIcon,
-  WarningIcon,
-  CheckCircleIcon,
-  ErrorIcon,
   CheckIcon,
   ExternalLinkIcon,
   BackIcon,
@@ -451,17 +447,9 @@ export const Alert: React.FC<{
     error: 'bg-spark-warn-surface border-spark-warn-border text-spark-warn-text',
   };
 
-  const icons = {
-    info: <InfoIcon className="shrink-0" />,
-    warning: <WarningIcon className="shrink-0 text-spark-primary" />,
-    success: <CheckCircleIcon className="shrink-0" />,
-    error: <ErrorIcon className="shrink-0 text-spark-primary" size="md" />,
-  };
-
   return (
-    <div className={`flex items-start gap-3 p-4 rounded-xl border ${styles[type]} ${className}`}>
-      {icons[type]}
-      <div className="text-sm">{children}</div>
+    <div className={`p-4 rounded-xl border text-sm ${styles[type]} ${className}`}>
+      {children}
     </div>
   );
 };

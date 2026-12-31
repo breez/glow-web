@@ -290,7 +290,7 @@ const AmountStep: React.FC<AmountStepProps> = ({
       {inlineBalanceError || localError ? (
         <FormError error={inlineBalanceError || localError} />
       ) : (
-        error && <SimpleAlert variant="error" hideIcon>{error}</SimpleAlert>
+        error && <SimpleAlert variant="error">{error}</SimpleAlert>
       )}
 
       <PrimaryButton

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DialogContainer, DialogCard, FormInput, PrimaryButton, FormError } from './ui';
 import { hideSplash } from '../main';
-import { LockIcon } from './Icons';
 import { useTranslation } from 'react-i18next';
 
 const STAGING_AUTH_KEY = 'staging_authenticated';
@@ -66,9 +65,6 @@ const StagingGate: React.FC<StagingGateProps> = ({ children }) => {
         <DialogCard maxWidth="sm">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-spark-warning/20 flex items-center justify-center">
-                <LockIcon size="xl" className="text-spark-warning" />
-              </div>
               <h2 className="font-display text-xl font-bold text-spark-text-primary">
                 {t('staging.title')}
               </h2>

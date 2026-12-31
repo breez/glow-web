@@ -5,7 +5,7 @@ import { PrimaryButton, SecondaryButton, Checkbox } from '../components/ui';
 import LoadingSpinner from '../components/LoadingSpinner';
 import PageLayout from '../components/layout/PageLayout';
 import { AlertCard } from '../components/AlertCard';
-import { NostrKeyIcon, CheckIcon, PasskeyIcon } from '../components/Icons';
+import { CheckIcon, PasskeyIcon } from '../components/Icons';
 import {
   getPasskey,
   getKnownCredentialIdsBase64,
@@ -1006,12 +1006,6 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
 
     return (
       <>
-        <div className="flex justify-center mb-4">
-          <div className="w-16 h-16 rounded-2xl bg-spark-primary/20 flex items-center justify-center">
-            <NostrKeyIcon size="xl" className="text-spark-primary" />
-          </div>
-        </div>
-
         <div className="text-center mb-4">
           <h2 className="text-xl font-display font-bold text-spark-text-primary mb-2">
             {t('passkey.selectLabel')}
@@ -1114,11 +1108,6 @@ const PasskeyPage: React.FC<PasskeyPageProps> = ({
     // delegate_permission/common.get_login_creds) from widening the
     // flex parent and making the page horizontally scrollable on mobile.
     <div className="w-full min-w-0 max-w-xl mx-auto space-y-4 py-8">
-      <div className="flex justify-center mb-6">
-        <div className="p-4 rounded-full bg-spark-primary/10">
-          <PasskeyIcon size="lg" className="text-spark-primary-light" />
-        </div>
-      </div>
       <div className="text-center space-y-2">
         <h2 className="text-2xl font-semibold text-spark-text-primary">
           {t('passkey.verificationFailed')}
